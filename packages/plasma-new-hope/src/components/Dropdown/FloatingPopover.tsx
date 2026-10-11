@@ -15,6 +15,7 @@ import React, { forwardRef } from 'react';
 import { safeUseId } from 'src/utils';
 
 import { FloatingPopoverProps } from './Dropdown.types';
+import { useLongPress } from './hooks/useLongPress';
 
 // TODO: #2003
 const LIST_PADDING = 2;
@@ -31,11 +32,20 @@ const FloatingPopover = forwardRef<HTMLDivElement, FloatingPopoverProps>(
             offset,
             isInner,
             trigger,
+            longPressDelay,
             zIndex,
             flip: outsideFlip = true,
         },
         ref,
     ) => {
+        const longPressProps = useLongPress({
+            enabled: trigger === 'longPress',
+            delay: longPressDelay,
+            opened,
+            onLongPress: (event) => onToggle(true, event),
+            onClickWhenOpened: (event) => onToggle(false, event),
+        });
+
         const { refs, floatingStyles, context } = useFloating({
             whileElementsMounted(referenceEl, floatingEl, update) {
                 return autoUpdate(referenceEl, floatingEl, update, {
@@ -71,6 +81,7 @@ const FloatingPopover = forwardRef<HTMLDivElement, FloatingPopoverProps>(
         });
         const click = useClick(context, {
             stickIfOpen: false,
+            enabled: trigger !== 'longPress',
             ignoreMouse: trigger === 'hover',
         });
 
@@ -85,7 +96,7 @@ const FloatingPopover = forwardRef<HTMLDivElement, FloatingPopoverProps>(
                     display: isInner ? 'block' : 'inline-block',
                 }}
             >
-                <div ref={refs.setReference} {...getReferenceProps()}>
+                <div ref={refs.setReference} {...getReferenceProps(longPressProps)}>
                     {target}
                 </div>
 

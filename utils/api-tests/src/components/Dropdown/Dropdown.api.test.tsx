@@ -14,7 +14,10 @@ describe('Basics', () => {
         expectTypeOf<DropdownProps>({});
         expectTypeOf<DropdownProps>({ items: [] });
         expectTypeOf<DropdownProps>().toHaveProperty('items').toEqualTypeOf<DropdownItemOption[]>();
-        expectTypeOf<DropdownProps>().toHaveProperty('trigger').toEqualTypeOf<'hover' | 'click' | undefined>();
+        expectTypeOf<DropdownProps>()
+            .toHaveProperty('trigger')
+            .toEqualTypeOf<'hover' | 'click' | 'longPress' | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('longPressDelay').toEqualTypeOf<number | undefined>();
         expectTypeOf<DropdownProps>()
             .toHaveProperty('placement')
             .toEqualTypeOf<

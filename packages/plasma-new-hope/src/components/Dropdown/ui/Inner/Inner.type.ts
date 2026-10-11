@@ -10,6 +10,7 @@ export interface DropdownInnerProps {
     dispatchPath: Dispatch<PathAction>;
     index: number;
     trigger: DropdownProps['trigger'];
+    longPressDelay?: DropdownProps['longPressDelay'];
     listWidth: DropdownProps['listWidth'];
     portal: RefObject<HTMLElement>;
     flip: DropdownProps['flip'];
