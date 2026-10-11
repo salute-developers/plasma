@@ -26,7 +26,7 @@ export type DropdownPlacement =
     | 'bottom'
     | 'left'
     | 'right';
-export type DropdownTrigger = 'hover' | 'click';
+export type DropdownTrigger = 'hover' | 'click' | 'longPress';
 export type HandleGlobalToggleType = (opened: boolean, event?: SyntheticEvent | Event) => void;
 export type PlacementType =
     | 'auto'
@@ -109,10 +109,15 @@ export type DropdownProps<T extends ItemOption = ItemOption> = {
      */
     items: T[];
     /**
-     * Способ открытия Dropdown окна - наведение или клик мышью.
+     * Способ открытия Dropdown окна - наведение, клик или долгое нажатие.
      * @default click
      */
     trigger?: DropdownTrigger;
+    /**
+     * Время удержания (мс) для срабатывания trigger="longPress".
+     * @default 500
+     */
+    longPressDelay?: number;
     /**
      * Сторона открытия Dropdown относительно target элемента.
      * Значения `top`, `bottom`, `left` и `right` устарели (deprecated) и будут удалены.
@@ -224,6 +229,7 @@ export type FloatingPopoverProps = {
     placement: PlacementType;
     trigger: DropdownProps['trigger'];
     isInner: boolean;
+    longPressDelay?: DropdownProps['longPressDelay'];
     portal?: DropdownProps['portal'];
     offset?: [number, number];
     zIndex?: DropdownProps['zIndex'];

@@ -49,6 +49,12 @@ export const createMeta = ({
                     type: 'select',
                 },
             },
+            longPressDelay: {
+                control: {
+                    type: 'number',
+                },
+                if: { arg: 'trigger', eq: 'longPress' },
+            },
             openByRightClick: {
                 control: {
                     type: 'boolean',

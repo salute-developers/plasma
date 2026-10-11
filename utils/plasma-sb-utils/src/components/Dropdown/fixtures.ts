@@ -13,7 +13,7 @@ export const placements = [
     'left-center',
     'left-end',
 ];
-export const triggers = ['click', 'hover'];
+export const triggers = ['click', 'hover', 'longPress'];
 export const variant = ['normal', 'tight'];
 
 export const items = [
