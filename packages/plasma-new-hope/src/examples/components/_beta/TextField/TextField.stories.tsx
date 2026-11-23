@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useArgs } from 'storybook/preview-api';
+import { useArgs, useState } from 'storybook/preview-api';
 import { disableProps, exampleOnly } from '@salutejs/plasma-sb-utils';
 import { PlasmaOutline as PlasmaOutline16 } from '@salutejs/sdds-icons/16/PlasmaOutline';
 import { PlasmaOutline as PlasmaOutline24 } from '@salutejs/sdds-icons/24/PlasmaOutline';
@@ -52,7 +52,6 @@ const meta: Meta<StoryProps> = {
         size: 'm',
         labelText: 'Название поля',
         placeholder: 'Введите значение',
-        value: '',
         caption: 'Вспомогательный текст',
         titleCaption: 'Подпись к полю',
         counter: '0 / 100',
@@ -101,7 +100,6 @@ const meta: Meta<StoryProps> = {
             control: 'select',
             if: { arg: 'hasRequiredIndicator' },
         },
-        value: { control: 'text' },
         placeholder: { control: 'text' },
         caption: { control: 'text', if: { arg: 'hasCaption' } },
         titleCaption: { control: 'text', if: { arg: 'hasTitleCaption' } },
@@ -192,7 +190,7 @@ export const Default: StoryObj<StoryProps> = {
         ...args
     }) {
         const [, updateArgs] = useArgs<StoryProps>();
-        const filled = String(args.value ?? '').length > 0;
+        const [filled, setFilled] = useState(false);
         const configuration = textFieldConfigurations[appearanceName];
         const { runtimeProps } = configuration;
         const { hintPlacements } = configuration.meta;
@@ -277,7 +275,7 @@ export const Default: StoryObj<StoryProps> = {
                     contentBefore={hasContentBefore ? <BeforeIcon aria-hidden="true" /> : undefined}
                     contentAfter={hasContentAfter ? <AfterIcon aria-hidden="true" /> : undefined}
                     onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                        updateArgs({ value: event.currentTarget.value });
+                        setFilled(Boolean(event.currentTarget.value));
                         onChange?.(event);
                     }}
                 />

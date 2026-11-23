@@ -7,6 +7,10 @@ export type InputChip = {
     label: string;
 };
 
+export type InputRenderProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
+    ref: Ref<HTMLInputElement>;
+};
+
 /**
  * Внутренний компонент поля ввода.
  */
@@ -22,6 +26,10 @@ export type InputProps = Omit<
      * Атрибуты и ref внешнего контейнера.
      */
     rootProps?: Omit<ComponentPropsWithRef<'div'>, 'children' | 'dangerouslySetInnerHTML'>;
+    /**
+     * Кастомное поле ввода.
+     */
+    renderInput?: (props: InputRenderProps) => ReactNode;
     /**
      * Компонент доступен только для чтения.
      */
