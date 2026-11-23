@@ -150,6 +150,33 @@ describe('Input', () => {
             expect(onChange).toHaveBeenCalledTimes(3);
         });
 
+        it('sizes the input to its placeholder and value when textAfter is present', async () => {
+            await renderInput({ placeholder: 'A', textAfter: 'После' });
+            const after = getNode(classes.inputTextAfter);
+            const widthDelta = () => {
+                const wrapper = getControl().parentElement;
+                const sizer = wrapper?.querySelector<HTMLElement>(':scope > span[aria-hidden="true"]');
+                if (!sizer) {
+                    return Number.POSITIVE_INFINITY;
+                }
+                const range = document.createRange();
+                range.selectNodeContents(sizer);
+                const textWidth = range.getBoundingClientRect().width;
+                range.detach();
+                return Math.abs(getControl().getBoundingClientRect().width - textWidth);
+            };
+            const gap = () => after.getBoundingClientRect().left - getControl().getBoundingClientRect().right;
+            const expectedGap = parseFloat(getComputedStyle(after).marginLeft) || 0;
+
+            await expect.poll(widthDelta).toBeLessThan(2);
+            await expect.poll(gap).toBeCloseTo(expectedGap, 0);
+
+            await getInput().fill('123');
+
+            await expect.poll(widthDelta).toBeLessThan(2);
+            await expect.poll(gap).toBeCloseTo(expectedGap, 0);
+        });
+
         it('keeps a controlled value in the consumer and accepts external updates', async () => {
             const ControlledInput = () => {
                 const [value, setValue] = useState('');
