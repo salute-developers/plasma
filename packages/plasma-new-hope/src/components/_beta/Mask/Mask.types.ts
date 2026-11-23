@@ -86,7 +86,40 @@ export type MaskValueChange = {
     value: string;
 };
 
-export type MaskProps = Omit<InputProps, 'value' | 'defaultValue' | 'renderInput' | 'type'> & {
+export type MaskLabelPlacement = NonNullable<NonNullable<InputProps['label']>['placement']>;
+
+export type MaskRuntimeProps = {
+    /**
+     * Положение подписи в разметке поля.
+     * @internal
+     */
+    labelPlacement?: MaskLabelPlacement;
+};
+
+export type MaskProps = Omit<
+    InputProps,
+    'chips' | 'hidePlaceholderOnChips' | 'indicator' | 'value' | 'defaultValue' | 'renderInput' | 'type'
+> & {
+    /**
+     * Канал поведения от конфигурации компонента.
+     * @internal
+     */
+    _runtimeProps?: MaskRuntimeProps;
+    /**
+     * Отображать индикатор обязательности поля. Не включает нативную валидацию required.
+     * Имеет приоритет над optionalText.
+     * @default false
+     */
+    hasRequiredIndicator?: boolean;
+    /**
+     * Положение индикатора обязательности относительно подписи или поля.
+     * @default right
+     */
+    requiredPlacement?: 'left' | 'right';
+    /**
+     * Подпись необязательного поля. Скрывается при hasRequiredIndicator=true.
+     */
+    optionalText?: string;
     /**
      * Шаблон строкой или объект с настройками шаблона либо форматтером. Без mask поле принимает обычный текст.
      */

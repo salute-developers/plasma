@@ -1,0 +1,168 @@
+.root {
+    --sdds-core-input-color: var(--sdds-core-mask-input-color);
+    --sdds-core-input-caret-color: var(--sdds-core-mask-input-caret-color);
+    --sdds-core-input-background-color: var(--sdds-core-mask-input-background-color);
+    --sdds-core-input-background-color-hover: var(--sdds-core-mask-input-background-color-hover);
+    --sdds-core-input-background-color-focus: var(--sdds-core-mask-input-background-color-focus);
+    --sdds-core-input-background-color-disabled: var(--sdds-core-mask-input-background-color-disabled);
+    --sdds-core-input-background-color-readonly: var(--sdds-core-mask-input-background-color-readonly);
+    --sdds-core-input-border-color: var(--sdds-core-mask-input-border-color);
+    --sdds-core-input-border-color-focus: var(--sdds-core-mask-input-border-color-focus);
+    --sdds-core-input-border-width: var(--sdds-core-mask-input-border-width);
+    --sdds-core-input-focus-color: var(--sdds-core-mask-input-focus-color);
+    --sdds-core-input-border-radius: var(--sdds-core-mask-input-border-radius);
+    --sdds-core-input-height: var(--sdds-core-mask-input-height);
+    --sdds-core-input-padding: var(--sdds-core-mask-input-padding);
+    --sdds-core-input-gap: var(--sdds-core-mask-input-gap);
+    --sdds-core-input-layout-gap: var(--sdds-core-mask-input-layout-gap);
+    --sdds-core-input-header-gap: var(--sdds-core-mask-input-header-gap);
+    --sdds-core-input-header-content-gap: var(--sdds-core-mask-input-header-content-gap);
+    --sdds-core-input-outer-label-gap: var(--sdds-core-mask-input-outer-label-gap);
+    --sdds-core-input-title-caption-padding-top: var(--sdds-core-mask-input-title-caption-padding-top);
+    --sdds-core-input-helper-gap: var(--sdds-core-mask-input-helper-gap);
+    --sdds-core-input-helpers-gap: var(--sdds-core-mask-input-helpers-gap);
+    --sdds-core-input-helper-letter-spacing: var(--sdds-core-mask-input-helper-letter-spacing);
+    --sdds-core-input-content-padding-inline: var(--sdds-core-mask-input-content-padding-inline);
+    --sdds-core-input-content-slot-padding: var(--sdds-core-mask-input-content-slot-padding);
+    --sdds-core-input-content-right-padding: var(--sdds-core-mask-input-content-right-padding);
+    --sdds-core-input-editor-gap: var(--sdds-core-mask-input-editor-gap);
+    --sdds-core-input-affix-gap: var(--sdds-core-mask-input-affix-gap);
+    --sdds-core-input-divider-display: var(--sdds-core-mask-input-divider-display);
+    --sdds-core-input-divider-height: var(--sdds-core-mask-input-divider-height);
+    --sdds-core-input-divider-color: var(--sdds-core-mask-input-divider-color);
+    --sdds-core-input-divider-color-hover: var(--sdds-core-mask-input-divider-color-hover);
+    --sdds-core-input-divider-color-focus: var(--sdds-core-mask-input-divider-color-focus);
+    --sdds-core-input-min-width: var(--sdds-core-mask-input-min-width);
+    --sdds-core-input-font-family: var(--sdds-core-mask-input-font-family);
+    --sdds-core-input-font-size: var(--sdds-core-mask-input-font-size);
+    --sdds-core-input-font-style: var(--sdds-core-mask-input-font-style);
+    --sdds-core-input-font-weight: var(--sdds-core-mask-input-font-weight);
+    --sdds-core-input-letter-spacing: var(--sdds-core-mask-input-letter-spacing);
+    --sdds-core-input-line-height: var(--sdds-core-mask-input-line-height);
+    --sdds-core-input-placeholder-color: var(--sdds-core-mask-input-placeholder-color);
+    --sdds-core-input-content-color: var(--sdds-core-mask-input-content-color);
+    --sdds-core-input-content-after-color: var(--sdds-core-mask-input-content-after-color);
+    --sdds-core-input-content-after-opacity-readonly: var(--sdds-core-mask-input-content-after-opacity-readonly);
+    --sdds-core-input-affix-color: var(--sdds-core-mask-input-affix-color);
+    --sdds-core-input-label-color: var(--sdds-core-mask-input-label-color);
+    --sdds-core-input-label-font-family: var(--sdds-core-mask-input-label-font-family);
+    --sdds-core-input-label-font-style: var(--sdds-core-mask-input-label-font-style);
+    --sdds-core-input-label-font-weight: var(--sdds-core-mask-input-label-font-weight);
+    --sdds-core-input-label-font-size: var(--sdds-core-mask-input-label-font-size);
+    --sdds-core-input-label-line-height: var(--sdds-core-mask-input-label-line-height);
+    --sdds-core-input-label-letter-spacing: var(--sdds-core-mask-input-label-letter-spacing);
+    --sdds-core-input-inner-padding-block: var(--sdds-core-mask-input-inner-padding-block);
+    --sdds-core-input-inner-label-space: var(--sdds-core-mask-input-label-space);
+    --sdds-core-input-inner-label-color: var(--sdds-core-mask-input-label-color);
+    --sdds-core-input-inner-label-font-size: var(--sdds-core-mask-input-label-font-size);
+    --sdds-core-input-inner-label-font-family: var(--sdds-core-mask-input-label-font-family);
+    --sdds-core-input-inner-label-font-style: var(--sdds-core-mask-input-label-font-style);
+    --sdds-core-input-inner-label-font-weight: var(--sdds-core-mask-input-label-font-weight);
+    --sdds-core-input-inner-label-line-height: var(--sdds-core-mask-input-label-line-height);
+    --sdds-core-input-inner-label-letter-spacing: var(--sdds-core-mask-input-label-letter-spacing);
+    --sdds-core-input-title-caption-color: var(--sdds-core-mask-input-title-caption-color);
+    --sdds-core-input-helper-font-size: var(--sdds-core-mask-input-helper-font-size);
+    --sdds-core-input-helper-font-family: var(--sdds-core-mask-input-helper-font-family);
+    --sdds-core-input-helper-font-style: var(--sdds-core-mask-input-helper-font-style);
+    --sdds-core-input-helper-font-weight: var(--sdds-core-mask-input-helper-font-weight);
+    --sdds-core-input-helper-line-height: var(--sdds-core-mask-input-helper-line-height);
+    --sdds-core-input-caption-color: var(--sdds-core-mask-input-caption-color);
+    --sdds-core-input-counter-color: var(--sdds-core-mask-input-counter-color);
+    --sdds-core-input-indicator-color: var(--sdds-core-mask-input-indicator-color);
+    --sdds-core-input-indicator-gap: var(--sdds-core-mask-input-indicator-gap);
+    --sdds-core-input-required-color: var(--sdds-core-mask-input-required-color);
+    --sdds-core-input-required-size: var(--sdds-core-mask-input-required-size);
+    --sdds-core-input-required-top: var(--sdds-core-mask-input-required-top);
+    --sdds-core-input-required-left-inset: var(--sdds-core-mask-input-required-left-inset);
+    --sdds-core-input-required-left-top: var(--sdds-core-mask-input-required-left-top);
+    --sdds-core-input-field-required-size: var(--sdds-core-mask-input-field-required-size);
+    --sdds-core-input-field-required-top: var(--sdds-core-mask-input-field-required-top);
+    --sdds-core-input-field-required-inset: var(--sdds-core-mask-input-field-required-inset);
+    --sdds-core-input-field-required-transform: var(--sdds-core-mask-input-field-required-transform);
+    --sdds-core-input-field-required-hint-offset: var(--sdds-core-mask-input-field-required-hint-offset);
+    --sdds-core-input-hint-size: var(--sdds-core-mask-input-hint-size);
+    --sdds-core-input-header-hint-size: var(--sdds-core-mask-input-hint-size);
+    --sdds-core-input-outer-hint-gap: var(--sdds-core-mask-input-outer-hint-gap);
+    --sdds-core-input-hint-color: var(--sdds-core-mask-input-hint-color);
+    --sdds-core-input-disabled-opacity: var(--sdds-core-mask-input-disabled-opacity);
+}
+
+.root.active {
+    --sdds-core-input-sizer-font-family: var(--sdds-core-mask-font-family);
+}
+
+.control {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.controlContentSized {
+    position: absolute;
+    inset: 0;
+}
+
+.masked {
+    font-family: var(--sdds-core-mask-font-family, monospace);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    text-align: left;
+}
+
+.controlContentSized .input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-width: 0;
+    caret-color: var(--sdds-core-input-caret-color, var(--sdds-core-input-color, CanvasText));
+}
+
+.control .maskedInput {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.control .maskedInput::selection {
+    color: transparent;
+    background: transparent;
+}
+
+.presentation {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 0;
+    white-space: pre;
+    pointer-events: none;
+    user-select: none;
+}
+
+.separator,
+.value {
+    color: inherit;
+}
+
+.value[data-selected] {
+    color: HighlightText;
+    background: Highlight;
+}
+
+.placeholder {
+    color: var(--sdds-core-mask-placeholder-color, var(--sdds-core-input-placeholder-color, currentColor));
+}
+
+@media (forced-colors: active) {
+    .control .maskedInput,
+    .presentation {
+        forced-color-adjust: none;
+    }
+}
+
+.root[data-hint-size='s'] {
+    --sdds-core-mask-input-hint-size: 1rem;
+}
+
+.root[data-hint-size='m'] {
+    --sdds-core-mask-input-hint-size: 1.5rem;
+}
