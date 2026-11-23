@@ -61,6 +61,7 @@ export const tokens = {
     dividerDisplay: '--sdds-core-input-divider-display',
     dividerHeight: '--sdds-core-input-divider-height',
     dividerColor: '--sdds-core-input-divider-color',
+    dividerColorHover: '--sdds-core-input-divider-color-hover',
     dividerColorFocus: '--sdds-core-input-divider-color-focus',
     minWidth: '--sdds-core-input-min-width',
     fontFamily: '--sdds-core-input-font-family',

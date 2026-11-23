@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 
 import { useIsomorphicLayoutEffect } from '../../../../hooks/useIsomorphicLayoutEffect';
 
-export const useInputSizing = (inputRef: RefObject<HTMLInputElement>) => {
+export const useInputSizing = (inputRef: RefObject<HTMLInputElement>, placeholder = '') => {
     const sizerRef = useRef<HTMLSpanElement>(null);
 
     // CSS определяет ширину группы ввода по скрытой копии значения; геометрию и каретку не измеряем.
@@ -15,7 +15,8 @@ export const useInputSizing = (inputRef: RefObject<HTMLInputElement>) => {
             return;
         }
 
-        const value = (input.type === 'password' ? '•'.repeat(input.value.length) : input.value) || '\u200b';
+        const value =
+            (input.type === 'password' ? '•'.repeat(input.value.length) : input.value) || placeholder || '\u200b';
 
         if (sizer.textContent !== value) {
             sizer.textContent = value;

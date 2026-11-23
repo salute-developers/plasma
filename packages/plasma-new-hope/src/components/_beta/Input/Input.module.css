@@ -147,6 +147,25 @@
     gap: 0;
 }
 
+.inputContainerContentSized {
+    display: flex;
+}
+
+.renderedInput {
+    min-width: 0;
+}
+
+.renderedInputContentSized {
+    position: relative;
+    flex: 0 1 auto;
+    min-width: 1ch;
+}
+
+.inputContainerContentSized .inputSizer {
+    display: block;
+    padding-right: 0;
+}
+
 .root[data-has-chips] .inputContainer {
     flex-basis: auto;
 }
@@ -160,6 +179,7 @@
     overflow: hidden;
     white-space: pre;
     pointer-events: none;
+    font-family: var(--sdds-core-input-sizer-font-family, inherit);
 }
 
 .root[data-has-chips] .inputSizer {
@@ -188,6 +208,13 @@
     white-space: nowrap;
 }
 
+.inputContainerContentSized .input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-width: 0;
+}
+
 .input:focus {
     text-overflow: clip;
 }
@@ -214,6 +241,10 @@
 .contentAfter {
     padding-inline-end: var(--sdds-core-input-content-slot-padding, 0);
     color: var(--sdds-core-input-content-after-color, var(--sdds-core-input-content-color, inherit));
+}
+
+.root[data-readonly] .contentAfter {
+    opacity: var(--sdds-core-input-content-after-opacity-readonly, 1);
 }
 
 .root[data-has-inner-hint] .contentAfter {
