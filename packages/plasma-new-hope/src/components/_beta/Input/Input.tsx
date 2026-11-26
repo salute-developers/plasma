@@ -30,6 +30,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             label,
             hint,
             placeholder,
+            'aria-label': ariaLabel,
             'aria-describedby': ariaDescribedBy,
             'aria-required': ariaRequired,
             ...rest
@@ -45,7 +46,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         const counterId = `${generatedId}-counter`;
         const hasCaption = caption != null && caption !== false;
         const hasCounter = counter != null && counter !== false;
-        const hasLabel = Boolean(label?.value);
+        const hasLabel = Boolean(label?.value) && label?.placement !== 'none';
         const hasInnerLabel = hasLabel && label?.placement === 'inner';
         const hasOuterLabel = hasLabel && !hasInnerLabel;
         const hasChips = Boolean(chips?.value?.length);
@@ -101,6 +102,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                         textBefore={textBefore}
                         textAfter={textAfter}
                         placeholder={hasInnerLabel ? resolvedPlaceholder || ' ' : resolvedPlaceholder}
+                        aria-label={ariaLabel ?? (label?.placement === 'none' ? label.value : undefined)}
                         aria-describedby={describedBy || undefined}
                         aria-required={requiredState}
                     />

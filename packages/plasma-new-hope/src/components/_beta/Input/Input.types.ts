@@ -1,9 +1,19 @@
 import type { ComponentPropsWithRef, InputHTMLAttributes, ReactNode, Ref } from 'react';
 
+export type InputChip = {
+    /** Значение чипа, передаваемое в onRemove. */
+    value: string;
+    /** Отображаемая подпись чипа. */
+    label: string;
+};
+
 /**
  * Внутренний компонент поля ввода.
  */
-export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
+export type InputProps = Omit<
+    InputHTMLAttributes<HTMLInputElement>,
+    'size' | 'children' | 'dangerouslySetInnerHTML'
+> & {
     /**
      * Ссылка на нативный элемент ввода.
      */
@@ -61,14 +71,14 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
         /**
          * Массив чипов, которые будут отображаться в поле ввода.
          */
-        value?: string[];
+        value?: InputChip[];
         /**
          * Область удаления чипа: весь чип или только иконка закрытия.
          * @default close-icon
          */
         clickArea?: 'full' | 'close-icon';
         /**
-         * Callback для удаления чипа.
+         * Запрос на удаление чипа. Получает его value; список обновляет потребитель.
          */
         onRemove?: (value: string) => void;
     };
@@ -99,9 +109,10 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
          */
         value?: string;
         /**
-         * Расположение лейбла.
+         * Расположение подписи. При none значение используется как доступное имя поля.
+         * @default outer
          */
-        placement?: string;
+        placement?: 'outer' | 'inner' | 'none';
         /**
          * Одновременно отображает label и placeholder (при пустом вводе)
          */
@@ -116,6 +127,10 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
          */
         value?: string;
         /**
+         * Размер триггера подсказки
+         */
+        size?: 's' | 'm';
+        /**
          * Способ открытия тултипа - наведение или клик мышью
          */
         trigger?: 'hover' | 'click';
@@ -126,7 +141,7 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
         targetIcon?: ReactNode;
         /**
          * Расположение иконки подсказки, когда отсутствует label
-         * или же он имеет labelPlacement='inner'.
+         * или же label.placement='inner'.
          * @default `outer`
          */
         targetPlacement?: 'inner' | 'outer';
