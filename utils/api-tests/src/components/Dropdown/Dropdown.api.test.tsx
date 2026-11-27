@@ -1,17 +1,21 @@
 import * as React from 'react';
 import type { AriaRole, ComponentProps, CSSProperties, ReactNode, RefObject, SyntheticEvent } from 'react';
+import { useState } from 'react';
 import { describe, it } from 'node:test';
 import { expectTypeOf } from 'expect-type';
-import { Dropdown } from '@salutejs/plasma-b2c';
+import { Button, Dropdown } from '@salutejs/plasma-b2c';
 import type { DropdownItemOption } from '@salutejs/plasma-b2c';
 
-type DropdownComponentProps = ComponentProps<typeof Dropdown>;
+type DropdownProps = ComponentProps<typeof Dropdown>;
 
 describe('Basics', () => {
     it('Common', () => {
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('items').toEqualTypeOf<DropdownItemOption[]>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('trigger').toEqualTypeOf<'hover' | 'click' | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        // @ts-expect-error
+        expectTypeOf<DropdownProps>({});
+        expectTypeOf<DropdownProps>({ items: [] });
+        expectTypeOf<DropdownProps>().toHaveProperty('items').toEqualTypeOf<DropdownItemOption[]>();
+        expectTypeOf<DropdownProps>().toHaveProperty('trigger').toEqualTypeOf<'hover' | 'click' | undefined>();
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('placement')
             .toEqualTypeOf<
                 | 'auto'
@@ -33,83 +37,77 @@ describe('Basics', () => {
                 | 'right'
                 | undefined
             >();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('children').toEqualTypeOf<ReactNode | undefined>();
-        expectTypeOf<DropdownComponentProps>()
-            .toHaveProperty('variant')
-            .toEqualTypeOf<'normal' | 'tight' | undefined>();
-        expectTypeOf<DropdownComponentProps>()
-            .toHaveProperty('zIndex')
-            .toEqualTypeOf<CSSProperties['zIndex'] | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>().toHaveProperty('children').toEqualTypeOf<ReactNode | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('variant').toEqualTypeOf<'normal' | 'tight' | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('zIndex').toEqualTypeOf<CSSProperties['zIndex'] | undefined>();
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('listMaxHeight')
             .toEqualTypeOf<CSSProperties['height'] | undefined>();
-        expectTypeOf<DropdownComponentProps>()
-            .toHaveProperty('listWidth')
-            .toEqualTypeOf<CSSProperties['width'] | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>().toHaveProperty('listWidth').toEqualTypeOf<CSSProperties['width'] | undefined>();
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('portal')
             .toEqualTypeOf<string | RefObject<HTMLElement | null> | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('renderItem')
             .toEqualTypeOf<((item: DropdownItemOption) => ReactNode) | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('beforeList').toEqualTypeOf<ReactNode | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('afterList').toEqualTypeOf<ReactNode | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>().toHaveProperty('beforeList').toEqualTypeOf<ReactNode | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('afterList').toEqualTypeOf<ReactNode | undefined>();
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('onToggle')
             .toEqualTypeOf<((isOpen: boolean, event?: SyntheticEvent | Event) => void) | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('alwaysOpened').toEqualTypeOf<boolean | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>().toHaveProperty('alwaysOpened').toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('onHover')
             .toEqualTypeOf<((index: number, item: DropdownItemOption) => void) | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('onItemSelect')
             .toEqualTypeOf<((item: DropdownItemOption, event: SyntheticEvent) => void) | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('openByRightClick').toEqualTypeOf<boolean | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('offset').toEqualTypeOf<[number, number] | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('closeOnSelect').toEqualTypeOf<boolean | undefined>();
-        expectTypeOf<DropdownComponentProps>()
-            .toHaveProperty('closeOnOverlayClick')
-            .toEqualTypeOf<boolean | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('itemRole').toEqualTypeOf<string | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('disabled').toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('openByRightClick').toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('offset').toEqualTypeOf<[number, number] | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('closeOnSelect').toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('closeOnOverlayClick').toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('itemRole').toEqualTypeOf<string | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('disabled').toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('flip').toEqualTypeOf<boolean | undefined>();
     });
 
     it('Variations', () => {
-        type View = NonNullable<DropdownComponentProps['view']>;
+        type View = NonNullable<DropdownProps['view']>;
         expectTypeOf<View>().toExtend<string>();
         expectTypeOf<string>().not.toExtend<View>();
 
-        type Size = NonNullable<DropdownComponentProps['size']>;
+        type Size = NonNullable<DropdownProps['size']>;
         expectTypeOf<Size>().toExtend<string>();
         expectTypeOf<string>().not.toExtend<Size>();
     });
 
     it('HTMLDivElement', () => {
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('id').toEqualTypeOf<string | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('className').toEqualTypeOf<string | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('style').toEqualTypeOf<CSSProperties | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>().toHaveProperty('id').toEqualTypeOf<string | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('className').toEqualTypeOf<string | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('style').toEqualTypeOf<CSSProperties | undefined>();
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('onClick')
             .toEqualTypeOf<React.MouseEventHandler<HTMLDivElement> | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('onMouseEnter')
             .toEqualTypeOf<React.MouseEventHandler<HTMLDivElement> | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('onMouseLeave')
             .toEqualTypeOf<React.MouseEventHandler<HTMLDivElement> | undefined>();
-        expectTypeOf<DropdownComponentProps>()
+        expectTypeOf<DropdownProps>()
             .toHaveProperty('onKeyDown')
             .toEqualTypeOf<React.KeyboardEventHandler<HTMLDivElement> | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('aria-label').toEqualTypeOf<string | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('role').toEqualTypeOf<AriaRole | undefined>();
-        expectTypeOf<DropdownComponentProps>().toHaveProperty('tabIndex').toEqualTypeOf<number | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('aria-label').toEqualTypeOf<string | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('role').toEqualTypeOf<AriaRole | undefined>();
+        expectTypeOf<DropdownProps>().toHaveProperty('tabIndex').toEqualTypeOf<number | undefined>();
     });
 });
 
 describe('Generics', () => {
     it('ItemOption', () => {
-        const items = [{ value: 'first', label: 'First', customValue: 42 }];
+        const items = [{ value: 'first', label: 'First', customValue: 42, customProp: '', boolProp: true }];
 
+        void (<Dropdown items={items} />);
         void (
             <Dropdown
                 items={items}
@@ -121,12 +119,20 @@ describe('Generics', () => {
                 }}
             />
         );
+        void (
+            <Dropdown
+                items={items}
+                renderItem={(item) => item.customProp}
+                onHover={(index, item) => item.boolProp && index}
+                onItemSelect={(item) => item.customProp}
+            />
+        );
     });
 });
 
 describe('Examples', () => {
     it('Basic', () => {
-        expectTypeOf<DropdownComponentProps>({
+        expectTypeOf<DropdownProps>({
             items: [{ value: 'settings', label: 'Settings', trigger: 'click', disabled: false }],
             trigger: 'click',
             placement: 'bottom-start',
@@ -143,5 +149,30 @@ describe('Examples', () => {
                 <button type="button">Open menu</button>
             </Dropdown>
         );
+
+        () => {
+            const [opened, setOpened] = useState(false);
+
+            return (
+                <Dropdown
+                    items={[{ value: 'one', label: 'One' }]}
+                    flip
+                    placement="top"
+                    onToggle={(isOpen) => setOpened(isOpen)}
+                >
+                    <Button text={opened ? 'Opened' : 'Closed'} />
+                </Dropdown>
+            );
+        };
+    });
+
+    it('Flip disabled', () => {
+        () => {
+            return (
+                <Dropdown items={[{ value: 'one', label: 'One' }]} flip={false} placement="top">
+                    <Button text="Список" />
+                </Dropdown>
+            );
+        };
     });
 });
