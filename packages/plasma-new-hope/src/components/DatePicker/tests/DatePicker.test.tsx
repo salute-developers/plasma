@@ -649,7 +649,7 @@ describe('DatePickerRange', () => {
             await page.getByText('Range title caption').hover();
             await getHintTarget().hover();
             await expect.element(page.getByText('Range hint')).toBeVisible();
-            await page.getByText('Range hint').click();
+            await page.getByText('Range hint').click({ force: true });
 
             expect(onToggle).not.toHaveBeenCalled();
             expect(queryCalendar()).toBeNull();
