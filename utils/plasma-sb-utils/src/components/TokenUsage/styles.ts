@@ -138,28 +138,30 @@ export const Details = styled.div`
     min-width: 0;
     min-height: 0;
 
+    overflow: hidden;
+    padding-right: 0.5rem;
+`;
+
+export const DetailsContent = styled.div`
+    flex: 1;
+    min-height: 0;
+
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
-
-    padding-right: 0.5rem;
 `;
 
 export const DetailsHeader = styled.div`
-    position: sticky;
-    top: 0;
-    z-index: 1;
-
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
     gap: 0.25rem;
     min-width: 0;
 
     padding: 0.5rem 0 0.75rem;
-    margin: -0.5rem 0 0.25rem;
+    margin-bottom: 0.25rem;
 
-    background: var(--surface-solid-primary);
     border-bottom: 1px solid var(--outline-solid-secondary);
 `;
 

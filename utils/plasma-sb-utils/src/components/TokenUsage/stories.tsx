@@ -18,6 +18,7 @@ import {
     ComponentCount,
     ComponentTitle,
     Details,
+    DetailsContent,
     DetailsHeader,
     DetailsTitle,
     EmptyDetails,
@@ -147,39 +148,43 @@ export const createTokenUsageStory = ({
                 </DetailsHeader>
 
                 {usages.length > 0 && (
-                    <StyledAccordion key={token} view="clear" size="s" stretching="filled">
-                        {byComponent.map(([component, componentUsages], position) => (
-                            <AccordionItem
-                                key={component}
-                                eventKey={position}
-                                type="arrow"
-                                title={
-                                    <ComponentTitle>
-                                        {component}
-                                        <ComponentCount>{componentUsages.length}</ComponentCount>
-                                    </ComponentTitle>
-                                }
-                            >
-                                {groupUsagesByVariation(componentUsages).map(([variation, variationUsages]) => (
-                                    <UsageGroup key={variation}>
-                                        <VariationName>{variation}</VariationName>
-                                        <PropertyList>
-                                            {variationUsages.map((usage, usagePosition) => (
-                                                <PropertyRow
-                                                    key={`${usage.property}_${usagePosition}`}
-                                                    title="Скопировать css-переменную"
-                                                    onClick={() => copyToClipboard(usage.property)}
-                                                >
-                                                    <PropertyName>{usage.property}</PropertyName>
-                                                    {usage.via.length > 0 && <Via>через {usage.via.join(' → ')}</Via>}
-                                                </PropertyRow>
-                                            ))}
-                                        </PropertyList>
-                                    </UsageGroup>
-                                ))}
-                            </AccordionItem>
-                        ))}
-                    </StyledAccordion>
+                    <DetailsContent>
+                        <StyledAccordion key={token} view="clear" size="s" stretching="filled">
+                            {byComponent.map(([component, componentUsages], position) => (
+                                <AccordionItem
+                                    key={component}
+                                    eventKey={position}
+                                    type="arrow"
+                                    title={
+                                        <ComponentTitle>
+                                            {component}
+                                            <ComponentCount>{componentUsages.length}</ComponentCount>
+                                        </ComponentTitle>
+                                    }
+                                >
+                                    {groupUsagesByVariation(componentUsages).map(([variation, variationUsages]) => (
+                                        <UsageGroup key={variation}>
+                                            <VariationName>{variation}</VariationName>
+                                            <PropertyList>
+                                                {variationUsages.map((usage, usagePosition) => (
+                                                    <PropertyRow
+                                                        key={`${usage.property}_${usagePosition}`}
+                                                        title="Скопировать css-переменную"
+                                                        onClick={() => copyToClipboard(usage.property)}
+                                                    >
+                                                        <PropertyName>{usage.property}</PropertyName>
+                                                        {usage.via.length > 0 && (
+                                                            <Via>через {usage.via.join(' → ')}</Via>
+                                                        )}
+                                                    </PropertyRow>
+                                                ))}
+                                            </PropertyList>
+                                        </UsageGroup>
+                                    ))}
+                                </AccordionItem>
+                            ))}
+                        </StyledAccordion>
+                    </DetailsContent>
                 )}
             </Details>
         );
