@@ -17,6 +17,7 @@ const PLASMA_NEW_HOPE_CSS = '@salutejs/plasma-new-hope/css';
 const SDDS_SERV_TOKENS = '@salutejs/sdds-themes/tokens/sdds_serv';
 const nodeModulesRegExp = /[\\/]node_modules[\\/]/;
 const storybookViteDepsRegExp = /[\\/]node_modules[\\/]\.cache[\\/]storybook[\\/].*[\\/]sb-vite[\\/]deps[\\/]/;
+const tokenUsageQueryRegExp = /[?&]token-usage(?:&|$)/;
 const hasImportOrExport = (code: string) => /(?:^|\*\/|;|})\s*(?:export|import)\s/m.test(code);
 const linariaResolveStorage = new AsyncLocalStorage<boolean>();
 
@@ -28,7 +29,8 @@ const transformToCssComponents = (): Plugin => ({
     transform(code: string, id: string) {
         const [filename] = id.split('?', 1);
 
-        if (!filename.includes(`${path.sep}src${path.sep}`)) {
+        // Usage story анализирует CSS-декларации, поэтому сохраняем их вместо классов Linaria.
+        if (tokenUsageQueryRegExp.test(id) || !filename.includes(`${path.sep}src${path.sep}`)) {
             return null;
         }
 
@@ -105,7 +107,7 @@ const useCjsResolverInsideLinaria = (plugin: Plugin): Plugin => {
 
 const linariaPlugin = useCjsResolverInsideLinaria(
     linaria({
-        exclude: ['../../../'],
+        exclude: ['../../../', tokenUsageQueryRegExp],
         rules: [
             {
                 action: require.resolve('@linaria/shaker'),
@@ -182,8 +184,7 @@ const config: StorybookConfig = {
                 sourcemap: false,
             },
             optimizeDeps: {
-                include: ['@salutejs/plasma-new-hope/css'],
-                exclude: ['@salutejs/plasma-new-hope/styled-components'],
+                include: ['@salutejs/plasma-new-hope/css', '@salutejs/plasma-new-hope/styled-components'],
             },
             plugins: [
                 transformToCssComponents(),

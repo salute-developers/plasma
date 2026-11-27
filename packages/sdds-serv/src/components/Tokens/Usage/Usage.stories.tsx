@@ -7,7 +7,7 @@ import { TextField } from '../../TextField/TextField';
 import { ToastProvider, useToast } from '../../Toast/Toast';
 
 const { meta: META, Default } = getTokenUsageStories({
-    configModules: import.meta.glob('../../**/*.config.{ts,tsx}', { eager: true }),
+    configModules: import.meta.glob('../../**/*.config.{ts,tsx}', { eager: true, query: '?token-usage' }),
     theme: sdds_serv__light[0],
     accordion: Accordion,
     accordionItem: AccordionItem,
