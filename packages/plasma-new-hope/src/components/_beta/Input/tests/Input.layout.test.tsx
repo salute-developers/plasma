@@ -8,6 +8,8 @@ import type { InputProps } from 'src/examples/components/_beta/Input/Input';
 
 import { classes } from '../Input.tokens';
 
+const createChips = (values?: readonly string[]) => values?.map((value) => ({ value, label: value }));
+
 const chips = ['Первый', 'Второй', 'Третий', 'Четвёртый'];
 const longValue = 'Длинное значение, которое прокручивается внутри поля. '.repeat(10);
 const getInput = () => page.getByRole('textbox', { name: 'Поле' });
@@ -28,7 +30,7 @@ const expectNoHorizontalOverflow = () => {
 
 describe('Input / wrapping layout', () => {
     it('keeps fitting chips and the input on one row', async () => {
-        await renderInput({ chips: { value: ['A', 'B'] }, placeholder: 'Введите значение' });
+        await renderInput({ chips: { value: createChips(['A', 'B']) }, placeholder: 'Введите значение' });
         const lastChip = getChips()[1].getBoundingClientRect();
         const input = getControl().getBoundingClientRect();
 
@@ -43,7 +45,11 @@ describe('Input / wrapping layout', () => {
         { type: 'email', value: 'long.address@example.com' },
         { type: 'password', value: 'p'.repeat(40) },
     ])('moves a growing $type input below the chips and returns it after clearing', async ({ type, value }) => {
-        await renderInput({ type, chips: { value: ['Первый', 'Второй'] }, placeholder: 'Введите значение' });
+        await renderInput({
+            type,
+            chips: { value: createChips(['Первый', 'Второй']) },
+            placeholder: 'Введите значение',
+        });
         const chip = getChips()[1].getBoundingClientRect();
         const initialHeight = getNode(classes.inputField).clientHeight;
         expect(getControl().getBoundingClientRect().top).toBeLessThan(chip.bottom);
@@ -65,7 +71,7 @@ describe('Input / wrapping layout', () => {
     });
 
     it('returns the input beside the chips when Backspace shortens the value', async () => {
-        await renderInput({ chips: { value: ['Первый', 'Второй'] } });
+        await renderInput({ chips: { value: createChips(['Первый', 'Второй']) } });
         await getInput().fill('12345678901234567890');
         const chip = getChips()[1].getBoundingClientRect();
         expect(getControl().getBoundingClientRect().top).toBeGreaterThanOrEqual(chip.bottom);
@@ -79,7 +85,7 @@ describe('Input / wrapping layout', () => {
     });
 
     it('includes affixes in the width required to stay beside the chips', async () => {
-        await renderInput({ chips: { value: ['Первый'] }, textBefore: 'До', textAfter: 'После' });
+        await renderInput({ chips: { value: createChips(['Первый']) }, textBefore: 'До', textAfter: 'После' });
         const chip = getChips()[0].getBoundingClientRect();
         expect(getControl().getBoundingClientRect().top).toBeLessThan(chip.bottom);
 
@@ -98,7 +104,7 @@ describe('Input / wrapping layout', () => {
     it('keeps the layout of a controlled input whose consumer rejects the entered value', async () => {
         const onChange = vi.fn();
         const onInput = vi.fn();
-        await renderInput({ value: '', onChange, onInput, chips: { value: ['Первый', 'Второй'] } });
+        await renderInput({ value: '', onChange, onInput, chips: { value: createChips(['Первый', 'Второй']) } });
         const initialHeight = getNode(classes.inputField).clientHeight;
         await getInput().fill(longValue);
 
@@ -115,7 +121,7 @@ describe('Input / wrapping layout', () => {
                 <Input
                     label={{ value: 'Поле' }}
                     defaultValue="123"
-                    chips={{ value: ['Первый', 'Второй'] }}
+                    chips={{ value: createChips(['Первый', 'Второй']) }}
                     rootProps={{ style: { width: 320 } }}
                 />
                 <input type="reset" value="Сбросить" />
@@ -139,7 +145,7 @@ describe('Input / wrapping layout', () => {
         { name: 'disabled', props: { disabled: true } },
         { name: 'readOnly', props: { readOnly: true } },
     ])('wraps overflowing chips and grows the field when $name', async ({ props }) => {
-        await renderInput({ ...props, chips: { value: chips }, placeholder: 'Введите значение' });
+        await renderInput({ ...props, chips: { value: createChips(chips) }, placeholder: 'Введите значение' });
         const items = getChips();
         const field = getNode(classes.inputField);
 
@@ -152,7 +158,7 @@ describe('Input / wrapping layout', () => {
 
     it('moves the input to the next row when the remaining space is below its configured minimum', async () => {
         await renderInput({
-            chips: { value: ['Первый'] },
+            chips: { value: createChips(['Первый']) },
             placeholder: 'Введите значение',
             rootProps: { style: { width: 320, '--sdds-core-input-min-width': '240px' } as CSSProperties },
         });
@@ -169,7 +175,7 @@ describe('Input / wrapping layout', () => {
 
     it('limits the minimum input width to the available space in a narrow container', async () => {
         await renderInput({
-            chips: { value: ['A', 'B'] },
+            chips: { value: createChips(['A', 'B']) },
             rootProps: { style: { width: 120, '--sdds-core-input-min-width': '200px' } as CSSProperties },
         });
         const viewport = getNode(classes.inputViewport);
@@ -180,7 +186,7 @@ describe('Input / wrapping layout', () => {
     it('truncates an oversized chip and preserves its remove action', async () => {
         const onRemove = vi.fn();
         const value = 'Очень длинное название чипа '.repeat(10);
-        await renderInput({ chips: { value: [value], onRemove } });
+        await renderInput({ chips: { value: createChips([value]), onRemove } });
         const chip = getChips()[0];
         const text = chip.querySelector(`.${classes.inputChipText}`) as HTMLElement;
         const remove = page.getByRole('button', { name: `Удалить ${value.trim()}` });
@@ -197,7 +203,7 @@ describe('Input / wrapping layout', () => {
         { name: 'fitting chips', values: ['A'] },
         { name: 'wrapped chips', values: chips },
     ])('scrolls long text natively with $name without changing the chip layout', async ({ values }) => {
-        await renderInput({ chips: { value: values } });
+        await renderInput({ chips: { value: createChips(values) } });
         const initialChipPositions = getChips().map((chip) => chip.getBoundingClientRect().top);
         await getInput().fill(longValue);
         const expandedHeight = getNode(classes.inputField).getBoundingClientRect().height;
@@ -223,7 +229,7 @@ describe('Input / wrapping layout', () => {
     });
 
     it('keeps native caret navigation within the input', async () => {
-        await renderInput({ chips: { value: chips } });
+        await renderInput({ chips: { value: createChips(chips) } });
         await getInput().fill(longValue);
         await userEvent.keyboard('{Home}');
         expect(getControl().selectionStart).toBe(0);
@@ -236,7 +242,7 @@ describe('Input / wrapping layout', () => {
 
     it('reflows the input after external updates to a controlled value', async () => {
         const onChange = vi.fn();
-        const { rerender } = await renderInput({ value: 'Начало', onChange, chips: { value: chips } });
+        const { rerender } = await renderInput({ value: 'Начало', onChange, chips: { value: createChips(chips) } });
         await getInput().click();
         const width = getControl().clientWidth;
         const height = getNode(classes.inputField).clientHeight;
@@ -245,7 +251,7 @@ describe('Input / wrapping layout', () => {
                 label={{ value: 'Поле' }}
                 value={longValue}
                 onChange={onChange}
-                chips={{ value: chips }}
+                chips={{ value: createChips(chips) }}
                 rootProps={{ style: { width: 320 } }}
             />,
         );
@@ -259,7 +265,7 @@ describe('Input / wrapping layout', () => {
 
     it('keeps email input scrolling native without relying on selection APIs', async () => {
         const onScroll = vi.fn();
-        await renderInput({ type: 'email', chips: { value: chips }, onScroll });
+        await renderInput({ type: 'email', chips: { value: createChips(chips) }, onScroll });
         await getInput().fill(`${'long-address-'.repeat(30)}@example.com`);
         const input = getControl();
         expect(input.selectionEnd).toBeNull();
@@ -272,7 +278,7 @@ describe('Input / wrapping layout', () => {
     });
 
     it('reflows chips when the container becomes narrower or wider', async () => {
-        await renderInput({ chips: { value: chips }, rootProps: { style: { width: 800 } } });
+        await renderInput({ chips: { value: createChips(chips) }, rootProps: { style: { width: 800 } } });
         const root = getNode(classes.inputRoot);
         const initialHeight = getNode(classes.inputField).clientHeight;
         root.style.width = '200px';
@@ -287,7 +293,7 @@ describe('Input / wrapping layout', () => {
     it('keeps side slots outside the wrapping area and preserves click behavior', async () => {
         const onClick = vi.fn();
         await renderInput({
-            chips: { value: chips },
+            chips: { value: createChips(chips) },
             contentBefore: <span>До</span>,
             contentAfter: (
                 <button type="button" onClick={onClick}>
@@ -316,7 +322,7 @@ describe('Input / wrapping layout', () => {
                     label={{ value: 'Поле' }}
                     rootProps={{ style: { width: 200 } }}
                     chips={{
-                        value: values,
+                        value: createChips(values),
                         onRemove: (value) => setValues((previous) => previous.filter((item) => item !== value)),
                     }}
                 />

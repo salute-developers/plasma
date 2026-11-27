@@ -9,6 +9,8 @@ import type { InputProps } from 'src/examples/components/_beta/Input/Input';
 import { classes } from '../Input.tokens';
 import type { InputProps as CoreInputProps } from '../index';
 
+const createChips = (values?: readonly string[]) => values?.map((value) => ({ value, label: value }));
+
 const getInput = () => page.getByRole('textbox', { name: 'Поле' });
 const getControl = () => getInput().element() as HTMLInputElement;
 const getNode = (className: string) => document.querySelector<HTMLElement>(`.${className}`)!;
@@ -26,7 +28,7 @@ describe('Input', () => {
             await renderInput({
                 hidePlaceholderOnChips: option,
                 placeholder: 'Введите значение',
-                chips: { value: ['Первый'] },
+                chips: { value: createChips(['Первый']) },
             });
             await expect.element(getInput()).toHaveAttribute('placeholder', 'Введите значение');
         });
@@ -37,18 +39,18 @@ describe('Input', () => {
                 await renderInput({
                     hidePlaceholderOnChips: true,
                     placeholder: 'Введите значение',
-                    chips: { value },
+                    chips: { value: createChips(value) },
                 });
                 await expect.element(getInput()).toHaveAttribute('placeholder', 'Введите значение');
             },
         );
 
-        it.each(['outer', 'inner'])('hides the placeholder with chips and an %s label', async (placement) => {
+        it.each(['outer', 'inner'] as const)('hides the placeholder with chips and an %s label', async (placement) => {
             await renderInput({
                 hidePlaceholderOnChips: true,
                 placeholder: 'Введите значение',
                 label: { value: 'Поле', placement, keepPlaceholder: true },
-                chips: { value: ['Первый'] },
+                chips: { value: createChips(['Первый']) },
             });
             expect(getControl().placeholder.trim()).toBe('');
             expect(getControl().hasAttribute('hideplaceholderonchips')).toBe(false);
@@ -64,7 +66,7 @@ describe('Input', () => {
                         label={{ value: 'Поле' }}
                         placeholder="Введите значение"
                         hidePlaceholderOnChips
-                        chips={{ value: values, onRemove: () => setValues([]) }}
+                        chips={{ value: createChips(values), onRemove: () => setValues([]) }}
                     />
                 );
             };
@@ -78,7 +80,7 @@ describe('Input', () => {
             const props: InputProps = {
                 label: { value: 'Поле' },
                 placeholder: 'Введите значение',
-                chips: { value: ['Первый'] },
+                chips: { value: createChips(['Первый']) },
             };
             const { rerender } = await render(<Input {...props} hidePlaceholderOnChips />);
             expect(getControl().placeholder).toBe('');
@@ -183,7 +185,7 @@ describe('Input', () => {
     });
 
     describe('accessibility', () => {
-        it.each(['outer', 'inner'])('associates the %s label with the native input', async (placement) => {
+        it.each(['outer', 'inner'] as const)('associates the %s label with the native input', async (placement) => {
             await renderInput({ label: { value: 'Поле', placement } });
             const input = getControl();
 
