@@ -29,10 +29,11 @@ const getInput = () => page.getByRole('textbox', { name: 'Поле' });
 const getControl = () => getInput().element() as HTMLInputElement;
 const getChip = (value: string) => page.getByRole('button', { name: `Удалить ${value}`, exact: true });
 const values = ['Первый', 'Второй', 'Третий'];
+const createChips = (values: readonly string[]) => values.map((value) => ({ value, label: value }));
 
-// Список изменяет потребитель, как в TextField; Input отвечает только за взаимодействие.
+// Список изменяет потребитель, как в TagsInput; Input отвечает только за взаимодействие.
 const ChipsInput = ({ chips, ...props }: InputProps) => {
-    const [items, setItems] = useState(chips?.value ?? values);
+    const [items, setItems] = useState(chips?.value ?? createChips(values));
     return (
         <Input
             label={{ value: 'Поле' }}
@@ -43,7 +44,7 @@ const ChipsInput = ({ chips, ...props }: InputProps) => {
                 value: items,
                 onRemove: (value) => {
                     chips?.onRemove?.(value);
-                    setItems((previous) => previous.filter((item) => item !== value));
+                    setItems((previous) => previous.filter((item) => item.value !== value));
                 },
             }}
         />
@@ -154,7 +155,7 @@ describe('Input / useChipNavigation', () => {
 
     it('does not change a controlled chip list without a consumer update', async () => {
         const onRemove = vi.fn();
-        await render(<Input label={{ value: 'Поле' }} chips={{ value: values, onRemove }} />);
+        await render(<Input label={{ value: 'Поле' }} chips={{ value: createChips(values), onRemove }} />);
         await getChip('Первый').click();
         expect(onRemove).toHaveBeenCalledExactlyOnceWith('Первый');
         await expect.element(getChip('Первый')).toBeInTheDocument();
@@ -162,7 +163,7 @@ describe('Input / useChipNavigation', () => {
     });
 
     it('does not expose removal actions or intercept input keys without onRemove', async () => {
-        await render(<Input label={{ value: 'Поле' }} chips={{ value: values }} />);
+        await render(<Input label={{ value: 'Поле' }} chips={{ value: createChips(values) }} />);
         expect(document.querySelectorAll(`.${classes.inputChip} button`)).toHaveLength(0);
         await getInput().click();
         await userEvent.keyboard('{Backspace}{ArrowLeft}');
@@ -235,9 +236,16 @@ describe('Input / useChipNavigation', () => {
 
     it('keeps focus on an existing chip when the consumer reorders the list', async () => {
         const onRemove = vi.fn();
-        const { rerender } = await render(<Input label={{ value: 'Поле' }} chips={{ value: values, onRemove }} />);
+        const { rerender } = await render(
+            <Input label={{ value: 'Поле' }} chips={{ value: createChips(values), onRemove }} />,
+        );
         getChip('Второй').element().focus();
-        await rerender(<Input label={{ value: 'Поле' }} chips={{ value: ['Второй', 'Первый', 'Третий'], onRemove }} />);
+        await rerender(
+            <Input
+                label={{ value: 'Поле' }}
+                chips={{ value: createChips(['Второй', 'Первый', 'Третий']), onRemove }}
+            />,
+        );
         await expect.element(getChip('Второй')).toHaveFocus();
         await userEvent.keyboard('{ArrowRight}');
         await expect.element(getChip('Первый')).toHaveFocus();
@@ -258,11 +266,11 @@ describe('Input / useChipNavigation', () => {
     it('renders duplicate chip values and removes only the item updated by the consumer', async () => {
         const onRemove = vi.fn();
         const { rerender } = await render(
-            <Input label={{ value: 'Поле' }} chips={{ value: ['A', 'A', 'B'], onRemove }} />,
+            <Input label={{ value: 'Поле' }} chips={{ value: createChips(['A', 'A', 'B']), onRemove }} />,
         );
         await getChip('A').nth(0).click();
         expect(onRemove).toHaveBeenCalledExactlyOnceWith('A');
-        await rerender(<Input label={{ value: 'Поле' }} chips={{ value: ['A', 'B'], onRemove }} />);
+        await rerender(<Input label={{ value: 'Поле' }} chips={{ value: createChips(['A', 'B']), onRemove }} />);
         expect(document.querySelectorAll(`.${classes.inputChip}`)).toHaveLength(2);
         await expect.element(getChip('A')).toBeInTheDocument();
     });

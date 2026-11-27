@@ -10,10 +10,18 @@ type Props = ComponentProps<typeof TextField>;
 
 describe('Beta TextField API', () => {
     it('Common', () => {
-        expectTypeOf<Props>().toHaveProperty('label').toEqualTypeOf<string | undefined>();
-        expectTypeOf<Props>().toHaveProperty('labelPlacement').toEqualTypeOf<TextFieldLabelPlacement | undefined>();
+        expectTypeOf<Props>().toHaveProperty('label').toEqualTypeOf<InputProps['label']>();
+        expectTypeOf<NonNullable<Props['label']>>()
+            .toHaveProperty('placement')
+            .toEqualTypeOf<TextFieldLabelPlacement | undefined>();
         expectTypeOf<TextFieldLabelPlacement>().toEqualTypeOf<'outer' | 'inner' | 'none'>();
-        expectTypeOf<Props>().toHaveProperty('keepPlaceholder').toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<NonNullable<Props['label']>>()
+            .toHaveProperty('keepPlaceholder')
+            .toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<Props>().not.toHaveProperty('labelPlacement');
+        expectTypeOf<Props>().not.toHaveProperty('keepPlaceholder');
+        // @ts-expect-error Подпись задаётся общим объектом Input.
+        expectTypeOf<TextFieldProps>({ label: 'Строка' });
         expectTypeOf<Props>().toHaveProperty('requiredIndicator').toEqualTypeOf<boolean | undefined>();
         expectTypeOf<Props>().toHaveProperty('requiredPlacement').toEqualTypeOf<'left' | 'right' | undefined>();
         expectTypeOf<Props>().toHaveProperty('optionalText').toEqualTypeOf<string | undefined>();
@@ -33,6 +41,8 @@ describe('Beta TextField API', () => {
         expectTypeOf<Props>().not.toHaveProperty('indicator');
         expectTypeOf<typeof textFieldTokens>().toHaveProperty('caretColor').toEqualTypeOf<string>();
         expectTypeOf<typeof inputTokens>().toHaveProperty('caretColor').toEqualTypeOf<string>();
+        expectTypeOf<typeof textFieldTokens>().toHaveProperty('backgroundColorDisabled').toEqualTypeOf<string>();
+        expectTypeOf<typeof inputTokens>().toHaveProperty('backgroundColorDisabled').toEqualTypeOf<string>();
         expectTypeOf<typeof textFieldTokens>().toHaveProperty('headerContentGap').toEqualTypeOf<string>();
         expectTypeOf<typeof inputTokens>().toHaveProperty('headerContentGap').toEqualTypeOf<string>();
         expectTypeOf<typeof textFieldTokens>().toHaveProperty('hintSize').toEqualTypeOf<string>();
@@ -72,18 +82,23 @@ describe('Beta TextField API', () => {
         expectTypeOf<Props>().toHaveProperty('aria-label').toEqualTypeOf<string | undefined>();
     });
 
-    it('Indicator union', () => {
+    it('Indicators', () => {
         expectTypeOf<TextFieldProps>({ requiredIndicator: true, requiredPlacement: 'left' });
         expectTypeOf<TextFieldProps>({ optionalText: 'Необязательно' });
         expectTypeOf<TextFieldProps>({ requiredIndicator: false, optionalText: 'Необязательно' });
-        // @ts-expect-error Обязательное поле не может иметь подпись «необязательно».
         expectTypeOf<TextFieldProps>({ requiredIndicator: true, optionalText: 'Необязательно' });
+        const indicators: { requiredIndicator?: boolean; optionalText?: string } = {
+            requiredIndicator: true,
+            optionalText: 'Необязательно',
+        };
+        expectTypeOf<TextFieldProps>(indicators);
+        void (<TextField {...indicators} />);
         // @ts-expect-error API чипов остаётся во внутреннем Input.
         expectTypeOf<TextFieldProps>({ chips: { value: ['Чип'] } });
         // @ts-expect-error Скрытие placeholder при наличии чипов не входит в API TextField.
         expectTypeOf<TextFieldProps>({ hidePlaceholderOnChips: true });
         // @ts-expect-error Положение подписи ограничено тремя вариантами.
-        expectTypeOf<TextFieldProps>({ labelPlacement: 'left' });
+        expectTypeOf<TextFieldProps>({ label: { placement: 'left' } });
     });
 
     it('Controlled and uncontrolled examples', () => {
@@ -95,8 +110,7 @@ describe('Beta TextField API', () => {
                 <TextField
                     ref={ref}
                     rootProps={{ ref: rootRef, style: { [textFieldTokens.caretColor]: 'red' } as CSSProperties }}
-                    label="Имя"
-                    labelPlacement="inner"
+                    label={{ value: 'Имя', placement: 'inner' }}
                     value={value}
                     onChange={(event) => setValue(event.currentTarget.value)}
                     requiredIndicator
@@ -107,14 +121,12 @@ describe('Beta TextField API', () => {
         };
         void (
             <TextField
-                label="Почта"
-                labelPlacement="none"
+                label={{ value: 'Почта', placement: 'none' }}
                 type="email"
                 defaultValue="a@example.com"
                 optionalText="Необязательно"
             />
         );
-        // @ts-expect-error Взаимоисключение сохраняется и в JSX компонента с forwardRef.
         void (<TextField requiredIndicator optionalText="Необязательно" />);
     });
     it('Hint size', () => {
