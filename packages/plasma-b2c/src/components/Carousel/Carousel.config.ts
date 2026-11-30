@@ -1,11 +1,20 @@
 import { css, carouselNewTokens as tokens } from '@salutejs/plasma-new-hope/styled-components';
+import {
+    surfaceClear,
+    surfaceSolidDefault,
+    surfaceTransparentSecondary,
+    surfaceTransparentSecondaryActive,
+    surfaceTransparentSecondaryHover,
+    surfaceTransparentTertiary,
+    textPrimary,
+} from '@salutejs/plasma-themes/tokens/plasma_b2c';
 
 const baseControlView = `
-    ${tokens.controlIconButtonColor}: var(--text-primary);
-    ${tokens.controlIconButtonColorHover}: var(--text-primary);
-    ${tokens.controlIconButtonBackgroundColorHover}: var(--surface-transparent-secondary-hover);
-    ${tokens.controlIconButtonColorActive}: var(--text-primary);
-    ${tokens.controlIconButtonBackgroundColorActive}: var(--surface-transparent-secondary-active);
+    ${tokens.controlIconButtonColor}: ${textPrimary};
+    ${tokens.controlIconButtonColorHover}: ${textPrimary};
+    ${tokens.controlIconButtonBackgroundColorHover}: ${surfaceTransparentSecondaryHover};
+    ${tokens.controlIconButtonColorActive}: ${textPrimary};
+    ${tokens.controlIconButtonBackgroundColorActive}: ${surfaceTransparentSecondaryActive};
 `;
 
 export const config = {
@@ -16,19 +25,19 @@ export const config = {
     variations: {
         view: {
             default: css`
-                ${tokens.paginationDotBackground}: var(--surface-transparent-tertiary);
-                ${tokens.paginationDotActiveBackground}: var(--surface-solid-default);
+                ${tokens.paginationDotBackground}: ${surfaceTransparentTertiary};
+                ${tokens.paginationDotActiveBackground}: ${surfaceSolidDefault};
             `,
         },
         controlArrowsPlacement: {
             inner: css`
                 ${baseControlView}
-                ${tokens.controlIconButtonBackgroundColor}: var(--surface-transparent-secondary);
+                ${tokens.controlIconButtonBackgroundColor}: ${surfaceTransparentSecondary};
                 ${tokens.controlIconButtonOffset}: 0.75rem;
             `,
             outer: css`
                 ${baseControlView}
-                ${tokens.controlIconButtonBackgroundColor}: var(--surface-clear);
+                ${tokens.controlIconButtonBackgroundColor}: ${surfaceClear};
                 ${tokens.controlIconButtonOffset}: 0.75rem;
             `,
         },
