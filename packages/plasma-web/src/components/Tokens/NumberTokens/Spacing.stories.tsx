@@ -1,6 +1,6 @@
 import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_web__dark, plasma_web__light } from '@salutejs/plasma-themes/es/themes';
+import { plasma_web_default__dark, plasma_web_default__light } from '@sddsjs/plasma_web';
 import { InSpacingDecorator, getGroupedCornerRadiusTokens } from '@salutejs/plasma-sb-utils';
 
 import { ToastProvider, useToast } from '../../Toast/Toast';
@@ -26,10 +26,9 @@ const getThemes = (theme) => {
     switch (theme) {
         case 'b2b:light':
         case 'b2c:light':
-        case 'light (legacy)':
-            return getGroupedCornerRadiusTokens(plasma_web__light[0]);
+            return getGroupedCornerRadiusTokens(plasma_web_default__light[0]);
         default:
-            return getGroupedCornerRadiusTokens(plasma_web__dark[0]);
+            return getGroupedCornerRadiusTokens(plasma_web_default__dark[0]);
     }
 };
 

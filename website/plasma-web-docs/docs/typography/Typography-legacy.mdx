@@ -1,0 +1,99 @@
+---
+id: legacy-typography
+title: Typography (legacy)
+sidebar_label: Устаревшие компоненты типографики
+description: "Устаревшие компоненты типографики. Не рекомендуется использовать!"
+---
+
+# Устаревшие компоненты типографики
+
+:::caution
+Текст данной страницы относится к функциональности, которая больше не поддерживается.
+
+С актуальной информацией можно ознакомиться на странице [Как работать с типографикой](./how-to-typography.mdx).
+:::
+
+
+### Заголовки
+
+```tsx live
+import React from 'react';
+import { Headline1, Headline2, Headline3, Headline4 } from '@salutejs/plasma-web';
+
+export function App() {
+    return (
+        <div>
+            <Headline1>Headline1</Headline1>
+            <Headline2>Headline2</Headline2>
+            <Headline3>Headline3</Headline3>
+            <Headline4>Headline4</Headline4>
+        </div>
+    );
+}
+```
+
+### Основной текст
+
+```tsx live
+import React from 'react';
+import { Body1, Body2, ParagraphText1, ParagraphText2 } from '@salutejs/plasma-web';
+
+export function App() {
+    return (
+        <div>
+            <Body1>Body1</Body1>
+            <Body2>Body2</Body2>
+            <ParagraphText1>ParagraphText1</ParagraphText1>
+            <ParagraphText2>ParagraphText2</ParagraphText2>
+        </div>
+    );
+}
+```
+
+### Вспомогательный текст
+
+```tsx live
+import React from 'react';
+import { Footnote1, Footnote2 } from '@salutejs/plasma-web';
+
+export function App() {
+    return (
+        <div>
+            <Footnote1>Footnote1</Footnote1>
+            <Footnote2>Footnote2</Footnote2>
+        </div>
+    );
+}
+```
+
+### Контролы
+
+```tsx live
+import React from 'react';
+import { Button1, Button2 } from '@salutejs/plasma-web';
+
+export function App() {
+    return (
+        <div>
+            <Button1>Button1</Button1>
+            <Button2>Button2</Button2>
+        </div>
+    );
+}
+```
+
+### Дополнительные
+
+```tsx live
+import React from 'react';
+import { Caption, Underline } from '@salutejs/plasma-web';
+
+export function App() {
+    return (
+        <div>
+            <Caption>Caption</Caption>
+            <Underline>Underline</Underline>
+        </div>
+    );
+}
+```

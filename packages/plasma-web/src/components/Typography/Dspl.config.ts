@@ -9,7 +9,7 @@ import {
     dsplS,
     dsplSBold,
     dsplSMedium,
-} from '@salutejs/plasma-themes/tokens/plasma_web';
+} from '@sddsjs/plasma_web';
 
 export const configL = {
     defaults: {

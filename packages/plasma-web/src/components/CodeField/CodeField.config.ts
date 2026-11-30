@@ -13,7 +13,7 @@ import {
     textNegative,
     textPrimary,
     textSecondary,
-} from '@salutejs/plasma-themes/tokens/plasma_web';
+} from '@sddsjs/plasma_web';
 
 export const config = {
     defaults: {

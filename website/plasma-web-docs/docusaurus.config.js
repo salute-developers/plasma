@@ -313,9 +313,9 @@ module.exports = {
                     'form/**',
                 ],
                 rootContent: [
-                    'Установка: `npm install @salutejs/plasma-web @salutejs/plasma-themes` (peer-зависимости: react и react-dom версии 16.13.1 или выше, styled-components версии 5.3.11 или выше — для поставки по умолчанию).',
+                    'Установка: `npm install @salutejs/plasma-web @sddsjs/plasma_web` (peer-зависимости: react и react-dom версии 16.13.1 или выше, styled-components версии 5.3.11 или выше — для поставки по умолчанию).',
                     'Точки входа: `@salutejs/plasma-web` — styled-components (поставка по умолчанию), `@salutejs/plasma-web/css` — предсобранный CSS.',
-                    'Темы: `plasma_web__light`, `plasma_web__dark` из `@salutejs/plasma-themes`; дизайн-токены — из `@salutejs/plasma-themes/tokens`.',
+                    'Темы: `plasma_web_default__light`, `plasma_web_default__dark` из `@sddsjs/plasma_web`; дизайн-токены — из `@sddsjs/plasma_web`.',
                     'MCP-сервер с актуальной документацией: `npx -y @salutejs/sdds-mcp@latest --lib plasma-web`; поддерживаются версии библиотеки начиная с `1.613.0`.',
                 ].join('\n\n'),
             },

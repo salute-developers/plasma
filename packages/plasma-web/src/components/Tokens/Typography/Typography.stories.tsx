@@ -1,6 +1,6 @@
 import React, { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_web__dark, plasma_web__light } from '@salutejs/plasma-themes';
+import { plasma_web_default__dark, plasma_web_default__light } from '@sddsjs/plasma_web';
 import {
     InSpacingDecorator,
     getGroupedTypographyTokens,
@@ -47,10 +47,9 @@ const getThemes = (theme) => {
     switch (theme) {
         case 'b2b:light':
         case 'b2c:light':
-        case 'light (legacy)':
-            return getGroupedTypographyTokens(plasma_web__light[0]);
+            return getGroupedTypographyTokens(plasma_web_default__light[0]);
         default:
-            return getGroupedTypographyTokens(plasma_web__dark[0]);
+            return getGroupedTypographyTokens(plasma_web_default__dark[0]);
     }
 };
 
