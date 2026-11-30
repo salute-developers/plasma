@@ -61,7 +61,7 @@ var getBaseVisualTests = function (_a) {
                 .join(', ');
             var testName = propsForName ? "".concat(testParams, " ").concat(propsForName) : testParams;
             it("".concat(testName), function () {
-                (0, CypressHelpers_1.mount)(react_1.default.createElement(react_1.default.Fragment, null, children ? (react_1.default.createElement(Component, __assign({}, combination, componentProps), children)) : (react_1.default.createElement(Component, __assign({}, combination, componentProps)))));
+                (0, CypressHelpers_1.mount)(react_1.default.createElement(react_1.default.Fragment, null, children ? (react_1.default.createElement(Component, __assign({}, combination, componentProps), typeof children === 'function' ? children(combination) : children)) : (react_1.default.createElement(Component, __assign({}, combination, componentProps)))));
                 actionBeforeSnapshot && actionBeforeSnapshot();
                 // @ts-ignore
                 cy.matchImageSnapshot();

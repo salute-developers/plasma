@@ -25,7 +25,7 @@ type GetBaseVisualTestsArgs = {
     /**
      * Дочерние элементы, передаваемые внутрь компонента.
      */
-    children?: ReactNode;
+    children?: ReactNode | ((combination: Record<string, any>) => ReactNode);
     /**
      * Действие, выполняемое перед снятием скриншота (например, открытие дропдауна).
      */
@@ -105,7 +105,7 @@ export const getBaseVisualTests = ({
                     <>
                         {children ? (
                             <Component {...combination} {...componentProps}>
-                                {children}
+                                {typeof children === 'function' ? children(combination) : children}
                             </Component>
                         ) : (
                             <Component {...combination} {...componentProps} />
