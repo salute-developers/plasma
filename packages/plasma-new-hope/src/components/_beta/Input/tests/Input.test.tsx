@@ -1,13 +1,30 @@
-import React, { createRef, useState } from 'react';
+import React, { createRef, forwardRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { expectTypeOf } from 'expect-type';
-import { Input } from 'src/examples/components/_beta/Input/Input';
-import type { InputProps } from 'src/examples/components/_beta/Input/Input';
+import { Input as CoreInput } from 'src/components/_beta/Input';
+import type { InputProps } from 'src/components/_beta/Input';
 
 import { classes } from '../Input.tokens';
-import type { InputProps as CoreInputProps } from '../index';
+
+// Ненулевые размеры кнопок для браузерных кликов и наведения.
+const Input = forwardRef<HTMLInputElement, InputProps>(({ rootProps, ...props }, ref) => (
+    <CoreInput
+        {...props}
+        ref={ref}
+        rootProps={{
+            ...rootProps,
+            style: {
+                '--sdds-core-input-chip-remove-size': '1.25rem',
+                '--sdds-core-input-hint-size': '1.5rem',
+                '--sdds-core-input-header-hint-size': '1rem',
+                ...rootProps?.style,
+            } as CSSProperties,
+        }}
+    />
+));
 
 const getInput = () => page.getByRole('textbox', { name: 'Поле' });
 const getControl = () => getInput().element() as HTMLInputElement;
@@ -19,9 +36,7 @@ const renderInput = (props: InputProps = {}) =>
 describe('Input', () => {
     describe('placeholder with chips', () => {
         it.each([undefined, false])('keeps the placeholder when hidePlaceholderOnChips is %s', async (option) => {
-            expectTypeOf<CoreInputProps>()
-                .toHaveProperty('hidePlaceholderOnChips')
-                .toEqualTypeOf<boolean | undefined>();
+            expectTypeOf<InputProps>().toHaveProperty('hidePlaceholderOnChips').toEqualTypeOf<boolean | undefined>();
 
             await renderInput({
                 hidePlaceholderOnChips: option,
@@ -343,7 +358,7 @@ describe('Input', () => {
             await page.getByRole('button', { name: 'До поля' }).click();
             await userEvent.tab();
             await expect.element(getInput()).toHaveFocus();
-            await userEvent.keyboard('{Control>}a{/Control}');
+            await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}');
             expect(getControl().selectionStart).toBe(0);
             expect(getControl().selectionEnd).toBe(getControl().value.length);
             await userEvent.keyboard('X{Backspace}');

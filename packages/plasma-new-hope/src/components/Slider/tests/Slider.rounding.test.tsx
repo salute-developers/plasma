@@ -377,7 +377,7 @@ describe('Slider roundingMode', () => {
                 );
                 const input = page.getByRole('textbox').nth(index);
                 await input.click();
-                await userEvent.keyboard('{Control>}a{/Control}2');
+                await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}2');
 
                 await expect.element(input).toHaveValue('2');
                 await expect
@@ -415,7 +415,7 @@ describe('Slider roundingMode', () => {
             );
             const input = page.getByRole('textbox').nth(0);
             await input.click();
-            await userEvent.keyboard('{Control>}a{/Control}2.34');
+            await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}2.34');
 
             await expect.element(input).toHaveValue('2.34');
             await expect.element(page.getByRole('slider').nth(0)).toHaveValue('2.3');
@@ -445,14 +445,14 @@ describe('Slider roundingMode', () => {
             );
             const input = page.getByRole('textbox').nth(0);
             await input.click();
-            await userEvent.keyboard('{Control>}a{/Control}-');
+            await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}-');
 
             await expect.element(input).toHaveValue('-');
             expect(onChangeTextField).not.toHaveBeenCalled();
 
             await userEvent.keyboard('20');
             await expect.element(input).toHaveValue('-20');
-            await userEvent.keyboard('{Control>}a{/Control}-');
+            await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}-');
             await page.getByRole('button', { name: 'Outside' }).click();
 
             await expect.element(input).toHaveValue('-20');

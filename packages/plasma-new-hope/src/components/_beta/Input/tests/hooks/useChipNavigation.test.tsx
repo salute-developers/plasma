@@ -1,11 +1,29 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { Input } from 'src/examples/components/_beta/Input/Input';
-import type { InputProps } from 'src/examples/components/_beta/Input/Input';
+import { Input as CoreInput } from 'src/components/_beta/Input';
+import type { InputProps } from 'src/components/_beta/Input';
 
 import { classes } from '../../Input.tokens';
+
+// Ненулевые размеры кнопок для браузерных кликов и наведения.
+const Input = forwardRef<HTMLInputElement, InputProps>(({ rootProps, ...props }, ref) => (
+    <CoreInput
+        {...props}
+        ref={ref}
+        rootProps={{
+            ...rootProps,
+            style: {
+                '--sdds-core-input-chip-remove-size': '1.25rem',
+                '--sdds-core-input-hint-size': '1.5rem',
+                '--sdds-core-input-header-hint-size': '1rem',
+                ...rootProps?.style,
+            } as CSSProperties,
+        }}
+    />
+));
 
 const getInput = () => page.getByRole('textbox', { name: 'Поле' });
 const getControl = () => getInput().element() as HTMLInputElement;
