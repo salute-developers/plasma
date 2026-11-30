@@ -1,4 +1,31 @@
 import { css, ratingInputTokens as tokens } from '@salutejs/plasma-new-hope/styled-components';
+import {
+    bodyL,
+    bodyLBold,
+    bodyM,
+    bodyMBold,
+    bodyS,
+    bodySBold,
+    dsplL,
+    dsplLBold,
+    dsplM,
+    dsplMBold,
+    dsplS,
+    dsplSBold,
+    h1,
+    h1Bold,
+    h2,
+    h2Bold,
+    h3,
+    h3Bold,
+    h4,
+    h4Bold,
+    h5,
+    h5Bold,
+    surfaceAccent,
+    textPrimary,
+    textTertiary,
+} from '@salutejs/plasma-themes/tokens/plasma_web';
 
 export const config = {
     defaults: {
@@ -9,215 +36,215 @@ export const config = {
     variations: {
         view: {
             default: css`
-                ${tokens.color}: var(--text-primary);
-                ${tokens.iconColor}: var(--text-primary);
-                ${tokens.outlineIconColor}: var(--text-tertiary);
-                ${tokens.limitLabelColor}: var(--text-tertiary);
-                ${tokens.focusColor}: var(--surface-accent);
+                ${tokens.color}: ${textPrimary};
+                ${tokens.iconColor}: ${textPrimary};
+                ${tokens.outlineIconColor}: ${textTertiary};
+                ${tokens.limitLabelColor}: ${textTertiary};
+                ${tokens.focusColor}: ${surfaceAccent};
             `,
             accent: css`
-                ${tokens.color}: var(--text-primary);
+                ${tokens.color}: ${textPrimary};
                 ${tokens.iconColor}: var(--data-yellow, #f3a912);
                 ${tokens.outlineIconColor}: var(--data-yellow-transparent, #f3a9128f);
-                ${tokens.limitLabelColor}: var(--text-tertiary);
-                ${tokens.focusColor}: var(--surface-accent);
+                ${tokens.limitLabelColor}: ${textTertiary};
+                ${tokens.focusColor}: ${surfaceAccent};
             `,
         },
         size: {
             l: css`
-                ${tokens.fontFamily}: var(--plasma-typo-body-l-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-body-l-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-body-l-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-body-l-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-body-l-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-body-l-line-height);
+                ${tokens.fontFamily}: ${bodyL.fontFamily};
+                ${tokens.fontSize}: ${bodyL.fontSize};
+                ${tokens.fontStyle}: ${bodyL.fontStyle};
+                ${tokens.fontWeight}: ${bodyLBold.fontWeight};
+                ${tokens.letterSpacing}: ${bodyL.letterSpacing};
+                ${tokens.lineHeight}: ${bodyL.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             m: css`
-                ${tokens.fontFamily}: var(--plasma-typo-body-m-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-body-m-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-body-m-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-body-m-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-body-m-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-body-m-line-height);
+                ${tokens.fontFamily}: ${bodyM.fontFamily};
+                ${tokens.fontSize}: ${bodyM.fontSize};
+                ${tokens.fontStyle}: ${bodyM.fontStyle};
+                ${tokens.fontWeight}: ${bodyMBold.fontWeight};
+                ${tokens.letterSpacing}: ${bodyM.letterSpacing};
+                ${tokens.lineHeight}: ${bodyM.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             s: css`
-                ${tokens.fontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.fontFamily}: ${bodyS.fontFamily};
+                ${tokens.fontSize}: ${bodyS.fontSize};
+                ${tokens.fontStyle}: ${bodyS.fontStyle};
+                ${tokens.fontWeight}: ${bodySBold.fontWeight};
+                ${tokens.letterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.lineHeight}: ${bodyS.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             h1: css`
-                ${tokens.fontFamily}: var(--plasma-typo-h1-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-h1-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-h1-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-h1-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-h1-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-h1-line-height);
+                ${tokens.fontFamily}: ${h1.fontFamily};
+                ${tokens.fontSize}: ${h1.fontSize};
+                ${tokens.fontStyle}: ${h1.fontStyle};
+                ${tokens.fontWeight}: ${h1Bold.fontWeight};
+                ${tokens.letterSpacing}: ${h1.letterSpacing};
+                ${tokens.lineHeight}: ${h1.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             h2: css`
-                ${tokens.fontFamily}: var(--plasma-typo-h2-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-h2-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-h2-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-h2-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-h2-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-h2-line-height);
+                ${tokens.fontFamily}: ${h2.fontFamily};
+                ${tokens.fontSize}: ${h2.fontSize};
+                ${tokens.fontStyle}: ${h2.fontStyle};
+                ${tokens.fontWeight}: ${h2Bold.fontWeight};
+                ${tokens.letterSpacing}: ${h2.letterSpacing};
+                ${tokens.lineHeight}: ${h2.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             h3: css`
-                ${tokens.fontFamily}: var(--plasma-typo-h3-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-h3-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-h3-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-h3-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-h3-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-h3-line-height);
+                ${tokens.fontFamily}: ${h3.fontFamily};
+                ${tokens.fontSize}: ${h3.fontSize};
+                ${tokens.fontStyle}: ${h3.fontStyle};
+                ${tokens.fontWeight}: ${h3Bold.fontWeight};
+                ${tokens.letterSpacing}: ${h3.letterSpacing};
+                ${tokens.lineHeight}: ${h3.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             h4: css`
-                ${tokens.fontFamily}: var(--plasma-typo-h4-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-h4-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-h4-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-h4-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-h4-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-h4-line-height);
+                ${tokens.fontFamily}: ${h4.fontFamily};
+                ${tokens.fontSize}: ${h4.fontSize};
+                ${tokens.fontStyle}: ${h4.fontStyle};
+                ${tokens.fontWeight}: ${h4Bold.fontWeight};
+                ${tokens.letterSpacing}: ${h4.letterSpacing};
+                ${tokens.lineHeight}: ${h4.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             h5: css`
-                ${tokens.fontFamily}: var(--plasma-typo-h5-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-h5-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-h5-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-h5-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-h5-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-h5-line-height);
+                ${tokens.fontFamily}: ${h5.fontFamily};
+                ${tokens.fontSize}: ${h5.fontSize};
+                ${tokens.fontStyle}: ${h5.fontStyle};
+                ${tokens.fontWeight}: ${h5Bold.fontWeight};
+                ${tokens.letterSpacing}: ${h5.letterSpacing};
+                ${tokens.lineHeight}: ${h5.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             dsplL: css`
-                ${tokens.fontFamily}: var(--plasma-typo-dspl-l-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-dspl-l-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-dspl-l-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-dspl-l-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-dspl-l-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-dspl-l-line-height);
+                ${tokens.fontFamily}: ${dsplL.fontFamily};
+                ${tokens.fontSize}: ${dsplL.fontSize};
+                ${tokens.fontStyle}: ${dsplL.fontStyle};
+                ${tokens.fontWeight}: ${dsplLBold.fontWeight};
+                ${tokens.letterSpacing}: ${dsplL.letterSpacing};
+                ${tokens.lineHeight}: ${dsplL.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             dsplM: css`
-                ${tokens.fontFamily}: var(--plasma-typo-dspl-m-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-dspl-m-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-dspl-m-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-dspl-m-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-dspl-m-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-dspl-m-line-height);
+                ${tokens.fontFamily}: ${dsplM.fontFamily};
+                ${tokens.fontSize}: ${dsplM.fontSize};
+                ${tokens.fontStyle}: ${dsplM.fontStyle};
+                ${tokens.fontWeight}: ${dsplMBold.fontWeight};
+                ${tokens.letterSpacing}: ${dsplM.letterSpacing};
+                ${tokens.lineHeight}: ${dsplM.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
             `,
             dsplS: css`
-                ${tokens.fontFamily}: var(--plasma-typo-dspl-s-font-family);
-                ${tokens.fontSize}: var(--plasma-typo-dspl-s-font-size);
-                ${tokens.fontStyle}: var(--plasma-typo-dspl-s-font-style);
-                ${tokens.fontWeight}: var(--plasma-typo-dspl-s-bold-font-weight);
-                ${tokens.letterSpacing}: var(--plasma-typo-dspl-s-letter-spacing);
-                ${tokens.lineHeight}: var(--plasma-typo-dspl-s-line-height);
+                ${tokens.fontFamily}: ${dsplS.fontFamily};
+                ${tokens.fontSize}: ${dsplS.fontSize};
+                ${tokens.fontStyle}: ${dsplS.fontStyle};
+                ${tokens.fontWeight}: ${dsplSBold.fontWeight};
+                ${tokens.letterSpacing}: ${dsplS.letterSpacing};
+                ${tokens.lineHeight}: ${dsplS.lineHeight};
 
-                ${tokens.limitLabelFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${tokens.limitLabelFontSize}: var(--plasma-typo-body-s-font-size);
-                ${tokens.limitLabelFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${tokens.limitLabelFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${tokens.limitLabelLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${tokens.limitLabelLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${tokens.limitLabelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.limitLabelFontSize}: ${bodyS.fontSize};
+                ${tokens.limitLabelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.limitLabelFontWeight}: ${bodySBold.fontWeight};
+                ${tokens.limitLabelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.limitLabelLineHeight}: ${bodyS.lineHeight};
 
                 ${tokens.iconsGap}: 0.125rem;
                 ${tokens.sideLabelsGap}: 0.5rem;
