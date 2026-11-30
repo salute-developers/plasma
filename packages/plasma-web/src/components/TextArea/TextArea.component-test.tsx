@@ -1,21 +1,14 @@
 import React from 'react';
 import type { FC, PropsWithChildren } from 'react';
-import { createGlobalStyle } from 'styled-components';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
 import { mount, CypressTestDecorator, getComponent, SpaceMe, PadMe } from '@salutejs/plasma-cy-utils';
 import { IconEye } from '@salutejs/plasma-icons';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
 
 describe('plasma-web: TextArea', () => {
     const TextArea = getComponent('TextArea');
     const TextS = getComponent('TextS');
 
     const CypressTestDecoratorWithTypo: FC<PropsWithChildren> = ({ children }) => (
-        <CypressTestDecorator>
-            <StandardTypoStyle />
-            {children}
-        </CypressTestDecorator>
+        <CypressTestDecorator>{children}</CypressTestDecorator>
     );
 
     const propsDefault = {

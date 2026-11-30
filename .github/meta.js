@@ -36,9 +36,6 @@ module.exports = {
         scope: [
             ...commonScope,
             'plasma-new-hope',
-            'plasma-tokens-b2c',
-            'plasma-tokens-b2b',
-            'plasma-tokens-web',
             'plasma-typo',
         ],
         required: ['plasma-sb-utils', 'plasma-new-hope'],

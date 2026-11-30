@@ -1,13 +1,9 @@
 import React from 'react';
 import type { FC, PropsWithChildren } from 'react';
-import { createGlobalStyle } from 'styled-components';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
 import { mount, CypressTestDecorator, getComponent, SpaceMe, PadMe } from '@salutejs/plasma-cy-utils';
 import { IconSleep, IconEye } from '@salutejs/plasma-icons';
 
 import { TextField as TextFieldWeb } from '.';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
 
 const sizes = ['xs', 's', 'm', 'l'];
 
@@ -15,10 +11,7 @@ describe('plasma-web: TextField', () => {
     const TextField = getComponent('TextField') as typeof TextFieldWeb;
 
     const CypressTestDecoratorWithTypo: FC<PropsWithChildren> = ({ children }) => (
-        <CypressTestDecorator>
-            <StandardTypoStyle />
-            {children}
-        </CypressTestDecorator>
+        <CypressTestDecorator>{children}</CypressTestDecorator>
     );
 
     function Demo({ maxLength }) {

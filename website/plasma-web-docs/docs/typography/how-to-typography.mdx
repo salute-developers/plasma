@@ -1,21 +1,36 @@
 ---
-id: typography
-slug: /components/typography
+id: how-to-typography
+sidebar_position: 1
 title: Typography
-description: "Компоненты типографической системы."
+sidebar_label: Как работать с типографикой
+description: "Компоненты и токены типографики Plasma Web: подключение шрифтов, начертания, переносы и смена тега."
 ---
 
-# Typography
-В состав Plasma Web входят компоненты, реализующие типографическую систему [типографическую систему Plasma](../../design/typography).
+# Как работать с типографикой
+В состав Plasma Web входят компоненты, реализующие типографическую систему.
 Они заменяют обычные HTML-теги, такие, как `h1`, `h2`, `h3`, `h4`, `p`, etc.
 
 ## Установка шрифта
 Компоненты типографики используют фирменный шрифт **SB Sans Text**.
-О том, как установить данный шрифт, смотрите на странице [Типографическая система](../../design/typography#установка-шрифта).
+
+```html
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansText.0.2.0.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansDisplay.0.2.0.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansTextMono.0.2.0.css"
+        />
+    </head>
+</html>
+```
 
 ## Отступы
 По умолчанию типографика поддерживает стандартные отступы.
-О том, как использовать отступы, читайте на странице [Стандартные отступы](../../design/spacing#встроенные-отступы-в-типографике).
 
 ## Переносы
 По умолчанию в типографике слова переносятся по слогам.
@@ -86,6 +101,36 @@ export function App() {
 
 ```tsx
 <TextM isNumeric={true} />
+```
+
+## Типографические токены
+Если нужно применить типографику к своему контейнеру без компонента, используйте токены из `@sddsjs/plasma_web`.
+Каждый токен — объект стилей с CSS-переменными темы:
+
+```js
+export const bodyL = {
+    fontFamily: 'var(--plasma-typo-body-l-font-family)',
+    fontSize: 'var(--plasma-typo-body-l-font-size)',
+    fontStyle: 'var(--plasma-typo-body-l-font-style)',
+    fontWeight: 'var(--plasma-typo-body-l-font-weight)',
+    letterSpacing: 'var(--plasma-typo-body-l-letter-spacing)',
+    lineHeight: 'var(--plasma-typo-body-l-line-height)',
+};
+```
+
+```tsx live
+import React from 'react';
+import styled from 'styled-components';
+import { textSecondary, bodyL } from '@sddsjs/plasma_web';
+
+export function App() {
+    const Caption = styled.div`
+        ${bodyL};
+        color: ${textSecondary};
+   `;
+
+    return <Caption>Текст со стилем BodyL</Caption>;
+}
 ```
 
 ## Состав
