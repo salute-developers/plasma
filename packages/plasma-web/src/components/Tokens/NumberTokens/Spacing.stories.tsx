@@ -26,7 +26,6 @@ const getThemes = (theme) => {
     switch (theme) {
         case 'b2b:light':
         case 'b2c:light':
-        case 'light (legacy)':
             return getGroupedCornerRadiusTokens(plasma_web__light[0]);
         default:
             return getGroupedCornerRadiusTokens(plasma_web__dark[0]);

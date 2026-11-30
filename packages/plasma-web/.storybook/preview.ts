@@ -21,13 +21,6 @@ const preview: Preview = {
                 items: themesList,
             },
         },
-        typoVersion: {
-            description: 'Global typography version for components',
-            toolbar: {
-                title: 'Typography version',
-                items: ['standard', 'old'],
-            },
-        },
         viewContainer: {
             description: 'ViewContainer mode for components',
             toolbar: {
@@ -39,7 +32,6 @@ const preview: Preview = {
     },
     initialGlobals: {
         theme: 'b2b:light',
-        typoVersion: 'standard',
         viewContainer: DEFAULT_MODE,
     },
     parameters: {

@@ -1,21 +1,12 @@
 /* eslint-disable */
 import React, { FC } from 'react';
 import { mount, CypressTestDecorator, getComponent } from '@salutejs/plasma-cy-utils';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
-import { createGlobalStyle } from 'styled-components';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
 
 describe('plasma-web: Tooltip', () => {
     const Tooltip = getComponent('Tooltip');
     const Button = getComponent('Button');
 
-    const CypressTestDecoratorWithTypo: FC = ({ children }) => (
-        <CypressTestDecorator>
-            <StandardTypoStyle />
-            {children}
-        </CypressTestDecorator>
-    );
+    const CypressTestDecoratorWithTypo: FC = ({ children }) => <CypressTestDecorator>{children}</CypressTestDecorator>;
 
     function Demo() {
         const [inputValue, setInputValue] = React.useState('');

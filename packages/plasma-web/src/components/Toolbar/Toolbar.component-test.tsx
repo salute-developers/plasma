@@ -1,12 +1,8 @@
 import React, { ComponentProps, FC, PropsWithChildren } from 'react';
-import { createGlobalStyle } from 'styled-components';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
 import { mount, CypressTestDecorator, getComponent, PadMe, SpaceMe } from '@salutejs/plasma-cy-utils';
 import { IconEdit } from '@salutejs/plasma-icons';
 
 import { IconButton } from '../IconButton';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
 
 const sizes = ['xs', 's', 'm', 'l'];
 
@@ -21,10 +17,7 @@ describe('plasma-web: Toolbar', () => {
     const ToolbarDivider = getComponent('ToolbarDivider');
 
     const CypressTestDecoratorWithTypo: FC<PropsWithChildren> = ({ children }) => (
-        <CypressTestDecorator>
-            <StandardTypoStyle />
-            {children}
-        </CypressTestDecorator>
+        <CypressTestDecorator>{children}</CypressTestDecorator>
     );
 
     it('simple', () => {
