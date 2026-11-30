@@ -19,6 +19,7 @@ import {
 } from '@floating-ui/react';
 
 import { ARROW_PADDING, getFloatingPortalProps, useTailStyle } from '../Popover/utils';
+import { useCloseOnScroll } from '../../Tooltip/hooks';
 import { Slot } from '../utils/Slot';
 
 import { classes } from './Tooltip.tokens';
@@ -40,6 +41,8 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
         delayClose = 0,
         zIndex = 1000,
         portal,
+        closeOnScroll = false,
+        closeOnScrollThreshold,
         // @ts-ignore
         _configClassName,
         ...rest
@@ -108,6 +111,15 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
     });
 
     const { getReferenceProps, getFloatingProps } = useInteractions([dismiss, role, click, hover, focus]);
+
+    useCloseOnScroll({
+        enabled: closeOnScroll,
+        opened,
+        targetRef: refs.domReference,
+        threshold: closeOnScrollThreshold,
+        onClose: () => setOpened(false),
+    });
+
     const referenceProps = getReferenceProps();
     // Сохраняем описания цели и добавляем к ним ID открытой подсказки.
     const describedBy = cls(target.props['aria-describedby'], referenceProps['aria-describedby']) || undefined;

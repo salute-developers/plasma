@@ -92,6 +92,16 @@ const meta: Meta<StoryProps> = {
                 type: 'boolean',
             },
         },
+        closeOnScroll: {
+            control: {
+                type: 'boolean',
+            },
+        },
+        closeOnScrollThreshold: {
+            control: {
+                type: 'number',
+            },
+        },
     },
     args: {
         placement: 'bottom',
@@ -105,6 +115,8 @@ const meta: Meta<StoryProps> = {
         view: 'default',
         size: 'm',
         hasIcon: false,
+        closeOnScroll: false,
+        closeOnScrollThreshold: 5,
     },
 };
 

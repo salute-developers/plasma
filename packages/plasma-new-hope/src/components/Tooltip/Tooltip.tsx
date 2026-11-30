@@ -5,7 +5,7 @@ import { canUseDOM, cx } from 'src/utils';
 
 import { popoverConfig, popoverTokens } from '../Popover';
 
-import { useDelayedTooltip } from './hooks';
+import { useCloseOnScroll, useDelayedTooltip } from './hooks';
 import { TooltipProps } from './Tooltip.types';
 import { StyledContentLeft, TooltipRoot } from './Tooltip.styles';
 import { base as viewCSS } from './variations/_view/base';
@@ -63,11 +63,14 @@ export const tooltipRoot = (Root: RootProps<HTMLDivElement, Omit<TooltipProps, '
                 mouseEnterDelay = 0,
                 mouseLeaveDelay,
                 trigger,
+                closeOnScroll = false,
+                closeOnScrollThreshold,
                 ...rest
             },
             outerRef,
         ) => {
             const [ref, setRef] = useState<HTMLDivElement | null>(null);
+            const targetRef = useRef<HTMLDivElement | null>(null);
 
             mouseLeaveDelay = mouseLeaveDelay ?? hoverTimeout ?? 300;
 
@@ -78,6 +81,24 @@ export const tooltipRoot = (Root: RootProps<HTMLDivElement, Omit<TooltipProps, '
             const ignoreNextFocusRef = useRef(false);
 
             const isTooltipOpened = Boolean(text) && (isVisible || isOpen || opened || openedState);
+
+            // При прокрутке тултип закрывается мгновенно, без задержки скрытия.
+            // Если тултип закреплён снаружи через opened, о прокрутке сообщаем через onDismiss.
+            const onScrollClose = () => {
+                resetTooltip();
+
+                if (opened) {
+                    onDismiss?.('scroll');
+                }
+            };
+
+            useCloseOnScroll({
+                enabled: closeOnScroll,
+                opened: isTooltipOpened,
+                targetRef,
+                threshold: closeOnScrollThreshold,
+                onClose: onScrollClose,
+            });
 
             useEffect(() => {
                 const onKeyDown = (event: KeyboardEvent) => {
@@ -148,6 +169,7 @@ export const tooltipRoot = (Root: RootProps<HTMLDivElement, Omit<TooltipProps, '
 
             return (
                 <StyledPopover
+                    ref={targetRef}
                     opened={isTooltipOpened}
                     placement={placement}
                     offset={offset}
