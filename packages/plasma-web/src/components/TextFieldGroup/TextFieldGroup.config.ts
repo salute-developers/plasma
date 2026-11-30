@@ -1,5 +1,5 @@
 import { css, textFieldGroupTokens as tokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyL, bodyM, bodyS, bodyXS } from '@salutejs/plasma-themes/tokens/plasma_web';
+import { bodyL, bodyM, bodyS, bodyXS } from '@sddsjs/plasma_web';
 
 export const config = {
     defaults: {
