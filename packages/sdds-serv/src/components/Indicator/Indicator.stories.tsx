@@ -14,7 +14,7 @@ const meta: Meta<typeof Indicator> = {
             },
         },
         size: {
-            options: ['l', 'm', 's'],
+            options: ['l', 'm', 's', 'xs'],
             control: {
                 type: 'select',
             },
