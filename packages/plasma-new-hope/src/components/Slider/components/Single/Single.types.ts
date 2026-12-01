@@ -75,8 +75,11 @@ type SingleSliderOrientationPropsUnion =
            * top - отображение справа
            * left - отображение слева
            * none - скрывает подпись
+           * inner, outer - устаревшие значения
            */
-          labelPlacement?: 'top' | 'left' | 'none';
+          // INFO: Устаревшие inner и outer раньше объявлялись в общей части пропсов; пересечение с этим списком
+          // INFO: давало never, поэтому они перенесены в ветки ориентации.
+          labelPlacement?: 'top' | 'left' | 'none' | 'inner' | 'outer';
           /**
            * Расположение значений минимума и максимума интервала.
            * @default `bottom`
@@ -112,6 +115,12 @@ type SingleSliderOrientationPropsUnion =
            * @default `horizontal`
            */
           orientation?: 'vertical';
+          /**
+           * Расположение подписи.
+           * @deprecated
+           * @default `outer`
+           */
+          labelPlacement?: 'inner' | 'outer';
           /**
            * Выравнивание элементов в Slider.
            * @default 'left'
@@ -175,13 +184,6 @@ export type SingleSliderProps = SliderBaseProps &
          * Разница между текущим значением и максимальным, при котором максимальное будет скрыто.
          */
         hideMaxValueDiff?: number;
-        /**
-         * Расположение подписи.
-         * @deprecated
-         * @default `outer`
-         */
-        labelPlacement?: 'inner' | 'outer';
-
         /**
          * Слот под контент слева от подписи (например, иконку)
          * @deprecated
