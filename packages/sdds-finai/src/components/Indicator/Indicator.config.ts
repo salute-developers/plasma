@@ -52,6 +52,9 @@ export const config = {
             s: css`
                 ${tokens.size}: 0.375rem;
             `,
+            xs: css`
+                ${tokens.size}: 0.25rem;
+            `,
         },
     },
 };
