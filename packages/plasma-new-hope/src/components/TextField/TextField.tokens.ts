@@ -449,3 +449,12 @@ export const tokens = {
     /** @styleType dimension */
     clearIndicatorHintInnerRight: '--plasma-textfield__clear-indicator-hint-placement-inner-right',
 };
+
+/**
+ * Рантайм-пропсы: поведение ядра, которое передаётся в канал `runtimeProps`, а не CSS-переменной.
+ * Значение — имя пропа ядра.
+ */
+export const runtimeProps = {
+    /** @styleType enum @styleValues none outer inner @styleDefault outer */
+    labelPlacement: 'labelPlacement',
+};
