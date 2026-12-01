@@ -2,11 +2,6 @@ import type { ReactNode, Ref } from 'react';
 
 import type { PopoverPlacement, PopoverPlacementBasic } from '../Popover';
 
-/**
- * Причина закрытия тултипа.
- */
-export type TooltipDismissReason = 'esc' | 'scroll';
-
 export interface TooltipProps extends React.HTMLAttributes<HTMLDivElement> {
     /**
      * Текст тултипа.
@@ -61,7 +56,7 @@ export interface TooltipProps extends React.HTMLAttributes<HTMLDivElement> {
     /**
      * Событие закрытия тултипа по кнопке Esc или при прокрутке (closeOnScroll).
      */
-    onDismiss?: (reason?: TooltipDismissReason) => void;
+    onDismiss?: (reason: 'esc' | 'scroll') => void;
     /**
      * Закрывать тултип при прокрутке: если target-элемент сдвинулся
      * с момента открытия больше чем на closeOnScrollThreshold пикселей.

@@ -18,8 +18,8 @@ import {
     limitShift,
 } from '@floating-ui/react';
 
+import { useCloseOnScroll } from '../../../hooks/useCloseOnScroll';
 import { ARROW_PADDING, getFloatingPortalProps, useTailStyle } from '../Popover/utils';
-import { useCloseOnScroll } from '../../Tooltip/hooks';
 import { Slot } from '../utils/Slot';
 
 import { classes } from './Tooltip.tokens';
@@ -101,6 +101,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
     const hover = useHover(context, {
         mouseOnly: true,
         enabled: trigger === 'hover',
+        move: !closeOnScroll,
         handleClose: safePolygon({
             requireIntent: false,
         }),
@@ -117,7 +118,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
         opened,
         targetRef: refs.domReference,
         threshold: closeOnScrollThreshold,
-        onClose: () => setOpened(false),
+        onClose: () => context.onOpenChange(false),
     });
 
     const referenceProps = getReferenceProps();
