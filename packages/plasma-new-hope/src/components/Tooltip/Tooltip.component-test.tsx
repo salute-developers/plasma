@@ -52,6 +52,26 @@ describeFn('Tooltip', () => {
         cy.contains('Tooltip text').should('not.be.visible');
     });
 
+    it('reports onDismiss with esc reason', () => {
+        const onDismiss = cy.stub().as('onDismiss');
+
+        mount(<Tooltip target={<Button>Target</Button>} text={tooltipText} opened onDismiss={onDismiss} />);
+
+        cy.contains(tooltipText).should('be.visible');
+        cy.get('body').type('{esc}');
+        cy.get('@onDismiss').should('have.been.calledWith', 'esc');
+    });
+
+    it('does not report esc when tooltip is closed', () => {
+        const onDismiss = cy.stub().as('onDismiss');
+
+        mount(<Tooltip target={<Button>Target</Button>} text={tooltipText} onDismiss={onDismiss} />);
+
+        cy.contains(tooltipText).should('not.be.visible');
+        cy.get('body').type('{esc}');
+        cy.get('@onDismiss').should('not.have.been.called');
+    });
+
     const ScrollTooltip = (props: Omit<TooltipProps, 'target' | 'text' | 'closeOnScroll'>) => (
         <div className="scroll-container" style={scrollContainerStyle}>
             <div style={scrollContentStyle}>
@@ -87,6 +107,19 @@ describeFn('Tooltip', () => {
         cy.contains(tooltipText).should('not.be.visible');
     });
 
+    (['isOpen', 'isVisible'] as const).forEach((prop) => {
+        it(`closeOnScroll: reports scroll for deprecated ${prop}`, () => {
+            const onDismiss = cy.stub().as('onDismiss');
+
+            mount(<ScrollTooltip {...{ [prop]: true }} onDismiss={onDismiss} />);
+
+            cy.contains(tooltipText).should('be.visible');
+            cy.get('.scroll-container').scrollTo(0, 100);
+            cy.get('@onDismiss').should('have.been.calledOnceWith', 'scroll');
+            cy.contains(tooltipText).should('be.visible');
+        });
+    });
+
     it('closeOnScroll: does not close when scroll shift is below threshold', () => {
         const onDismiss = cy.stub().as('onDismiss');
 
@@ -103,8 +136,11 @@ describeFn('Tooltip', () => {
 
         // В режиме opened тултип только сообщает о прокрутке:
         // скрытие остаётся на ответственности внешнего управления.
-        cy.get('@onDismiss').should('have.been.calledWith', 'scroll');
+        cy.get('@onDismiss').should('have.been.calledOnceWith', 'scroll');
         cy.contains(tooltipText).should('be.visible');
+
+        cy.get('.scroll-container').scrollTo(0, 80);
+        cy.get('@onDismiss').should('have.been.calledOnce');
     });
 
     it('closeOnScroll: ignores scroll of foreign block', () => {
@@ -131,6 +167,34 @@ describeFn('Tooltip', () => {
 
         cy.get('@onDismiss').should('not.have.been.called');
         cy.contains(tooltipText).should('be.visible');
+    });
+
+    it('closeOnScroll: reports scroll after the target ref receives its node', () => {
+        const onDismiss = cy.stub().as('onDismiss');
+
+        const Demo = () => {
+            const anchorRef = React.useRef<HTMLDivElement>(null);
+            const [tick, setTick] = React.useState(0);
+
+            React.useEffect(() => {
+                setTick(1);
+            }, []);
+
+            return (
+                <div className="scroll-container" style={scrollContainerStyle}>
+                    <div style={scrollContentStyle}>
+                        <div ref={anchorRef}>Anchor {tick}</div>
+                        <Tooltip target={anchorRef} text={tooltipText} opened closeOnScroll onDismiss={onDismiss} />
+                    </div>
+                </div>
+            );
+        };
+
+        mount(<Demo />);
+
+        cy.contains(tooltipText).should('be.visible');
+        cy.get('.scroll-container').scrollTo(0, 100);
+        cy.get('@onDismiss').should('have.been.calledOnceWith', 'scroll');
     });
 
     it('closeOnScroll: closes immediately on scroll without hide delay', () => {
