@@ -484,4 +484,40 @@ describeFn('TextField', () => {
             expect($input[0].scrollLeft).to.equal(0);
         });
     });
+
+    it('runtimeProps: labelPlacement задаёт поведение подписи независимо от size', () => {
+        mount(
+            <>
+                <TextField
+                    id="xs-inner"
+                    size="xs"
+                    labelPlacement="inner"
+                    label="Без канала"
+                    placeholder="Placeholder"
+                />
+                <PadMe />
+                <TextField
+                    id="xs-inner-runtime"
+                    size="xs"
+                    labelPlacement="inner"
+                    runtimeProps={{ labelPlacement: 'inner' }}
+                    label="Канал inner"
+                    placeholder="Placeholder"
+                />
+                <PadMe />
+                <TextField
+                    id="outer-none-runtime"
+                    labelPlacement="outer"
+                    runtimeProps={{ labelPlacement: 'none' }}
+                    label="Канал none"
+                    placeholder="Placeholder"
+                />
+            </>,
+        );
+
+        // Без канала поведение прежнее: на xs внутренней подписи нет.
+        cy.get('label[for="xs-inner"]').should('not.exist');
+        cy.get('label[for="xs-inner-runtime"]').should('be.visible').and('have.text', 'Канал inner');
+        cy.get('label[for="outer-none-runtime"]').should('not.exist');
+    });
 });
