@@ -37,4 +37,4 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Unit tests
-        run: npm run unit:run
+        run: npm run unit-tests:run
