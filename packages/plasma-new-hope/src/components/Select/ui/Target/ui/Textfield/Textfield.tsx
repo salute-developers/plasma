@@ -16,6 +16,7 @@ export const Textfield = forwardRef<HTMLInputElement, TextfieldProps>(
             label,
             titleCaption,
             labelPlacement,
+            runtimeProps,
             keepPlaceholder,
             placeholder,
             onKeyDown,
@@ -120,6 +121,7 @@ export const Textfield = forwardRef<HTMLInputElement, TextfieldProps>(
                 className={readOnly ? classes.readOnly : undefined}
                 value={getValue()}
                 labelPlacement={labelPlacement}
+                runtimeProps={runtimeProps}
                 disabled={disabled}
                 label={label}
                 titleCaption={titleCaption}

@@ -1,7 +1,7 @@
 import React, { InputHTMLAttributes, ReactNode, CSSProperties } from 'react';
 import { DistributiveOmit } from 'src/types';
 
-import type { TextFieldPropsBase, TextFieldProps } from '../TextField/TextField.types';
+import type { TextFieldPropsBase, TextFieldProps, TextFieldRuntimeProps } from '../TextField/TextField.types';
 
 export type SuggestionItemType = {
     /**
@@ -24,6 +24,11 @@ export type AutocompleteProps<T extends SuggestionItemType = SuggestionItemType>
      * @default outer
      */
     labelPlacement?: string;
+    /**
+     * Канал поведения ядра встроенного `TextField`. Если передан `runtimeProps.labelPlacement`, поведение подписи
+     * задаёт только он и не зависит от `size`; проп `labelPlacement` выбирает только CSS вариации.
+     */
+    runtimeProps?: TextFieldRuntimeProps;
     /**
      * Компонент доступен только для чтения.
      */
