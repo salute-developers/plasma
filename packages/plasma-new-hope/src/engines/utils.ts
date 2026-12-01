@@ -1,4 +1,8 @@
+import type { Context } from 'react';
+
 import { ComponentConfig, HTMLAnyAttributes, Intersection, MediaQueryRule, PolymorphicClassName } from './types';
+
+export type ComponentPropsContext = Context<HTMLAnyAttributes | null>;
 
 export const getStaticVariants = (config: ComponentConfig) => {
     if (!config.variations) {
@@ -86,15 +90,43 @@ export const getResponsiveCSS = (media: MediaQueryRule[]): string =>
         .filter(Boolean)
         .join('\n');
 
-export const getIntersectionStyles = (props: Record<string, any>, intersections?: Intersection[]) => {
+/**
+ * Совпадение пересечения: каждая пара сравнивается со значением корня, а если раскладка этот проп корню не
+ * передала (ключа нет) — с пропом компонента. Значение корня важнее, в том числе явный `undefined`: раскладка
+ * может отдать корню вычисленное значение (`pilled` у `Tabs`, `valuePlacement` у `Progress`).
+ */
+const matchesIntersection = (
+    props: Record<string, any>,
+    item: Intersection,
+    componentProps?: Record<string, any> | null,
+) =>
+    Object.entries(item)
+        .filter(([key]) => key !== 'style')
+        .every(
+            ([key, value]) =>
+                (componentProps && !Object.prototype.hasOwnProperty.call(props, key)
+                    ? componentProps[key]
+                    : props[key]) === value,
+        );
+
+/**
+ * Стили пересечений вариаций в порядке массива `intersections`.
+ *
+ * Без `componentProps` пересечение сопоставляется только с пропсами корня, как до появления флага
+ * `options.intersectionsByComponentProps`. С ними — по правилу `matchesIntersection`: пропсы компонента нужны для
+ * вариаций, которые раскладка не передаёт корню (например, `chipView` у `TextField`).
+ */
+export const getIntersectionStyles = (
+    props: Record<string, any>,
+    intersections?: Intersection[],
+    componentProps?: Record<string, any> | null,
+) => {
     if (!intersections) {
         return [];
     }
 
     return intersections.reduce((styles: PolymorphicClassName[], item) => {
-        const hasMatchStyle = Object.entries(item)
-            .filter(([key]) => key !== 'style')
-            .every(([key, value]) => props[key] === value);
+        const hasMatchStyle = matchesIntersection(props, item, componentProps);
 
         if (hasMatchStyle) {
             styles.push(item.style);

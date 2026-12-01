@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
  */
 
 // A JSDoc comment that contains a @style* tag, plus the whitespace up to the next token on the line.
-const annotationPattern = /\/\*\*(?:(?!\*\/)[\s\S])*?@style(?:Type|Prop|Part|State|Component)\b[\s\S]*?\*\/[ \t]*(?:\r?\n[ \t]*)?/g;
+const annotationPattern = /\/\*\*(?:(?!\*\/)[\s\S])*?@style(?:Type|Prop|Part|State|Component|Values|Default)\b[\s\S]*?\*\/[ \t]*(?:\r?\n[ \t]*)?/g;
 
 async function findTokenFiles(directory) {
     const entries = await readdir(directory, { withFileTypes: true });
