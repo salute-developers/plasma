@@ -1,0 +1,101 @@
+---
+id: deprecated-packages
+title: Устаревшие пакеты токенов
+description: "Пакеты plasma-tokens-web, plasma-tokens-b2b и plasma-tokens-b2c устарели: чем их заменить и как перейти на @salutejs/plasma-themes."
+slug: /deprecated-packages
+sidebar_position: 1
+---
+
+## Почему это важно
+
+Раньше эти пакеты устанавливались вместе с `@salutejs/plasma-web` как его зависимости, поэтому импорты из них работали, даже если пакет не был указан в `package.json` приложения.
+
+Теперь `@salutejs/plasma-web` от них не зависит. Если приложение импортирует `@salutejs/plasma-tokens-*`, но не объявляет пакет в своих зависимостях, после обновления `@salutejs/plasma-web` сборка упадёт с ошибкой разрешения модуля.
+
+Кроме того, токены из устаревших пакетов ссылаются на CSS-переменные `--plasma-colors-*`. Темы из `@salutejs/plasma-themes` объявляют только часть из них для совместимости. Остальные токены (например, цвета ссылок, границ полей ввода, состояний кнопок, градиенты) при подключённой новой теме не меняются вместе с ней и всегда дают значение по умолчанию.
+
+## Чем заменить
+
+| Устаревший пакет                     | Замена                                                                     |
+|--------------------------------------|----------------------------------------------------------------------------|
+| `@salutejs/plasma-tokens-web`        | токены: `@salutejs/plasma-themes/tokens/plasma_web`                        |
+| `@salutejs/plasma-tokens-b2b`        | токены: `@salutejs/plasma-themes/tokens/plasma_web`                        |
+| `@salutejs/plasma-tokens-b2c`        | токены: `@salutejs/plasma-themes/tokens/plasma_b2c`                        |
+| `@salutejs/plasma-tokens-web/themes` | темы `plasma_web__light` и `plasma_web__dark` из `@salutejs/plasma-themes` |
+| `@salutejs/plasma-tokens-b2b/themes` | темы `plasma_web__light` и `plasma_web__dark` из `@salutejs/plasma-themes` |
+| `@salutejs/plasma-tokens-b2c/themes` | темы `plasma_b2c__light` и `plasma_b2c__dark` из `@salutejs/plasma-themes` |
+
+
+## Как перейти
+
+### 1. Обновите зависимости
+
+```bash
+$ npm uninstall @salutejs/plasma-tokens-web @salutejs/plasma-tokens-b2b @salutejs/plasma-tokens-b2c
+$ npm install --save @salutejs/plasma-themes
+```
+
+### 2. Подключите тему из `@salutejs/plasma-themes`
+
+Было:
+
+```jsx
+import { createGlobalStyle } from 'styled-components';
+import { light } from '@salutejs/plasma-tokens-web/themes';
+
+const ThemeStyle = createGlobalStyle(light);
+```
+
+Стало:
+
+```jsx
+import { createGlobalStyle } from 'styled-components';
+import { plasma_web__light } from '@salutejs/plasma-themes';
+
+const ThemeStyle = createGlobalStyle(plasma_web__light);
+```
+
+Подробнее о подключении темы, в том числе в CSS-варианте, — в разделе [Подключение темы](../intro.mdx#подключение-темы).
+
+### 3. Замените импорты токенов
+
+Было:
+
+```jsx
+import styled from 'styled-components';
+import { text, background, accent } from '@salutejs/plasma-tokens-web';
+
+const AppStyled = styled.div`
+    color: ${text};
+    background-color: ${background};
+    border-color: ${accent};
+`;
+```
+
+Стало:
+
+```jsx
+import styled from 'styled-components';
+import { textPrimary, backgroundPrimary, textAccent } from '@salutejs/plasma-themes/tokens/plasma_web';
+
+const AppStyled = styled.div`
+    color: ${textPrimary};
+    background-color: ${backgroundPrimary};
+    border-color: ${textAccent};
+`;
+```
+
+Названия токенов изменились. Соответствие для наиболее частых цветов:
+
+| Устаревший токен      | Новый токен                                  |
+| --------------------- | -------------------------------------------- |
+| `text`, `primary`     | `textPrimary`                                |
+| `secondary`           | `textSecondary`                              |
+| `tertiary`            | `textTertiary`                               |
+| `background`          | `backgroundPrimary`                          |
+| `accent`              | `textAccent` (текст), `surfaceAccent` (фон)  |
+| `success`             | `textPositive` (текст), `surfacePositive` (фон) |
+| `warning`             | `textWarning` (текст), `surfaceWarning` (фон) |
+| `critical`            | `textNegative` (текст), `surfaceNegative` (фон) |
+
+Полный список токенов с описаниями доступен в подсказках IDE при импорте из `@salutejs/plasma-themes/tokens/plasma_web`.
