@@ -371,3 +371,12 @@ export const tokens = {
     /** @styleType dimension */
     emptyStatePadding: '--plasma-autocomplete-empty-state-padding',
 };
+
+/**
+ * Рантайм-пропсы: поведение ядра, которое передаётся в канал `runtimeProps` встроенного `TextField`,
+ * а не CSS-переменной. Значение — имя пропа ядра.
+ */
+export const runtimeProps = {
+    /** @styleType enum @styleValues none outer inner @styleDefault outer */
+    labelPlacement: 'labelPlacement',
+};
