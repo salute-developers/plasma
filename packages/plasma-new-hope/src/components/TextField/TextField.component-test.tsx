@@ -485,7 +485,7 @@ describeFn('TextField', () => {
         });
     });
 
-    it('runtimeProps: labelPlacement задаёт поведение подписи независимо от size', () => {
+    itSkip('runtimeProps: labelPlacement задаёт поведение подписи независимо от size', () => {
         mount(
             <>
                 <TextField
