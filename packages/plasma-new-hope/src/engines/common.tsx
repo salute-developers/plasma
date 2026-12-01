@@ -100,11 +100,25 @@ export function component<
 >(
     config: ComponentConfig<Tag, VariantList, VariantsProps, LayoutProps>,
 ): React.FunctionComponent<VariantsProps & LayoutProps> {
-    const Comp = config.layout(_component((config as unknown) as ComponentConfig));
+    // INFO: Контекст отдельный на каждый конфиг: корень другого компонента, отрисованный
+    // INFO: внутри поддерева этого (render-prop, портал), не прочитает его пропсы.
+    // INFO: Провайдер нужен только конфигу с пересечениями, который включил их сопоставление
+    // INFO: по пропсам компонента; без флага движок работает как до его появления.
+    const hasIntersections = Boolean(config.options?.intersectionsByComponentProps && config.intersections?.length);
+    const PropsContext = hasIntersections ? React.createContext<Record<string, any> | null>(null) : undefined;
+    const Comp = config.layout(_component((config as unknown) as ComponentConfig, PropsContext));
 
     return React.forwardRef<VariantsProps & LayoutProps, any>((props, ref) => {
         const mergedProps = mergeWithoutNullable(config?.defaults, props);
 
-        return <Comp {...mergedProps} ref={ref} />;
+        if (!PropsContext) {
+            return <Comp {...mergedProps} ref={ref} />;
+        }
+
+        return (
+            <PropsContext.Provider value={mergedProps}>
+                <Comp {...mergedProps} ref={ref} />
+            </PropsContext.Provider>
+        );
     });
 }
