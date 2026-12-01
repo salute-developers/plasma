@@ -35,9 +35,6 @@ module.exports = {
     'plasma-web': {
         scope: [
             ...commonScope,
-            'plasma-tokens-b2c',
-            'plasma-tokens-b2b',
-            'plasma-tokens-web',
             'plasma-themes',
             'plasma-docs-ui',
             'plasma-web-docs',
