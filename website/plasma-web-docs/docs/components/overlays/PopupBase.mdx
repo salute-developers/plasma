@@ -39,7 +39,7 @@ PopupBase можно использовать как и на всем окне, 
 ```tsx live
 import React, { useRef } from 'react';
 import styled, { css } from 'styled-components';
-import { surfaceSolid03, surfaceSolid02 } from '@salutejs/plasma-tokens-web';
+import { surfaceSolidTertiary, surfaceSolidSecondary } from '@salutejs/plasma-themes/tokens';
 
 import { Button, PopupBase, PopupBaseProvider } from  '@salutejs/plasma-web';
 
@@ -77,7 +77,7 @@ export function App() {
                     placement="center"
                     offset={[0, 0]}
                 >
-                    <div style={{ background: surfaceSolid02, padding: "1rem" }}>
+                    <div style={{ background: surfaceSolidSecondary, padding: "1rem" }}>
                         <Button onClick={() => setIsOpenA(false)}>Close</Button>
                         <>Content</>
                     </div>
@@ -88,7 +88,7 @@ export function App() {
                         marginTop: "1rem",
                         width: "400px",
                         height: "500px",
-                        background: surfaceSolid03,
+                        background: surfaceSolidTertiary,
                         position: "absolute",
 
                         display: "flex",
@@ -109,7 +109,7 @@ export function App() {
                     placement="center"
                     offset={[0, 0]}
                 >
-                    <div style={{ background: surfaceSolid02, padding: "1rem" }}>
+                    <div style={{ background: surfaceSolidSecondary, padding: "1rem" }}>
                         <Button onClick={() => setIsOpenB(false)}>Close</Button>
                         <>Content</>
                     </div>
