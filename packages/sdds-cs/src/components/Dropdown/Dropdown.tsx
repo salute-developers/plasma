@@ -7,7 +7,7 @@ import { config } from './Dropdown.config';
 const mergedConfig = mergeConfig(dropdownConfig, config);
 const DropdownNewHope = component(mergedConfig);
 
-type Props<T extends DropdownItemOption> = Omit<DropdownProps<T>, 'size' | 'view'> &
+type Props<T extends DropdownItemOption = DropdownItemOption> = Omit<DropdownProps<T>, 'size' | 'view'> &
     Pick<ComponentProps<typeof DropdownNewHope>, 'size' | 'view'>;
 
 const DropdownComponent = <T extends DropdownItemOption>(props: Props<T>, ref: ForwardedRef<HTMLButtonElement>) => {
