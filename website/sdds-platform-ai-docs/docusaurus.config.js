@@ -23,6 +23,12 @@ const config = {
     organizationName: 'Salute-Developers',
     trailingSlash: true,
     themes: ['@docusaurus/theme-live-codeblock'],
+    future: {
+        v4: true,
+        faster: {
+            gitEagerVcs: false,
+        },
+    },
     themeConfig: {
         navbar: {
             title: 'SDDS-PLATFORM-AI',

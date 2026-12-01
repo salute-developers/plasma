@@ -25,7 +25,9 @@ const config = {
     themes: ['@docusaurus/theme-live-codeblock', 'docusaurus-theme-search-typesense'],
     future: {
         v4: true,
-        faster: true,
+        faster: {
+            gitEagerVcs: false,
+        },
     },
     themeConfig: {
         navbar: {
