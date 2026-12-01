@@ -1,7 +1,8 @@
 import React from 'react';
 import type { FocusEventHandler, MutableRefObject } from 'react';
 import cls from 'classnames';
-import { CloseOutline } from '@salutejs/sdds-icons/16/CloseOutline';
+import { CloseOutline as CloseOutline16 } from '@salutejs/sdds-icons/16/CloseOutline';
+import { CloseOutline as CloseOutline24 } from '@salutejs/sdds-icons/24/CloseOutline';
 
 import type { InputProps } from '../Input.types';
 import { classes } from '../Input.tokens';
@@ -13,6 +14,13 @@ type InputChipsProps = Pick<InputProps, 'chips' | 'disabled' | 'readOnly'> & {
     onChipBlur: FocusEventHandler<HTMLButtonElement>;
     onRemove: (index: number) => void;
 };
+
+const ChipRemoveIcon = () => (
+    <>
+        <CloseOutline16 className={styles.chipRemoveIcon16} aria-hidden="true" />
+        <CloseOutline24 className={styles.chipRemoveIcon24} aria-hidden="true" />
+    </>
+);
 
 export const InputChips = ({
     chips,
@@ -32,9 +40,9 @@ export const InputChips = ({
     return (
         <div className={cls(styles.chips, classes.inputChips)}>
             {chips.value.map((chip, index) => {
-                const occurrence = occurrences.get(chip) ?? 0;
-                occurrences.set(chip, occurrence + 1);
-                const key = `${chip}-${occurrence}`;
+                const occurrence = occurrences.get(chip.value) ?? 0;
+                occurrences.set(chip.value, occurrence + 1);
+                const key = `${chip.value}-${occurrence}`;
 
                 return chips.clickArea === 'full' && chips.onRemove ? (
                     <button
@@ -44,20 +52,20 @@ export const InputChips = ({
                             chipRefs.current[index] = button;
                         }}
                         type="button"
-                        aria-label={`Удалить ${chip}`}
+                        aria-label={`Удалить ${chip.label}`}
                         disabled={disabled || readOnly}
                         onFocus={(event) => onChipFocus(index, event.currentTarget)}
                         onBlur={onChipBlur}
                         onClick={() => onRemove(index)}
                     >
-                        <span className={cls(styles.chipText, classes.inputChipText)}>{chip}</span>
+                        <span className={cls(styles.chipText, classes.inputChipText)}>{chip.label}</span>
                         <span className={cls(styles.chipRemove, classes.inputChipRemove)} aria-hidden="true">
-                            <CloseOutline aria-hidden="true" />
+                            <ChipRemoveIcon />
                         </span>
                     </button>
                 ) : (
                     <span className={cls(styles.chip, classes.inputChip)} key={key}>
-                        <span className={cls(styles.chipText, classes.inputChipText)}>{chip}</span>
+                        <span className={cls(styles.chipText, classes.inputChipText)}>{chip.label}</span>
                         {chips.onRemove && (
                             <button
                                 className={cls(styles.chipRemove, classes.inputChipRemove)}
@@ -65,13 +73,13 @@ export const InputChips = ({
                                     chipRefs.current[index] = button;
                                 }}
                                 type="button"
-                                aria-label={`Удалить ${chip}`}
+                                aria-label={`Удалить ${chip.label}`}
                                 disabled={disabled || readOnly}
                                 onFocus={(event) => onChipFocus(index, event.currentTarget)}
                                 onBlur={onChipBlur}
                                 onClick={() => onRemove(index)}
                             >
-                                <CloseOutline aria-hidden="true" />
+                                <ChipRemoveIcon />
                             </button>
                         )}
                     </span>
