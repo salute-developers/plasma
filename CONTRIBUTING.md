@@ -127,8 +127,8 @@ DatePicker/
 Перед первым запуском установите Chromium: `npx playwright install chromium`.
 
 ```sh
-npm run unit:run                 # все тесты
-npm run unit:run -- DatePicker   # тесты одного компонента
+npm run unit-tests:run                 # все тесты
+npm run unit-tests:run -- DatePicker   # тесты одного компонента
 ```
 
 ## Cypress тесты
