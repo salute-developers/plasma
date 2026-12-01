@@ -25,7 +25,20 @@ const COMPOUND_TYPES = new Set(['typography', 'component_style']);
 const PARTS_BY_TYPE = {
     typography: new Set(['fontFamily', 'fontSize', 'fontStyle', 'fontWeight', 'letterSpacing', 'lineHeight']),
 };
-const STYLE_TAGS = new Set(['styleType', 'styleProp', 'stylePart', 'styleState', 'styleComponent']);
+const STYLE_TAGS = new Set([
+    'styleType',
+    'styleProp',
+    'stylePart',
+    'styleState',
+    'styleComponent',
+    'styleValues',
+    'styleDefault',
+]);
+// Рантайм-пропсы: словарь `runtimeProps`, тип `enum` со списком значений и значением по умолчанию.
+const RUNTIME_DICTIONARY = 'runtimeProps';
+const RUNTIME_TYPE = 'enum';
+const RUNTIME_TAGS = new Set(['styleType', 'styleValues', 'styleDefault']);
+const IDENTIFIER = /^[A-Za-z0-9_]+$/;
 
 /** Компонент по умолчанию: Button.tokens.ts → Button, Skeleton/tokens.ts → Skeleton. */
 const defaultComponent = (file) =>
@@ -46,9 +59,9 @@ const propertyKey = (property, text) => {
     return text.slice(...key.range);
 };
 
-/** Словарь — экспорт `tokens`, а если его нет, единственный экспорт `*Tokens`. */
-const findDictionary = (program, report) => {
-    const dictionaries = new Map();
+/** Экспортированные объектные литералы файла, имя которых проходит `matchName`: имя → свойства. */
+const findExportedObjects = (program, matchName) => {
+    const objects = new Map();
 
     program.body.forEach((statement) => {
         const declaration = statement.type === 'ExportNamedDeclaration' && statement.declaration;
@@ -59,13 +72,8 @@ const findDictionary = (program, report) => {
         declaration.declarations.forEach(({ id, init }) => {
             const literal = init && init.type === 'TSAsExpression' ? init.expression : init;
 
-            if (
-                id.type === 'Identifier' &&
-                isDictionaryName(id.name) &&
-                literal &&
-                literal.type === 'ObjectExpression'
-            ) {
-                dictionaries.set(
+            if (id.type === 'Identifier' && matchName(id.name) && literal && literal.type === 'ObjectExpression') {
+                objects.set(
                     id.name,
                     literal.properties.filter(
                         (property) =>
@@ -78,6 +86,13 @@ const findDictionary = (program, report) => {
             }
         });
     });
+
+    return objects;
+};
+
+/** Словарь — экспорт `tokens`, а если его нет, единственный экспорт `*Tokens`. */
+const findDictionary = (program, report) => {
+    const dictionaries = findExportedObjects(program, isDictionaryName);
 
     if (dictionaries.has('tokens')) {
         return dictionaries.get('tokens');
@@ -146,6 +161,25 @@ const readAnnotation = (property, key, comments, text, report) => {
             fail(`тег @${name} повторяется`);
             return;
         }
+        if (name === 'styleValues') {
+            const values = value ? value.split(/\s+/) : [];
+            if (!values.length) {
+                fail('@styleValues: список значений пуст');
+                return;
+            }
+            const invalid = values.find((item) => !IDENTIFIER.test(item));
+            if (invalid) {
+                fail(`@styleValues ожидает идентификаторы через пробел, получено "${invalid}"`);
+                return;
+            }
+            const duplicate = values.find((item, index) => values.indexOf(item) !== index);
+            if (duplicate) {
+                fail(`@styleValues: значение "${duplicate}" повторяется`);
+                return;
+            }
+            annotation.styleValues = values;
+            return;
+        }
         if (name === 'styleComponent') {
             if (!/^[A-Za-z0-9_]+(\s+[A-Za-z0-9_]+)*$/.test(value)) {
                 fail(`@styleComponent ожидает имена компонентов через пробел, получено "${value}"`);
@@ -154,7 +188,7 @@ const readAnnotation = (property, key, comments, text, report) => {
             annotation.styleComponent = value.split(/\s+/);
             return;
         }
-        if (!/^[A-Za-z0-9_]+$/.test(value)) {
+        if (!IDENTIFIER.test(value)) {
             fail(`@${name} ожидает один идентификатор, получено "${value}"`);
             return;
         }
@@ -168,14 +202,22 @@ const readAnnotation = (property, key, comments, text, report) => {
 const checkTokens = (annotations, report) => {
     const keys = new Set(annotations.map(({ key }) => key));
 
-    return annotations.filter(({ key, node, styleType, stylePart, replacement }) => {
+    return annotations.filter(({ key, node, styleType, stylePart, replacement, styleValues, styleDefault }) => {
         const fail = (message) => report(node, `токен "${key}": ${message}`);
 
         if (replacement && !keys.has(replacement)) {
             fail(`@deprecated ссылается на несуществующий токен "${replacement}"`);
         }
+        if (styleValues || styleDefault) {
+            fail(`@styleValues и @styleDefault допустимы только в словаре ${RUNTIME_DICTIONARY}`);
+            return false;
+        }
         if (!styleType) {
             fail('нет @styleType');
+            return false;
+        }
+        if (styleType === RUNTIME_TYPE) {
+            fail(`тип "${RUNTIME_TYPE}" допустим только в словаре ${RUNTIME_DICTIONARY}`);
             return false;
         }
         if (!PROPERTY_TYPES.has(styleType)) {
@@ -236,6 +278,65 @@ const checkComponent = (componentName, annotations, report) => {
 };
 
 /**
+ * Проверяет словарь `runtimeProps`: у каждого ключа `@styleType enum`, непустой `@styleValues`,
+ * `@styleDefault` из списка, значение — имя пропа ядра строкой.
+ * Возвращает ключи корректных рантайм-пропсов с узлами.
+ * */
+const checkRuntimeProps = (componentName, properties, comments, text, report) =>
+    properties
+        .map((property) => {
+            const key = propertyKey(property, text);
+            const comment = findJSDoc(property, comments, text);
+            const tags = comment ? parseJSDocTags(comment).filter(({ name }) => name.startsWith('style')) : [];
+            const fail = (message) =>
+                report(property.key, `компонент "${componentName}", рантайм-проп "${key}": ${message}`);
+
+            const extra = tags.find(({ name }) => !RUNTIME_TAGS.has(name));
+            if (extra) {
+                fail(`тег @${extra.name} не применяется к рантайм-пропу`);
+                return null;
+            }
+
+            let hasTagErrors = false;
+            const annotation = readAnnotation(property, key, comments, text, (_, message) => {
+                hasTagErrors = true;
+                fail(message.replace(`токен "${key}": `, ''));
+            });
+
+            if (hasTagErrors) {
+                return null;
+            }
+            if (annotation.styleType !== RUNTIME_TYPE) {
+                fail(`ожидается @styleType ${RUNTIME_TYPE}`);
+                return null;
+            }
+            if (!annotation.styleValues) {
+                fail('нет @styleValues');
+                return null;
+            }
+            if (!annotation.styleDefault) {
+                fail('нет @styleDefault');
+                return null;
+            }
+            if (!annotation.styleValues.includes(annotation.styleDefault)) {
+                fail(
+                    `@styleDefault "${annotation.styleDefault}" не входит в @styleValues (${annotation.styleValues.join(
+                        ', ',
+                    )})`,
+                );
+                return null;
+            }
+            const { value } = property;
+            if (value.type !== 'Literal' || typeof value.value !== 'string' || !value.value) {
+                fail('значение должно быть именем пропа ядра строкой');
+                return null;
+            }
+
+            return { key, node: property.key };
+        })
+        .filter(Boolean);
+
+/**
  * Проверяет один файл токенов.
  * Возвращает найденные проблемы и компоненты, которые объявляет файл, с узлом первого их токена.
  * */
@@ -248,10 +349,30 @@ const analyzeTokenFile = ({ program, comments, text, filename }) => {
         readAnnotation(property, propertyKey(property, text), comments, text, report),
     );
 
+    // Рантайм-пропсы относятся к компоненту файла.
+    const runtimeProperties = findExportedObjects(program, (name) => name === RUNTIME_DICTIONARY).get(
+        RUNTIME_DICTIONARY,
+    );
+    const runtimeProps = runtimeProperties
+        ? checkRuntimeProps(fallback, runtimeProperties, comments, text, report)
+        : [];
+
     // Словарь без единой аннотации ещё не размечен.
     if (!annotations.some(({ styleType }) => styleType)) {
         return { problems, components: new Map([[fallback, program]]) };
     }
+
+    // Рантайм-проп и CSS-свойство компонента файла не должны совпадать по id.
+    const cssProperties = new Set(
+        annotations
+            .filter(({ styleComponent }) => !styleComponent || styleComponent.includes(fallback))
+            .map(({ key, styleProp = key }) => styleProp),
+    );
+    runtimeProps.forEach(({ key, node }) => {
+        if (cssProperties.has(key)) {
+            report(node, `компонент "${fallback}", рантайм-проп "${key}": совпадает со свойством словаря токенов`);
+        }
+    });
 
     // Токен относится к компонентам из @styleComponent, а без тега — к компоненту файла.
     const byComponent = new Map();
