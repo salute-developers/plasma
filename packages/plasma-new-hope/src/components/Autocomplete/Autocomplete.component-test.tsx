@@ -297,6 +297,7 @@ describeFn('Autocomplete', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): keeps suggestions closed while typing below the threshold
     it('threshold', () => {
         cy.viewport(1000, 500);
 
@@ -333,6 +334,7 @@ describeFn('Autocomplete', () => {
         cy.get('@onBlur').should('have.been.calledOnce');
     });
 
+    // TODO(unit-tests): returns the clicked suggestion after typing reaches the threshold
     it('selects item by mouse click', () => {
         cy.viewport(1000, 500);
 

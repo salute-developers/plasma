@@ -424,6 +424,7 @@ describeFn('Tour', () => {
         cy.get('small').should('not.exist');
     });
 
+    // TODO(unit-tests): requests the next step from a custom step action
     it('prop: onChange', () => {
         const ref1 = React.createRef<HTMLButtonElement>();
         const ref2 = React.createRef<HTMLButtonElement>();

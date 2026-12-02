@@ -12,61 +12,295 @@ const items = [
 const input = () => page.getByRole('combobox');
 const item = (name: string) => page.getByRole('treeitem', { name, exact: true });
 
-for (const treeView of [false, true]) {
-    describe(`Combobox keepSearchOnSelect (treeView=${treeView})`, () => {
-        const options = treeView ? [{ value: 'regions', label: 'Регионы', items }] : items;
+describe('Combobox', () => {
+    describe('keepSearchOnSelect', () => {
+        for (const treeView of [false, true]) {
+            describe(`treeView=${treeView}`, () => {
+                const options = treeView ? [{ value: 'regions', label: 'Регионы', items }] : items;
 
-        it.each([undefined, false, true])(
-            'handles selection with keepSearchOnSelect=%s',
-            async (keepSearchOnSelect) => {
-                const onChange = vi.fn();
-                await render(
-                    <Combobox
-                        multiple
-                        items={options}
-                        treeView={treeView}
-                        keepSearchOnSelect={keepSearchOnSelect}
-                        onChange={onChange}
-                    />,
+                it.each([undefined, false, true])(
+                    'keeps the query only when enabled (%s) after selecting a result',
+                    async (keepSearchOnSelect) => {
+                        const onChange = vi.fn();
+                        await render(
+                            <Combobox
+                                multiple
+                                items={options}
+                                treeView={treeView}
+                                keepSearchOnSelect={keepSearchOnSelect}
+                                onChange={onChange}
+                            />,
+                        );
+
+                        await input().fill('Америка');
+                        await item('Северная Америка').click();
+
+                        expect(onChange).toHaveBeenLastCalledWith(['north'], expect.objectContaining(items[0]));
+                        await expect.element(input()).toHaveValue(keepSearchOnSelect ? 'Америка' : '');
+                    },
                 );
-                await input().fill('Америка');
-                await item('Северная Америка').click();
-                expect(onChange).toHaveBeenLastCalledWith(['north'], expect.objectContaining(items[0]));
-                await expect.element(input()).toHaveValue(keepSearchOnSelect ? 'Америка' : '');
 
-                if (keepSearchOnSelect) {
-                    await expect.element(item('Европа')).not.toBeInTheDocument();
-                    await item('Южная Америка').click();
-                    expect(onChange).toHaveBeenLastCalledWith(['north', 'south'], expect.objectContaining(items[1]));
+                it('keeps results filtered while adding and removing selections', async () => {
+                    const onChange = vi.fn();
+                    await render(
+                        <Combobox
+                            multiple
+                            items={options}
+                            treeView={treeView}
+                            keepSearchOnSelect
+                            onChange={onChange}
+                        />,
+                    );
+
+                    await input().fill('Америка');
                     await item('Северная Америка').click();
+
+                    await expect.element(item('Европа')).not.toBeInTheDocument();
+
+                    await item('Южная Америка').click();
+
+                    expect(onChange).toHaveBeenLastCalledWith(['north', 'south'], expect.objectContaining(items[1]));
+
+                    await item('Северная Америка').click();
+
                     expect(onChange).toHaveBeenLastCalledWith(['south'], expect.objectContaining(items[0]));
                     await expect.element(input()).toHaveValue('Америка');
-                }
-            },
-        );
+                });
 
-        it('clears preserved search on Escape', async () => {
-            await render(<Combobox multiple items={options} treeView={treeView} keepSearchOnSelect />);
+                it('clears preserved search on Escape', async () => {
+                    await render(<Combobox multiple items={options} treeView={treeView} keepSearchOnSelect />);
+
+                    await input().fill('Америка');
+                    await item('Северная Америка').click();
+                    await input().click();
+                    await userEvent.keyboard('{Escape}');
+
+                    await expect.element(input()).toHaveValue('');
+                });
+
+                it('clears search when closeAfterSelect closes the list', async () => {
+                    await render(
+                        <Combobox multiple items={options} treeView={treeView} keepSearchOnSelect closeAfterSelect />,
+                    );
+
+                    await input().fill('Америка');
+                    await item('Северная Америка').click();
+
+                    await expect.element(input()).toHaveValue('');
+                    await expect.element(item('Южная Америка')).not.toBeInTheDocument();
+                });
+            });
+        }
+
+        it('replaces the query with the selected label in single selection mode', async () => {
+            await render(<Combobox items={items} keepSearchOnSelect />);
+
             await input().fill('Америка');
             await item('Северная Америка').click();
-            await input().click();
-            await userEvent.keyboard('{Escape}');
-            await expect.element(input()).toHaveValue('');
-        });
 
-        it('clears search when closeAfterSelect closes the list', async () => {
-            await render(<Combobox multiple items={options} treeView={treeView} keepSearchOnSelect closeAfterSelect />);
-            await input().fill('Америка');
-            await item('Северная Америка').click();
-            await expect.element(input()).toHaveValue('');
-            await expect.element(item('Южная Америка')).not.toBeInTheDocument();
+            await expect.element(input()).toHaveValue('Северная Америка');
         });
     });
-}
 
-it('does not affect single selection', async () => {
-    await render(<Combobox items={items} keepSearchOnSelect />);
-    await input().fill('Америка');
-    await item('Северная Америка').click();
-    await expect.element(input()).toHaveValue('Северная Америка');
+    describe('onChangeValue / onChange', () => {
+        it('reports the typed query and filters results without selecting an item', async () => {
+            const onChangeValue = vi.fn();
+            const onChange = vi.fn();
+            await render(<Combobox items={items} onChangeValue={onChangeValue} onChange={onChange} />);
+
+            await input().fill('Евр');
+
+            expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('Евр');
+            expect(onChange).not.toHaveBeenCalled();
+            await expect.element(item('Южная Америка')).not.toBeInTheDocument();
+        });
+
+        it('commits the clicked result without reporting another query change', async () => {
+            const onChangeValue = vi.fn();
+            const onChange = vi.fn();
+            await render(<Combobox items={items} onChangeValue={onChangeValue} onChange={onChange} />);
+
+            await input().fill('Евр');
+            await item('Европа').click();
+
+            expect(onChangeValue).toHaveBeenCalledTimes(1);
+            expect(onChange).toHaveBeenCalledExactlyOnceWith('europe', expect.objectContaining(items[2]));
+            await expect.element(input()).toHaveValue('Европа');
+            await expect.element(page.getByRole('tree')).not.toBeInTheDocument();
+        });
+    });
+
+    describe('onToggle', () => {
+        it('opens once on input clicks and reports dismissal on outside click', async () => {
+            const onToggle = vi.fn();
+            const onChange = vi.fn();
+            await render(
+                <>
+                    <button type="button">Outside</button>
+                    <Combobox items={items} onToggle={onToggle} onChange={onChange} />
+                </>,
+            );
+
+            await input().click();
+            await input().click();
+
+            await expect.element(page.getByRole('tree')).toBeVisible();
+            expect(onToggle).toHaveBeenCalledExactlyOnceWith(true);
+
+            await page.getByRole('button', { name: 'Outside' }).click();
+
+            await expect.element(page.getByRole('tree')).not.toBeInTheDocument();
+            expect(onToggle.mock.calls).toEqual([[true], [false]]);
+            expect(onChange).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('selectAllOptions.onClick', () => {
+        it('calls the custom select-all action once when activated from the results', async () => {
+            const onClick = vi.fn();
+            await render(<Combobox multiple items={items} selectAllOptions={{ label: 'Все регионы', onClick }} />);
+
+            await input().click();
+            await page.getByText('Все регионы', { exact: true }).click();
+
+            expect(onClick).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe('keyboard navigation', () => {
+        it('dismisses a search with Escape without committing the highlighted result', async () => {
+            const onChange = vi.fn();
+            const onToggle = vi.fn();
+            await render(<Combobox items={items} onChange={onChange} onToggle={onToggle} />);
+
+            await input().fill('Евр');
+
+            await expect.element(item('Европа')).toBeVisible();
+
+            await userEvent.keyboard('{ArrowDown}{Escape}');
+
+            await expect.element(page.getByRole('tree')).not.toBeInTheDocument();
+            expect(onChange).not.toHaveBeenCalled();
+            expect(onToggle.mock.calls).toEqual([[true], [false]]);
+        });
+
+        it('commits a keyboard selection and closes the results', async () => {
+            const onChange = vi.fn();
+            await render(<Combobox items={[{ value: 'europe', label: 'Европа' }]} onChange={onChange} />);
+
+            await input().fill('Евр');
+            await userEvent.keyboard('{ArrowDown}{Enter}');
+
+            expect(onChange).toHaveBeenCalledExactlyOnceWith('europe', expect.objectContaining({ label: 'Европа' }));
+            // TODO: The list closes here, but onToggle currently receives no closing notification.
+            await expect.element(page.getByRole('tree')).not.toBeInTheDocument();
+        });
+
+        it('keeps the selection intact when keyboard input targets a read-only control', async () => {
+            const onChange = vi.fn();
+            const onToggle = vi.fn();
+            await render(
+                <Combobox readOnly defaultValue="europe" items={items} onChange={onChange} onToggle={onToggle} />,
+            );
+
+            await page.getByRole('combobox').click();
+            await userEvent.keyboard('{ArrowDown}{Enter}');
+
+            await expect.element(page.getByRole('tree')).not.toBeInTheDocument();
+            expect(onChange).not.toHaveBeenCalled();
+            expect(onToggle).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('onScroll', () => {
+        it('forwards scrolling of the results without changing the selection', async () => {
+            const choices = Array.from({ length: 30 }, (_, i) => ({ value: String(i), label: `Item ${i}` }));
+            const onScroll = vi.fn((event: React.UIEvent<HTMLElement>) => event.currentTarget.scrollTop);
+            const onChange = vi.fn();
+            await render(<Combobox items={choices} listMaxHeight="96px" onScroll={onScroll} onChange={onChange} />);
+
+            await page.getByRole('combobox').click();
+
+            const list = page.getByRole('tree').element();
+
+            list.scrollTop = 64;
+
+            await expect.poll(() => onScroll.mock.lastCall?.[0].target).toBe(list);
+            expect(onScroll).toHaveReturnedWith(64);
+            expect(onChange).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('native form', () => {
+        it('emits the native selection change and includes the value in form data when named', async () => {
+            const onChange = vi.fn((event: React.ChangeEvent<HTMLSelectElement>) => [
+                event.target.name,
+                event.target.value,
+            ]);
+            await render(
+                <form aria-label="Preferences">
+                    <Combobox name="region" items={items} onChange={onChange} />
+                </form>,
+            );
+
+            await page.getByRole('combobox').click();
+            // The hidden select also emits its initial value on mount. Isolate the user selection.
+            onChange.mockClear();
+            await page.getByRole('treeitem', { name: 'Европа', exact: true }).click();
+
+            const form = page.getByRole('form', { name: 'Preferences' }).element() as HTMLFormElement;
+
+            expect(onChange.mock.results.map(({ value }) => value)).toEqual([['region', 'europe']]);
+            expect(new FormData(form).getAll('region')).toEqual(['europe']);
+        });
+
+        it('keeps form data and the change event in sync when named options are added and removed', async () => {
+            const choices = [
+                { value: 'en', label: 'English' },
+                { value: 'de', label: 'German' },
+            ];
+            const onChange = vi.fn((event: React.ChangeEvent<HTMLSelectElement>) =>
+                Array.from(event.target.selectedOptions, ({ value }) => value),
+            );
+            await render(
+                <form aria-label="Preferences">
+                    <Combobox multiple name="languages" items={choices} onChange={onChange} />
+                </form>,
+            );
+
+            await page.getByRole('combobox').click();
+            onChange.mockClear();
+
+            const english = page.getByRole('treeitem', { name: 'English', exact: true });
+
+            await english.click();
+            await page.getByRole('treeitem', { name: 'German', exact: true }).click();
+
+            const form = page.getByRole('form', { name: 'Preferences' }).element() as HTMLFormElement;
+
+            expect(new FormData(form).getAll('languages')).toEqual(['en', 'de']);
+
+            await english.click();
+
+            expect(onChange.mock.results.map(({ value }) => value)).toEqual([['en'], ['en', 'de'], ['de']]);
+            expect(new FormData(form).getAll('languages')).toEqual(['de']);
+        });
+    });
+
+    it('proposes a controlled selection and displays it only after the parent accepts it', async () => {
+        const onChange = vi.fn();
+        const screen = await render(<Combobox items={items} value="north" onChange={onChange} />);
+        const field = page.getByRole('combobox');
+
+        await field.click();
+        await page.getByRole('treeitem', { name: 'Европа', exact: true }).click();
+
+        expect(onChange).toHaveBeenCalledExactlyOnceWith('europe', expect.objectContaining({ value: 'europe' }));
+        await expect.element(field).toHaveValue('Северная Америка');
+
+        await screen.rerender(<Combobox items={items} value="europe" onChange={onChange} />);
+
+        await expect.element(field).toHaveValue('Европа');
+        expect(onChange).toHaveBeenCalledTimes(1);
+    });
 });

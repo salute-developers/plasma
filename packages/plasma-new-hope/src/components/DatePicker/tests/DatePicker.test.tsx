@@ -564,11 +564,7 @@ describe('DatePickerRange', () => {
                     dividerIcon={<span data-testid="range-divider">–</span>}
                     hintText="Range hint"
                     hintTargetIcon={<span data-testid="hint-icon">?</span>}
-                    contentRight={
-                        <button type="button" aria-label="Open calendar">
-                            +
-                        </button>
-                    }
+                    contentRight={<span aria-label="Open calendar">+</span>}
                     onToggle={onToggle}
                 />,
             );
@@ -852,11 +848,7 @@ describe('DatePickerRange', () => {
             await render(
                 <DatePickerRange
                     isCalendarPositionedByInput
-                    contentRight={
-                        <button type="button" aria-label="Open calendar">
-                            +
-                        </button>
-                    }
+                    contentRight={<span aria-label="Open calendar">+</span>}
                     calendarContainerWidth="20rem"
                     placement="bottom-start"
                     disableFlip

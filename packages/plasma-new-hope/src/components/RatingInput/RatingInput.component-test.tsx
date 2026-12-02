@@ -95,6 +95,7 @@ describeFn('plasma-new-hope: RatingInput', () => {
         cy.get('input[value="4"]').should('not.be.checked');
     });
 
+    // TODO(unit-tests): clears the current rating on a second click when allowClear is enabled
     it('supports controlled selection and clearing with null', () => {
         const Controlled = () => {
             const [value, setValue] = useState<number | null>(2);
