@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
-import type { FC, PropsWithChildren } from 'react';
-import styled, { createGlobalStyle } from 'styled-components';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
-import { mount, CypressTestDecorator, getComponent } from '@salutejs/plasma-cy-utils';
+import styled from 'styled-components';
+import { mount, getComponent } from '@salutejs/plasma-cy-utils';
 import { surfaceSolid02 } from '@salutejs/plasma-tokens-web';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
 
 const Content = styled.div`
     background: ${surfaceSolid02};
@@ -19,13 +15,6 @@ describe('plasma-b2c: ModalBase', () => {
     const ModalBase = getComponent('ModalBase');
     const Button = getComponent('Button');
     const Headline3 = getComponent('Headline3');
-
-    const CypressTestDecoratorWithTypo: FC<PropsWithChildren> = ({ children }) => (
-        <CypressTestDecorator>
-            <StandardTypoStyle />
-            {children}
-        </CypressTestDecorator>
-    );
 
     function Demo({
         open = false,
@@ -140,9 +129,7 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('simple', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
-                <Demo />
-            </CypressTestDecoratorWithTypo>,
+            <Demo />
         );
 
         cy.get('button').click();
@@ -152,9 +139,7 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('close', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
-                <Demo />
-            </CypressTestDecoratorWithTypo>,
+            <Demo />
         );
 
         cy.get('button').click();
@@ -165,9 +150,7 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('close overlay', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
-                <Demo />
-            </CypressTestDecoratorWithTypo>,
+            <Demo />
         );
 
         cy.get('button').click();
@@ -178,9 +161,7 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('double close', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
-                <Double />
-            </CypressTestDecoratorWithTypo>,
+            <Double />
         );
 
         cy.get('button').contains('Open modal A').click();
@@ -195,9 +176,7 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('withBlur', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
-                <Demo withBlur />
-            </CypressTestDecoratorWithTypo>,
+            <Demo withBlur />
         );
 
         cy.get('button').click();
@@ -207,9 +186,7 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('hasBody', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
-                <DemoWithBody hasClose={false} />
-            </CypressTestDecoratorWithTypo>,
+            <DemoWithBody hasClose={false} />
         );
 
         cy.get('[data-test="open-modal"]').click();
@@ -221,9 +198,7 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('hasBody: hasClose', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
-                <DemoWithBody />
-            </CypressTestDecoratorWithTypo>,
+            <DemoWithBody />
         );
 
         cy.get('[data-test="open-modal"]').click();
@@ -236,9 +211,7 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('check focus trap', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
-                <Double />
-            </CypressTestDecoratorWithTypo>,
+            <Double />
         );
 
         cy.get('button').first().click();
@@ -262,10 +235,10 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('check disabled focus trap', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
+            <>
                 <Demo isFocusTrapped={false} />
                 <Button>Outer</Button>
-            </CypressTestDecoratorWithTypo>,
+            </>
         );
 
         cy.get('button').contains('Open modal').type('{enter}');
@@ -285,9 +258,7 @@ describe('plasma-b2c: ModalBase', () => {
 
     it('check document.body overflow-y style', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
-                <ManualMount />
-            </CypressTestDecoratorWithTypo>,
+            <ManualMount />
         );
 
         cy.get('body').should('not.have.css', 'overflow-y', 'hidden');
@@ -321,11 +292,9 @@ describe('plasma-b2c: ModalBase', () => {
         }
 
         mount(
-            <CypressTestDecoratorWithTypo>
-                <PopupBaseProvider>
-                    <Draggable />
-                </PopupBaseProvider>
-            </CypressTestDecoratorWithTypo>,
+            <PopupBaseProvider>
+                <Draggable />
+            </PopupBaseProvider>
         );
 
         cy.get('button').click();
@@ -354,11 +323,9 @@ describe('plasma-b2c: ModalBase', () => {
         }
 
         mount(
-            <CypressTestDecoratorWithTypo>
-                <PopupBaseProvider>
-                    <Resizable />
-                </PopupBaseProvider>
-            </CypressTestDecoratorWithTypo>,
+            <PopupBaseProvider>
+                <Resizable />
+            </PopupBaseProvider>
         );
 
         cy.get('button').click();
@@ -369,5 +336,16 @@ describe('plasma-b2c: ModalBase', () => {
             .trigger('mouseup');
 
         cy.matchImageSnapshot();
+    });
+
+    (['top', 'bottom', 'right', 'left'] as const).forEach((placement) => {
+        it(`placement=${placement}`, () => {
+            mount(<Demo placement={placement} />);
+
+            cy.get('button').click();
+            cy.get('#modal-content').should('be.visible');
+
+            cy.matchImageSnapshot();
+        });
     });
 });
