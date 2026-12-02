@@ -84,6 +84,7 @@ describeFn('Overlay', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): reports clicks only when the overlay is clickable
     it('isClickable', () => {
         const onOverlayClick = cy.stub().as('onOverlayClick');
 
@@ -93,6 +94,7 @@ describeFn('Overlay', () => {
         cy.get('@onOverlayClick').should('have.been.calledOnce');
     });
 
+    // TODO(unit-tests): reports clicks only when the overlay is clickable
     it('without isClickable', () => {
         const onOverlayClick = cy.stub().as('onOverlayClick');
 

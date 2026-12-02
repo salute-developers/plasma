@@ -342,6 +342,7 @@ describeFn('TextField', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): passes the edited value when typing
     it('prop: onChange', () => {
         const onChange = cy.stub().as('onChange');
 
@@ -383,6 +384,7 @@ describeFn('TextField', () => {
         cy.get('input').should('be.focused');
     });
 
+    // TODO(unit-tests): forwards the input click event
     it('prop: onClick', () => {
         const onClick = cy.stub().as('onClick');
 

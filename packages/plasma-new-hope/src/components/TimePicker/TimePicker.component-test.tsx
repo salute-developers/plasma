@@ -667,6 +667,7 @@ describeFn('TimePicker', () => {
         cy.get('input').first().should('have.value', '12:05');
     });
 
+    // TODO(unit-tests): reports opening and closing without changing the selected time
     it('prop: onToggle', () => {
         cy.viewport(580, 800);
 
@@ -716,6 +717,7 @@ describeFn('TimePicker', () => {
         cy.get('input').eq(2).parent().should('have.text', 'PM');
     });
 
+    // TODO(unit-tests): reports a 24-hour value for digits entered in 12-hour mode
     it('hasTimeFormat: turns typed digits into a 12-hour time and a 24-hour value', () => {
         cy.viewport(580, 900);
 

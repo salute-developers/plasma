@@ -436,6 +436,7 @@ describeFn('Calendar', () => {
 
         const clickNext = (unit: string) => cy.get(`button[aria-label="Следующий ${unit}"]`).first().click();
 
+        // TODO(unit-tests): reports navigation across the year boundary without selecting a day
         it('days: next month', () => {
             mountWithStub({ type: 'Days', baseValue: new Date(1999, 11, 7) });
 
