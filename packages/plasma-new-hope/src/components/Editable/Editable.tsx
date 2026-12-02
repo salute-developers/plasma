@@ -46,6 +46,9 @@ export const editableRoot = (typographyVariants: TypographyVariants) => (
             const Component = textComponent;
 
             const [isEditing, setIsEditing] = useState(false);
+            // Плейсхолдер рендерится из состояния, а не из prevValueRef: события ввода contentEditable
+            // не приводят к ре-рендеру, поэтому плейсхолдер должен реагировать на ввод самостоятельно.
+            const [isEmpty, setIsEmpty] = useState(!value);
 
             const inputRef = useRef<HTMLDivElement>(null);
             const textClipRef = useRef<HTMLSpanElement>(null);
@@ -69,6 +72,7 @@ export const editableRoot = (typographyVariants: TypographyVariants) => (
                         navigator.clipboard.writeText(text);
                     } catch {
                         inputRef.current.textContent = text;
+                        setIsEmpty(!inputRef.current.textContent);
                     }
                 }
 
@@ -129,6 +133,8 @@ export const editableRoot = (typographyVariants: TypographyVariants) => (
                 } else {
                     inputRef.current.textContent = prevValueRef.current;
                 }
+
+                setIsEmpty(!inputRef.current.textContent);
             };
 
             useEffect(() => {
@@ -137,6 +143,7 @@ export const editableRoot = (typographyVariants: TypographyVariants) => (
                 }
 
                 inputRef.current.textContent = value;
+                setIsEmpty(!value);
             }, [value, textComponent]);
 
             return (
@@ -156,7 +163,7 @@ export const editableRoot = (typographyVariants: TypographyVariants) => (
                             aria-label={placeholder}
                         />
                     </span>
-                    {prevValueRef.current?.length === 0 && !isEditing && (
+                    {isEmpty && placeholder && (
                         <Component>
                             <StyledPlacehpolder onClick={handleEditClick}>{placeholder}</StyledPlacehpolder>
                         </Component>

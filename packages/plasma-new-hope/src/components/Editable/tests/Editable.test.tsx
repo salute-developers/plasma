@@ -1,6 +1,6 @@
 import React from 'react';
 import type { ComponentProps } from 'react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { Editable } from 'src/examples/components/Editable/Editable';
@@ -91,5 +91,29 @@ describe('Editable', () => {
             await expect.element(getTextBox()).toHaveTextContent('');
             await expect.element(getPlaceholder()).toBeVisible();
         });
+
+        it('hides after paste fallback that writes textContent without an input event', async () => {
+            vi.spyOn(document, 'queryCommandSupported').mockReturnValue(false);
+            Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {
+                    writeText: () => {
+                        throw new Error('clipboard unavailable');
+                    },
+                },
+            });
+
+            await render(<Editable textComponent={H5} placeholder={placeholderText} />);
+
+            getTextBox().element().focus();
+            paste('Заголовок');
+
+            await expect.element(getTextBox()).toHaveTextContent('Заголовок');
+            await expect.element(getPlaceholder()).not.toBeInTheDocument();
+        });
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
     });
 });
