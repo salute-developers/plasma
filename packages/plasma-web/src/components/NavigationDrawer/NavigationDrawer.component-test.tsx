@@ -1,10 +1,6 @@
-import React, { FC, PropsWithChildren, useState } from 'react';
-import { CypressTestDecorator, getComponent, mount } from '@salutejs/plasma-cy-utils';
+import React, { useState } from 'react';
+import { getComponent, mount } from '@salutejs/plasma-cy-utils';
 import { IconHouse, IconSettings, IconEdit } from '@salutejs/plasma-icons';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
-import { createGlobalStyle } from 'styled-components';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
 
 // Базовые секции для тестов без contentLeft
 const sectionsBasic = [
@@ -115,13 +111,6 @@ describe('plasma-web: NavigationDrawer', () => {
     const Container = ({ children }: { children: React.ReactNode }) => (
         <div style={{ width: '100%', height: '100vh', transform: 'translateZ(0)' }}>{children}</div>
     );
-
-    const CypressTestDecoratorWithTypo: FC<PropsWithChildren> = ({ children }) => (
-        <CypressTestDecorator>
-            <StandardTypoStyle />
-            <Container>{children}</Container>
-        </CypressTestDecorator>
-    );
     const SlotContainer = ({ children }: { children: React.ReactNode }) => (
         <div
             style={{
@@ -139,40 +128,40 @@ describe('plasma-web: NavigationDrawer', () => {
     describe('Basic functionality', () => {
         it('renders with basic sections', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsBasic} withContentLeft={false}>
                         <div>Main content</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
 
         it('renders with icons when withContentLeft is true', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithIcons}>
                         <div>Main content</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
 
         it('renders with custom contentLeft', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithContentLeft}>
                         <div>Main content</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
 
         it('renders with header and footer', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer
                         sections={sectionsBasic}
                         header={<SlotContainer>Header Content</SlotContainer>}
@@ -181,7 +170,7 @@ describe('plasma-web: NavigationDrawer', () => {
                     >
                         <div>Main content</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
@@ -202,12 +191,12 @@ describe('plasma-web: NavigationDrawer', () => {
             ];
 
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     {/* @ts-expect-error TODO: fix this */}
                     <NavigationDrawer sections={sectionsWithLongLabels}>
                         <div>Content with long labels</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
@@ -225,11 +214,11 @@ describe('plasma-web: NavigationDrawer', () => {
             ];
 
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithHighCounters} withContentLeft={false}>
                         <div>Content with high counters</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
@@ -238,41 +227,41 @@ describe('plasma-web: NavigationDrawer', () => {
     describe('Sizes', () => {
         it('renders with size m', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithIcons} size="m">
                         <div>Main content - Size M</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
         it('renders closed with size m', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithIcons} size="m" opened={false}>
                         <div>Main content - Size M Closed</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
         it('renders custom contentLeft with size m', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithContentLeft} size="m">
                         <div>Main content - Size M Custom ContentLeft</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
         it('renders closed custom contentLeft with size m', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithContentLeft} size="m" opened={false}>
                         <div>Main content - Size M Closed Custom ContentLeft</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
@@ -281,22 +270,22 @@ describe('plasma-web: NavigationDrawer', () => {
     describe('Different modes', () => {
         it('renders in drawer mode', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithIcons} mode="drawer" opened>
                         <div>Main content - Drawer mode</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
 
         it('renders in overlay mode', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithIcons} mode="overlay" opened>
                         <div>Main content - Overlay mode</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
@@ -305,11 +294,11 @@ describe('plasma-web: NavigationDrawer', () => {
     describe('Close state', () => {
         it('renders closed state', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithIcons} opened={false}>
                         <div>Main content - Closed</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
             cy.matchImageSnapshot();
         });
@@ -349,9 +338,9 @@ describe('plasma-web: NavigationDrawer', () => {
 
         it('handles menu item clicks', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawerWithItemClicks />
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
 
             cy.get('[data-testid="clicked-item"]').should('contain', 'Clicked: ');
@@ -368,11 +357,11 @@ describe('plasma-web: NavigationDrawer', () => {
 
         it('should have a link to Google', () => {
             mount(
-                <CypressTestDecoratorWithTypo>
+                <Container>
                     <NavigationDrawer sections={sectionsWithIcons}>
                         <div>Content with Google link</div>
                     </NavigationDrawer>
-                </CypressTestDecoratorWithTypo>,
+                </Container>,
             );
 
             cy.contains('Link to Google').should('exist');
