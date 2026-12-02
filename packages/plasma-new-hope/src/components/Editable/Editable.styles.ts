@@ -56,6 +56,12 @@ export const base = css`
         -webkit-text-fill-color: currentColor;
     }
 
+    /* Chromium не отрисовывает каретку у пустого contentEditable с нулевой шириной,
+       поэтому задаём минимальную ширину при фокусе. */
+    &:focus-within .${classes.editableTextBox} {
+        min-width: 1px;
+    }
+
     &.${classes.multiline} {
         gap: var(${tokens.iconGap});
 
@@ -73,9 +79,12 @@ export const base = css`
             overflow-wrap: break-word;
         }
 
+        &:focus-within .${classes.editableTextBox} {
+            min-width: 1px;
+        }
+
         ${EditButton} {
             padding-left: 0;
-            background: var(${tokens.iconBackground}, var(${tokens.editButtonBackground}));
         }
     }
 `;
