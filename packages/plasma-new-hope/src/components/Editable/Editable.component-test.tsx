@@ -96,6 +96,27 @@ describeFn('Editable', () => {
         cy.matchImageSnapshot();
     });
 
+    it('empty, placeholder, focused', () => {
+        const TextComponent = getComponent(textComponentName);
+
+        mount(
+            <Editable
+                textComponent={TextComponent}
+                icon={<IconPlasma size="s" color="inherit" />}
+                placeholder="Плейсхолдер"
+            />,
+        );
+
+        cy.get('.editable-text-box').focus();
+
+        cy.get('.editable-text-box').should('be.focused');
+        cy.get('.editable-text-box').should('have.attr', 'aria-label', 'Плейсхолдер');
+
+        cy.contains('Плейсхолдер').should('be.visible');
+
+        cy.matchImageSnapshot();
+    });
+
     it('onChange', () => {
         const TextComponent = getComponent(textComponentName);
 
