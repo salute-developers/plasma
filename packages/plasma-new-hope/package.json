@@ -51,7 +51,7 @@
     "build:css": "rm -rf dist/css && rollup -c",
     "postbuild:css": "rm -rf src-css && node ./scripts/stripAnnotations.mjs dist/css",
     "build:beta": "rm -rf dist/beta && rollup -c rollup.beta.config.mjs",
-    "generate:typings": "tsc && tsc-alias && tsc -p src/components/_beta/tsconfig.json",
+    "generate:typings": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && tsc -p src/components/_beta/tsconfig.json",
     "storybook": "storybook dev -p ${PORT:-7002} -c .storybook",
     "storybook:ai-components": "USE_AI_COMPONENTS=true storybook dev -p ${PORT:-7002} -c .storybook",
     "storybook:build": "storybook build -c .storybook -o build-sb",

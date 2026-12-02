@@ -1,5 +1,6 @@
 {
     "compilerOptions": {
+        "noEmit": true,
         "target": "ES5",
         "module": "ESNext",
         "lib": ["dom", "dom.iterable", "esnext"],
@@ -37,19 +38,13 @@
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
         "outDir": "./types",
-        "rootDir": "./src",
+        "rootDir": ".",
         "baseUrl": ".",
         "paths": {
             "src/*": ["./src/*"]
         }
     },
-    "include": ["./src"],
-    "exclude": [
-        "./src/helpers",
-        "./src/**/*.stories.tsx",
-        "./src/**/*.component-test.tsx",
-        "./src/**/*.test.ts",
-        "./src/**/*.test.tsx"
-    ],
-    "references": [{ "path": "./tsconfig.tests.json" }, { "path": "./tsconfig.unit.json" }]
+    "include": ["./src", "./vitest.config.mts", "./vitest.setup.browser.ts"],
+    "exclude": ["./src/helpers", "./src/**/*.stories.tsx", "./src/**/*.component-test.tsx"],
+    "references": [{ "path": "./tsconfig.tests.json" }]
 }

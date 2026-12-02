@@ -1,8 +1,7 @@
 node_modules/
 .idea/
 .nx/
-tsconfig.tsbuildinfo
-tsconfig.es.tsbuildinfo
+*.tsbuildinfo
 cypress/snapshots/**/__diff_output__
 cypress/snapshots/**/All\ Specs
 cypress/screenshots
