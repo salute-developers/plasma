@@ -2,9 +2,11 @@ import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 
 export type TabBarSeparation = 'none' | 'shadow' | 'divider';
 
-export type TabBarProps = HTMLAttributes<HTMLElement> & {
+export type CustomTabBarProps = {
     /**
      * Вид панели.
+     * @default
+     * default
      */
     view?: string;
     /**
@@ -33,10 +35,11 @@ export type TabBarProps = HTMLAttributes<HTMLElement> & {
      * @default true
      */
     homeIndicator?: boolean;
-    children?: ReactNode;
 };
 
-export type TabBarItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
+export type TabBarProps = HTMLAttributes<HTMLElement> & CustomTabBarProps;
+
+export type CustomTabBarItemProps = {
     /**
      * Иконка элемента.
      */
@@ -64,7 +67,9 @@ export type TabBarItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
     weight?: number;
 };
 
-export type TabBarSlotProps = HTMLAttributes<HTMLDivElement> & {
+export type TabBarItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & CustomTabBarItemProps;
+
+export type CustomTabBarSlotProps = {
     /**
      * Доля оставшейся ширины панели, от 0 до 1.
      * 0 — ширина по содержимому, слот может быть пустым.
@@ -72,3 +77,5 @@ export type TabBarSlotProps = HTMLAttributes<HTMLDivElement> & {
      */
     weight?: number;
 };
+
+export type TabBarSlotProps = HTMLAttributes<HTMLDivElement> & CustomTabBarSlotProps;
