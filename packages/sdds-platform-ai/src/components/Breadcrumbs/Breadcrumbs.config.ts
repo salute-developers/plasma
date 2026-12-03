@@ -1,5 +1,5 @@
 import { css, breadcrumbsTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyS, surfaceAccent, textPrimary } from '@salutejs/sdds-themes/tokens/sdds_platform_ai';
+import { bodyS, surfaceAccent, textPrimary } from '@sddsjs/sdds_platform_ai';
 
 export const config = {
     defaults: {

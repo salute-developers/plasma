@@ -1,5 +1,5 @@
 import { css, emptyStateTokens as tokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyL, bodyM, bodyS, bodyXS } from '@salutejs/sdds-themes/tokens/sdds_platform_ai';
+import { bodyL, bodyM, bodyS, bodyXS } from '@sddsjs/sdds_platform_ai';
 
 export const config = {
     defaults: {
