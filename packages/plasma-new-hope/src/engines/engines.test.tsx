@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-react';
 import { css as scCss } from 'styled-components';
 import { css as emotionCss } from '@emotion/react';
 
-import { component } from './common';
+import { component, mergeConfig } from './common';
 import { _component as emotionComponent } from './emotion';
 import { _component as linariaComponent } from './linaria';
 import { _component as scComponent } from './styled-components';
@@ -19,8 +19,9 @@ const layout = (Root: React.FunctionComponent<any>) => ({ size, chipView, childr
     </Root>
 );
 
-// INFO: Новые правила движка включаются флагами конфига; по умолчанию тесты проверяют конфиг генератора с флагами.
-const GENERATED = { options: { invariantsFirst: true, intersectionsByComponentProps: true } };
+// INFO: Новые правила движка включаются настройками `options`: порядок — генератором, список вариаций, которые
+// INFO: раскладка не передаёт корню, — базовым конфигом ядра. По умолчанию тесты проверяют сведённый конфиг.
+const GENERATED = { options: { invariantsFirst: true, intersectionsByComponentProps: ['chipView'] } };
 // INFO: Конфиг, написанный вручную, флагов не содержит вовсе.
 const HANDWRITTEN = {};
 
@@ -202,6 +203,55 @@ describe('engines: конфиг без флагов, emotion и контекст
         await render(<Root data-testid="root" size="xs" />);
 
         expect(getVar('root', '--engine-old')).toBe('');
+    });
+});
+
+describe('engines: список вариаций intersectionsByComponentProps', () => {
+    it('пара с ключом вне списка сравнивается только со значением корня', async () => {
+        // INFO: Как hintView у TextField без подсказки: раскладка не передала проп, но он не в списке.
+        const config = makeConfig(scCss`--test-intersection: 11px;`, 'Test', {
+            options: { invariantsFirst: true, intersectionsByComponentProps: ['other'] },
+        });
+        const Comp = component(config as any) as any;
+
+        await render(<Comp data-testid="root" size="xs" chipView="secondary" />);
+
+        expect(getVar('root', '--test-intersection')).toBe('');
+    });
+
+    it('значение не массив (прежнее true) — как без списка', async () => {
+        const config = makeConfig(scCss`--test-intersection: 12px;`, 'Test', {
+            options: { invariantsFirst: true, intersectionsByComponentProps: true as any },
+        });
+        const Comp = component(config as any) as any;
+
+        await render(<Comp data-testid="root" size="xs" chipView="secondary" />);
+
+        expect(getVar('root', '--test-intersection')).toBe('');
+    });
+
+    it('второй корень получает пересечения только по своим пропсам', async () => {
+        // INFO: Как обёртка чипа TextField: второму корню раскладка передаёт только chipView.
+        // INFO: padding не наследуется, поэтому стиль пересечения у чипа виден только если он применён к нему самому.
+        const config = makeConfig(scCss`padding-left: 13px;`) as any;
+        config.layout = (Root: React.FunctionComponent<any>) => ({ size, chipView, ...rest }: any) => (
+            <Root size={size} {...rest}>
+                <Root data-testid="chip" chipView={chipView} />
+            </Root>
+        );
+        const Comp = component(config) as any;
+
+        await render(<Comp data-testid="root" size="xs" chipView="secondary" />);
+
+        expect(getVar('root', 'padding-left')).toBe('13px');
+        expect(getVar('chip', 'padding-left')).toBe('0px');
+    });
+
+    it('mergeConfig сводит options по ключам: список базового конфига сохраняется', () => {
+        const base = makeConfig('', 'Base', { options: { intersectionsByComponentProps: ['chipView'] } });
+        const merged = mergeConfig(base as any, { options: { invariantsFirst: true } } as any);
+
+        expect(merged.options).toEqual({ invariantsFirst: true, intersectionsByComponentProps: ['chipView'] });
     });
 });
 

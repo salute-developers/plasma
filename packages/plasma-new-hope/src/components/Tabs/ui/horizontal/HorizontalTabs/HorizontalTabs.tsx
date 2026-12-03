@@ -313,6 +313,8 @@ export const horizontalTabsConfig = {
     name: 'HorizontalTabs',
     tag: 'div',
     layout: horizontalTabsRoot,
+    // INFO: Вариация, которую раскладка не передаёт корню: пересечения сопоставляют её по пропу компонента.
+    options: { intersectionsByComponentProps: ['stretch'] },
     base,
     variations: {
         size: {

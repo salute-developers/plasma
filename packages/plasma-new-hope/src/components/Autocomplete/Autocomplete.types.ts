@@ -25,10 +25,11 @@ export type AutocompleteProps<T extends SuggestionItemType = SuggestionItemType>
      */
     labelPlacement?: string;
     /**
-     * Канал поведения ядра встроенного `TextField`. Если передан `runtimeProps.labelPlacement`, поведение подписи
+     * Канал поведения ядра встроенного `TextField`. Если передан `_runtimeProps.labelPlacement`, поведение подписи
      * задаёт только он и не зависит от `size`; проп `labelPlacement` выбирает только CSS вариации.
+     * @internal
      */
-    runtimeProps?: TextFieldRuntimeProps;
+    _runtimeProps?: TextFieldRuntimeProps;
     /**
      * Компонент доступен только для чтения.
      */

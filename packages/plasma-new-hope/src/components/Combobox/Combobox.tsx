@@ -54,7 +54,7 @@ export const comboboxRoot = (Root: RootProps<HTMLInputElement, Omit<ComboboxProp
             helperText,
             label,
             labelPlacement,
-            runtimeProps,
+            _runtimeProps: runtimeProps,
             keepPlaceholder,
 
             /* IsMultiple */
@@ -428,7 +428,7 @@ export const comboboxRoot = (Root: RootProps<HTMLInputElement, Omit<ComboboxProp
                             activeDescendantItemValue ? getItemId(treeId, activeDescendantItemValue) : ''
                         }
                         labelPlacement={labelPlacement}
-                        runtimeProps={runtimeProps}
+                        _runtimeProps={runtimeProps}
                         keepPlaceholder={keepPlaceholder}
                         chipView={chipView}
                         {...(multiple

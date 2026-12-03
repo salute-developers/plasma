@@ -121,6 +121,8 @@ export const chipConfig = {
     name: 'Chip',
     tag: 'button',
     layout: chipRoot,
+    // INFO: Вариация, которую раскладка не передаёт корню: пересечения сопоставляют её по пропу компонента.
+    options: { intersectionsByComponentProps: ['pilled'] },
     base,
     variations: {
         view: {

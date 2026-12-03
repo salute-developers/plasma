@@ -5,9 +5,9 @@ import { render } from 'vitest-browser-react';
 import { withRuntimeProps } from './runtimeProps';
 import type { RuntimeSpec } from './runtimeProps';
 
-type Props = { size?: string; labelPlacement?: string; runtimeProps?: { labelPlacement?: string } };
+type Props = { size?: string; labelPlacement?: string; _runtimeProps?: { labelPlacement?: string } };
 
-const Base = forwardRef<HTMLDivElement, Props>(({ size, labelPlacement, runtimeProps }, ref) => (
+const Base = forwardRef<HTMLDivElement, Props>(({ size, labelPlacement, _runtimeProps: runtimeProps }, ref) => (
     <div
         ref={ref}
         data-testid="base"
@@ -26,7 +26,7 @@ const spec: RuntimeSpec = {
 const getBase = () => document.querySelector('[data-testid="base"]') as HTMLElement;
 
 describe('withRuntimeProps', () => {
-    it('передаёт вычисленные runtimeProps и не меняет остальные пропсы', async () => {
+    it('передаёт вычисленные рантайм-пропсы в _runtimeProps и не меняет остальные пропсы', async () => {
         const Wrapped = withRuntimeProps(Base, spec, { size: 'm' });
 
         await render(<Wrapped size="xs" labelPlacement="outer" />);
@@ -46,7 +46,7 @@ describe('withRuntimeProps', () => {
     it('значение потребителя перекрывает правила', async () => {
         const Wrapped = withRuntimeProps(Base, spec, {});
 
-        await render(<Wrapped size="xs" labelPlacement="outer" runtimeProps={{ labelPlacement: 'inner' }} />);
+        await render(<Wrapped size="xs" labelPlacement="outer" _runtimeProps={{ labelPlacement: 'inner' }} />);
 
         expect(getBase().dataset.behavior).toBe('inner');
     });

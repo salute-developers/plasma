@@ -112,9 +112,9 @@ const matchesIntersection = (
 /**
  * Стили пересечений вариаций в порядке массива `intersections`.
  *
- * Без `componentProps` пересечение сопоставляется только с пропсами корня, как до появления флага
- * `options.intersectionsByComponentProps`. С ними — по правилу `matchesIntersection`: пропсы компонента нужны для
- * вариаций, которые раскладка не передаёт корню (например, `chipView` у `TextField`).
+ * Без `componentProps` пересечение сопоставляется только с пропсами корня, как без списка
+ * `options.intersectionsByComponentProps`. С ними — по правилу `matchesIntersection`; `component()` кладёт в них только
+ * вариации из списка, которые раскладка не передаёт корню (например, `chipView` у `TextField`).
  */
 export const getIntersectionStyles = (
     props: Record<string, any>,
