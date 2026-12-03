@@ -25,13 +25,7 @@ module.exports = {
         themes: 'plasma-themes',
     },
     'plasma-b2c': {
-        scope: [
-            ...commonScope,
-            'plasma-new-hope',
-            'plasma-tokens-b2c',
-            'plasma-tokens-web',
-            'plasma-typo',
-        ],
+        scope: [...commonScope, 'plasma-new-hope', 'plasma-tokens-b2c', 'plasma-tokens-web', 'plasma-typo'],
         required: ['plasma-sb-utils', 'plasma-new-hope'],
         themes: 'plasma-themes',
     },
@@ -97,9 +91,8 @@ module.exports = {
         themes: 'sdds-themes',
     },
     'sdds-platform-ai': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
-        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes', 'sdds-themes'],
-        themes: 'sdds-themes',
+        scope: [...commonScope, 'plasma-new-hope'],
+        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
     'sdds-os': {
         scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
