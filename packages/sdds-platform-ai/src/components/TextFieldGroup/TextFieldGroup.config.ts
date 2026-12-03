@@ -1,5 +1,5 @@
 import { css, textFieldGroupTokens as tokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyM, bodyXS } from '@salutejs/sdds-themes/tokens/sdds_platform_ai';
+import { bodyM, bodyXS } from '@sddsjs/sdds_platform_ai';
 
 export const config = {
     defaults: {
