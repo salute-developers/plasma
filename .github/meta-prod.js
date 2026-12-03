@@ -71,7 +71,7 @@ module.exports = {
         scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-bizcom-docs'],
     },
     'sdds-platform-ai': {
-        scope: [...commonScope, 'sdds-themes', 'sdds-platform-ai-docs', 'plasma-docs-ui'],
+        scope: [...commonScope, 'sdds-platform-ai-docs', 'plasma-docs-ui'],
     },
     'sdds-os': {
         scope: [...commonScope, 'sdds-themes'],

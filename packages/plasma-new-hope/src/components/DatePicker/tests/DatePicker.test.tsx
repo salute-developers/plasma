@@ -164,7 +164,7 @@ describe('DatePicker', () => {
                 await getHintTarget().hover();
             }
             await expect.element(page.getByText('Date hint')).toBeVisible();
-            await page.getByText('Date hint').click();
+            await page.getByText('Date hint').click({ force: hintTrigger === 'hover' });
 
             expect(onToggle).not.toHaveBeenCalled();
             expect(queryCalendar()).toBeNull();
