@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Decorator } from '@storybook/react';
 import { createGlobalStyle } from 'styled-components';
-import { sdds_platform_ai__dark, sdds_platform_ai__light } from '@salutejs/sdds-themes';
+import { sdds_platform_ai_default__dark, sdds_platform_ai_default__light } from '@sddsjs/sdds_platform_ai';
 
 import { ViewContainer } from '../src/components/ViewContainer/ViewContainer';
 
@@ -33,8 +33,8 @@ export const ON_DARK_MODE = 'onDark';
 export const ON_LIGHT_MODE = 'onLight';
 
 const themes = {
-    [SDDS_PLATFORM_AI_LIGHT_THEME]: createGlobalStyle(sdds_platform_ai__light),
-    [SDDS_PLATFORM_AI_DARK_THEME]: createGlobalStyle(sdds_platform_ai__dark),
+    [SDDS_PLATFORM_AI_LIGHT_THEME]: createGlobalStyle(sdds_platform_ai_default__light),
+    [SDDS_PLATFORM_AI_DARK_THEME]: createGlobalStyle(sdds_platform_ai_default__dark),
 };
 
 type ViewType = {
