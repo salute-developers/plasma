@@ -72,7 +72,7 @@ export const textFieldRoot = (Root: RootProps<HTMLDivElement, TextFieldRootProps
                 contentRight,
                 label,
                 labelPlacement,
-                runtimeProps,
+                _runtimeProps: runtimeProps,
                 keepPlaceholder,
                 textBefore,
                 textAfter,
@@ -176,7 +176,7 @@ export const textFieldRoot = (Root: RootProps<HTMLDivElement, TextFieldRootProps
             const isChipsVisible = isChipEnumeration && Boolean(chips?.length || _chips?.length);
             const withHasChips = isChipsVisible ? classes.hasChips : undefined;
 
-            // INFO: Поведение подписи. Если передан канал runtimeProps.labelPlacement, поведение задаёт только он
+            // INFO: Поведение подписи. Если передан канал _runtimeProps.labelPlacement, поведение задаёт только он
             // INFO: и не зависит от size; проп labelPlacement тогда выбирает только CSS вариации.
             // INFO: Без канала поведение прежнее: на size = xs внутренняя подпись не рисуется.
             const hasRuntimeLabelPlacement = runtimeProps?.labelPlacement !== undefined;
@@ -680,6 +680,8 @@ export const textFieldConfig = {
     name: 'TextField',
     tag: 'div',
     layout: textFieldRoot,
+    // INFO: Вариация, которую раскладка не передаёт корню: пересечения сопоставляют её по пропу компонента.
+    options: { intersectionsByComponentProps: ['chipView'] },
     base,
     variations: {
         view: {

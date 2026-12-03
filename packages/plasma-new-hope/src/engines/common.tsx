@@ -39,6 +39,12 @@ export const mergeConfig = <
 ) => {
     const res = { ...baseConfig, ...userConfig };
 
+    // INFO: Настройки движка сводятся по ключам: блок `options` конфига пользователя не затирает
+    // INFO: список `intersectionsByComponentProps`, который объявляет базовый конфиг.
+    if (baseConfig.options || userConfig?.options) {
+        res.options = { ...baseConfig.options, ...userConfig?.options };
+    }
+
     if (res.variations) {
         // copy variations base css
         // eslint-disable-next-line guard-for-in
@@ -102,9 +108,14 @@ export function component<
 ): React.FunctionComponent<VariantsProps & LayoutProps> {
     // INFO: Контекст отдельный на каждый конфиг: корень другого компонента, отрисованный
     // INFO: внутри поддерева этого (render-prop, портал), не прочитает его пропсы.
-    // INFO: Провайдер нужен только конфигу с пересечениями, который включил их сопоставление
-    // INFO: по пропсам компонента; без флага движок работает как до его появления.
-    const hasIntersections = Boolean(config.options?.intersectionsByComponentProps && config.intersections?.length);
+    // INFO: Провайдер нужен, только если есть пересечение по вариации из списка `intersectionsByComponentProps`;
+    // INFO: без него движок работает как до появления списка. В контекст попадают только пропсы из списка,
+    // INFO: поэтому пара с другим ключом сравнивается лишь со значением корня.
+    const byComponentProps = config.options?.intersectionsByComponentProps;
+    const componentPropKeys = Array.isArray(byComponentProps) ? byComponentProps : [];
+    const hasIntersections = Boolean(
+        config.intersections?.some((item) => Object.keys(item).some((key) => componentPropKeys.includes(key))),
+    );
     const PropsContext = hasIntersections ? React.createContext<Record<string, any> | null>(null) : undefined;
     const Comp = config.layout(_component((config as unknown) as ComponentConfig, PropsContext));
 
@@ -115,8 +126,12 @@ export function component<
             return <Comp {...mergedProps} ref={ref} />;
         }
 
+        const listedProps = Object.fromEntries(
+            componentPropKeys.filter((key) => key in mergedProps).map((key) => [key, mergedProps[key]]),
+        );
+
         return (
-            <PropsContext.Provider value={mergedProps}>
+            <PropsContext.Provider value={listedProps}>
                 <Comp {...mergedProps} ref={ref} />
             </PropsContext.Provider>
         );

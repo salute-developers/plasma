@@ -299,9 +299,11 @@ export type TextFieldProps = {
      */
     appearance?: string;
     /**
-     * Рантайм-пропсы: поведение ядра, независимое от одноимённых вариаций.
+     * Рантайм-пропсы: поведение ядра, независимое от одноимённых вариаций. Передаёт обёртка `withRuntimeProps`
+     * сгенерированного пакета.
+     * @internal
      */
-    runtimeProps?: TextFieldRuntimeProps;
+    _runtimeProps?: TextFieldRuntimeProps;
     /**
      * Размер контрола.
      */

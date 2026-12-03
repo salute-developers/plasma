@@ -41,9 +41,9 @@ const RootInvariantsFirst = styled.div<RootProps>`
 /* eslint-disable no-underscore-dangle */
 /**
  * `options.invariantsFirst` выбирает корень с порядком «инвариант → вариации → пересечения»;
- * без флага — прежний корень. `propsContext` передаёт `component()` только конфигу
- * с `options.intersectionsByComponentProps`: по пропсам компонента, сведённым с `defaults`,
- * сопоставляются `intersections`. Без него корень контекст не читает.
+ * без флага — прежний корень. `propsContext` передаёт `component()` только конфигу с пересечением по вариации
+ * из списка `options.intersectionsByComponentProps`: в нём пропсы компонента из списка, сведённые с `defaults`.
+ * Без него корень контекст не читает.
  */
 export const _component = (componentConfig: ComponentConfig, propsContext?: ComponentPropsContext) => {
     const { tag, base, intersections, invariants, responsive } = componentConfig;

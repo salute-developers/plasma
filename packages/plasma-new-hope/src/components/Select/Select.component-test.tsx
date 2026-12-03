@@ -2929,27 +2929,4 @@ describeFn('Select react-hook-form', () => {
             region: ['north_america', 'sao_paulo'],
         });
     });
-
-    it('runtimeProps: канал labelPlacement доходит до встроенного поля', () => {
-        mount(
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
-                <div id="select-xs-inner">
-                    <Select target="textfield-like" size="xs" labelPlacement="inner" items={items} label="Без канала" />
-                </div>
-                <div id="select-xs-inner-runtime">
-                    <Select
-                        target="textfield-like"
-                        size="xs"
-                        labelPlacement="inner"
-                        runtimeProps={{ labelPlacement: 'inner' }}
-                        items={items}
-                        label="Канал inner"
-                    />
-                </div>
-            </div>,
-        );
-
-        cy.get('#select-xs-inner label').should('not.exist');
-        cy.get('#select-xs-inner-runtime label').should('be.visible').and('have.text', 'Канал inner');
-    });
 });

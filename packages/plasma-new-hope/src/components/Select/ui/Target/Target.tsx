@@ -19,7 +19,7 @@ export const Target = forwardRef<HTMLButtonElement, TargetProps>(
             onKeyDown,
             onClick,
             labelPlacement,
-            runtimeProps,
+            _runtimeProps: runtimeProps,
             size,
             view,
             contentLeft,
@@ -92,7 +92,7 @@ export const Target = forwardRef<HTMLButtonElement, TargetProps>(
                 placeholder={placeholder}
                 onKeyDown={onKeyDown}
                 labelPlacement={labelPlacement}
-                runtimeProps={runtimeProps}
+                _runtimeProps={runtimeProps}
                 size={size}
                 view={view}
                 contentLeft={contentLeft}

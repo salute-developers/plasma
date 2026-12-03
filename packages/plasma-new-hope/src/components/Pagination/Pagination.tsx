@@ -301,6 +301,8 @@ export const paginationConfig = {
     name: 'Pagination',
     tag: 'div',
     layout: paginationRoot,
+    // INFO: Вариация, которую раскладка не передаёт корню: пересечения сопоставляют её по пропу компонента.
+    options: { intersectionsByComponentProps: ['type'] },
     base: '',
     variations: {
         view: {

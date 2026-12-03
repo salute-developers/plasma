@@ -10,11 +10,11 @@ import { textFieldConfig } from '../TextField';
 import { classes } from '../TextField.tokens';
 
 // INFO: CSS вариации labelPlacement помечается переменной, чтобы проверить, что корень получил вариацию.
-// INFO: Настройки движка, которые генератор DS Builder ставит в `options` конфига:
-// новый порядок и сопоставление пересечений.
+// INFO: Настройки движка, которые генератор DS Builder ставит в `options` конфига, — только новый порядок;
+// INFO: список вариаций для сопоставления по пропсам компонента (`chipView`) приходит из базового конфига ядра.
 const testConfig = {
     ...config,
-    options: { invariantsFirst: true, intersectionsByComponentProps: true },
+    options: { invariantsFirst: true },
     variations: {
         ...config.variations,
         labelPlacement: {
@@ -36,6 +36,13 @@ const testConfig = {
                 --test-intersection: chip-view;
             `,
         },
+        {
+            size: 'm',
+            hintView: 'default',
+            style: css`
+                --test-hint-intersection: hint-view;
+            `,
+        },
     ],
 };
 
@@ -54,7 +61,7 @@ const getRoot = () => document.querySelector('[data-testid="field"]')?.closest('
 const getVar = (name: string) => getComputedStyle(getRoot()).getPropertyValue(name).trim();
 const findLabel = () => Array.from(document.querySelectorAll('label')).find((node) => node.textContent === 'Подпись');
 
-describe('TextField: runtimeProps', () => {
+describe('TextField: _runtimeProps', () => {
     it('none при вариации outer: подписи нет, корень получает вариацию outer', async () => {
         await render(
             <TextField
@@ -62,7 +69,7 @@ describe('TextField: runtimeProps', () => {
                 size="m"
                 label="Подпись"
                 labelPlacement="outer"
-                runtimeProps={{ labelPlacement: 'none' }}
+                _runtimeProps={{ labelPlacement: 'none' }}
             />,
         );
 
@@ -78,7 +85,7 @@ describe('TextField: runtimeProps', () => {
                 size="m"
                 label="Подпись"
                 labelPlacement="inner"
-                runtimeProps={{ labelPlacement: 'outer' }}
+                _runtimeProps={{ labelPlacement: 'outer' }}
             />,
         );
 
@@ -95,7 +102,7 @@ describe('TextField: runtimeProps', () => {
                 size="xs"
                 label="Подпись"
                 labelPlacement="inner"
-                runtimeProps={{ labelPlacement: 'inner' }}
+                _runtimeProps={{ labelPlacement: 'inner' }}
             />,
         );
 
@@ -123,6 +130,16 @@ describe('TextField: runtimeProps', () => {
         await render(<TextField data-testid="field" size="xs" chipView="secondary" />);
 
         expect(getVar('--test-intersection')).toBe('chip-view');
+    });
+
+    it('список ядра переживает mergeConfig с options генератора', () => {
+        expect(mergedConfig.options).toEqual({ invariantsFirst: true, intersectionsByComponentProps: ['chipView'] });
+    });
+
+    it('пересечение по hintView без подсказки не применяется: раскладка не передаёт проп, его нет в списке', async () => {
+        await render(<TextField data-testid="field" size="m" hintView="default" />);
+
+        expect(getVar('--test-hint-intersection')).toBe('');
     });
 
     it('withRuntimeProps: правило пересечения xs + outer даёт none, корень остаётся outer', async () => {

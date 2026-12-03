@@ -51,7 +51,7 @@ export const selectRoot = (Root: RootProps<HTMLDivElement, Omit<SelectProps, 'it
             label,
             titleCaption,
             labelPlacement,
-            runtimeProps,
+            _runtimeProps: runtimeProps,
             keepPlaceholder,
             appearance,
             hasDivider,
@@ -289,7 +289,7 @@ export const selectRoot = (Root: RootProps<HTMLDivElement, Omit<SelectProps, 'it
                                 placeholder={placeholder}
                                 onKeyDown={onKeyDown}
                                 labelPlacement={labelPlacement}
-                                runtimeProps={runtimeProps}
+                                _runtimeProps={runtimeProps}
                                 size={size}
                                 view={view}
                                 keepPlaceholder={keepPlaceholder}

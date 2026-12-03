@@ -9,7 +9,7 @@ export type TextfieldProps = Pick<
     | 'label'
     | 'titleCaption'
     | 'labelPlacement'
-    | 'runtimeProps'
+    | '_runtimeProps'
     | 'keepPlaceholder'
     | 'placeholder'
     | 'onKeyDown'

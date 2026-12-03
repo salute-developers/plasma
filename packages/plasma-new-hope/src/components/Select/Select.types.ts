@@ -362,12 +362,15 @@ export interface BasicProps<K extends ItemOption> {
 }
 
 /**
- * Канал поведения ядра встроенного `TextField` (`runtimeProps`). Если передан `runtimeProps.labelPlacement`,
+ * Канал поведения ядра встроенного `TextField` (`_runtimeProps`). Если передан `_runtimeProps.labelPlacement`,
  * поведение подписи задаёт только он и не зависит от `size`; проп `labelPlacement` выбирает только CSS вариации.
  * У `target: 'button-like'` не используется.
  */
 export type SelectRuntimeProps = {
-    runtimeProps?: TextFieldRuntimeProps;
+    /**
+     * @internal
+     */
+    _runtimeProps?: TextFieldRuntimeProps;
 };
 
 export type SelectProps<K extends ItemOption = ItemOption> = BasicProps<K> &

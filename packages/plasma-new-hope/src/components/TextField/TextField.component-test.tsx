@@ -485,7 +485,7 @@ describeFn('TextField', () => {
         });
     });
 
-    itSkip('runtimeProps: labelPlacement задаёт поведение подписи независимо от size', () => {
+    itSkip('_runtimeProps: labelPlacement задаёт поведение подписи независимо от size', () => {
         mount(
             <>
                 <TextField
@@ -500,7 +500,7 @@ describeFn('TextField', () => {
                     id="xs-inner-runtime"
                     size="xs"
                     labelPlacement="inner"
-                    runtimeProps={{ labelPlacement: 'inner' }}
+                    _runtimeProps={{ labelPlacement: 'inner' }}
                     label="Канал inner"
                     placeholder="Placeholder"
                 />
@@ -508,7 +508,7 @@ describeFn('TextField', () => {
                 <TextField
                     id="outer-none-runtime"
                     labelPlacement="outer"
-                    runtimeProps={{ labelPlacement: 'none' }}
+                    _runtimeProps={{ labelPlacement: 'none' }}
                     label="Канал none"
                     placeholder="Placeholder"
                 />

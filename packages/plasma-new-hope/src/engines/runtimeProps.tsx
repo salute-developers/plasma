@@ -45,8 +45,11 @@ const matchesRule = (props: Record<string, unknown>, when: RuntimeRule['when']) 
         return props[key] === value;
     });
 
+// INFO: Ключи спецификации — только собственные: `toString` и другие ключи прототипа ключами не считаются.
+const isKey = (spec: RuntimeSpec, key: string) => Object.prototype.hasOwnProperty.call(spec.keys, key);
+
 const isAllowed = (spec: RuntimeSpec, key: string, value: unknown): value is string =>
-    typeof value === 'string' && spec.keys[key].values.includes(value);
+    isKey(spec, key) && typeof value === 'string' && spec.keys[key].values.includes(value);
 
 /**
  * Вычисляет значения рантайм-пропсов компонента.
@@ -56,7 +59,8 @@ const isAllowed = (spec: RuntimeSpec, key: string, value: unknown): value is str
  *    Ключи вне `spec.keys` и значения вне списка игнорируются.
  * 3. Ключ без значения от правил получает значение одноимённого пропа, если оно в списке,
  *    иначе `default`.
- * 4. Поверх — значения, которые потребитель передал в `props.runtimeProps`.
+ * 4. Поверх — значения, которые потребитель передал в `props._runtimeProps`, если ключ есть в `spec.keys`
+ *    и значение входит в его список.
  */
 export function resolveRuntimeProps(
     spec: RuntimeSpec,
@@ -72,7 +76,7 @@ export function resolveRuntimeProps(
         }
 
         Object.entries(values).forEach(([key, value]) => {
-            if (key in spec.keys && isAllowed(spec, key, value)) {
+            if (isAllowed(spec, key, value)) {
                 fromRules[key] = value;
             }
         });
@@ -81,7 +85,7 @@ export function resolveRuntimeProps(
     const result: Record<string, string> = {};
 
     Object.keys(spec.keys).forEach((key) => {
-        if (key in fromRules) {
+        if (Object.prototype.hasOwnProperty.call(fromRules, key)) {
             result[key] = fromRules[key];
             return;
         }
@@ -90,10 +94,11 @@ export function resolveRuntimeProps(
         result[key] = isAllowed(spec, key, fromProp) ? fromProp : spec.keys[key].default;
     });
 
-    const consumer = props.runtimeProps;
+    // eslint-disable-next-line no-underscore-dangle
+    const consumer = props._runtimeProps;
     if (consumer && typeof consumer === 'object') {
         Object.entries(consumer as Record<string, unknown>).forEach(([key, value]) => {
-            if (typeof value === 'string') {
+            if (isAllowed(spec, key, value)) {
                 result[key] = value;
             }
         });
@@ -105,7 +110,7 @@ export function resolveRuntimeProps(
 const getDisplayName = (component: React.ComponentType<any>) => component.displayName || component.name || 'Component';
 
 /**
- * Оборачивает компонент ядра: вычисляет `runtimeProps` по правилам и передаёт их в компонент.
+ * Оборачивает компонент ядра: вычисляет рантайм-пропсы по правилам и передаёт их в служебный проп `_runtimeProps`.
  * `ref` пробрасывается, тип компонента сохраняется.
  */
 export function withRuntimeProps<C extends React.ComponentType<any>>(
@@ -118,7 +123,7 @@ export function withRuntimeProps<C extends React.ComponentType<any>>(
     const Wrapped = forwardRef<unknown, Record<string, unknown>>((props, ref) => {
         const runtimeProps = resolveRuntimeProps(spec, props, defaults);
 
-        return <Component {...props} runtimeProps={runtimeProps} ref={ref} />;
+        return <Component {...props} _runtimeProps={runtimeProps} ref={ref} />;
     });
 
     Wrapped.displayName = `withRuntimeProps(${getDisplayName(Component)})`;

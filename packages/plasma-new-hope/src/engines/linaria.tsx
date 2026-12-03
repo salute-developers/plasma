@@ -9,8 +9,8 @@ import { ComponentConfig, HTMLAnyAttributes } from './types';
 
 /* eslint-disable no-underscore-dangle */
 /**
- * `propsContext` — контекст, через который `component()` передаёт пропсы компонента,
- * сведённые с `defaults`, конфигу с `options.intersectionsByComponentProps`; по ним сопоставляются `intersections`.
+ * `propsContext` — контекст, через который `component()` передаёт пропсы компонента из списка
+ * `options.intersectionsByComponentProps`, сведённые с `defaults`; по ним сопоставляются `intersections`.
  */
 export const _component = (componentConfig: ComponentConfig, propsContext?: ComponentPropsContext) => {
     const { tag, base, name, intersections, invariants, responsive } = componentConfig;

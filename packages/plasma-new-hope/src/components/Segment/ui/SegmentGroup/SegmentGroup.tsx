@@ -410,6 +410,8 @@ export const segmentGroupConfig = {
     name: 'SegmentGroup',
     tag: 'div',
     layout: segmentGroupRoot,
+    // INFO: Вариация, которую раскладка не передаёт корню: пересечения сопоставляют её по пропу компонента.
+    options: { intersectionsByComponentProps: ['stretch'] },
     base,
     variations: {
         size: {

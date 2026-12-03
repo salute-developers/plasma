@@ -67,12 +67,28 @@ describe('resolveRuntimeProps', () => {
         expect(resolveRuntimeProps(rules, {}, {})).toEqual({ labelPlacement: 'inner' });
     });
 
-    it('значение потребителя в runtimeProps перекрывает вычисленное', () => {
+    it('значение потребителя в _runtimeProps перекрывает вычисленное', () => {
         const rules = spec([{ when: { size: 'xs' }, props: { labelPlacement: 'none' } }]);
 
-        expect(resolveRuntimeProps(rules, { size: 'xs', runtimeProps: { labelPlacement: 'outer' } }, {})).toEqual({
+        expect(resolveRuntimeProps(rules, { size: 'xs', _runtimeProps: { labelPlacement: 'outer' } }, {})).toEqual({
             labelPlacement: 'outer',
         });
-        expect(resolveRuntimeProps(rules, { size: 'xs', runtimeProps: {} }, {})).toEqual({ labelPlacement: 'none' });
+        expect(resolveRuntimeProps(rules, { size: 'xs', _runtimeProps: {} }, {})).toEqual({ labelPlacement: 'none' });
+    });
+
+    it('значения потребителя вне spec.keys и вне списка игнорируются', () => {
+        const rules = spec([{ when: { size: 'xs' }, props: { labelPlacement: 'none' } }]);
+
+        expect(
+            resolveRuntimeProps(rules, { size: 'xs', _runtimeProps: { labelPlacement: 'left', unknown: 'x' } }, {}),
+        ).toEqual({ labelPlacement: 'none' });
+    });
+
+    it('ключи прототипа не считаются ключами спецификации', () => {
+        const rules = spec([{ when: {}, props: { toString: 'outer', labelPlacement: 'inner' } }]);
+
+        expect(resolveRuntimeProps(rules, { _runtimeProps: { toString: 'outer' } }, {})).toEqual({
+            labelPlacement: 'inner',
+        });
     });
 });
