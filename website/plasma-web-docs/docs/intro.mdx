@@ -1,7 +1,7 @@
 ---
 id: intro
 title: Введение
-description: "Библиотека компонентов PLASMA WEB: установка, варианты поставки, подключение шрифтов и темы, использование компонентов и функций."
+description: "Библиотека компонентов PLASMA WEB: установка, варианты поставки, подключение шрифтов и темы, использование компонентов и токенов."
 sidebar_position: 1
 slug: /
 ---
@@ -13,6 +13,14 @@ import ThemeTurnOn from './_theme-turn-on/theme-turn-on.mdx';
 
 import NextAppExample from './_examples/_init_next_app.mdx';
 import WepAppExample from './_examples/_init_web_app.mdx';
+
+
+:::caution Устаревшие пакеты
+Пакеты `@salutejs/plasma-tokens-web`, `@salutejs/plasma-tokens-b2b` и `@salutejs/plasma-tokens-b2c` устарели и не рекомендуются к использованию.
+Токены и темы поставляются в `@salutejs/plasma-themes`.
+
+[Как перейти](./guides/deprecated-packages.mdx)
+:::
 
 # Библиотека компонентов "PLASMA WEB"
 
@@ -103,13 +111,65 @@ export const App = () => {
 };
 ```
 
+## Использование токенов
+
+Все `css` токены завернуты в `js` переменные для более удобного доступа:
+
+```js
+/** Основной цвет текста */
+export const textPrimary = 'var(--text-primary, #FFFFFFF5)';
+/** Основной фон */
+export const backgroundPrimary = 'var(--background-primary, #080808)';
+```
+
+Так же в пакете есть типографические токены, для случаев, когда необходимо точечно применить типографику к контейнеру.
+
+```js
+/** Токены типографики для компонента DsplL */
+export const dsplL = ({
+    fontFamily: 'var(--plasma-typo-dspl-l-font-family)',
+    fontSize: 'var(--plasma-typo-dspl-l-font-size)',
+    fontStyle: 'var(--plasma-typo-dspl-l-font-style)',
+    fontWeight: 'var(--plasma-typo-dspl-l-font-weight)',
+    letterSpacing: 'var(--plasma-typo-dspl-l-letter-spacing)',
+    lineHeight: 'var(--plasma-typo-dspl-l-line-height)',
+} as unknown) as CSSObject;
+```
+
+Токены импортируются из `@salutejs/plasma-themes/tokens/plasma_web`.
+
+Пример использования:
+
+```jsx
+import React from 'react';
+import styled from 'styled-components';
+import { textAccent, backgroundPrimary, textL } from '@salutejs/plasma-themes/tokens/plasma_web';
+
+const AppStyled = styled.div`
+    padding: 2rem;
+    color: ${textAccent};
+    background-color: ${backgroundPrimary};
+`;
+
+const Container = styled.div`
+    ${textL};
+    margin: 1rem;
+`;
+
+const App = () => {
+    return (
+        <AppStyled>
+            <Container>
+                <span>Hello world</span>
+            </Container>
+        </AppStyled>
+    );
+};
+
+export default App;
+```
+
 ## Что дальше
-
-Цвета, отступы и типографика собраны в разделе «Дизайн-система»:
-
--   [Цветовая палитра](./design/colors.mdx)
--   [Стандартные отступы](./design/spacing.mdx)
--   [Типографика](./design/typography.mdx)
 
 Подробные руководства собраны в разделе «Руководства»:
 
@@ -117,8 +177,10 @@ export const App = () => {
 -   [Как работать с MCP](./guides/how-to-mcp.mdx) — актуальная документация для AI-агентов
 -   [Как работать с sdds-icons](./guides/how-to-icons.mdx)
 -   [Как работать с plasma-icons](./guides/how-to-plasma-icons.mdx)
+-   [Как работать с типографикой](./typography/how-to-typography.mdx)
 -   [Поддержка React 16, 17](./guides/react_17.mdx) — `SSRProvider`
 -   [FAQ](./guides/FAQ.mdx)
+-   [Устаревшие пакеты токенов](./guides/deprecated-packages.mdx) — переход с `plasma-tokens-*` на `plasma-themes`
 
 Хуки, хоки, миксины и утилиты собраны в разделе «Функции»:
 

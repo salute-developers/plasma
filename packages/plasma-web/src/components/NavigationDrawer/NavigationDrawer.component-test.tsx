@@ -1,10 +1,6 @@
 import React, { FC, PropsWithChildren, useState } from 'react';
 import { CypressTestDecorator, getComponent, mount } from '@salutejs/plasma-cy-utils';
 import { IconHouse, IconSettings, IconEdit } from '@salutejs/plasma-icons';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
-import { createGlobalStyle } from 'styled-components';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
 
 // Базовые секции для тестов без contentLeft
 const sectionsBasic = [
@@ -118,7 +114,6 @@ describe('plasma-web: NavigationDrawer', () => {
 
     const CypressTestDecoratorWithTypo: FC<PropsWithChildren> = ({ children }) => (
         <CypressTestDecorator>
-            <StandardTypoStyle />
             <Container>{children}</Container>
         </CypressTestDecorator>
     );

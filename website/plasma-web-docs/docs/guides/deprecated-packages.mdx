@@ -1,0 +1,93 @@
+---
+id: deprecated-packages
+title: Устаревшие пакеты токенов
+description: "Пакеты plasma-tokens-web, plasma-tokens-b2b и plasma-tokens-b2c устарели: чем их заменить и как перейти на @salutejs/plasma-themes."
+slug: /deprecated-packages
+sidebar_position: 1
+---
+
+## Почему это важно
+
+-   **Сборка может упасть.** `@salutejs/plasma-web` больше не устанавливает `plasma-tokens-*`. Если приложение импортирует их, не объявив в своём `package.json`, после обновления модуль не найдётся.
+-   **Актуальная схема токенов — в `@salutejs/plasma-themes`.** Компоненты и темы используют её нейминг.
+
+## Чем заменить
+
+| Устаревший пакет              | Токены                                        | Темы из `@salutejs/plasma-themes`        |
+|-------------------------------|-----------------------------------------------|------------------------------------------|
+| `@salutejs/plasma-tokens-web` | `@salutejs/plasma-themes/tokens/plasma_web`   | `plasma_web__light`, `plasma_web__dark`  |
+| `@salutejs/plasma-tokens-b2b` | `@salutejs/plasma-themes/tokens/plasma_web`   | `plasma_web__light`, `plasma_web__dark`  |
+| `@salutejs/plasma-tokens-b2c` | `@salutejs/plasma-themes/tokens/plasma_b2c`   | `plasma_b2c__light`, `plasma_b2c__dark`  |
+
+
+## Как перейти
+
+### 1. Обновите зависимости
+
+```bash
+$ npm uninstall @salutejs/plasma-tokens-web @salutejs/plasma-tokens-b2b @salutejs/plasma-tokens-b2c
+$ npm install --save @salutejs/plasma-themes
+```
+
+### 2. Подключите тему из `@salutejs/plasma-themes`
+
+Было:
+
+```jsx
+import { createGlobalStyle } from 'styled-components';
+import { light } from '@salutejs/plasma-tokens-web/themes';
+
+const ThemeStyle = createGlobalStyle(light);
+```
+
+Стало:
+
+```jsx
+import { createGlobalStyle } from 'styled-components';
+import { plasma_web__light } from '@salutejs/plasma-themes';
+
+const ThemeStyle = createGlobalStyle(plasma_web__light);
+```
+
+Подробнее о подключении темы, в том числе в CSS-варианте, — в разделе [Подключение темы](../intro.mdx#подключение-темы).
+
+### 3. Замените импорты токенов
+
+Было:
+
+```jsx
+import styled from 'styled-components';
+import { text, background, accent } from '@salutejs/plasma-tokens-web';
+
+const AppStyled = styled.div`
+    color: ${text};
+    background-color: ${background};
+    border-color: ${accent};
+`;
+```
+
+Стало:
+
+```jsx
+import styled from 'styled-components';
+import { textPrimary, backgroundPrimary, textAccent } from '@salutejs/plasma-themes/tokens/plasma_web';
+
+const AppStyled = styled.div`
+    color: ${textPrimary};
+    background-color: ${backgroundPrimary};
+    border-color: ${textAccent};
+`;
+```
+
+Названия токенов изменились. Соответствие для наиболее частых цветов:
+
+| Устаревший токен  | Новый токен                                     |
+|-------------------|-------------------------------------------------|
+| `text`, `primary` | `textPrimary`                                   |
+| `secondary`       | `textSecondary`                                 |
+| `tertiary`        | `textTertiary`                                  |
+| `background`      | `backgroundPrimary`                             |
+| `accent`          | `textAccent` (текст), `surfaceAccent` (фон)     |
+| `success`         | `textPositive` (текст), `surfacePositive` (фон) |
+| `warning`         | `textWarning` (текст), `surfaceWarning` (фон)   |
+| `critical`        | `textNegative` (текст), `surfaceNegative` (фон) |

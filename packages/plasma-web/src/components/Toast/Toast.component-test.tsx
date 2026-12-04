@@ -2,11 +2,8 @@ import React from 'react';
 import type { FC, PropsWithChildren } from 'react';
 import { mount, CypressTestDecorator, getComponent } from '@salutejs/plasma-cy-utils';
 import { IconBell } from '@salutejs/plasma-icons';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
-import { createGlobalStyle } from 'styled-components';
 
 const Icon = () => <IconBell color="inherit" size="xs" />;
-const StandardTypoStyle = createGlobalStyle(standardTypo);
 
 describe('plasma-web: Toast', () => {
     const Toast = getComponent('Toast');
@@ -18,7 +15,6 @@ describe('plasma-web: Toast', () => {
     );
     const CypressTestDecoratorWithToast: FC<PropsWithChildren> = ({ children }) => (
         <CypressTestDecorator>
-            <StandardTypoStyle />
             <ToastProvider>{children}</ToastProvider>
         </CypressTestDecorator>
     );
@@ -310,7 +306,6 @@ describe('plasma-web: Toast', () => {
 
         mount(
             <CypressTestDecorator>
-                <StandardTypoStyle />
                 <ToastProvider defaultToastArgs={defaultToastArgs}>
                     <ToastWithoutArgs />
                 </ToastProvider>

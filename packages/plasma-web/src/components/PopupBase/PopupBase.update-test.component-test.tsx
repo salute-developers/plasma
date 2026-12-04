@@ -1,14 +1,11 @@
 import React from 'react';
 import type { FC, PropsWithChildren } from 'react';
-import styled, { createGlobalStyle } from 'styled-components';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
+import styled from 'styled-components';
 import { mount, CypressTestDecorator, getComponent } from '@salutejs/plasma-cy-utils';
-import { surfaceSolid02, surfaceSolid03 } from '@salutejs/plasma-tokens-web';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
+import { surfaceSolidSecondary, surfaceSolidTertiary } from '@salutejs/plasma-themes/tokens/plasma_web';
 
 const Content = styled.div`
-    background: ${surfaceSolid02};
+    background: ${surfaceSolidSecondary};
     padding: 1rem;
     height: 100%;
     box-sizing: border-box;
@@ -19,7 +16,7 @@ const StyledInFrame = styled.div``;
 const OtherContent = styled.div`
     width: 50%;
     height: 50%;
-    background: ${surfaceSolid03};
+    background: ${surfaceSolidTertiary};
     position: absolute;
 
     display: flex;
@@ -46,10 +43,7 @@ describe('plasma-web: PopupBase', () => {
     const Headline3 = getComponent('Headline3');
 
     const CypressTestDecoratorWithTypo: FC<PropsWithChildren> = ({ children }) => (
-        <CypressTestDecorator>
-            <StandardTypoStyle />
-            {children}
-        </CypressTestDecorator>
+        <CypressTestDecorator>{children}</CypressTestDecorator>
     );
 
     function Demo({ open = false, placement }: { open?: boolean; placement?: string }) {

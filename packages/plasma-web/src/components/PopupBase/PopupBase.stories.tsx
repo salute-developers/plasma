@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react';
 import styled from 'styled-components';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import { InSpacingDecorator } from '@salutejs/plasma-sb-utils';
-import { surfaceSolid03 } from '@salutejs/plasma-tokens-web';
+import { surfaceSolidTertiary } from '@salutejs/plasma-themes/tokens/plasma_web';
 
 import { SSRProvider } from '../SSRProvider';
 import { Button } from '../Button';
@@ -118,7 +118,7 @@ const StyledWrapper = styled.div`
 const OtherContent = styled.div`
     width: 50%;
     height: 50%;
-    background: ${surfaceSolid03};
+    background: ${surfaceSolidTertiary};
     position: absolute;
 
     display: flex;
