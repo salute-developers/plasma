@@ -3,7 +3,7 @@
 [![license](https://img.shields.io/github/license/salute-developers/plasma)](https://github.com/salute-developers/plasma/blob/master/LICENSE.txt)
 [![npm version](https://img.shields.io/npm/v/@salutejs/plasma-giga.svg)](https://www.npmjs.com/package/@salutejs/plasma-giga)
 [![typescript](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/dev/typescript)](https://www.typescriptlang.org/)
-[![plasma-themes](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@salutejs/plasma-themes?filename=packages%2Fplasma-giga%2Fpackage.json)](https://www.npmjs.com/package/@salutejs/plasma-themes)
+[![plasma-giga](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/plasma-giga?filename=packages%2Fplasma-giga%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/plasma-giga)
 
 Реализация компонентов для создания веб-приложений.
 
@@ -25,7 +25,7 @@
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/plasma-giga @salutejs/plasma-themes
+$ npm install --save @salutejs/plasma-giga @sddsjs/plasma-giga
 ```
 
 Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
@@ -74,21 +74,21 @@ import { Button } from '@salutejs/plasma-giga/styled-components';
 
 Тема включает в себя цветовые и типографические токены.
 
-Доступны светлая и тёмная темы — `plasma_giga__light` и `plasma_giga__dark`.
+Доступны светлая и тёмная темы — `plasma_giga_default__light` и `plasma_giga_default__dark`.
 
 ### Через импорт css-файла
 
 ```jsx
-import '@salutejs/plasma-themes/css/plasma_giga__light.css';
+import '@sddsjs/plasma-giga/css/plasma_giga_default__light.css';
 ```
 
 ### Через styled-components
 
 ```jsx
 import { createGlobalStyle } from 'styled-components';
-import { plasma_giga__light } from '@salutejs/plasma-themes';
+import { plasma_giga_default__light } from '@sddsjs/plasma-giga';
 
-const Theme = createGlobalStyle(plasma_giga__light);
+const Theme = createGlobalStyle(plasma_giga_default__light);
 
 // вызовите <Theme /> в корне приложения
 ```
@@ -100,7 +100,7 @@ const Theme = createGlobalStyle(plasma_giga__light);
 ```jsx
 // App.tsx
 import { Button, BodyL } from '@salutejs/plasma-giga';
-import '@salutejs/plasma-themes/css/plasma_giga__light.css';
+import '@sddsjs/plasma-giga/css/plasma_giga_default__light.css';
 
 export const App = () => {
     return (
@@ -114,11 +114,11 @@ export const App = () => {
 
 Дизайн-токены доступны в виде js-переменных:
 
--   базовый набор — из `@salutejs/plasma-themes/tokens`
--   уникальные токены темы — из `@salutejs/plasma-themes/tokens/plasma_giga`.
+-   базовый набор — из `@sddsjs/plasma-giga`
+-   уникальные токены темы — из `@sddsjs/plasma-giga/theme/tokens`.
 
 ```jsx
-import { textAccent } from '@salutejs/plasma-themes/tokens';
+import { textAccent } from '@sddsjs/plasma-giga';
 
 <p style={{ color: textAccent }}>Пример использования токена</p>;
 ```

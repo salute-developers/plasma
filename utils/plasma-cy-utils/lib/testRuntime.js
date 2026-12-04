@@ -9,12 +9,13 @@ exports.getTestConfig = exports.getTestPackage = exports.TestTheme = exports.isT
 var react_1 = __importDefault(require("react"));
 var styled_components_1 = require("styled-components");
 var plasma_themes_1 = require("@salutejs/plasma-themes");
+var plasma_giga_1 = require("@sddsjs/plasma-giga");
 var sdds_themes_1 = require("@salutejs/sdds-themes");
 var sdds_os_1 = require("@sddsjs/sdds_os");
 var sdds_finai_1 = require("@sddsjs/sdds_finai");
 var themes_1 = require("@salutejs/plasma-tokens-b2c/themes");
 var plasma_typo_1 = require("@salutejs/plasma-typo");
-var ThemeGIGA = (0, styled_components_1.createGlobalStyle)(plasma_themes_1.plasma_giga__light);
+var ThemeGIGA = (0, styled_components_1.createGlobalStyle)(plasma_giga_1.plasma_giga_default__light);
 var ThemeCS = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_cs__light);
 var ThemeINSOL = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_insol__light);
 var ThemeINSOLNext = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_insol_next__light);
