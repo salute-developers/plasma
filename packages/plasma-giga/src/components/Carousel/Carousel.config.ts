@@ -7,7 +7,7 @@ import {
     surfaceTransparentSecondaryHover,
     surfaceTransparentTertiary,
     textPrimary,
-} from '@salutejs/plasma-themes/tokens/plasma_giga';
+} from '@sddsjs/plasma-giga';
 
 const baseControlView = `
     ${tokens.controlIconButtonColor}: ${textPrimary};

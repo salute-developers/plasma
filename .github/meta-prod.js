@@ -14,7 +14,7 @@ module.exports = {
         scope: [...commonScope, 'plasma-themes', 'plasma-docs-ui', 'plasma-homeds-docs'],
     },
     'plasma-giga': {
-        scope: [...commonScope, 'plasma-themes', 'plasma-docs-ui', 'plasma-giga-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'plasma-giga-docs'],
     },
     'plasma-asdk': {
         scope: [...commonScope, 'plasma-tokens-b2b', 'plasma-themes'],

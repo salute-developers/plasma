@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_giga__dark, plasma_giga__light } from '@salutejs/plasma-themes/es/themes';
+import { plasma_giga_default__dark, plasma_giga_default__light } from '@sddsjs/plasma-giga';
 import { InSpacingDecorator, getGroupedTokens, upperFirstLetter } from '@salutejs/plasma-sb-utils';
 import type { GroupedTokens, TokenData } from '@salutejs/plasma-sb-utils';
 import { cx } from '@salutejs/plasma-new-hope/styled-components';
@@ -43,8 +43,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, GroupedTokens> = {
-    'plasma-giga:light': getGroupedTokens(plasma_giga__light[0]),
-    'plasma-giga:dark': getGroupedTokens(plasma_giga__dark[0]),
+    'plasma-giga:light': getGroupedTokens(plasma_giga_default__light[0]),
+    'plasma-giga:dark': getGroupedTokens(plasma_giga_default__dark[0]),
 };
 
 const ColorTokenData: FC<ColorTokenDataProps> = ({

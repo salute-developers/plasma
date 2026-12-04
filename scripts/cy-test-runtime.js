@@ -12,7 +12,7 @@ const theme = (dependency, name, directory = 'themes') => ({
 
 const packages = {
     'plasma-b2c': { ...theme('@salutejs/plasma-tokens-b2c', 'dark'), typography: true },
-    'plasma-giga': theme('@salutejs/plasma-themes', 'plasma_giga__light'),
+    'plasma-giga': theme('@sddsjs/plasma-giga', 'plasma_giga_default__light', 'theme/themes'),
     'plasma-web': theme('@salutejs/plasma-themes', 'plasma_web__light'),
     'plasma-homeds': theme('@salutejs/plasma-themes', 'plasma_homeds__light'),
     'sdds-cs': { ...theme('@salutejs/sdds-themes', 'sdds_cs__light'), engine: 'emotion' },

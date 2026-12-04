@@ -558,6 +558,7 @@ describe('DatePickerRange', () => {
                     {...calendarProps}
                     label="Range label"
                     titleCaption="Range title caption"
+                    // @ts-expect-error -- leftHelper типизирован как string, но рендерит ReactNode
                     leftHelper={helperLink(onLinkClick)}
                     dividerVariant="icon"
                     dividerIcon={<span data-testid="range-divider">–</span>}

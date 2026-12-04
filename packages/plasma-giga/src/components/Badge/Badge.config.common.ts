@@ -1,5 +1,5 @@
 import { badgeTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyS, bodyXS, bodyXXS } from '@salutejs/plasma-themes/tokens/plasma_giga';
+import { bodyS, bodyXS, bodyXXS } from '@sddsjs/plasma-giga';
 
 export const sizeL = `
     ${badgeTokens.borderRadius}: 0.5rem;

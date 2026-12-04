@@ -1,5 +1,5 @@
 import { tourTokens as tokens, css } from '@salutejs/plasma-new-hope/styled-components';
-import { inverseOverlaySoft, surfaceSolidCard } from '@salutejs/plasma-themes/tokens/plasma_giga';
+import { inverseOverlaySoft, surfaceSolidCard } from '@sddsjs/plasma-giga';
 
 export const config = {
     defaults: {
