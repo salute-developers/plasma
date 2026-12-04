@@ -14,6 +14,7 @@ export const classes = {
     doubleHeaderDate: 'double-header-date',
     doubleHeaderLastDateWrapper: 'double-header--last-date-wrapper',
     disabledPrevButton: 'disabled-prev-button',
+    periodSelectorAlignCenter: 'period-selector-align-center',
     stretched: 'plasma-calendar-stretched',
 };
 
