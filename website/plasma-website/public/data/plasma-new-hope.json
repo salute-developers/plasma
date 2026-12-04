@@ -1,4 +1,18 @@
 {
+  "0.392.1": {
+    "date": "2026-12-04",
+    "core": [
+      {
+        "component": "Calendar",
+        "children": [
+          {
+            "text": "исправлена ошибка сборки Next `Parsing CSS source code failed`"
+          }
+        ]
+      }
+    ],
+    "lib": []
+  },
   "0.392.0": {
     "date": "2026-11-25",
     "core": [
