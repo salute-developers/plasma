@@ -30,10 +30,10 @@ import {
     textNegative,
     textPrimary,
     textSecondary,
-} from '@salutejs-ds/sdds_sbcom/theme/tokens';
+} from '@sddsjs/sdds_sbcom/theme/tokens';
 
 /*
- * NOTE: Mixed DS tokens + raw vars. Prefer @salutejs-ds/sdds_sbcom/theme/tokens where possible.
+ * NOTE: Mixed DS tokens + raw vars. Prefer @sddsjs/sdds_sbcom/theme/tokens where possible.
  * Missing tokens in @salutejs/sdds-themes/tokens: bodyXs, bodyXsBold
  */
 export const config = {
