@@ -15,7 +15,7 @@ import {
     textAccent,
     textPrimary,
     textSecondary,
-} from '@salutejs/plasma-themes/tokens/plasma_giga';
+} from '@sddsjs/plasma-giga';
 
 export const config = {
     defaults: {

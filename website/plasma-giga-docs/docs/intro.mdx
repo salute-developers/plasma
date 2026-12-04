@@ -31,7 +31,7 @@ import WepAppExample from './_examples/_init_web_app.mdx';
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/plasma-giga @salutejs/plasma-themes
+$ npm install --save @salutejs/plasma-giga @sddsjs/plasma-giga
 ```
 
 Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
@@ -128,21 +128,14 @@ export const dsplL = ({
 } as unknown) as CSSObject;
 ```
 
-Есть два пути импорта токенов:
-
-:::tip
-Путь `@salutejs/plasma-themes/tokens/plasma_giga` следует использовать, когда нужны токены, которые есть только в этой теме.
-:::
-
--   базовый набор — из `@salutejs/plasma-themes/tokens`
--   уникальные токены темы — из `@salutejs/plasma-themes/tokens/plasma_giga`
+Все токены темы импортируются из `@sddsjs/plasma-giga`.
 
 Пример использования:
 
 ```jsx
 import React from 'react';
 import styled from 'styled-components';
-import { textAccent, backgroundPrimary, textL } from '@salutejs/plasma-themes/tokens';
+import { textAccent, backgroundPrimary, textL } from '@sddsjs/plasma-giga';
 
 const AppStyled = styled.div`
     padding: 2rem;

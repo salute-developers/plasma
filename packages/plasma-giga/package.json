@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "@salutejs/plasma-new-hope": "0.392.1",
-    "@salutejs/plasma-themes": "0.71.0",
+    "@sddsjs/plasma-giga": "0.1.0",
     "@salutejs/plasma-typo": "0.61.0"
   },
   "devDependencies": {

@@ -33,6 +33,6 @@ export {
     textSBold,
     textXS,
     textXSBold,
-} from '@salutejs/plasma-themes/tokens';
+} from '@sddsjs/plasma-giga';
 
-export * from '@salutejs/plasma-themes/tokens/plasma_giga';
+export * from '@sddsjs/plasma-giga/theme/tokens';

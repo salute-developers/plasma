@@ -5,7 +5,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import { usePrismTheme, useColorMode } from '@docusaurus/theme-common';
 import { PlaygroundPreview } from '@salutejs/plasma-docs-ui';
-import { plasma_giga__dark, plasma_giga__light } from '@salutejs/plasma-themes';
+import { plasma_giga_default__dark, plasma_giga_default__light } from '@sddsjs/plasma-giga';
 import { standard } from '@salutejs/plasma-typo';
 import Translate from '@docusaurus/Translate';
 import clsx from 'clsx';
@@ -15,8 +15,8 @@ import { CodeSandbox } from '../../components';
 import styles from './styles.module.css';
 
 // Именно в этом файле подключаются/управляются темы/токены
-const LightTheme = createGlobalStyle(plasma_giga__light);
-const DarkTheme = createGlobalStyle(plasma_giga__dark);
+const LightTheme = createGlobalStyle(plasma_giga_default__light);
+const DarkTheme = createGlobalStyle(plasma_giga_default__dark);
 
 // INFO: По договоренности с командой дизайна
 const BackgroundPrimaryTokenOverwrite = createGlobalStyle`

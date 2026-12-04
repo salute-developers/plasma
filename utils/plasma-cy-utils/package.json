@@ -32,6 +32,7 @@
     "@salutejs/plasma-tokens-web": "1.89.0",
     "@salutejs/plasma-typo": "0.61.0",
     "@salutejs/sdds-themes": "0.88.0",
+    "@sddsjs/plasma-giga": "0.1.0",
     "@sddsjs/sdds_finai": "0.2.3",
     "@sddsjs/sdds_os": "0.1.1",
     "@types/node": "18.16.20",
