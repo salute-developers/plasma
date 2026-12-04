@@ -1,8 +1,8 @@
 import { css, drawerTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { overlaySoft, surfaceSolidCard, surfaceTransparentPrimary } from '@salutejs-ds/sdds_sbcom/theme/tokens';
+import { overlaySoft, surfaceSolidCard, surfaceTransparentPrimary } from '@sddsjs/sdds_sbcom/theme/tokens';
 
 /*
- * NOTE: Mixed DS tokens + raw vars. Prefer @salutejs-ds/sdds_sbcom/theme/tokens where possible.
+ * NOTE: Mixed DS tokens + raw vars. Prefer @sddsjs/sdds_sbcom/theme/tokens where possible.
  * Missing tokens in @salutejs/sdds-themes/tokens: overlayBlur
  */
 export const config = {

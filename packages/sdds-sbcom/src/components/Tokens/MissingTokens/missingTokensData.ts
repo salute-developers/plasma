@@ -11,7 +11,7 @@ export type MissingTokenEntry = {
 export const missingTokensGeneratedAt = '2026-04-22T10:59:11.046Z';
 
 export const missingTokensDescription =
-    'Package @salutejs/sdds-sbcom: token identifiers gathered from Storybook component config NOTE blocks that list missing design tokens. Primary token module for this package: @salutejs-ds/sdds_sbcom/theme/tokens. Configs may use alternate imports or raw CSS variables where a name is not exported from that module.';
+    'Package @salutejs/sdds-sbcom: token identifiers gathered from Storybook component config NOTE blocks that list missing design tokens. Primary token module for this package: @sddsjs/sdds_sbcom/theme/tokens. Configs may use alternate imports or raw CSS variables where a name is not exported from that module.';
 
 export const missingTokensByConfig: MissingTokenEntry[] = [
     {

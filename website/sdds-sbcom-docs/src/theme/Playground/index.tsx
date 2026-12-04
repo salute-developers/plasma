@@ -5,7 +5,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import { usePrismTheme, useColorMode } from '@docusaurus/theme-common';
 import { PlaygroundPreview } from '@salutejs/plasma-docs-ui';
-import { sdds_sbcom__dark, sdds_sbcom__light } from '@salutejs-ds/sdds_sbcom';
+import { sdds_sbcom_default__dark, sdds_sbcom_default__light } from '@sddsjs/sdds_sbcom';
 import Translate from '@docusaurus/Translate';
 import clsx from 'clsx';
 
@@ -14,8 +14,8 @@ import { CodeSandbox } from '../../components';
 import styles from './styles.module.css';
 
 // Именно в этом файле подключаются/управляются темы/токены
-const LightTheme = createGlobalStyle(sdds_sbcom__light);
-const DarkTheme = createGlobalStyle(sdds_sbcom__dark);
+const LightTheme = createGlobalStyle(sdds_sbcom_default__light);
+const DarkTheme = createGlobalStyle(sdds_sbcom_default__dark);
 
 const StyledWrap = styled.div`
     width: fit-content;

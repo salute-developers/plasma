@@ -8,7 +8,7 @@ import {
     surfaceSolidDefault,
     surfaceSolidTertiary,
     surfaceWarning,
-} from '@salutejs-ds/sdds_sbcom/theme/tokens';
+} from '@sddsjs/sdds_sbcom/theme/tokens';
 
 export const config = {
     defaults: {

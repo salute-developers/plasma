@@ -1,6 +1,6 @@
 import React, { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { sdds_sbcom__dark, sdds_sbcom__light } from '@salutejs-ds/sdds_sbcom';
+import { sdds_sbcom_default__dark, sdds_sbcom_default__light } from '@sddsjs/sdds_sbcom';
 import {
     InSpacingDecorator,
     getGroupedTypographyTokens,
@@ -49,8 +49,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, TypographyStructure> = {
-    'sdds-sbcom:light': getGroupedTypographyTokens(sdds_sbcom__light[0]),
-    'sdds-sbcom:dark': getGroupedTypographyTokens(sdds_sbcom__dark[0]),
+    'sdds-sbcom:light': getGroupedTypographyTokens(sdds_sbcom_default__light[0]),
+    'sdds-sbcom:dark': getGroupedTypographyTokens(sdds_sbcom_default__dark[0]),
 };
 
 type FontWeightControllerProps = {
