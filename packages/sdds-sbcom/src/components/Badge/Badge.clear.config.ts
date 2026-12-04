@@ -7,7 +7,7 @@ import {
     textPositive,
     textPrimary,
     textWarning,
-} from '@salutejs-ds/sdds_sbcom/theme/tokens';
+} from '@sddsjs/sdds_sbcom/theme/tokens';
 
 import { pilled, sizeL, sizeM, sizeS, sizeXS } from './Badge.config.common';
 

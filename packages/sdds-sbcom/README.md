@@ -19,16 +19,16 @@
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/sdds-sbcom @salutejs-ds/sdds_sbcom
+$ npm install --save @salutejs/sdds-sbcom @sddsjs/sdds_sbcom
 ```
 
 ## Варианты поставки
 
 Единственный вариант поставки — предсобранный CSS.
 
-| Точка входа            | Реализация         | Дополнительные зависимости |
-| ----------------------- | ------------------ | --------------------------- |
-| `@salutejs/sdds-sbcom`  | предсобранный CSS  | нет                          |
+| Точка входа            | Реализация        | Дополнительные зависимости |
+| ---------------------- | ----------------- | -------------------------- |
+| `@salutejs/sdds-sbcom` | предсобранный CSS | нет                        |
 
 ```jsx
 import { Button } from '@salutejs/sdds-sbcom';
@@ -58,10 +58,10 @@ Beta-компоненты доступны из точки входа `@salutejs
 
 Тема включает в себя цветовые и типографические токены.
 
-Доступны светлая и тёмная темы — `sdds_sbcom__light` и `sdds_sbcom__dark`.
+Доступны светлая и тёмная темы — `sdds_sbcom_default__light` и `sdds_sbcom_default__dark`.
 
 ```jsx
-import '@salutejs-ds/sdds_sbcom/css/sdds_sbcom__light.css';
+import '@sddsjs/sdds_sbcom/css/sdds_sbcom_default__light.css';
 ```
 
 Переключение темы в рантайме и подключение через css-модули описаны в [документации](https://plasma.sberdevices.ru/sdds-sbcom/).
@@ -71,7 +71,7 @@ import '@salutejs-ds/sdds_sbcom/css/sdds_sbcom__light.css';
 ```jsx
 // App.tsx
 import { Button, BodyL } from '@salutejs/sdds-sbcom';
-import '@salutejs-ds/sdds_sbcom/css/sdds_sbcom__light.css';
+import '@sddsjs/sdds_sbcom/css/sdds_sbcom_default__light.css';
 
 export const App = () => {
     return (
@@ -83,10 +83,10 @@ export const App = () => {
 };
 ```
 
-Дизайн-токены доступны в виде js-переменных из `@salutejs-ds/sdds_sbcom/theme/tokens`:
+Дизайн-токены доступны в виде js-переменных из `@sddsjs/sdds_sbcom/theme/tokens`:
 
 ```jsx
-import { textPrimary } from '@salutejs-ds/sdds_sbcom/theme/tokens';
+import { textPrimary } from '@sddsjs/sdds_sbcom/theme/tokens';
 
 <p style={{ color: textPrimary }}>Пример использования токена</p>;
 ```
@@ -98,6 +98,11 @@ import { textPrimary } from '@salutejs-ds/sdds_sbcom/theme/tokens';
 
 ```js
 const nextConfig = {
-    transpilePackages: ['@salutejs/sdds-sbcom', '@salutejs/plasma-new-hope', '@salutejs/plasma-icons', '@salutejs-ds/sdds_sbcom'],
+    transpilePackages: [
+        '@salutejs/sdds-sbcom',
+        '@salutejs/plasma-new-hope',
+        '@salutejs/plasma-icons',
+        '@sddsjs/sdds_sbcom',
+    ],
 };
 ```
