@@ -7,8 +7,6 @@ import { iconButtonConfig, iconButtonTokens } from '../../../IconButton';
 import { flexCenter } from '../../mixins';
 import { IconDisclosureDownFill } from '../../../_Icon';
 
-import type { CalendarHeaderProps } from './CalendarHeader.types';
-
 const mergedIconButtonConfig = mergeConfig(iconButtonConfig);
 const IconButton = component(mergedIconButtonConfig);
 
@@ -19,7 +17,7 @@ export const StyledCalendarHeader = styled.div`
     padding: var(${tokens.calendarHeaderWrapperPadding});
 `;
 
-export const StyledHeader = styled.button<{ periodSelectorAlign: CalendarHeaderProps['periodSelectorAlign'] }>`
+export const StyledHeader = styled.button`
     border: none;
     background-color: transparent;
     padding: 0;
@@ -40,13 +38,11 @@ export const StyledHeader = styled.button<{ periodSelectorAlign: CalendarHeaderP
     justify-content: space-between;
     align-items: center;
 
-    ${({ periodSelectorAlign }) =>
-        periodSelectorAlign === 'center' &&
-        `
-            flex: 1;
-            min-width: 0;
-            justify-content: center;
-        `}
+    &.${classes.periodSelectorAlignCenter} {
+        flex: 1;
+        min-width: 0;
+        justify-content: center;
+    }
 
     &:hover,
     &:active {

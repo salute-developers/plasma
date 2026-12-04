@@ -1,5 +1,6 @@
 import React from 'react';
 import type { MouseEvent } from 'react';
+import cls from 'classnames';
 
 import { IconDisclosureLeft, IconDisclosureRight } from '../../../_Icon';
 import { CalendarState } from '../../store/types';
@@ -7,7 +8,6 @@ import { getCalendarType, MONTH_NAMES, YEAR_RENDER_COUNT, I18N } from '../../uti
 import type { DateObject } from '../../Calendar.types';
 import { classes, tokens } from '../../Calendar.tokens';
 import { sizeMap } from '../../store/reducer';
-import { cx } from '../../../../utils';
 
 import type { CalendarHeaderProps } from './CalendarHeader.types';
 import {
@@ -109,7 +109,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
 
     const PreviousButton = () => (
         <StyledArrow
-            className={cx(startYear <= 0 && classes.disabledPrevButton)}
+            className={cls(startYear <= 0 && classes.disabledPrevButton)}
             aria-label={`${I18N.previous[locale]} ${currentCalendarType}`}
             onClick={handlePrev}
         >
@@ -148,7 +148,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
                         </StyledArrows>
                     )}
                     <StyledHeader
-                        periodSelectorAlign={periodSelectorAlign}
+                        className={cls(periodSelectorAlign === 'center' && classes.periodSelectorAlignCenter)}
                         type="button"
                         aria-live="polite"
                         id="id-grid-label"
