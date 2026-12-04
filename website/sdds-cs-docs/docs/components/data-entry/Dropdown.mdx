@@ -83,6 +83,8 @@ type ItemOption = {
 };
 ```
 
+Параметр `flip` (по умолчанию `true`) включает коррекцию стороны открытия, если список не помещается в экран. При `flip={false}` список остаётся на стороне, заданной через `placement`.
+
 ## Примеры
 
 <Tabs>
@@ -266,6 +268,7 @@ type ItemOption = {
         }
         ```
     </TabItem>
+
 
     <TabItem value="trigger" label="Trigger">
         Параметр `trigger` принимает строку: `"click"` или `"hover"`.<br />
