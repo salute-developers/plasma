@@ -148,7 +148,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
                         </StyledArrows>
                     )}
                     <StyledHeader
-                        periodSelectorAlign={periodSelectorAlign}
+                        className={cx(periodSelectorAlign === 'center' && classes.periodSelectorAlignCenter)}
                         type="button"
                         aria-live="polite"
                         id="id-grid-label"
