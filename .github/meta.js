@@ -15,9 +15,8 @@ module.exports = {
         themes: 'plasma-themes',
     },
     'plasma-giga': {
-        scope: [...commonScope, 'plasma-themes', 'plasma-new-hope'],
-        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes', 'plasma-themes'],
-        themes: 'plasma-themes',
+        scope: [...commonScope, 'plasma-new-hope'],
+        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
     'plasma-asdk': {
         scope: [...commonScope, 'plasma-tokens-b2b', 'plasma-typo', 'plasma-themes', 'plasma-new-hope'],
@@ -25,13 +24,7 @@ module.exports = {
         themes: 'plasma-themes',
     },
     'plasma-b2c': {
-        scope: [
-            ...commonScope,
-            'plasma-new-hope',
-            'plasma-tokens-b2c',
-            'plasma-tokens-web',
-            'plasma-typo',
-        ],
+        scope: [...commonScope, 'plasma-new-hope', 'plasma-tokens-b2c', 'plasma-tokens-web', 'plasma-typo'],
         required: ['plasma-sb-utils', 'plasma-new-hope'],
         themes: 'plasma-themes',
     },

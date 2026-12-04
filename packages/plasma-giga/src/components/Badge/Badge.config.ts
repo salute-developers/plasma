@@ -26,7 +26,7 @@ import {
     textPositive,
     textPrimary,
     textWarning,
-} from '@salutejs/plasma-themes/tokens/plasma_giga';
+} from '@sddsjs/plasma-giga';
 
 import { pilled, sizeL, sizeM, sizeS, sizeXS } from './Badge.config.common';
 

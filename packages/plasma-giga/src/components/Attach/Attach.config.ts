@@ -49,7 +49,7 @@ import {
     textSecondary,
     textSecondaryActive,
     textSecondaryHover,
-} from '@salutejs/plasma-themes/tokens/plasma_giga';
+} from '@sddsjs/plasma-giga';
 
 // INFO: Rounded radius. Should be removed after token will be added in theme
 const roundedRadius = '1000px';

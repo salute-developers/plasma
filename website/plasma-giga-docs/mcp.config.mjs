@@ -11,7 +11,7 @@ export default {
         'get_component',
     ],
     // Модуль, из которого импортируются токены темы. Разрешается от packages/plasma-giga.
-    tokens: { entry: '@salutejs/plasma-themes/tokens/plasma_giga' },
+    tokens: { entry: '@sddsjs/plasma-giga/theme/tokens' },
     // Перенесено из старого config.mjs без изменений; генератор это поле не читает.
     qdrantConfig: {
         collectionName: 'plasma-docs',

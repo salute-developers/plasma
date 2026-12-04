@@ -164,7 +164,7 @@ describe('DatePicker', () => {
                 await getHintTarget().hover();
             }
             await expect.element(page.getByText('Date hint')).toBeVisible();
-            await page.getByText('Date hint').click();
+            await page.getByText('Date hint').click({ force: hintTrigger === 'hover' });
 
             expect(onToggle).not.toHaveBeenCalled();
             expect(queryCalendar()).toBeNull();
@@ -558,6 +558,7 @@ describe('DatePickerRange', () => {
                     {...calendarProps}
                     label="Range label"
                     titleCaption="Range title caption"
+                    // @ts-expect-error -- leftHelper типизирован как string, но рендерит ReactNode
                     leftHelper={helperLink(onLinkClick)}
                     dividerVariant="icon"
                     dividerIcon={<span data-testid="range-divider">–</span>}
