@@ -5,7 +5,7 @@ import type { InputProps } from '../Input.types';
 import { classes } from '../Input.tokens';
 import styles from '../Input.module.css';
 
-export const InputIndicator = ({ indicator }: Pick<InputProps, 'indicator'>) => {
+export const Indicator = ({ indicator }: Pick<InputProps, 'indicator'>) => {
     if (!indicator?.value) {
         return null;
     }

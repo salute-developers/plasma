@@ -127,10 +127,6 @@ export type InputProps = Omit<
          */
         value?: string;
         /**
-         * Размер триггера подсказки
-         */
-        size?: 's' | 'm';
-        /**
          * Способ открытия тултипа - наведение или клик мышью
          */
         trigger?: 'hover' | 'click';

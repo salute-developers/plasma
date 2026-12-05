@@ -93,12 +93,12 @@ CSS-конфигурации, поэтому фиксируется как ар�
 flowchart TD
     Behavior["TextField / Mask / другие обёртки<br/>Сценарии и состояние значения"] --> Input["Input<br/>Композиция и доступность"]
     Config["CSS-конфигурация обёртки<br/>size / view / appearance"] -.-> Input
-    Input --> Header["InputHeader<br/>Внешний InputLabel и titleCaption"]
-    Input --> Field["InputField<br/>Слоты, InputLabel, InputIndicator, InputHint"]
-    Input --> Helpers["InputHelpers<br/>caption / counter"]
+    Input --> Header["Header<br/>Внешний Label и titleCaption"]
+    Input --> Field["Field<br/>Слоты, Label, Indicator, Hint"]
+    Input --> Helpers["Helpers<br/>caption / counter"]
     Field --> Viewport["Область ввода<br/>flex-wrap: wrap"]
-    Viewport --> Chips["InputChips"]
-    Viewport --> Control["InputControl<br/>textBefore + нативный input + textAfter"]
+    Viewport --> Chips["Chips"]
+    Viewport --> Control["Control<br/>textBefore + нативный input + textAfter"]
     Field -.-> UI["useChipNavigation<br/>Фокус и удаление чипов"]
     Control -.-> Sizing["useInputSizing<br/>Копия значения для CSS-раскладки"]
 ```

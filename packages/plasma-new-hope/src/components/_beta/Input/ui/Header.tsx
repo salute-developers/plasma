@@ -6,11 +6,11 @@ import type { InputProps } from '../Input.types';
 import { classes } from '../Input.tokens';
 import styles from '../Input.module.css';
 
-type InputHeaderProps = Pick<InputProps, 'titleCaption'> & {
+type HeaderProps = Pick<InputProps, 'titleCaption'> & {
     label: ReactNode;
 };
 
-export const InputHeader = ({ label, titleCaption }: InputHeaderProps) => {
+export const Header = ({ label, titleCaption }: HeaderProps) => {
     if (!label && titleCaption == null) {
         return null;
     }

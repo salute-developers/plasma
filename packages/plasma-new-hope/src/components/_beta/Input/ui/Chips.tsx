@@ -8,7 +8,7 @@ import type { InputProps } from '../Input.types';
 import { classes } from '../Input.tokens';
 import styles from '../Input.module.css';
 
-type InputChipsProps = Pick<InputProps, 'chips' | 'disabled' | 'readOnly'> & {
+type ChipsProps = Pick<InputProps, 'chips' | 'disabled' | 'readOnly'> & {
     chipRefs: MutableRefObject<Array<HTMLButtonElement | null>>;
     onChipFocus: (index: number, button: HTMLButtonElement) => void;
     onChipBlur: FocusEventHandler<HTMLButtonElement>;
@@ -22,15 +22,7 @@ const ChipRemoveIcon = () => (
     </>
 );
 
-export const InputChips = ({
-    chips,
-    disabled,
-    readOnly,
-    chipRefs,
-    onChipFocus,
-    onChipBlur,
-    onRemove,
-}: InputChipsProps) => {
+export const Chips = ({ chips, disabled, readOnly, chipRefs, onChipFocus, onChipBlur, onRemove }: ChipsProps) => {
     if (!chips?.value?.length) {
         return null;
     }

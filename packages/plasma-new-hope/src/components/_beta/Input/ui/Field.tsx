@@ -7,9 +7,9 @@ import { classes } from '../Input.tokens';
 import { useChipNavigation } from '../hooks/useChipNavigation';
 import styles from '../Input.module.css';
 
-import { InputChips } from './InputChips';
+import { Chips } from './Chips';
 
-type InputFieldProps = Pick<InputProps, 'contentBefore' | 'contentAfter' | 'chips' | 'disabled' | 'readOnly'> & {
+type FieldProps = Pick<InputProps, 'contentBefore' | 'contentAfter' | 'chips' | 'disabled' | 'readOnly'> & {
     inputRef: RefObject<HTMLInputElement>;
     children: ReactNode;
     label: ReactNode;
@@ -18,7 +18,7 @@ type InputFieldProps = Pick<InputProps, 'contentBefore' | 'contentAfter' | 'chip
     outerHint: ReactNode;
 };
 
-export const InputField = ({
+export const Field = ({
     inputRef,
     contentBefore,
     contentAfter,
@@ -30,7 +30,7 @@ export const InputField = ({
     indicator,
     hint,
     outerHint,
-}: InputFieldProps) => {
+}: FieldProps) => {
     const editorRef = useRef<HTMLDivElement>(null);
     const viewportRef = useRef<HTMLDivElement>(null);
     const { chipRefs, handleChipFocus, handleChipBlur, handleRemove, handleKeyDown } = useChipNavigation({
@@ -72,7 +72,7 @@ export const InputField = ({
                 )}
                 <div ref={editorRef} className={cls(styles.editor, classes.inputEditor)}>
                     <div ref={viewportRef} className={cls(styles.viewport, classes.inputViewport)}>
-                        <InputChips
+                        <Chips
                             chips={chips}
                             disabled={disabled}
                             readOnly={readOnly}
