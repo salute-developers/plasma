@@ -52,6 +52,8 @@ describeFn('Tooltip', () => {
         cy.contains('Tooltip text').should('not.be.visible');
     });
 
+    // TODO(unit-tests): tests/Tooltip.test.tsx —
+    // "Tooltip > onDismiss > reports the esc reason once and waits for the parent to close".
     it('reports onDismiss with esc reason', () => {
         const onDismiss = cy.stub().as('onDismiss');
 
@@ -62,6 +64,7 @@ describeFn('Tooltip', () => {
         cy.get('@onDismiss').should('have.been.calledWith', 'esc');
     });
 
+    // TODO(unit-tests): tests/Tooltip.test.tsx — "Tooltip > onDismiss > does not report Escape when closed".
     it('does not report esc when tooltip is closed', () => {
         const onDismiss = cy.stub().as('onDismiss');
 

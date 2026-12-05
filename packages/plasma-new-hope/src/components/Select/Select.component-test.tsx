@@ -743,6 +743,7 @@ describeFn('Select', () => {
         });
     });
 
+    // TODO(unit-tests): reports each toggle of the trigger without changing the selection
     it('onToggle', () => {
         cy.viewport(400, 300);
 
@@ -801,6 +802,7 @@ describeFn('Select', () => {
         cy.get('@onToggle').should('have.been.calledWith', false);
     });
 
+    // TODO(unit-tests): reports the selected value and item and closes the list
     it('prop: onChange', () => {
         cy.viewport(400, 300);
 
@@ -820,6 +822,7 @@ describeFn('Select', () => {
         cy.get('@onChange').its('firstCall.args.1.value').should('eq', 'north_america');
     });
 
+    // TODO(unit-tests): calls the custom select-all action on click
     it('prop: onClick', () => {
         cy.viewport(400, 300);
 
@@ -2512,6 +2515,7 @@ describeFn('Select', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): keeps the selection intact when keyboard input targets a read-only control
     it('readOnly: does not handle keyboard navigation or remove chips', () => {
         const onChange = cy.stub().as('onChange');
 

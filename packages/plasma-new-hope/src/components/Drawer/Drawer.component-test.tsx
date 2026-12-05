@@ -256,6 +256,7 @@ describeFn('Drawer', () => {
         cy.get('.popup-base-root').should('not.exist');
     });
 
+    // TODO(unit-tests): requests closure on Escape only while open
     it('close by Esc', () => {
         mount(<Demo closeOnEsc withNoAnimation={false} />);
 

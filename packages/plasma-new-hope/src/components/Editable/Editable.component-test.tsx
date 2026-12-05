@@ -96,6 +96,9 @@ describeFn('Editable', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): tests/Editable.test.tsx —
+    // "Editable > placeholder > stays visible when the empty field is focused".
+    // Focus, accessible name and placeholder visibility; keep the visual snapshot.
     it('empty, placeholder, focused', () => {
         const TextComponent = getComponent(textComponentName);
 
@@ -323,6 +326,8 @@ describeFn('Editable', () => {
         cy.get('svg').should('be.visible');
     });
 
+    // TODO(unit-tests): tests/Editable.test.tsx —
+    // "Editable > onPaste > pastes clipboard text as one line and forwards the paste event".
     it('paste strips line breaks', () => {
         const H5 = getComponent('H5');
 

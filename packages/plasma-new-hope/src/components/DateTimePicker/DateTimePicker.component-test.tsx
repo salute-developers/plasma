@@ -723,6 +723,7 @@ describeFn('DateTimePicker', () => {
         cy.get('body').click(0, 0);
     });
 
+    // TODO(unit-tests): keeps the input blur commit separate from calendar navigation
     it('prop: onChangeVisibleDate', () => {
         cy.viewport(750, 700);
 
@@ -773,6 +774,7 @@ describeFn('DateTimePicker', () => {
         cy.get('input').eq(2).parent().should('have.text', 'PM');
     });
 
+    // TODO(unit-tests): reports a draft while typing and commits the complete local date and time
     it('hasTimeFormat: typed 24-hour hours set the meridiem and stay 24-hour in callbacks', () => {
         cy.viewport(750, 700);
 

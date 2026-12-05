@@ -145,6 +145,7 @@ describeFn('plasma-new-hope: Wheel', () => {
         cy.get('button').each(($button) => expect($button).to.have.attr('tabindex', '-1'));
     });
 
+    // TODO(unit-tests): proposes the next column value from the keyboard
     it('emits the full controlled value and waits for a parent update', () => {
         const onChange = cy.stub().as('onChange');
         const Controlled = () => {
@@ -186,6 +187,7 @@ describeFn('plasma-new-hope: Wheel', () => {
         cy.get('@onChange').should('have.been.calledThrice');
     });
 
+    // TODO(unit-tests): skips disabled items and carries the untouched column value into the change
     it('skips disabled options with arrows and Home/End and respects boundaries', () => {
         const onChange = cy.stub().as('onChange');
         mount(

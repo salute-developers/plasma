@@ -456,6 +456,7 @@ describeFn('Combobox', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): keeps the selection intact when keyboard input targets a read-only control
     it('readOnly: does not handle keyboard navigation or remove chips', () => {
         const onChange = cy.stub().as('onChange');
 
@@ -1387,6 +1388,7 @@ describeFn('Combobox', () => {
         });
     });
 
+    // TODO(unit-tests): opens once on input clicks and reports dismissal on outside click
     it('onToggle', () => {
         cy.viewport(400, 300);
 
@@ -1474,6 +1476,7 @@ describeFn('Combobox', () => {
         cy.get('@onChange').its('firstCall.args.1.value').should('eq', 'north_america');
     });
 
+    // TODO(unit-tests): calls the custom select-all action once when activated from the results
     it('prop: onClick', () => {
         cy.viewport(400, 300);
 
@@ -1704,6 +1707,8 @@ describeFn('Combobox', () => {
         cy.get('@onChangeValue').should('have.been.calledThrice');
     });
 
+    // TODO(unit-tests): commits the clicked result without reporting another query change
+    // TODO(unit-tests): reports the typed query and filters results without selecting an item
     it('onChangeValue: triggers only on user input', () => {
         const handleSingleChangeValue = cy.stub().as('onSingleChangeValue');
         const handleMultipleChangeValue = cy.stub().as('onMultipleChangeValue');
@@ -3029,6 +3034,7 @@ describeFn('Combobox', () => {
         cy.get('[id$="C"]').should('have.attr', 'aria-selected', 'false');
     });
 
+    // TODO(unit-tests): emits the native selection change and includes the value in form data when named
     it('native form: single name submits selected value', () => {
         const onSubmit = cy.stub().as('onSubmit');
 
@@ -3062,6 +3068,7 @@ describeFn('Combobox', () => {
         });
     });
 
+    // TODO(unit-tests): keeps form data and the change event in sync when named options are added and removed
     it('native form: multiple name submits selected values', () => {
         const onSubmit = cy.stub().as('onSubmit');
 

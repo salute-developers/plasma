@@ -145,6 +145,7 @@ describeFn('NumberFormat', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): reports the numeric and formatted value when typing
     it('prop: onChange', () => {
         const onChange = cy.stub().as('onChange');
 

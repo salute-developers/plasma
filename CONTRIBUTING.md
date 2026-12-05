@@ -109,8 +109,6 @@ npm run test --workspace=@salutejs/sdds-api-tests
 -   `*.test.ts` — логика, выполняется в Node.
 -   `*.test.tsx` — поведение компонентов, выполняется в Chromium. Компоненты берутся из `src/examples/components`, поэтому тест запускается один раз, а не в каждой вертикали.
 
-Утилиты с DOM-измерениями также проверяются в `*.test.tsx`, с настоящими браузерными API. Unit-тесты подключают общую декларацию CSS Modules из `src/components/_beta/css-modules.d.ts`, которая описывает произвольные имена классов, включая классы beta-компонентов и тем. Unit-тесты beta-компонентов исключаются из сборки деклараций типов в `src/components/_beta/tsconfig.json`.
-
 Тесты лежат в папке `tests/` компонента в `packages/plasma-new-hope`: тест компонента — в её корне, тесты утилит и хуков повторяют структуру исходников. Cypress-тест (`*.component-test.tsx`) остаётся в корне компонента.
 
 ```
@@ -130,6 +128,14 @@ DatePicker/
 npm run unit-tests:run                 # все тесты
 npm run unit-tests:run -- DatePicker   # тесты одного компонента
 ```
+
+Проверка типов исходников, unit-тестов и конфигурации Vitest:
+
+```sh
+npx tsc -p packages/plasma-new-hope/tsconfig.json
+```
+
+Основной `tsconfig.json` проверяет типы без генерации файлов. Сборка деклараций использует `tsconfig.build.json`, который исключает тесты и сохраняет прежнюю структуру каталога `types`.
 
 ## Cypress тесты
 

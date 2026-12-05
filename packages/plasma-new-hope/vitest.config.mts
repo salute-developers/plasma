@@ -2,6 +2,8 @@ import { fileURLToPath } from 'url';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 
+import ComponentReporter from './scripts/vitest-component-reporter.mjs';
+
 /**
  * Unit-тесты ядра.
  * - `*.test.ts` — чистая логика, выполняется в Node.
@@ -16,6 +18,10 @@ export default defineConfig({
     },
     test: {
         clearMocks: true,
+        reporters: [
+            new ComponentReporter(),
+            ...(process.env.GITHUB_ACTIONS === 'true' ? ['github-actions' as const] : []),
+        ],
         projects: [
             {
                 extends: true,
