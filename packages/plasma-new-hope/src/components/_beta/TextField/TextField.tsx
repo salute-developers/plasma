@@ -9,12 +9,23 @@ import { classes } from './TextField.tokens';
 import styles from './TextField.module.css';
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
-    ({ requiredIndicator, requiredPlacement, optionalText, rootProps, ...rest }, ref) => {
+    (
+        {
+            label,
+            _runtimeProps: runtimeProps,
+            hasRequiredIndicator,
+            requiredPlacement,
+            optionalText,
+            rootProps,
+            ...rest
+        },
+        ref,
+    ) => {
         let indicator: InputProps['indicator'];
         if (optionalText) {
             indicator = { value: 'optional', optionalText };
         }
-        if (requiredIndicator) {
+        if (hasRequiredIndicator) {
             indicator = { value: 'required', placement: requiredPlacement };
         }
 
@@ -22,6 +33,11 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             <Input
                 {...rest}
                 ref={ref}
+                label={
+                    runtimeProps?.labelPlacement === undefined
+                        ? label
+                        : { ...label, placement: runtimeProps.labelPlacement }
+                }
                 rootProps={{ ...rootProps, className: cls(styles.root, classes.textFieldRoot, rootProps?.className) }}
                 indicator={indicator}
                 // Отсекаем внутренний API чипов и для потребителей без TypeScript.

@@ -7,18 +7,18 @@
     --sdds-core-textfield-divider-height: 0.0625rem;
     --sdds-core-textfield-layout-gap: 0;
     --sdds-core-textfield-helpers-gap: 0.25rem;
+    --sdds-core-textfield-label-font-family: var(--sdds-core-textfield-font-family);
+    --sdds-core-textfield-label-font-style: var(--sdds-core-textfield-font-style);
+    --sdds-core-textfield-label-font-weight: var(--sdds-core-textfield-font-weight);
     --sdds-core-textfield-label-font-size: var(--sdds-core-textfield-font-size);
     --sdds-core-textfield-label-line-height: var(--sdds-core-textfield-line-height);
+    --sdds-core-textfield-label-letter-spacing: var(--sdds-core-textfield-letter-spacing);
     --sdds-core-textfield-helper-gap: 0.25rem;
     --sdds-core-textfield-helper-font-size: var(--plasma-typo-body-xs-font-size);
     --sdds-core-textfield-helper-line-height: var(--plasma-typo-body-xs-line-height);
     --sdds-core-textfield-helper-letter-spacing: var(--plasma-typo-body-xs-letter-spacing);
     --sdds-core-textfield-header-gap: 0.25rem;
     --sdds-core-textfield-header-content-gap: 0.25rem;
-    --sdds-core-textfield-inner-label-font-size: var(--plasma-typo-body-xs-font-size);
-    --sdds-core-textfield-inner-label-line-height: var(--plasma-typo-body-xs-line-height);
-    --sdds-core-textfield-inner-label-letter-spacing: var(--plasma-typo-body-xs-letter-spacing);
-    --sdds-core-textfield-inner-padding-block: 0;
     --sdds-core-textfield-affix-gap: 0.25rem;
     --sdds-core-textfield-min-width: 8ch;
     --sdds-core-textfield-indicator-gap: 0.25rem;
@@ -26,12 +26,8 @@
     --sdds-core-textfield-helper-font-family: var(--plasma-typo-body-xs-font-family);
     --sdds-core-textfield-helper-font-style: var(--plasma-typo-body-xs-font-style);
     --sdds-core-textfield-helper-font-weight: var(--plasma-typo-body-xs-font-weight);
-    --sdds-core-textfield-inner-label-font-family: var(--plasma-typo-body-xs-font-family);
-    --sdds-core-textfield-inner-label-font-style: var(--plasma-typo-body-xs-font-style);
-    --sdds-core-textfield-inner-label-font-weight: var(--plasma-typo-body-xs-font-weight);
     --sdds-core-textfield-field-required-size: 0.5rem;
     --sdds-core-textfield-required-top: 0.25rem;
-    --sdds-core-textfield-inner-label-space: calc(var(--sdds-core-textfield-inner-label-line-height) + 0.125rem);
     --sdds-core-textfield-padding: 0;
     --sdds-core-textfield-border-radius: 0;
     --sdds-core-textfield-content-padding-inline: 0;
@@ -108,7 +104,6 @@
     --sdds-core-textfield-title-caption-padding-top: 0.1875rem;
     --sdds-core-textfield-field-required-size: 0.375rem;
     --sdds-core-textfield-editor-gap: 0.25rem;
-    --sdds-core-textfield-inner-label-space: var(--sdds-core-textfield-inner-label-line-height);
     --sdds-core-textfield-gap: 0.375rem;
 }
 
@@ -126,6 +121,5 @@
     --sdds-core-textfield-field-required-size: 0.375rem;
     --sdds-core-textfield-required-top: 0.125rem;
     --sdds-core-textfield-editor-gap: 0.25rem;
-    --sdds-core-textfield-inner-label-space: var(--sdds-core-textfield-inner-label-line-height);
     --sdds-core-textfield-gap: 0.25rem;
 }

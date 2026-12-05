@@ -31,8 +31,12 @@
     gap: var(--sdds-core-input-header-content-gap, var(--sdds-core-input-gap));
     padding-block-end: var(--sdds-core-input-header-gap);
     color: var(--sdds-core-input-label-color, inherit);
+    font-family: var(--sdds-core-input-label-font-family, inherit);
+    font-style: var(--sdds-core-input-label-font-style, inherit);
+    font-weight: var(--sdds-core-input-label-font-weight, inherit);
     font-size: var(--sdds-core-input-label-font-size, inherit);
     line-height: var(--sdds-core-input-label-line-height, inherit);
+    letter-spacing: var(--sdds-core-input-label-letter-spacing, inherit);
 }
 
 .root[data-label-placement='outer'] .header {
@@ -209,6 +213,7 @@
 
 .contentAfter {
     padding-inline-end: var(--sdds-core-input-content-slot-padding, 0);
+    color: var(--sdds-core-input-content-after-color, var(--sdds-core-input-content-color, inherit));
 }
 
 .root[data-has-inner-hint] .contentAfter {
@@ -496,6 +501,10 @@
 @media (hover: hover) and (pointer: fine) {
     .root:not([data-disabled], [data-readonly]) .field:hover:not(:focus-within) {
         background: var(--sdds-core-input-background-color-hover, var(--sdds-core-input-background-color, transparent));
+    }
+
+    .root:not([data-disabled], [data-readonly]) .field:hover:not(:focus-within)::after {
+        background: var(--sdds-core-input-divider-color-hover, var(--sdds-core-input-divider-color, currentColor));
     }
 
     .chipFull:not(:disabled):hover {

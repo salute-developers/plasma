@@ -1,34 +1,34 @@
 import React, { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useArgs } from 'storybook/preview-api';
-import { action } from 'storybook/actions';
 import { disableProps, exampleOnly } from '@salutejs/plasma-sb-utils';
 import { PlasmaOutline as PlasmaOutline16 } from '@salutejs/sdds-icons/16/PlasmaOutline';
 import { PlasmaOutline as PlasmaOutline24 } from '@salutejs/sdds-icons/24/PlasmaOutline';
-import { DisclosureDownOutline as DisclosureDownOutline16 } from '@salutejs/sdds-icons/16/DisclosureDownOutline';
-import { DisclosureDownOutline as DisclosureDownOutline24 } from '@salutejs/sdds-icons/24/DisclosureDownOutline';
 import { CloseOutline as CloseOutline16 } from '@salutejs/sdds-icons/16/CloseOutline';
 import { CloseOutline as CloseOutline24 } from '@salutejs/sdds-icons/24/CloseOutline';
 
 import { TextField } from './TextField';
 import type { TextFieldProps } from './TextField';
+import { textFieldConfigurations } from './TextField.config';
+
+// Storybook combines controls into one object, while the component API uses appearance to select the structure.
+const StoryTextField = (TextField as unknown) as React.ComponentType<
+    StoryProps & Pick<TextFieldProps, 'label' | 'hint' | 'contentBefore' | 'contentAfter'>
+>;
 
 type StoryProps = Omit<
     TextFieldProps,
-    'requiredIndicator' | 'optionalText' | 'hint' | 'contentBefore' | 'contentAfter' | 'label'
+    'hasRequiredIndicator' | 'optionalText' | 'hint' | 'contentBefore' | 'contentAfter' | 'label'
 > & {
+    appearance: keyof typeof textFieldConfigurations;
+    hasRequiredIndicator?: boolean;
+    optionalText?: string;
     labelText?: string;
-    labelPlacement?: NonNullable<NonNullable<TextFieldProps['label']>['placement']>;
     keepPlaceholder?: boolean;
-    labelIndicator?: 'none' | 'required' | 'optional';
-    fieldIndicator?: 'none' | 'required';
-    optionalIndicatorText?: string;
     outerHintVariant?: 'None' | 'Outer';
     innerHintVariant?: 'None' | 'Outer' | 'Inner';
     fieldHintVariant?: 'None' | 'Inner';
     hintText?: string;
-    hintSize?: 'auto' | 's' | 'm';
-    innerSize?: Exclude<TextFieldProps['size'], 'xs'>;
     hasContentBefore?: boolean;
     hasContentAfter?: boolean;
     hasCaption?: boolean;
@@ -37,31 +37,20 @@ type StoryProps = Omit<
     hasTextBefore?: boolean;
     hasTextAfter?: boolean;
     hasHint?: boolean;
-    hasRequiredIndicator?: boolean;
-    hasOptionalIndicator?: boolean;
+    isOuterLabel?: boolean;
+    isInnerLabel?: boolean;
+    isNoneLabel?: boolean;
     fieldWidth?: number;
-};
-
-const getIndicatorProps = (indicator: StoryProps['labelIndicator'], optionalText: string): TextFieldProps => {
-    if (indicator === 'required') {
-        return { requiredIndicator: true };
-    }
-    if (indicator === 'optional') {
-        return { optionalText };
-    }
-    return {};
 };
 
 const meta: Meta<StoryProps> = {
     title: '_Beta/Data Entry/TextField',
-    component: TextField,
+    component: StoryTextField,
     args: {
-        appearance: 'default',
-        view: 'default',
+        appearance: 'DefaultLabelOuter',
+        validationState: 'default',
         size: 'm',
-        innerSize: 'm',
         labelText: 'Название поля',
-        labelPlacement: 'outer',
         placeholder: 'Введите значение',
         value: '',
         caption: 'Вспомогательный текст',
@@ -73,14 +62,12 @@ const meta: Meta<StoryProps> = {
         readOnly: false,
         keepPlaceholder: false,
         requiredPlacement: 'right',
-        labelIndicator: 'none',
-        fieldIndicator: 'none',
-        optionalIndicatorText: 'Необязательно',
+        hasRequiredIndicator: false,
+        optionalText: 'Необязательно',
         outerHintVariant: 'None',
         innerHintVariant: 'None',
         fieldHintVariant: 'None',
         hintText: 'Подсказка для поля',
-        hintSize: 'auto',
         hasContentBefore: false,
         hasContentAfter: false,
         hasCaption: true,
@@ -89,18 +76,25 @@ const meta: Meta<StoryProps> = {
         hasTextBefore: false,
         hasTextAfter: false,
         hasHint: false,
-        hasRequiredIndicator: false,
-        hasOptionalIndicator: false,
+        isOuterLabel: true,
+        isInnerLabel: false,
+        isNoneLabel: false,
         fieldWidth: 320,
-        onChange: action('onChange'),
     },
     argTypes: {
-        appearance: { options: ['default', 'clear'], control: 'select' },
-        view: { options: ['default', 'positive', 'warning', 'negative'], control: 'select' },
+        appearance: {
+            name: 'appearance',
+            options: Object.keys(textFieldConfigurations),
+            control: 'select',
+        },
+        validationState: { options: ['default', 'success', 'warning', 'error'], control: 'select' },
         size: {
             options: ['xl', 'l', 'm', 's', 'xs'],
             control: 'select',
-            if: { arg: 'labelPlacement', neq: 'inner' },
+        },
+        hasRequiredIndicator: {
+            name: 'hasRequiredIndicator',
+            control: 'boolean',
         },
         requiredPlacement: {
             options: ['left', 'right'],
@@ -116,53 +110,33 @@ const meta: Meta<StoryProps> = {
         textAfter: { control: 'text', if: { arg: 'hasTextAfter' } },
         disabled: { control: 'boolean' },
         readOnly: { control: 'boolean' },
+        labelText: { name: 'label', control: 'text' },
+        keepPlaceholder: {
+            name: 'keepPlaceholder',
+            control: 'boolean',
+            if: { arg: 'isInnerLabel' },
+        },
+        optionalText: { name: 'optionalText', control: 'text' },
+        outerHintVariant: {
+            name: 'Hint',
+            options: ['None', 'Outer'],
+            control: 'select',
+            if: { arg: 'isOuterLabel' },
+        },
+        innerHintVariant: {
+            name: 'Hint',
+            options: ['None', 'Inner', 'Outer'],
+            control: 'select',
+            if: { arg: 'isInnerLabel' },
+        },
+        fieldHintVariant: {
+            name: 'Hint',
+            options: ['None', 'Inner'],
+            control: 'select',
+            if: { arg: 'isNoneLabel' },
+        },
+        hintText: { name: 'hint value', control: 'text', if: { arg: 'hasHint' } },
         ...exampleOnly({
-            labelText: { name: 'label.value', control: 'text' },
-            labelPlacement: { name: 'label.placement', options: ['outer', 'inner', 'none'], control: 'select' },
-            keepPlaceholder: {
-                name: 'label.keepPlaceholder',
-                control: 'boolean',
-                if: { arg: 'labelPlacement', eq: 'inner' },
-            },
-            innerSize: {
-                name: 'size',
-                options: ['xl', 'l', 'm', 's'],
-                control: 'select',
-                if: { arg: 'labelPlacement', eq: 'inner' },
-            },
-            labelIndicator: {
-                name: 'indicator',
-                options: ['none', 'required', 'optional'],
-                control: 'select',
-                if: { arg: 'labelPlacement', neq: 'none' },
-            },
-            fieldIndicator: {
-                name: 'indicator',
-                options: ['none', 'required'],
-                control: 'select',
-                if: { arg: 'labelPlacement', eq: 'none' },
-            },
-            optionalIndicatorText: { control: 'text', if: { arg: 'hasOptionalIndicator' } },
-            outerHintVariant: {
-                name: 'Hint',
-                options: ['None', 'Outer'],
-                control: 'select',
-                if: { arg: 'labelPlacement', eq: 'outer' },
-            },
-            innerHintVariant: {
-                name: 'Hint',
-                options: ['None', 'Inner', 'Outer'],
-                control: 'select',
-                if: { arg: 'labelPlacement', eq: 'inner' },
-            },
-            fieldHintVariant: {
-                name: 'Hint',
-                options: ['None', 'Inner'],
-                control: 'select',
-                if: { arg: 'labelPlacement', eq: 'none' },
-            },
-            hintText: { control: 'text', if: { arg: 'hasHint' } },
-            hintSize: { options: ['auto', 's', 'm'], control: 'select', if: { arg: 'hasHint' } },
             hasContentBefore: { control: 'boolean' },
             hasContentAfter: { control: 'boolean' },
             hasCaption: { control: 'boolean' },
@@ -174,16 +148,15 @@ const meta: Meta<StoryProps> = {
         } as const),
         ...disableProps([
             'label',
-            'requiredIndicator',
-            'optionalText',
             'hint',
             'contentBefore',
             'contentAfter',
             'rootProps',
             'defaultValue',
             'hasHint',
-            'hasRequiredIndicator',
-            'hasOptionalIndicator',
+            'isOuterLabel',
+            'isInnerLabel',
+            'isNoneLabel',
         ]),
     },
 };
@@ -192,19 +165,17 @@ export default meta;
 
 export const Default: StoryObj<StoryProps> = {
     render: function DefaultStory({
+        appearance: appearanceName = 'DefaultLabelOuter',
         labelText = 'Название поля',
-        labelPlacement = 'outer',
         size = 'm',
-        innerSize = 'm',
+        validationState = 'default',
         keepPlaceholder,
-        labelIndicator = 'none',
-        fieldIndicator = 'none',
-        optionalIndicatorText = 'Необязательно',
+        hasRequiredIndicator = false,
+        optionalText = 'Необязательно',
         outerHintVariant = 'None',
         innerHintVariant = 'None',
         fieldHintVariant = 'None',
         hintText,
-        hintSize = 'auto',
         hasContentBefore,
         hasContentAfter,
         hasCaption,
@@ -213,62 +184,86 @@ export const Default: StoryObj<StoryProps> = {
         hasTextBefore,
         hasTextAfter,
         hasHint: currentHasHint,
-        hasRequiredIndicator: currentHasRequiredIndicator,
-        hasOptionalIndicator: currentHasOptionalIndicator,
+        isOuterLabel: currentIsOuterLabel,
+        isInnerLabel: currentIsInnerLabel,
+        isNoneLabel: currentIsNoneLabel,
         fieldWidth = 320,
         onChange,
         ...args
     }) {
         const [, updateArgs] = useArgs<StoryProps>();
-        const resolvedSize = labelPlacement === 'inner' ? innerSize : size;
-        const indicator = labelPlacement === 'none' ? fieldIndicator : labelIndicator;
+        const filled = String(args.value ?? '').length > 0;
+        const configuration = textFieldConfigurations[appearanceName];
+        const { runtimeProps, hintPlacements } = configuration;
+        const { labelPlacement } = runtimeProps;
+        const isOuterLabel = labelPlacement === 'outer';
+        const isInnerLabel = labelPlacement === 'inner';
+        const isNoneLabel = labelPlacement === 'none';
+        const availableSizes: readonly string[] = configuration.sizes;
+        const resolvedSize = availableSizes.includes(size) ? size : 'm';
         const hintVariant = { outer: outerHintVariant, inner: innerHintVariant, none: fieldHintVariant }[
             labelPlacement
         ];
-        const hasHint = hintVariant !== 'None';
-        const hasRequiredIndicator = indicator === 'required';
-        const hasOptionalIndicator = indicator === 'optional';
+        const hintPlacement = hintVariant === 'Outer' ? 'outer' : 'inner';
+        const hasHint = hintVariant !== 'None' && (hintPlacements as readonly string[]).includes(hintPlacement);
         const BeforeIcon = resolvedSize === 'xs' ? PlasmaOutline16 : PlasmaOutline24;
-        const DownIcon = resolvedSize === 'xs' ? DisclosureDownOutline16 : DisclosureDownOutline24;
-        const CloseIcon = resolvedSize === 'xs' ? CloseOutline16 : CloseOutline24;
-        const AfterIcon = args.appearance === 'clear' ? CloseIcon : DownIcon;
+        const AfterIcon = resolvedSize === 'xs' ? CloseOutline16 : CloseOutline24;
 
         // Условия Storybook читают args: синхронизируем видимость настроек с активными селекторами.
         useEffect(() => {
-            if (
-                currentHasHint === hasHint &&
-                currentHasRequiredIndicator === hasRequiredIndicator &&
-                currentHasOptionalIndicator === hasOptionalIndicator
-            ) {
+            const nextArgs: { -readonly [Key in keyof StoryProps]?: StoryProps[Key] } = {};
+            if (resolvedSize !== size) {
+                nextArgs.size = resolvedSize;
+            }
+            if (currentIsOuterLabel !== isOuterLabel) {
+                nextArgs.isOuterLabel = isOuterLabel;
+            }
+            if (currentIsInnerLabel !== isInnerLabel) {
+                nextArgs.isInnerLabel = isInnerLabel;
+            }
+            if (currentIsNoneLabel !== isNoneLabel) {
+                nextArgs.isNoneLabel = isNoneLabel;
+            }
+            if (!filled && (validationState === 'success' || validationState === 'warning')) {
+                nextArgs.validationState = 'default';
+            }
+            if (currentHasHint === hasHint && Object.keys(nextArgs).length === 0) {
                 return;
             }
-            updateArgs({ hasHint, hasRequiredIndicator, hasOptionalIndicator });
+            updateArgs({ hasHint, ...nextArgs });
         }, [
             currentHasHint,
-            currentHasRequiredIndicator,
-            currentHasOptionalIndicator,
+            currentIsOuterLabel,
+            currentIsInnerLabel,
+            currentIsNoneLabel,
+            filled,
             hasHint,
-            hasRequiredIndicator,
-            hasOptionalIndicator,
+            isOuterLabel,
+            isInnerLabel,
+            isNoneLabel,
+            resolvedSize,
+            size,
             updateArgs,
+            validationState,
         ]);
 
         return (
             <div style={{ width: fieldWidth, maxWidth: '100%', paddingRight: '3rem' }}>
-                <TextField
+                <StoryTextField
                     {...args}
+                    appearance={appearanceName}
                     size={resolvedSize}
+                    validationState={validationState}
                     label={{
                         value: labelText,
-                        placement: labelPlacement,
                         keepPlaceholder: labelPlacement === 'inner' && keepPlaceholder,
                     }}
-                    {...getIndicatorProps(indicator, optionalIndicatorText)}
+                    hasRequiredIndicator={hasRequiredIndicator}
+                    optionalText={optionalText}
                     hint={
                         hasHint
                             ? {
                                   value: hintText,
-                                  size: hintSize === 'auto' ? undefined : hintSize,
                                   targetPlacement: hintVariant === 'Outer' ? 'outer' : 'inner',
                               }
                             : undefined
@@ -280,7 +275,7 @@ export const Default: StoryObj<StoryProps> = {
                     textAfter={hasTextAfter ? args.textAfter : undefined}
                     contentBefore={hasContentBefore ? <BeforeIcon aria-hidden="true" /> : undefined}
                     contentAfter={hasContentAfter ? <AfterIcon aria-hidden="true" /> : undefined}
-                    onChange={(event) => {
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
                         updateArgs({ value: event.currentTarget.value });
                         onChange?.(event);
                     }}

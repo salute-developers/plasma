@@ -3,7 +3,7 @@ import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { describe, it } from 'node:test';
 import { expectTypeOf } from 'expect-type';
 // Новый компонент пока поставляется только из beta ядра, без конфигураций вертикалей.
-import { TextField, textFieldTokens, inputTokens } from '@salutejs/plasma-new-hope/beta';
+import { TextField, textFieldTokens, textFieldRuntimeProps, inputTokens } from '@salutejs/plasma-new-hope/beta';
 import type { TextFieldProps, TextFieldLabelPlacement, InputProps } from '@salutejs/plasma-new-hope/beta';
 
 type Props = ComponentProps<typeof TextField>;
@@ -54,6 +54,7 @@ describe('Beta TextField API', () => {
         expectTypeOf<typeof textFieldTokens>().not.toHaveProperty('headerHintSize');
         expectTypeOf<typeof inputTokens>().not.toHaveProperty('headerHintSize');
         expectTypeOf<typeof textFieldTokens>().not.toHaveProperty('chipBackgroundColor');
+        expectTypeOf<typeof textFieldRuntimeProps>().toHaveProperty('labelPlacement').toEqualTypeOf<string>();
     });
 
     it('HTMLInputElement', () => {
