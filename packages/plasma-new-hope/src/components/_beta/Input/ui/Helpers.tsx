@@ -5,12 +5,12 @@ import type { InputProps } from '../Input.types';
 import { classes } from '../Input.tokens';
 import styles from '../Input.module.css';
 
-type InputHelpersProps = Pick<InputProps, 'caption' | 'counter'> & {
+type HelpersProps = Pick<InputProps, 'caption' | 'counter'> & {
     captionId: string;
     counterId: string;
 };
 
-export const InputHelpers = ({ caption, counter, captionId, counterId }: InputHelpersProps) => {
+export const Helpers = ({ caption, counter, captionId, counterId }: HelpersProps) => {
     const hasCaption = caption != null && caption !== false;
     const hasCounter = counter != null && counter !== false;
 

@@ -66,6 +66,8 @@ export const tokens = {
     /** @styleType color */
     dividerColor: '--sdds-core-textfield-divider-color',
     /** @styleType color */
+    dividerColorHover: '--sdds-core-textfield-divider-color-hover',
+    /** @styleType color */
     dividerColorFocus: '--sdds-core-textfield-divider-color-focus',
     /** @styleType dimension */
     minWidth: '--sdds-core-textfield-min-width',
@@ -86,31 +88,27 @@ export const tokens = {
     /** @styleType color */
     contentColor: '--sdds-core-textfield-content-color',
     /** @styleType color */
+    contentAfterColor: '--sdds-core-textfield-content-after-color',
+    /** @styleType color */
     affixColor: '--sdds-core-textfield-affix-color',
     /** @styleType color */
     labelColor: '--sdds-core-textfield-label-color',
+    /** @styleType typography @styleProp labelStyle @stylePart fontFamily */
+    labelFontFamily: '--sdds-core-textfield-label-font-family',
+    /** @styleType typography @styleProp labelStyle @stylePart fontStyle */
+    labelFontStyle: '--sdds-core-textfield-label-font-style',
+    /** @styleType typography @styleProp labelStyle @stylePart fontWeight */
+    labelFontWeight: '--sdds-core-textfield-label-font-weight',
     /** @styleType typography @styleProp labelStyle @stylePart fontSize */
     labelFontSize: '--sdds-core-textfield-label-font-size',
+    /** @styleType typography @styleProp labelStyle @stylePart letterSpacing */
+    labelLetterSpacing: '--sdds-core-textfield-label-letter-spacing',
     /** @styleType typography @styleProp labelStyle @stylePart lineHeight */
     labelLineHeight: '--sdds-core-textfield-label-line-height',
     /** @styleType dimension */
-    innerPaddingBlock: '--sdds-core-textfield-inner-padding-block',
+    labelSpace: '--sdds-core-textfield-label-space',
     /** @styleType dimension */
-    innerLabelSpace: '--sdds-core-textfield-inner-label-space',
-    /** @styleType color */
-    innerLabelColor: '--sdds-core-textfield-inner-label-color',
-    /** @styleType typography @styleProp innerLabelStyle @stylePart fontSize */
-    innerLabelFontSize: '--sdds-core-textfield-inner-label-font-size',
-    /** @styleType typography @styleProp innerLabelStyle @stylePart fontFamily */
-    innerLabelFontFamily: '--sdds-core-textfield-inner-label-font-family',
-    /** @styleType typography @styleProp innerLabelStyle @stylePart fontStyle */
-    innerLabelFontStyle: '--sdds-core-textfield-inner-label-font-style',
-    /** @styleType typography @styleProp innerLabelStyle @stylePart fontWeight */
-    innerLabelFontWeight: '--sdds-core-textfield-inner-label-font-weight',
-    /** @styleType typography @styleProp innerLabelStyle @stylePart lineHeight */
-    innerLabelLineHeight: '--sdds-core-textfield-inner-label-line-height',
-    /** @styleType typography @styleProp innerLabelStyle @stylePart letterSpacing */
-    innerLabelLetterSpacing: '--sdds-core-textfield-inner-label-letter-spacing',
+    innerPaddingBlock: '--sdds-core-textfield-inner-padding-block',
     /** @styleType color */
     titleCaptionColor: '--sdds-core-textfield-title-caption-color',
     /** @styleType typography @styleProp helperStyle @stylePart fontSize */
@@ -161,4 +159,13 @@ export const tokens = {
     contentAfterOpacityReadOnly: '--sdds-core-textfield-content-after-opacity-readonly',
     /** @styleType float */
     disabledOpacity: '--sdds-core-textfield-disabled-opacity',
+};
+
+/**
+ * Рантайм-пропсы: поведение структуры поля, которое передаётся через `_runtimeProps`, а не CSS-переменной.
+ * Значение — имя пропа ядра.
+ */
+export const runtimeProps = {
+    /** @styleType enum @styleValues outer inner none @styleDefault outer */
+    labelPlacement: 'labelPlacement',
 };

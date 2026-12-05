@@ -5,14 +5,14 @@ import type { InputProps } from '../Input.types';
 import { classes } from '../Input.tokens';
 import styles from '../Input.module.css';
 
-import { InputHint } from './InputHint';
-import { InputIndicator } from './InputIndicator';
+import { Hint } from './Hint';
+import { Indicator } from './Indicator';
 
-type InputLabelProps = Pick<InputProps, 'label' | 'hint' | 'indicator' | 'disabled'> & {
+type LabelProps = Pick<InputProps, 'label' | 'hint' | 'indicator' | 'disabled'> & {
     htmlFor: string;
 };
 
-export const InputLabel = ({ label, hint, indicator, disabled, htmlFor }: InputLabelProps) => {
+export const Label = ({ label, hint, indicator, disabled, htmlFor }: LabelProps) => {
     if (!label?.value) {
         return null;
     }
@@ -24,8 +24,8 @@ export const InputLabel = ({ label, hint, indicator, disabled, htmlFor }: InputL
             <label className={cls(styles.label, classes.inputLabel)} htmlFor={htmlFor}>
                 <span className={cls(styles.labelText, classes.inputLabelText)}>{label.value}</span>
             </label>
-            {isOuter && <InputHint hint={hint} disabled={disabled} />}
-            {(isOuter || indicator?.value === 'optional') && <InputIndicator indicator={indicator} />}
+            {isOuter && <Hint hint={hint} disabled={disabled} />}
+            {(isOuter || indicator?.value === 'optional') && <Indicator indicator={indicator} />}
         </div>
     );
 };

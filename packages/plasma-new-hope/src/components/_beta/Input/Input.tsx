@@ -5,7 +5,7 @@ import { safeUseId } from '../../../utils/react';
 import { useForkRef } from '../../../hooks/useForkRef';
 
 import type { InputProps } from './Input.types';
-import { InputControl, InputField, InputHeader, InputHelpers, InputHint, InputIndicator, InputLabel } from './ui';
+import { Control, Field, Header, Helpers, Hint, Indicator, Label } from './ui';
 import { classes } from './Input.tokens';
 import styles from './Input.module.css';
 
@@ -59,9 +59,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         const requiredState = ariaRequired ?? (indicator?.value === 'required' || undefined);
 
         const labelNode = (
-            <InputLabel label={label} htmlFor={inputId} hint={hint} indicator={indicator} disabled={disabled} />
+            <Label label={label} htmlFor={inputId} hint={hint} indicator={indicator} disabled={disabled} />
         );
-        const hintNode = <InputHint hint={hint} disabled={disabled} />;
+        const hintNode = <Hint hint={hint} disabled={disabled} labelPlacement={label?.placement} />;
 
         return (
             <div
@@ -74,9 +74,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                 data-has-chips={hasChips || undefined}
                 data-has-outer-hint={hasOuterHint || undefined}
                 data-has-inner-hint={hasInnerHint || undefined}
+                data-hint-size={hasOuterLabel ? 's' : 'm'}
             >
-                <InputHeader label={hasOuterLabel && labelNode} titleCaption={titleCaption} />
-                <InputField
+                <Header label={hasOuterLabel && labelNode} titleCaption={titleCaption} />
+                <Field
                     inputRef={inputRef}
                     contentBefore={contentBefore}
                     contentAfter={contentAfter}
@@ -86,13 +87,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                     label={hasInnerLabel && labelNode}
                     indicator={
                         (!hasLabel || (!hasOuterLabel && indicator?.value === 'required')) && (
-                            <InputIndicator indicator={indicator} />
+                            <Indicator indicator={indicator} />
                         )
                     }
                     hint={hasInnerHint && hintNode}
                     outerHint={hasOuterHint && hintNode}
                 >
-                    <InputControl
+                    <Control
                         {...rest}
                         ref={mergedInputRef}
                         id={inputId}
@@ -106,8 +107,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                         aria-describedby={describedBy || undefined}
                         aria-required={requiredState}
                     />
-                </InputField>
-                <InputHelpers caption={caption} counter={counter} captionId={captionId} counterId={counterId} />
+                </Field>
+                <Helpers caption={caption} counter={counter} captionId={captionId} counterId={counterId} />
             </div>
         );
     },

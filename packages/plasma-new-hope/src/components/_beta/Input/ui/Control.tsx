@@ -8,10 +8,9 @@ import { classes } from '../Input.tokens';
 import { useInputSizing } from '../hooks/useInputSizing';
 import styles from '../Input.module.css';
 
-type InputControlProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> &
-    Pick<InputProps, 'textBefore' | 'textAfter'>;
+type ControlProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & Pick<InputProps, 'textBefore' | 'textAfter'>;
 
-export const InputControl = forwardRef<HTMLInputElement, InputControlProps>(
+export const Control = forwardRef<HTMLInputElement, ControlProps>(
     ({ textBefore, textAfter, className, onBlur, onScroll, onInput, ...rest }, ref) => {
         const inputRef = useRef<HTMLInputElement>(null);
         const mergedRef = useForkRef(inputRef, ref);
