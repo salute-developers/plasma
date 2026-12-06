@@ -1,5 +1,7 @@
 import type { ComponentPropsWithRef, ComponentPropsWithoutRef, ComponentType, ElementType, ReactElement } from 'react';
 
+import type { DistributiveOmit } from './DistributiveOmit';
+
 type AsProp<C extends ElementType> = {
     as?: C;
 };
@@ -8,7 +10,7 @@ type AsProp<C extends ElementType> = {
  * Пропсы полиморфного компонента:
  * собственные пропсы + пропсы as-компонента (без конфликтов с собственными)
  */
-export type PolymorphicComponentProps<C extends ElementType, OwnProps = {}> = OwnProps &
+export type PolymorphicComponentProps<C extends ElementType, OwnProps = {}> = DistributiveOmit<OwnProps, 'as'> &
     AsProp<C> &
     Omit<ComponentPropsWithoutRef<C>, keyof OwnProps | 'as'>;
 
