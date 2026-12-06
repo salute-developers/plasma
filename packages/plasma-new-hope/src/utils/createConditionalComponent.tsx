@@ -1,7 +1,14 @@
 import React, { forwardRef } from 'react';
-import type { ElementType, ComponentPropsWithoutRef, ComponentType, ComponentProps } from 'react';
+import type {
+    ElementType,
+    ComponentPropsWithoutRef,
+    ComponentType,
+    ComponentProps,
+    ForwardRefExoticComponent,
+} from 'react';
 
 import { DistributiveOmit, RefOf } from '../types';
+import type { PolymorphicForwardRefComponent } from '../types/Polymorphic';
 
 type PropsOf<C extends ElementType> = ComponentPropsWithoutRef<C>;
 
@@ -40,11 +47,21 @@ type BuildProps<T extends ConditionalMap> =
 // `ref` должен подходить любому компоненту из ConditionalMap, поэтому берем объединение всех вариантов.
 type BuildRef<T extends ConditionalMap> = RefOf<T[keyof T]>;
 
+// `ComponentProps` приводит перегруженный компонент к его сигнатуре по умолчанию,
+// поэтому для компонентов, обернутых в createConditionalComponent нужно сохранить полиморфную сигнатуру.
+type ConditionalComponent<T extends ConditionalMap> = T['default'] extends PolymorphicForwardRefComponent<
+    infer DefaultElement,
+    infer _OwnProps
+>
+    ? ForwardRefExoticComponent<BuildProps<T>> &
+          PolymorphicForwardRefComponent<DefaultElement, DistributiveOmit<BuildProps<T>, 'as'>>
+    : ForwardRefExoticComponent<BuildProps<T>>;
+
 /**
  * Утилита для создания компонента, который выбирает реализацию по `appearance`
  * и при этом сохраняет корректную типизацию пропсов и ref для каждого варианта.
  */
-export function createConditionalComponent<T extends ConditionalMap>(components: T) {
+export function createConditionalComponent<T extends ConditionalMap>(components: T): ConditionalComponent<T> {
     type FinalProps = BuildProps<T>;
     type FinalRef = BuildRef<T>;
 
@@ -63,5 +80,5 @@ export function createConditionalComponent<T extends ConditionalMap>(components:
         const C = Current as ComponentType<any>;
 
         return <C {...(props as ComponentProps<typeof C>)} ref={ref} />;
-    });
+    }) as ConditionalComponent<T>;
 }
