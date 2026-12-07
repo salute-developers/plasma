@@ -1,35 +1,38 @@
 ---
 id: deprecated-packages
-title: Устаревшие пакеты токенов
-description: "Пакеты plasma-tokens-web, plasma-tokens-b2b и plasma-tokens-b2c устарели: чем их заменить и как перейти на @sddsjs/plasma_web."
+title: Устаревшие пакеты и компоненты
+description: "Что устарело в Plasma Web: пакеты plasma-tokens-*, plasma-themes и старые компоненты типографики. Чем их заменить и как перейти на @sddsjs/plasma_web."
 slug: /deprecated-packages
 sidebar_position: 1
 ---
 
-## Почему это важно
+На этой странице собрано всё, что в Plasma Web считается устаревшим: [пакеты токенов и тем](#устаревшие-пакеты-токенов-и-тем) и [компоненты типографики](#устаревшие-компоненты-типографики).
 
--   **Сборка может упасть.** `@salutejs/plasma-web` больше не устанавливает `plasma-tokens-*`. Если приложение импортирует их, не объявив в своём `package.json`, после обновления модуль не найдётся.
+## Устаревшие пакеты токенов и тем
+
+### Почему это важно
+
+-   **Сборка может упасть.** `@salutejs/plasma-web` больше не устанавливает `plasma-tokens-*`, `@salutejs/plasma-themes` и `@salutejs/plasma-typo`. Если приложение импортирует их, не объявив в своём `package.json`, после обновления модуль не найдётся.
 -   **Актуальная схема токенов — в `@sddsjs/plasma_web`.** Компоненты и темы используют её нейминг.
 
-## Чем заменить
+### Чем заменить
 
-| Устаревший пакет              | Токены                                      | Темы                                                                             |
-|-------------------------------|---------------------------------------------|----------------------------------------------------------------------------------|
-| `@salutejs/plasma-tokens-web` | `@sddsjs/plasma_web`                        | `plasma_web_default__light`, `plasma_web_default__dark` из `@sddsjs/plasma_web`  |
-| `@salutejs/plasma-tokens-b2b` | `@sddsjs/plasma_web`                        | `plasma_web_default__light`, `plasma_web_default__dark` из `@sddsjs/plasma_web`  |
-| `@salutejs/plasma-tokens-b2c` | `@salutejs/plasma-themes/tokens/plasma_b2c` | `plasma_b2c__light`, `plasma_b2c__dark` из `@salutejs/plasma-themes`             |
+| Устаревший пакет              | Было                                                                         | Стало                                                                                         |
+|-------------------------------|------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| `@salutejs/plasma-tokens-web` | токены из корня пакета, темы `light`, `dark` из `/themes`                    | токены и темы `plasma_web_default__light`, `plasma_web_default__dark` из `@sddsjs/plasma_web` |
+| `@salutejs/plasma-tokens-b2b` | токены из корня пакета, темы `light`, `dark` из `/themes`                    | то же                                                                                         |
+| `@salutejs/plasma-themes`     | токены из `/tokens/plasma_web`, темы `plasma_web__light`, `plasma_web__dark` | то же                                                                                         |
 
+### Как перейти
 
-## Как перейти
-
-### 1. Обновите зависимости
+#### 1. Обновите зависимости
 
 ```bash
-$ npm uninstall @salutejs/plasma-tokens-web @salutejs/plasma-tokens-b2b @salutejs/plasma-tokens-b2c
+$ npm uninstall @salutejs/plasma-tokens-web @salutejs/plasma-tokens-b2b @salutejs/plasma-themes
 $ npm install --save @sddsjs/plasma_web
 ```
 
-### 2. Подключите тему из `@sddsjs/plasma_web`
+#### 2. Подключите тему из `@sddsjs/plasma_web`
 
 Было:
 
@@ -49,9 +52,11 @@ import { plasma_web_default__light } from '@sddsjs/plasma_web';
 const ThemeStyle = createGlobalStyle(plasma_web_default__light);
 ```
 
+Если тема подключалась из `@salutejs/plasma-themes`, замените `plasma_web__light` и `plasma_web__dark` на `plasma_web_default__light` и `plasma_web_default__dark`.
+
 Подробнее о подключении темы, в том числе в CSS-варианте, — в разделе [Подключение темы](../intro.mdx#подключение-темы).
 
-### 3. Замените импорты токенов
+#### 3. Замените импорты токенов
 
 Было:
 
@@ -79,15 +84,107 @@ const AppStyled = styled.div`
 `;
 ```
 
-Названия токенов изменились. Соответствие для наиболее частых цветов:
+Названия токенов и CSS-переменных изменились. Тема `@sddsjs/plasma_web` не объявляет переменные `--plasma-colors-*`: если они используются в ваших стилях напрямую, замените их на новые.
 
-| Устаревший токен  | Новый токен                                     |
-|-------------------|-------------------------------------------------|
-| `text`, `primary` | `textPrimary`                                   |
-| `secondary`       | `textSecondary`                                 |
-| `tertiary`        | `textTertiary`                                  |
-| `background`      | `backgroundPrimary`                             |
-| `accent`          | `textAccent` (текст), `surfaceAccent` (фон)     |
-| `success`         | `textPositive` (текст), `surfacePositive` (фон) |
-| `warning`         | `textWarning` (текст), `surfaceWarning` (фон)   |
-| `critical`        | `textNegative` (текст), `surfaceNegative` (фон) |
+| Устаревший токен       | Устаревшая CSS-переменная                | Новый токен                                     | Новая CSS-переменная                       |
+|------------------------|------------------------------------------|-------------------------------------------------|--------------------------------------------|
+| `whitePrimary`         | `--plasma-colors-white-primary`          | `onDarkTextPrimary`                             | `--on-dark-text-primary`                   |
+| `whiteSecondary`       | `--plasma-colors-white-secondary`        | `onDarkTextSecondary`                           | `--on-dark-text-secondary`                 |
+| `whiteTertiary`        | `--plasma-colors-white-tertiary`         | `onDarkTextTertiary`                            | `--on-dark-text-tertiary`                  |
+| `blackPrimary`         | `--plasma-colors-black-primary`          | `onLightTextPrimary`                            | `--on-light-text-primary`                  |
+| `blackSecondary`       | `--plasma-colors-black-secondary`        | `onLightTextSecondary`                          | `--on-light-text-secondary`                |
+| `blackTertiary`        | `--plasma-colors-black-tertiary`         | `onLightTextTertiary`                           | `--on-light-text-tertiary`                 |
+| `buttonBlack`          | `--plasma-colors-button-black`           | `onLightSurfaceSolidDefault`                    | `--on-light-surface-solid-default`         |
+| `buttonBlackSecondary` | `--plasma-colors-button-black-secondary` | `onLightSurfaceTransparentSecondary`            | `--on-light-surface-transparent-secondary` |
+| `buttonWhite`          | `--plasma-colors-button-white`           | `onDarkSurfaceSolidDefault`                     | `--on-dark-surface-solid-default`          |
+| `buttonWhiteSecondary` | `--plasma-colors-button-white-secondary` | `onDarkSurfaceTransparentSecondary`             | `--on-dark-surface-transparent-secondary`  |
+| `text`                 | `--plasma-colors-text`                   | `textPrimary`                                   | `--text-primary`                           |
+| `primary`              | `--plasma-colors-primary`                | `textPrimary`                                   | `--text-primary`                           |
+| `secondary`            | `--plasma-colors-secondary`              | `textSecondary`                                 | `--text-secondary`                         |
+| `tertiary`             | `--plasma-colors-tertiary`               | `textTertiary`                                  | `--text-tertiary`                          |
+| `paragraph`            | `--plasma-colors-paragraph`              | `textParagraph`                                 | `--text-paragraph`                         |
+| `background`           | `--plasma-colors-background`             | `backgroundPrimary`                             | `--background-primary`                     |
+| `accent`               | `--plasma-colors-accent`                 | `textAccent` (текст), `surfaceAccent` (фон)     | `--text-accent`                            |
+| `success`              | `--plasma-colors-success`                | `textPositive` (текст), `surfacePositive` (фон) | `--text-positive`                          |
+| `warning`              | `--plasma-colors-warning`                | `textWarning` (текст), `surfaceWarning` (фон)   | `--text-warning`                           |
+| `critical`             | `--plasma-colors-critical`               | `textNegative` (текст), `surfaceNegative` (фон) | `--text-negative`                          |
+| `overlay`              | `--plasma-colors-overlay`                | `overlaySoft`                                   | `--overlay-soft`                           |
+| `surfaceLiquid01`      | `--plasma-colors-surface-liquid01`       | `surfaceTransparentPrimary`                     | `--surface-transparent-primary`            |
+| `surfaceLiquid02`      | `--plasma-colors-surface-liquid02`       | `surfaceTransparentSecondary`                   | `--surface-transparent-secondary`          |
+| `surfaceLiquid03`      | `--plasma-colors-surface-liquid03`       | `surfaceTransparentTertiary`                    | `--surface-transparent-tertiary`           |
+| `surfaceSolid01`       | `--plasma-colors-surface-solid01`        | `surfaceSolidPrimary`                           | `--surface-solid-primary`                  |
+| `surfaceSolid02`       | `--plasma-colors-surface-solid02`        | `surfaceSolidSecondary`                         | `--surface-solid-secondary`                |
+| `surfaceSolid03`       | `--plasma-colors-surface-solid03`        | `surfaceSolidTertiary`                          | `--surface-solid-tertiary`                 |
+| `surfaceCard`          | `--plasma-colors-surface-card`           | `surfaceTransparentCard`                        | `--surface-transparent-card`               |
+| `buttonSecondary`      | `--plasma-colors-button-secondary`       | `surfaceTransparentSecondary`                   | `--surface-transparent-secondary`          |
+| `buttonAccent`         | `--plasma-colors-button-accent`          | `textAccent`                                    | `--text-accent`                            |
+| `buttonSuccess`        | `--plasma-colors-button-success`         | `surfacePositive`                               | `--surface-positive`                       |
+| `buttonWarning`        | `--plasma-colors-button-warning`         | `surfaceWarning`                                | `--surface-warning`                        |
+| `buttonCritical`       | `--plasma-colors-button-critical`        | `surfaceNegative`                               | `--surface-negative`                       |
+
+## Устаревшие компоненты типографики
+
+:::caution
+Компоненты из таблицы ниже больше не развиваются и будут удалены из `@salutejs/plasma-web` в одном из следующих релизов. Не используйте их в новом коде, а в существующем — замените на актуальные.
+:::
+
+Старые компоненты типографики опираются на переменные `--plasma-typo-*` прежней схемы (`body1`, `headline1`, `footnote1` и т. д.). Тема `@sddsjs/plasma_web` эти переменные не определяет, поэтому без дополнительной настройки такие компоненты остаются без размера и начертания шрифта.
+
+### Чем заменить
+
+| Устаревший компонент         | Актуальный компонент | Комментарий                                   |
+|------------------------------|----------------------|-----------------------------------------------|
+| `Headline1`                  | `<H1>`               |                                               |
+| `Headline2`                  | `<H2>`               |                                               |
+| `Headline3`                  | `<H3>`               |                                               |
+| `Headline4`                  | `<H4>`               |                                               |
+| `Headline5`                  | `<H5>`               |                                               |
+| `Body1`                      | `<BodyM>`            |                                               |
+| `Body2`                      | `<BodyM bold>`       |                                               |
+| `Button1`                    | `<BodyM bold>`       |                                               |
+| `Button2`                    | `<BodyS bold>`       |                                               |
+| `Footnote1`                  | `<BodyS>`            |                                               |
+| `Footnote2`                  | `<BodyS bold>`       |                                               |
+| `Caption`                    | `<BodyXS>`           |                                               |
+| `P1`, `ParagraphText1`       | `<TextM>`            |                                               |
+| `P2`, `ParagraphText2`       | `<TextM bold>`       |                                               |
+| `Subtitle`                   | —                    | Прямого аналога нет, подберите стиль по макету |
+| `Underline`                  | —                    | Прямого аналога нет, подберите стиль по макету |
+
+Компоненты `H1`–`H6` и `DsplL`–`DsplS` по умолчанию отображаются полужирным начертанием, а `Body*` и `Text*` — обычным, поэтому для них полужирное начертание включается свойством `bold`.
+
+### Как перейти
+
+Было:
+
+```jsx
+import { Headline2, Body1, Footnote2 } from '@salutejs/plasma-web';
+
+export function App() {
+    return (
+        <>
+            <Headline2>Заголовок</Headline2>
+            <Body1>Основной текст</Body1>
+            <Footnote2>Подпись</Footnote2>
+        </>
+    );
+}
+```
+
+Стало:
+
+```jsx
+import { H2, BodyM, BodyS } from '@salutejs/plasma-web';
+
+export function App() {
+    return (
+        <>
+            <H2>Заголовок</H2>
+            <BodyM>Основной текст</BodyM>
+            <BodyS bold>Подпись</BodyS>
+        </>
+    );
+}
+```
+
+Подробнее об актуальных компонентах — в разделе [Как работать с типографикой](../typography/how-to-typography.mdx). Примеры устаревших компонентов сохранены на странице [Устаревшие компоненты типографики](../typography/Typography-legacy.mdx).

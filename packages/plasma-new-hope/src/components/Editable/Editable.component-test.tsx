@@ -25,8 +25,7 @@ const paste = (selector: string, text: string) => {
 
 const noop = () => {};
 
-// У sdds-finai нет старой типографики Headline*, там только H1–H6.
-const textComponentName = hasComponent('Headline1') ? 'Headline1' : 'H1';
+const textComponentName = 'H1';
 const TextForMatrix = componentExists ? getComponent(textComponentName) : () => null;
 
 const componentProps = {

@@ -3,7 +3,7 @@
 import React from 'react';
 import type { FC } from 'react';
 import { createGlobalStyle } from 'styled-components';
-import { plasma_web__light, plasma_homeds__light, plasma_b2c__light } from '@salutejs/plasma-themes';
+import { plasma_homeds__light, plasma_b2c__light } from '@salutejs/plasma-themes';
 import { plasma_giga_default__light } from '@sddsjs/plasma-giga';
 import {
     sdds_insol__light,

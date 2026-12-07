@@ -1,7 +1,7 @@
 import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import { plasma_web_default__dark, plasma_web_default__light } from '@sddsjs/plasma_web';
-import { InSpacingDecorator, getGroupedSpacingTokens } from '@salutejs/plasma-sb-utils';
+import { InSpacingDecorator, getGroupedCornerRadiusTokens } from '@salutejs/plasma-sb-utils';
 
 import { ToastProvider, useToast } from '../../Toast/Toast';
 import type { ShowToastArgs } from '../../Toast';
@@ -16,7 +16,7 @@ import {
 } from './NumberTokens.styles';
 
 const meta: Meta = {
-    title: 'Tokens/Spacing',
+    title: 'Tokens/Corner Radius',
     decorators: [InSpacingDecorator],
 };
 
@@ -25,10 +25,9 @@ export default meta;
 const getThemes = (theme) => {
     switch (theme) {
         case 'b2b:light':
-        case 'b2c:light':
-            return getGroupedSpacingTokens(plasma_web_default__light[0]);
+            return getGroupedCornerRadiusTokens(plasma_web_default__light[0]);
         default:
-            return getGroupedSpacingTokens(plasma_web_default__dark[0]);
+            return getGroupedCornerRadiusTokens(plasma_web_default__dark[0]);
     }
 };
 
@@ -68,7 +67,7 @@ const StoryDemo = ({ context }) => {
 
     return (
         <TokensWrapper>
-            <TokensTitle>Spacing</TokensTitle>
+            <TokensTitle>CornerRadius</TokensTitle>
             <TokensDataWrapper>
                 <TokenDataHeader>
                     <TokenInfo>Token/</TokenInfo>
