@@ -1,0 +1,22 @@
+{
+    "projectId": "46ee9d1d-2c67-46e4-8390-019df5415a1a",
+    "designSystemId": "868f4154-e648-49ff-a8a0-5da3803a5830",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [
+        {
+            "id": "177e8141-b1ea-4a19-b210-e426d71873e4",
+            "designSystemId": "868f4154-e648-49ff-a8a0-5da3803a5830",
+            "name": "sdds_cs_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_cs_default",
+            "alias": null,
+            "createdAt": "2026-12-07T07:07:52.003463Z",
+            "updatedAt": "2026-12-07T07:07:52.003463Z"
+        }
+    ],
+    "palettePath": ".sdds/tenants/palette.json",
+    "platforms": []
+}
