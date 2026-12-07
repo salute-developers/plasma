@@ -128,9 +128,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('simple', () => {
-        mount(
-            <Demo />
-        );
+        mount(<Demo />);
 
         cy.get('button').click();
 
@@ -138,9 +136,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('close', () => {
-        mount(
-            <Demo />
-        );
+        mount(<Demo />);
 
         cy.get('button').click();
         cy.get('#modal-content').should('be.visible');
@@ -149,9 +145,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('close overlay', () => {
-        mount(
-            <Demo />
-        );
+        mount(<Demo />);
 
         cy.get('button').click();
         cy.get('#modal-content').should('be.visible');
@@ -160,9 +154,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('double close', () => {
-        mount(
-            <Double />
-        );
+        mount(<Double />);
 
         cy.get('button').contains('Open modal A').click();
         cy.get('button').contains('Open modal B').click();
@@ -175,9 +167,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('withBlur', () => {
-        mount(
-            <Demo withBlur />
-        );
+        mount(<Demo withBlur />);
 
         cy.get('button').click();
 
@@ -185,9 +175,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('hasBody', () => {
-        mount(
-            <DemoWithBody hasClose={false} />
-        );
+        mount(<DemoWithBody hasClose={false} />);
 
         cy.get('[data-test="open-modal"]').click();
 
@@ -197,9 +185,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('hasBody: hasClose', () => {
-        mount(
-            <DemoWithBody />
-        );
+        mount(<DemoWithBody />);
 
         cy.get('[data-test="open-modal"]').click();
 
@@ -210,9 +196,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('check focus trap', () => {
-        mount(
-            <Double />
-        );
+        mount(<Double />);
 
         cy.get('button').first().click();
         cy.get('button').contains('Open modal B').click();
@@ -238,7 +222,7 @@ describe('plasma-web: ModalBase', () => {
             <>
                 <Demo isFocusTrapped={false} />
                 <Button>Outer</Button>
-            </>
+            </>,
         );
 
         cy.get('button').contains('Open modal').type('{enter}');
@@ -257,9 +241,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('check document.body overflow-y style', () => {
-        mount(
-            <ManualMount />
-        );
+        mount(<ManualMount />);
 
         cy.get('body').should('not.have.css', 'overflow-y', 'hidden');
         cy.get('button').contains('Toggle Modal mount').click();
@@ -294,7 +276,7 @@ describe('plasma-web: ModalBase', () => {
         mount(
             <PopupBaseProvider>
                 <Draggable />
-            </PopupBaseProvider>
+            </PopupBaseProvider>,
         );
 
         cy.get('button').click();
@@ -325,7 +307,7 @@ describe('plasma-web: ModalBase', () => {
         mount(
             <PopupBaseProvider>
                 <Resizable />
-            </PopupBaseProvider>
+            </PopupBaseProvider>,
         );
 
         cy.get('button').click();
