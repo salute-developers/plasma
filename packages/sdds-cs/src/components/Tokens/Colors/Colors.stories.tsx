@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { sdds_cs__light } from '@salutejs/sdds-themes/es/themes';
+import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 import { InSpacingDecorator, getGroupedTokens, upperFirstLetter } from '@salutejs/plasma-sb-utils';
 import type { GroupedTokens, TokenData } from '@salutejs/plasma-sb-utils';
 import { cx } from '@salutejs/plasma-new-hope/emotion';
@@ -43,7 +43,7 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, GroupedTokens> = {
-    'theme:sdds_cs:light': getGroupedTokens(sdds_cs__light[0]),
+    'theme:sdds_cs:light': getGroupedTokens(sdds_cs_default__light[0]),
 };
 
 const ColorTokenData: FC<ColorTokenDataProps> = ({

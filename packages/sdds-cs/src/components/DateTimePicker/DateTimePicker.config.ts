@@ -33,7 +33,7 @@ import {
     textSecondaryActive,
     textSecondaryHover,
     textTertiary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { dateTimePickerTokens as tokens, css } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

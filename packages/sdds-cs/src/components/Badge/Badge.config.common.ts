@@ -1,4 +1,4 @@
-import { bodyS } from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { bodyS } from '@sddsjs/sdds_cs';
 import { badgeTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const sizeS = `

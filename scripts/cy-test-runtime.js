@@ -15,7 +15,7 @@ const packages = {
     'plasma-giga': theme('@sddsjs/plasma-giga', 'plasma_giga_default__light', 'theme/themes'),
     'plasma-web': theme('@salutejs/plasma-themes', 'plasma_web__light'),
     'plasma-homeds': theme('@salutejs/plasma-themes', 'plasma_homeds__light'),
-    'sdds-cs': { ...theme('@salutejs/sdds-themes', 'sdds_cs__light'), engine: 'emotion' },
+    'sdds-cs': { ...theme('@sddsjs/sdds_cs', 'sdds_cs_default__light', 'theme/themes'), engine: 'emotion' },
     'sdds-insol': theme('@salutejs/sdds-themes', 'sdds_insol__light'),
     'sdds-insol-next': theme('@salutejs/sdds-themes', 'sdds_insol_next__light'),
     'sdds-netology': theme('@salutejs/plasma-themes', 'plasma_b2c__light'),

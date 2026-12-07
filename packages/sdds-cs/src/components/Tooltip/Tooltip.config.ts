@@ -1,9 +1,4 @@
-import {
-    bodyS,
-    inverseSurfaceSolidCard,
-    inverseTextPrimary,
-    onDarkSurfaceSolidSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { bodyS, inverseSurfaceSolidCard, inverseTextPrimary, onDarkSurfaceSolidSecondary } from '@sddsjs/sdds_cs';
 import { css, tooltipTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

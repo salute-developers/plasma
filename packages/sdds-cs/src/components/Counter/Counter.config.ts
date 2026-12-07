@@ -1,11 +1,5 @@
 import { css, counterTokens } from '@salutejs/plasma-new-hope/emotion';
-import {
-    surfaceSolidTertiary,
-    textPrimary,
-    surfaceNegative,
-    onDarkTextPrimary,
-    bodyS,
-} from '@salutejs/sdds-themes/tokens';
+import { surfaceSolidTertiary, textPrimary, surfaceNegative, onDarkTextPrimary, bodyS } from '@sddsjs/sdds_cs';
 
 export const config = {
     defaults: {

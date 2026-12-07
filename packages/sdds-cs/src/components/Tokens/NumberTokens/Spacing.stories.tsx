@@ -1,6 +1,6 @@
 import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { sdds_cs__light } from '@salutejs/sdds-themes/es/themes';
+import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 import { InSpacingDecorator, getGroupedCornerRadiusTokens } from '@salutejs/plasma-sb-utils';
 import type { GroupedNumberTokens } from '@salutejs/plasma-sb-utils';
 
@@ -24,7 +24,7 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, GroupedNumberTokens> = {
-    'theme:sdds_cs:light': getGroupedCornerRadiusTokens(sdds_cs__light[0]),
+    'theme:sdds_cs:light': getGroupedCornerRadiusTokens(sdds_cs_default__light[0]),
 };
 
 const StoryDemo = ({ context }) => {

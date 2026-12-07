@@ -3,7 +3,7 @@ import {
     onDarkSurfaceSolidDefault,
     onLightSurfaceSolidDefault,
     surfaceSolidTertiary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, dividerTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

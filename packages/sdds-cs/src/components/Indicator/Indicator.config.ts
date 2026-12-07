@@ -6,7 +6,7 @@ import {
     surfaceSolidDefault,
     surfaceWarning,
     textPrimary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, indicatorTokens as tokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

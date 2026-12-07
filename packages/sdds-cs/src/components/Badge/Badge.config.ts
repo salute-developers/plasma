@@ -10,7 +10,7 @@ import {
     textNegative,
     textPositive,
     textPrimary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, badgeTokens } from '@salutejs/plasma-new-hope/emotion';
 
 import { pilled, sizeS } from './Badge.config.common';

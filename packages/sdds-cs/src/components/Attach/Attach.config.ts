@@ -23,7 +23,7 @@ import {
     textSecondary,
     textSecondaryActive,
     textSecondaryHover,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, attachTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {
