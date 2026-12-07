@@ -50,7 +50,7 @@ module.exports = {
         scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-dfa-docs'],
     },
     'sdds-cs': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-cs-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'sdds-cs-docs'],
     },
     'sdds-finai': {
         scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-finai-docs'],

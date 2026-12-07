@@ -55,9 +55,8 @@ module.exports = {
         themes: 'sdds-themes',
     },
     'sdds-cs': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
+        scope: [...commonScope, 'plasma-new-hope'],
         required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
-        themes: 'sdds-themes',
     },
     'sdds-finai': {
         scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
