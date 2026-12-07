@@ -8,11 +8,8 @@ import {
     textAccentHover,
     textAccentActive,
 } from '@sddsjs/plasma_web';
-import { plasma_b2c__light as b2cLight, plasma_b2c__dark as b2cDark } from '@salutejs/plasma-themes';
-// TODO: убрать вместе с переводом Typography/Old и LineSkeleton на токены plasma_web
-import { compatible as compatibleTypo } from '@salutejs/plasma-typo';
 
-import { ViewContainer } from '../src/components/ViewContainer/ViewContainer';
+import { ViewContainer } from '../src';
 
 /* stylelint-disable */
 const DocumentStyle = createGlobalStyle`
@@ -20,6 +17,7 @@ const DocumentStyle = createGlobalStyle`
         min-height: 100vh;
         background-color: var(--background-primary);
     }
+
     a {
         color: ${textAccent};
         text-decoration: underline;
@@ -27,28 +25,22 @@ const DocumentStyle = createGlobalStyle`
         &:hover {
             color: ${textAccentHover};
         }
+
         &:active {
             color: ${textAccentActive};
         }
     }
 `;
-/* stylelint-enable */
-
-const CompatibleTypoStyle = createGlobalStyle(compatibleTypo);
 
 const B2B_LIGHT_THEME = 'b2b:light';
 const B2B_DARK_THEME = 'b2b:dark';
-const B2C_LIGHT_THEME = 'b2c:light';
-const B2C_DARK_THEME = 'b2c:dark';
 
 const themes = {
     [B2B_LIGHT_THEME]: createGlobalStyle(b2bLight),
     [B2B_DARK_THEME]: createGlobalStyle(b2bDark),
-    [B2C_LIGHT_THEME]: createGlobalStyle(b2cLight),
-    [B2C_DARK_THEME]: createGlobalStyle(b2cDark),
 };
 
-export const themesList = [B2B_LIGHT_THEME, B2B_DARK_THEME, B2C_LIGHT_THEME, B2C_DARK_THEME];
+export const themesList = [B2B_LIGHT_THEME, B2B_DARK_THEME];
 
 type ViewType = {
     style?: object;
@@ -91,8 +83,6 @@ export const withTheme: Decorator = (Story, context) => {
     return (
         <div style={viewContainerType.style}>
             <ViewContainer view={viewContainerType.view}>
-                <CompatibleTypoStyle />
-
                 <Theme />
                 <DocumentStyle />
                 <Story {...context} />

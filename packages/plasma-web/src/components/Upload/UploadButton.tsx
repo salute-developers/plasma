@@ -1,13 +1,12 @@
 import React, { ChangeEventHandler, useCallback, useState, DragEvent, ChangeEvent } from 'react';
 import type { FC } from 'react';
 import styled, { css } from 'styled-components';
-import { plasmaCore } from '@salutejs/plasma-new-hope/styled-components';
+import type { CSSObject } from 'styled-components';
 import { FileDrop } from 'react-file-drop';
+import { bodyS } from '@sddsjs/plasma_web';
 
 import { StatusType, ValidationResult } from './types';
 import { defaultValidate } from './utils';
-
-const { footnote1 } = plasmaCore;
 
 // TODO: https://github.com/salute-developers/plasma/issues/364
 declare module 'react-file-drop' {
@@ -47,8 +46,23 @@ export interface StyledButtonProps {
     isGrabbing: boolean;
 }
 
+const grabbingMixin = css`
+    border-color: var(--text-accent);
+    background-color: var(--surface-transparent-secondary);
+    transform: scale(1.04);
+`;
+
+const disabledButtonMixin = css`
+    opacity: 0.4;
+    cursor: not-allowed;
+`;
+
+const disabledLabelMixin = css`
+    cursor: not-allowed;
+`;
+
 export const StyledButton = styled.button<StyledButtonProps>`
-    ${footnote1};
+    ${bodyS as CSSObject}
 
     position: relative;
 
@@ -73,21 +87,10 @@ export const StyledButton = styled.button<StyledButtonProps>`
         transform: scale(1.04);
     }
 
-    ${({ isGrabbing }) =>
-        isGrabbing &&
-        css`
-            border-color: var(--text-accent);
-            background-color: var(--surface-transparent-secondary);
-            transform: scale(1.04);
-        `}
+    ${({ isGrabbing }) => isGrabbing && grabbingMixin}
     ${({ paint }) => paints[paint]}
     ${({ status }) => status && statuses[status]}
-    ${({ disabled }) =>
-        disabled &&
-        css`
-            opacity: 0.4;
-            cursor: not-allowed;
-        `}
+    ${({ disabled }) => disabled && disabledButtonMixin}
 `;
 
 const StyledInputLabel = styled.label<{ disabled?: boolean }>`
@@ -98,11 +101,7 @@ const StyledInputLabel = styled.label<{ disabled?: boolean }>`
     left: 0;
     cursor: pointer;
 
-    ${({ disabled }) =>
-        disabled &&
-        css`
-            cursor: not-allowed;
-        `}
+    ${({ disabled }) => disabled && disabledLabelMixin}
 `;
 
 export interface UploadButtonProps {

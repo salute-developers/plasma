@@ -90,34 +90,113 @@ const ParagraphText1Component = component(paragraphText1Config);
 const paragraphText2Config = mergeConfig(paragraphTextConfig, configParagraphText2);
 const ParagraphText2Component = component(paragraphText2Config);
 
+/**
+ * @deprecated Используйте `<BodyM>`.
+ * @see BodyM
+ */
 export const Body1 = Body1Component;
+
+/**
+ * @deprecated Используйте `<BodyM bold>`.
+ * @see BodyM
+ */
 export const Body2 = Body2Component;
 export const Body3 = Body3Component;
 
+/**
+ * @deprecated Используйте `<BodyM bold>`.
+ * @see BodyM
+ */
 export const Button1 = Button1Component;
+
+/**
+ * @deprecated Используйте `<BodyS bold>`.
+ * @see BodyS
+ */
 export const Button2 = Button2Component;
 
+/**
+ * @deprecated Используйте `<BodyXS>`.
+ * @see BodyXS
+ */
 export const Caption = CaptionComponent;
 
 export const Display1 = Display1Component;
 export const Display2 = Display2Component;
 export const Display3 = Display3Component;
 
+/**
+ * @deprecated Используйте `<BodyS>`.
+ * @see BodyS
+ */
 export const Footnote1 = Footnote1Component;
+
+/**
+ * @deprecated Используйте `<BodyS bold>`.
+ * @see BodyS
+ */
 export const Footnote2 = Footnote2Component;
 
+/**
+ * @deprecated Используйте `<H1>`.
+ * @see H1
+ */
 export const Headline1 = Headline1Component;
+
+/**
+ * @deprecated Используйте `<H2>`.
+ * @see H2
+ */
 export const Headline2 = Headline2Component;
+
+/**
+ * @deprecated Используйте `<H3>`.
+ * @see H3
+ */
 export const Headline3 = Headline3Component;
+
+/**
+ * @deprecated Используйте `<H4>`.
+ * @see H4
+ */
 export const Headline4 = Headline4Component;
+
+/**
+ * @deprecated Используйте `<H5>`.
+ * @see H5
+ */
 export const Headline5 = Headline5Component;
 
+/**
+ * @deprecated Используйте `<TextM>`.
+ * @see TextM
+ */
 export const P1 = Paragraph1Component;
+
+/**
+ * @deprecated Используйте `<TextM bold>`.
+ * @see TextM
+ */
 export const P2 = Paragraph2Component;
 
+/**
+ * @deprecated Используйте `<TextM>`.
+ * @see TextM
+ */
 export const ParagraphText1 = ParagraphText1Component;
+
+/**
+ * @deprecated Используйте `<TextM bold>`.
+ * @see TextM
+ */
 export const ParagraphText2 = ParagraphText2Component;
 
+/**
+ * @deprecated Прямой замены нет: подберите актуальный компонент типографики по макету.
+ */
 export const Underline = UnderlineComponent;
 
+/**
+ * @deprecated Прямой замены нет: подберите актуальный компонент типографики по макету.
+ */
 export const Subtitle = SubtitleComponent;

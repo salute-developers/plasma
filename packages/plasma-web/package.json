@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "@salutejs/plasma-new-hope": "0.397.0",
+    "@sddsjs/plasma_web": "0.1.0",
     "react-file-drop": "3.1.6",
     "react-sortable-hoc": "2.0.0"
   },
