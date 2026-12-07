@@ -44,7 +44,7 @@ module.exports = {
         ],
     },
     'sdds-serv': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-serv-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'sdds-serv-docs'],
     },
     'sdds-dfa': {
         scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-dfa-docs'],

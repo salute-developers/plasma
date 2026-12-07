@@ -50,7 +50,7 @@ import {
     textSecondaryHover,
     textTertiary,
     textWarning,
-} from '@salutejs/sdds-themes/tokens/sdds_serv';
+} from '@sddsjs/sdds_serv';
 
 export const config = {
     defaults: {

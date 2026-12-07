@@ -2,11 +2,11 @@ import React from 'react';
 import type { Decorator } from '@storybook/react-vite';
 import { createGlobalStyle } from 'styled-components';
 import {
-    sdds_serv__light,
-    sdds_serv__dark,
+    sdds_serv_default__light,
+    sdds_serv_default__dark,
     sdds_serv_malachite__dark,
     sdds_serv_malachite__light,
-} from '@salutejs/sdds-themes';
+} from '@sddsjs/sdds_serv';
 
 import { ViewContainer } from '../src';
 
@@ -40,8 +40,8 @@ export const ON_DARK_MODE = 'onDark';
 export const ON_LIGHT_MODE = 'onLight';
 
 const themes = {
-    [SDDS_SERV_LIGHT_THEME]: createGlobalStyle(sdds_serv__light),
-    [SDDS_SERV_DARK_THEME]: createGlobalStyle(sdds_serv__dark),
+    [SDDS_SERV_LIGHT_THEME]: createGlobalStyle(sdds_serv_default__light),
+    [SDDS_SERV_DARK_THEME]: createGlobalStyle(sdds_serv_default__dark),
     [SDDS_SERV_MALACHITE_LIGHT_THEME]: createGlobalStyle(sdds_serv_malachite__light),
     [SDDS_SERV_MALACHITE_DARK_THEME]: createGlobalStyle(sdds_serv_malachite__dark),
 };
