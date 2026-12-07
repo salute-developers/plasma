@@ -10,20 +10,17 @@ import { config } from './Button.config';
 
 type ButtonProps = ComponentProps<typeof Button>;
 
-const Icon = (size: string) => {
-    const iconSizeMap = {
-        xxs: 's',
-        xs: 's',
-        s: 's',
-        m: '1.25rem',
-        l: 'm',
-        xl: 'm',
-    };
-
-    const getIconSize = (size: string) => iconSizeMap?.[size] ?? 's';
-
-    return <IconMic size={getIconSize(size)} color="inherit" />;
+// plasma-icons: xs=16, s=24
+const iconSizeMap: Record<string, 'xs' | 's'> = {
+    xs: 'xs',
+    s: 's',
+    m: 's',
+    l: 's',
+    xl: 's',
 };
+
+// createDefaultStory рендерит <Icon size={buttonSize} />, а не Icon(buttonSize)
+const Icon = ({ size }: { size?: string }) => <IconMic size={(size && iconSizeMap[size]) ?? 's'} color="inherit" />;
 
 const { meta: META, Default, WithValue } = getButtonStories({
     component: Button,
@@ -48,13 +45,21 @@ const meta: Meta<ButtonProps> = {
 };
 
 const Outline: StoryObj<ButtonProps> = {
+    ...Default,
     args: {
+        ...Default.args,
         appearance: 'outline',
         view: 'secondary',
-        size: 'xl',
+        size: 'm',
     },
-    argTypes: { ...disableProps(['children', 'appearance', 'size', 'view']) },
-    render: (props: ButtonProps) => <Button {...props} />,
+    argTypes: {
+        ...Default.argTypes,
+        ...disableProps(['children', 'appearance', 'view']),
+        size: {
+            options: ['xl', 'l', 'm', 's', 'xs'],
+            control: { type: 'select' },
+        },
+    },
 };
 
 export default meta;
