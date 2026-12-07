@@ -24,9 +24,9 @@ import { Button } from '@salutejs/sdds-cs';
 ```tsx
 import type { AppProps } from "next/app";
 import { Global, css } from '@emotion/react';
-import { sdds_cs__light } from '@salutejs/sdds-themes';
+import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 
-const themeStyle = css(sdds_cs__light);
+const themeStyle = css(sdds_cs_default__light);
 
 export default function App({ Component, pageProps }: AppProps) {
   return (

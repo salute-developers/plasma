@@ -6,7 +6,6 @@ import { createGlobalStyle } from 'styled-components';
 import { plasma_web__light, plasma_homeds__light, plasma_b2c__light } from '@salutejs/plasma-themes';
 import { plasma_giga_default__light } from '@sddsjs/plasma-giga';
 import {
-    sdds_cs__light,
     sdds_insol__light,
     sdds_insol_next__light,
     sdds_bizcom__light,
@@ -15,13 +14,14 @@ import {
     sdds_dfa__light,
 } from '@salutejs/sdds-themes';
 import { sdds_platform_ai_default__light } from '@sddsjs/sdds_platform_ai';
+import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 import { sdds_os_default__light } from '@sddsjs/sdds_os';
 import { sdds_finai_default__light } from '@sddsjs/sdds_finai';
 import { dark } from '@salutejs/plasma-tokens-b2c/themes';
 import { standard as standardTypo, compatible as compatibleTypo } from '@salutejs/plasma-typo';
 
 const ThemeGIGA = createGlobalStyle(plasma_giga_default__light);
-const ThemeCS = createGlobalStyle(sdds_cs__light);
+const ThemeCS = createGlobalStyle(sdds_cs_default__light);
 const ThemeINSOL = createGlobalStyle(sdds_insol__light);
 const ThemeINSOLNext = createGlobalStyle(sdds_insol_next__light);
 const ThemeNETOLOGY = createGlobalStyle(plasma_b2c__light);

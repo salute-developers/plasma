@@ -16,7 +16,7 @@ import {
     textPrimary,
     textPrimaryHover,
     textSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, stepsTokens as tokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

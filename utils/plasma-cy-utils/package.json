@@ -33,6 +33,7 @@
     "@salutejs/plasma-typo": "0.62.0-dev.0",
     "@salutejs/sdds-themes": "0.89.0-dev.0",
     "@sddsjs/plasma-giga": "0.1.0",
+    "@sddsjs/sdds_cs": "0.1.0",
     "@sddsjs/sdds_finai": "0.2.3",
     "@sddsjs/sdds_os": "0.1.1",
     "@sddsjs/sdds_platform_ai": "0.3.0",
@@ -49,7 +50,5 @@
   "publishConfig": {
     "access": "public"
   },
-  "files": [
-    "lib"
-  ]
+  "files": ["lib"]
 }

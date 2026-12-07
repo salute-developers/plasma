@@ -6,9 +6,10 @@ import {
     textAccentActive,
     textAccentMinor,
     textPrimary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+    surfaceSolidSecondaryActive,
+    surfaceSolidSecondaryHover,
+} from '@sddsjs/sdds_cs';
 import { css, carouselNewTokens as tokens } from '@salutejs/plasma-new-hope/emotion';
-import { surfaceSolidSecondaryActive, surfaceSolidSecondaryHover } from '@salutejs/sdds-themes/tokens';
 
 const baseControlView = `
     ${tokens.controlIconButtonColor}: ${textAccent};

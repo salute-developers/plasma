@@ -1,4 +1,4 @@
-import { bodyL, bodyM, bodyS, bodyXS } from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { bodyL, bodyM, bodyS, bodyXS } from '@sddsjs/sdds_cs';
 import { css, emptyStateTokens as tokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

@@ -3,7 +3,7 @@
 [![license](https://img.shields.io/github/license/salute-developers/plasma)](https://github.com/salute-developers/plasma/blob/master/LICENSE.txt)
 [![npm version](https://img.shields.io/npm/v/@salutejs/sdds-cs.svg)](https://www.npmjs.com/package/@salutejs/sdds-cs)
 [![typescript](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/dev/typescript)](https://www.typescriptlang.org/)
-[![sdds-themes](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@salutejs/sdds-themes?filename=packages%2Fsdds-cs%2Fpackage.json)](https://www.npmjs.com/package/@salutejs/sdds-themes)
+[![sdds_cs](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/sdds_cs?filename=packages%2Fsdds-cs%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/sdds_cs)
 
 Реализация компонентов для создания веб-приложений.
 
@@ -22,7 +22,7 @@
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/sdds-cs @salutejs/sdds-themes
+$ npm install --save @salutejs/sdds-cs @sddsjs/sdds_cs
 $ npm install --save @emotion/react @emotion/styled
 ```
 
@@ -58,13 +58,13 @@ Beta-компоненты доступны из точки входа `@salutejs
 
 Тема включает в себя цветовые и типографические токены.
 
-Доступны светлая и тёмная темы — `sdds_cs__light`.
+Доступны светлая и тёмная темы — `sdds_cs_default__light` и `sdds_cs_default__dark`.
 
 ```jsx
 import { Global, css } from '@emotion/react';
-import { sdds_cs__light } from '@salutejs/sdds-themes';
+import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 
-const themeStyle = css(sdds_cs__light);
+const themeStyle = css(sdds_cs_default__light);
 
 // вызовите <Global styles={themeStyle} /> в корне приложения
 ```
@@ -77,9 +77,9 @@ const themeStyle = css(sdds_cs__light);
 // App.tsx
 import { Global, css } from '@emotion/react';
 import { Button, BodyL } from '@salutejs/sdds-cs';
-import { sdds_cs__light } from '@salutejs/sdds-themes';
+import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 
-const themeStyle = css(sdds_cs__light);
+const themeStyle = css(sdds_cs_default__light);
 
 export const App = () => {
     return (
@@ -92,13 +92,10 @@ export const App = () => {
 };
 ```
 
-Дизайн-токены доступны в виде js-переменных:
-
--   базовый набор — из `@salutejs/sdds-themes/tokens`
--   уникальные токены темы — из `@salutejs/sdds-themes/tokens/sdds_cs`.
+Дизайн-токены доступны в виде js-переменных из `@sddsjs/sdds_cs`.
 
 ```jsx
-import { textAccent } from '@salutejs/sdds-themes/tokens';
+import { textAccent } from '@sddsjs/sdds_cs';
 
 <p style={{ color: textAccent }}>Пример использования токена</p>;
 ```

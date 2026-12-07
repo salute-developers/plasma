@@ -11,7 +11,7 @@ export default {
         'get_component',
     ],
     // Модуль, из которого импортируются токены темы. Разрешается от packages/sdds-cs.
-    tokens: { entry: '@salutejs/sdds-themes/tokens/sdds_cs' },
+    tokens: { entry: '@sddsjs/sdds_cs/theme/tokens' },
     // Перенесено из старого config.mjs без изменений; генератор это поле не читает.
     qdrantConfig: {
         collectionName: 'plasma-docs',

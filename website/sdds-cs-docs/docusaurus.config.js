@@ -282,9 +282,9 @@ module.exports = {
                     'form/**',
                 ],
                 rootContent: [
-                    'Установка: `npm install @salutejs/sdds-cs @salutejs/sdds-themes` (peer-зависимости: react и react-dom версии 16.13.1 или выше, @emotion/react и @emotion/styled версии 11 или выше).',
+                    'Установка: `npm install @salutejs/sdds-cs @sddsjs/sdds_cs` (peer-зависимости: react и react-dom версии 16.13.1 или выше, @emotion/react и @emotion/styled версии 11 или выше).',
                     'Точки входа: `@salutejs/sdds-cs` — emotion (единственный вариант поставки), `@salutejs/sdds-cs/beta` — экспериментальные компоненты.',
-                    'Темы: `sdds_cs__light`, `sdds_cs__dark` из `@salutejs/sdds-themes`; дизайн-токены — из `@salutejs/sdds-themes/tokens`.',
+                    'Темы: `sdds_cs_default__light`, `sdds_cs_default__dark` из `@sddsjs/sdds_cs`; дизайн-токены — из `@sddsjs/sdds_cs`.',
                     'MCP-сервер с актуальной документацией: `npx -y @salutejs/sdds-mcp@latest --lib sdds-cs`.',
                 ].join('\n\n'),
             },

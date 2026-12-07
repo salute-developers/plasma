@@ -15,7 +15,7 @@ import {
     textAccentActive,
     textAccentMinor,
     textSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, buttonGroupTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

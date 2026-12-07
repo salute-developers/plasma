@@ -10,7 +10,7 @@ import {
     surfaceSolidDefault,
     surfaceSolidTertiary,
     textSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, avatarTokens as tokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

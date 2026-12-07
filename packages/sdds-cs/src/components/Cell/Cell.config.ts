@@ -1,4 +1,4 @@
-import { bodyM, bodyS, bodyXS, textPrimary, textSecondary } from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { bodyM, bodyS, bodyXS, textPrimary, textSecondary } from '@sddsjs/sdds_cs';
 import { css, cellTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

@@ -1,4 +1,4 @@
-import { shadowDownHardM, surfaceSolidCard } from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { shadowDownHardM, surfaceSolidCard } from '@sddsjs/sdds_cs';
 import { css, popoverTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {
