@@ -46,7 +46,6 @@ export default meta;
 const getThemes = (theme) => {
     switch (theme) {
         case 'b2b:light':
-        case 'b2c:light':
             return getGroupedTypographyTokens(plasma_web_default__light[0]);
         default:
             return getGroupedTypographyTokens(plasma_web_default__dark[0]);

@@ -45,7 +45,6 @@ export default meta;
 const getThemes = (theme) => {
     switch (theme) {
         case 'b2b:light':
-        case 'b2c:light':
             return getGroupedTokens(plasma_web_default__light[0]);
         default:
             return getGroupedTokens(plasma_web_default__dark[0]);

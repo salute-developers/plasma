@@ -85,6 +85,32 @@ export function App() {
 }
 ```
 
+### Устаревшие размеры
+
+:::caution
+Размеры, названные по старой типографике, устарели и будут удалены.
+Тема `@sddsjs/plasma_web` не объявляет их переменные.
+:::
+
+Размер по умолчанию изменён с `body1` на `bodyM`.
+
+| Устаревший размер                            | Замена                    |
+|----------------------------------------------|---------------------------|
+| `headline1` – `headline4`                    | `h1` – `h4`               |
+| `display1`, `display2`, `display3`           | `dsplL`, `dsplM`, `dsplS` |
+| `body1`, `body2`, `button1`                  | `bodyM`                   |
+| `body3`, `button2`, `footnote1`, `footnote2` | `bodyS`                   |
+| `caption`, `underline`                       | `bodyXS`                  |
+| `paragraph1`, `paragraph2`                   | `textM`                   |
+
+```tsx
+// Было
+<LineSkeleton size="body1" />
+
+// Стало
+<LineSkeleton size="bodyM" />
+```
+
 ## RectSkeleton
 <Description name="RectSkeleton" />
 

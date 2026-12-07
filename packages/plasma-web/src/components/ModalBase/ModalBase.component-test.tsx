@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import { mount, getComponent } from '@salutejs/plasma-cy-utils';
-import { surfaceSolid02 } from '@salutejs/plasma-tokens-web';
+import { surfaceSolidSecondary } from '@sddsjs/plasma_web';
 
 const Content = styled.div`
-    background: ${surfaceSolid02};
+    background: ${surfaceSolidSecondary};
     padding: 1rem;
     height: 100%;
     box-sizing: border-box;

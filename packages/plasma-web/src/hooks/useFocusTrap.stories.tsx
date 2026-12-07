@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import type { StoryObj, Meta } from '@storybook/react-vite';
+import { InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 
 import { SSRProvider } from '../components/SSRProvider';
-import { InSpacingDecorator } from '../helpers';
 import { Button } from '../components/Button';
 
 import { useFocusTrap } from '.';

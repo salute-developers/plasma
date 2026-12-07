@@ -9,7 +9,8 @@ const sizes = {
 };
 
 export const IconPlaceholder = styled.div<{ size?: keyof typeof sizes }>`
-    ${({ size }) => sizes[size || 's']};
+    ${({ size }) => sizes[size || 's']}
+
     border-radius: 50%;
-    background: var(--plasma-colors-tertiary);
+    background: var(--text-tertiary);
 `;

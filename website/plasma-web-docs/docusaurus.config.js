@@ -307,10 +307,14 @@ module.exports = {
                     'guides/how-to-plasma-icons*',
                     'guides/react_17*',
                     'guides/FAQ*',
-                    'design/**',
+                    'typography/how-to-typography*',
                     'components/**',
                     'functions/**',
                     'form/**',
+                    // устаревшее — в конце, после актуальных разделов
+                    'guides/deprecated-packages*',
+                    'typography/Typography-legacy*',
+                    'legacy/**',
                 ],
                 rootContent: [
                     'Установка: `npm install @salutejs/plasma-web @sddsjs/plasma_web` (peer-зависимости: react и react-dom версии 16.13.1 или выше, styled-components версии 5.3.11 или выше — для поставки по умолчанию).',
