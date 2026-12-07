@@ -1,0 +1,14 @@
+packages/plasma-web/src/components/ModalBase/ModalBase.component-test.tsx
+  h_d5955b1b64650f 131,139,148,157,170,178,188,199,225,244,279,310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5-gigacode.4",
+  "base_commit_sha": "ade23fa972674f51e02f7023fc4db4bcc8f25180",
+  "prompts": {},
+  "humans": {
+    "h_d5955b1b64650f": {
+      "author": "IgorYar <ihteyar2@yandex.ru>"
+    }
+  }
+}
