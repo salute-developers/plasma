@@ -9,10 +9,10 @@ import {
     sdds_insol__light,
     sdds_insol_next__light,
     sdds_bizcom__light,
-    sdds_serv__light,
     sdds_scan__light,
     sdds_dfa__light,
 } from '@salutejs/sdds-themes';
+import { sdds_serv_default__light } from '@sddsjs/sdds_serv';
 import { sdds_platform_ai_default__light } from '@sddsjs/sdds_platform_ai';
 import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 import { sdds_os_default__light } from '@sddsjs/sdds_os';
@@ -26,7 +26,7 @@ const ThemeINSOL = createGlobalStyle(sdds_insol__light);
 const ThemeINSOLNext = createGlobalStyle(sdds_insol_next__light);
 const ThemeNETOLOGY = createGlobalStyle(plasma_b2c__light);
 const ThemeBIZCOM = createGlobalStyle(sdds_bizcom__light);
-const ThemeSERV = createGlobalStyle(sdds_serv__light);
+const ThemeSERV = createGlobalStyle(sdds_serv_default__light);
 const ThemeSCAN = createGlobalStyle(sdds_scan__light);
 const ThemeOS = createGlobalStyle(sdds_os_default__light);
 const ThemePLATFORMAI = createGlobalStyle(sdds_platform_ai_default__light);

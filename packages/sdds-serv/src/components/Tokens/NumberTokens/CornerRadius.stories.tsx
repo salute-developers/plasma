@@ -1,6 +1,6 @@
 import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { sdds_serv__dark, sdds_serv__light } from '@salutejs/sdds-themes/es/themes';
+import { sdds_serv_default__dark, sdds_serv_default__light } from '@sddsjs/sdds_serv';
 import { InSpacingDecorator, getGroupedSpacingTokens } from '@salutejs/plasma-sb-utils';
 import type { GroupedNumberTokens } from '@salutejs/plasma-sb-utils';
 
@@ -24,8 +24,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, GroupedNumberTokens> = {
-    'sdds-serv:light': getGroupedSpacingTokens(sdds_serv__light[0]),
-    'sdds-serv:dark': getGroupedSpacingTokens(sdds_serv__dark[0]),
+    'sdds-serv:light': getGroupedSpacingTokens(sdds_serv_default__light[0]),
+    'sdds-serv:dark': getGroupedSpacingTokens(sdds_serv_default__dark[0]),
 };
 
 const StoryDemo = ({ context }) => {

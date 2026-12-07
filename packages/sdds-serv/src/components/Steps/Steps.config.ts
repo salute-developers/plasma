@@ -28,7 +28,7 @@ import {
     textSecondary,
     textSecondaryHover,
     textWarning,
-} from '@salutejs/sdds-themes/tokens/sdds_serv';
+} from '@sddsjs/sdds_serv';
 
 const baseItemView = `
     ${tokens.activeTitleColor}: ${textPrimary};

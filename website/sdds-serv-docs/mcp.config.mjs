@@ -11,7 +11,7 @@ export default {
         'get_component',
     ],
     // Модуль, из которого импортируются токены темы. Разрешается от packages/sdds-serv.
-    tokens: { entry: '@salutejs/sdds-themes/tokens/sdds_serv' },
+    tokens: { entry: '@sddsjs/sdds_serv/theme/tokens' },
     // Категории, страницы которых описывают компоненты: собираются как паспорта (props, examples)
     // и попадают в components/index.json. `package` — точка входа для импорта.
     extraComponentCategories: {

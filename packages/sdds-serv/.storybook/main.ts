@@ -14,7 +14,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const PLASMA_NEW_HOPE_SC = '@salutejs/plasma-new-hope/styled-components';
 const PLASMA_NEW_HOPE_CSS = '@salutejs/plasma-new-hope/css';
-const SDDS_SERV_TOKENS = '@salutejs/sdds-themes/tokens/sdds_serv';
+const SDDS_SERV_TOKENS = '@sddsjs/sdds_serv';
 const nodeModulesRegExp = /[\\/]node_modules[\\/]/;
 const storybookViteDepsRegExp = /[\\/]node_modules[\\/]\.cache[\\/]storybook[\\/].*[\\/]sb-vite[\\/]deps[\\/]/;
 const tokenUsageQueryRegExp = /[?&]token-usage(?:&|$)/;
