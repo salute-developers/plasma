@@ -40,6 +40,6 @@ export const IconRoot: React.FC<IconRootProps> = ({ icon: Icon, size, color, cla
         className={`icon-root-container ${className || ''}`}
         {...rest}
     >
-        <Icon color={color || 'var(--plasma-colors-primary)'} size={size} />
+        <Icon color={color || 'var(--plasma-colors-primary, var(--text-primary))'} size={size} />
     </IconsRoot>
 );
