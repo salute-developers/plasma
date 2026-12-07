@@ -226,6 +226,7 @@ describeFn('Toast', () => {
         });
     });
 
+    // TODO: вынести поведенческие проверки в unit тесты
     it('clearTimeout on hide', () => {
         const shortText = 'Short Text Message';
         // TODO: https://github.com/salute-developers/plasma/issues/334
