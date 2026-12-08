@@ -783,6 +783,7 @@ export const iconSectionsSet = {
         closePanelOutline: 'ClosePanelOutline',
         magicOffFill: 'MagicOffFill',
         magicOffOutline: 'MagicOffOutline',
+        mopFill: 'MopFill',
     },
     Toggle: {
         bellDashFill: 'BellDashFill',
