@@ -781,6 +781,7 @@ export const iconSectionsSet = {
         queueDashFill: 'QueueDashFill',
         code: 'Code',
         closePanelOutline: 'ClosePanelOutline',
+        magicOffFill: 'MagicOffFill',
     },
     Toggle: {
         bellDashFill: 'BellDashFill',
