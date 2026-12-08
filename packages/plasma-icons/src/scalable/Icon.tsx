@@ -1458,6 +1458,7 @@ export const iconSectionsSet = {
         ruTubeAltFill: 'RuTubeAltFill',
         appleLogoFill: 'AppleLogoFill',
         mAppFill: 'MAppFill',
+        mAppOutline: 'MAppOutline',
     },
     Status: {
         attentionCircleFill: 'AttentionCircleFill',
