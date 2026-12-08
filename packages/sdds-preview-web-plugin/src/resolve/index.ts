@@ -2,9 +2,9 @@ import { toCoreCssVariables } from '../cssVariables';
 import type { PreviewPayload, PreviewPropertyValue, ResolvedPreview } from '../protocol';
 
 import { apiMeta } from './api-meta';
-import { indexMeta } from './meta';
+import { indexMeta, isRuntimeProperty } from './meta';
 import type { ApiMeta, MetaIndex } from './meta';
-import { resolveComponentParams } from './properties';
+import { resolveComponentParams, resolveRuntimeValues, runtimeKeysFor } from './properties';
 import type { ResolveContext } from './properties';
 import { groupRelatedStyles, resolveComposeVariables, resolveRelatedComponents } from './related';
 import { indexTemplates, webAdapter } from './templates';
@@ -24,7 +24,9 @@ export { webAdapter } from './templates';
  *   (`tokens.ts`, `typography.ts`) с шаблонами `web-adapter.json` (`templates.ts`), ключи → CSS-переменные ядра
  *   по объектам токенов (`cssVariables.ts`);
  * - окружение story: переменные цветов темы, фон, шрифт тела, `@font-face` (`theme.ts`);
- * - связанные компоненты из `styles` и общие переменные зависимостей `compose` (`related.ts`).
+ * - связанные компоненты из `styles` и общие переменные зависимостей `compose` (`related.ts`);
+ * - рантайм-пропсы ядра (`enum` меты) — не CSS-переменные: значения выбранного компонента в `runtimeProps`,
+ *   связанных — в `relatedComponents[…].runtime`.
  * Порядок перекрытия `variables` — как у прежнего React-превью клиента: `compose`-зависимости, компонент, тема.
  */
 export const resolvePayload = (
@@ -46,6 +48,8 @@ export const resolvePayload = (
         component,
         resolveComponentParams(component, payload.component.properties, ctx, '$.component.properties'),
     );
+    const runtimeKeys = runtimeKeysFor(component, ctx);
+    const runtimeProps = resolveRuntimeValues(component, payload.component.properties, ctx);
     const groups = groupRelatedStyles(payload.styles);
     const relatedVariables = resolveComposeVariables(
         component,
@@ -65,6 +69,8 @@ export const resolvePayload = (
         componentVariables,
         relatedVariables,
         themeVariables: themeVars,
+        runtimeKeys,
+        runtimeProps,
         relatedComponents,
         fontFaces: fonts.rules,
         fontLoads: fonts.loads,
@@ -96,6 +102,9 @@ export const findPreconvertedCss = (payload: PreviewPayload, meta: ApiMeta = api
         const componentMeta = index.get(component);
         for (const [name, value] of Object.entries(properties)) {
             const propertyMeta = componentMeta?.properties.get(name);
+            // Рантайм-проп — строка-значение (`outer`), а не CSS.
+            // eslint-disable-next-line no-continue
+            if (propertyMeta && isRuntimeProperty(propertyMeta)) continue;
             const params = propertyMeta ? [...propertyMeta.base, ...[...propertyMeta.states.values()].flat()] : [];
             const expectsCss = propertyMeta
                 ? params.some((param) => param.type === 'value')

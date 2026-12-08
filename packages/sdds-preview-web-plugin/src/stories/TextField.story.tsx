@@ -149,6 +149,7 @@ const TextFieldDefault = {
             textAfter,
             optionalText,
             maxLength,
+            _runtimeProps: runtimeProps,
             ...rest
         } = args;
 
@@ -167,6 +168,7 @@ const TextFieldDefault = {
             <TextField
                 {...rest}
                 {...hintProps}
+                _runtimeProps={runtimeProps}
                 value={value}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => setValue(event.target.value)}
                 titleCaption={titleCaption || undefined}
