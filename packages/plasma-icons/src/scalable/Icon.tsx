@@ -967,6 +967,7 @@ export const iconSectionsSet = {
         blankGenerateFill: 'BlankGenerateFill',
         blankGenerateAltOutline: 'BlankGenerateAltOutline',
         blankGenerateAltFill: 'BlankGenerateAltFill',
+        fileEditFill: 'FileEditFill',
     },
     Instruments: {
         boxFill: 'BoxFill',
