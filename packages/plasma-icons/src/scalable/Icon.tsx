@@ -1236,6 +1236,7 @@ export const iconSectionsSet = {
         transparencyFill: 'TransparencyFill',
         soundNoiseOutline: 'SoundNoiseOutline',
         videoRecordOffFill: 'VideoRecordOffFill',
+        videoRecordOffOutline: 'VideoRecordOffOutline',
     },
     Navigation: {
         arrowsMove: 'ArrowsMove',
