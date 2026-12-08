@@ -1115,6 +1115,7 @@ export const iconSectionsSet = {
         messageAddOutline: 'MessageAddOutline',
         messageAddFill: 'MessageAddFill',
         chatOffFill: 'ChatOffFill',
+        chatOffOutline: 'ChatOffOutline',
     },
     Media: {
         cameraDashFill: 'CameraDashFill',
