@@ -1,7 +1,7 @@
-import { component, mergeConfig } from '@salutejs/plasma-new-hope/styled-components';
+import { component, mergeConfig, withRuntimeProps } from '@salutejs/plasma-new-hope/styled-components';
 
 import { getCoreConfig, getCoreTokens } from './cssVariables';
-import { createThemeConfig } from './themeConfig';
+import { createRuntimeSpec, createThemeConfig } from './themeConfig';
 import type { ResolvedRelatedComponent } from './protocol';
 import { AccordionStories } from './stories/Accordion.story';
 import { AttachStories } from './stories/Attach.story';
@@ -213,6 +213,8 @@ export const findStory = (entry: PreviewComponentEntry, storyId?: string): WebSt
  * для каждого компонента конфиг темы (`createThemeConfig`), и если у него есть конфиг ядра —
  * `<Имя>`: `component(mergeConfig(<конфиг ядра>, <конфиг темы>))` и `<Имя>Config`: объединённый конфиг,
  * иначе только `<Имя>Config` с конфигом темы.
+ * Компонент с рантайм-пропсами в мете (`runtime`) оборачивается в `withRuntimeProps` ядра с правилами по его стилям и
+ * `defaults` объединённого конфига — как в сгенерированном пакете.
  */
 export const buildRelatedComponents = (related: Record<string, ResolvedRelatedComponent>): Record<string, unknown> =>
     Object.entries(related).reduce<Record<string, unknown>>((acc, [name, values]) => {
@@ -227,5 +229,10 @@ export const buildRelatedComponents = (related: Record<string, ResolvedRelatedCo
         const merged = mergeConfig(coreConfig as any, themeConfig as any);
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return { ...acc, [name]: component(merged as any), [`${name}Config`]: merged };
+        const Component = component(merged as any);
+        const wrapped = values.runtime
+            ? withRuntimeProps(Component, createRuntimeSpec(values.runtime), merged.defaults ?? {})
+            : Component;
+
+        return { ...acc, [name]: wrapped, [`${name}Config`]: merged };
     }, {});

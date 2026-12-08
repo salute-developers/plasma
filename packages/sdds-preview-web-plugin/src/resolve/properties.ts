@@ -1,9 +1,9 @@
 import { DERIVED_STATE_TOKEN_SUFFIX } from '@sddsjs/design-system-builder-generator/web-mapping';
 
 import { resolveCoreTemplates } from '../cssVariables';
-import type { JsonValue, PreviewPropertySource, PreviewPropertyValue } from '../protocol';
+import type { JsonValue, PreviewPropertySource, PreviewPropertyValue, ResolvedRuntimeKey } from '../protocol';
 
-import { stateParamFor } from './meta';
+import { isRuntimeProperty, stateParamFor } from './meta';
 import type { ApiMetaParam, MetaIndex } from './meta';
 import { applyTemplate, templateFor } from './templates';
 import type { TemplateIndex } from './templates';
@@ -180,7 +180,9 @@ const derivedStateSources = (
  *   с предупреждением;
  * - у цвета с базой `tokenRef` состояния `hovered`/`pressed` без записи `states` берутся из производных токенов темы
  *   (`<токен>-hover`/`-active`), если они есть; без параметра состояния в мете — молча пропускаются;
- * - свойство без параметров в мете компонента не пишется, предупреждение `unmapped_property`.
+ * - свойство без параметров в мете компонента не пишется, предупреждение `unmapped_property`;
+ * - рантайм-проп ядра (`enum` меты) CSS-переменной не выражается и пропускается без предупреждения: его значение
+ *   собирает `resolveRuntimeValues`.
  * Свойства обходятся по имени, как `Props.getList()` прежнего клиента.
  */
 export const resolveComponentParams = (
@@ -205,6 +207,8 @@ export const resolveComponentParams = (
             // eslint-disable-next-line no-continue
             continue;
         }
+        // eslint-disable-next-line no-continue
+        if (isRuntimeProperty(propertyMeta)) continue;
 
         if (propertyMeta.base.length) {
             writeSource(result, propertyMeta.base, value.base, component, name, ctx, `${propertyPath}.base`);
@@ -245,3 +249,33 @@ export const resolveComponentParams = (
 
     return result;
 };
+
+/**
+ * Значения рантайм-пропсов компонента (`enum` меты) из его свойств: ключ `runtimeProps` ядра (`paramName`) → значение.
+ * Клиент отдаёт значение строковым литералом в базе свойства, уже сведённое (инвариант первым) и без
+ * недопустимых. Значение вне списка меты, не строка или ссылка не пишутся и предупреждений не дают: ключ получит
+ * запасное значение при отрисовке.
+ */
+export const resolveRuntimeValues = (
+    component: string,
+    properties: Record<string, PreviewPropertyValue>,
+    ctx: ResolveContext,
+): Record<string, string> => {
+    const result: Record<string, string> = {};
+    for (const key of ctx.meta.get(component)?.runtimeKeys ?? []) {
+        const source = properties[key.property]?.base;
+        if (source?.type === 'literal' && typeof source.value === 'string' && key.values.includes(source.value)) {
+            result[key.name] = source.value;
+        }
+    }
+    return result;
+};
+
+/** Рантайм-пропсы компонента из меты в форме `RuntimeSpec.keys` ядра: ключ → допустимые значения и по умолчанию. */
+export const runtimeKeysFor = (component: string, ctx: ResolveContext): Record<string, ResolvedRuntimeKey> =>
+    Object.fromEntries(
+        (ctx.meta.get(component)?.runtimeKeys ?? []).map((key) => [
+            key.name,
+            { values: [...key.values], default: key.default },
+        ]),
+    );

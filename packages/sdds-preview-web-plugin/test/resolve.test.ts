@@ -129,7 +129,7 @@ describe('templates.ts: web-adapter.json', () => {
     const index = indexTemplates(webAdapter);
 
     it('шаблоны многозначных свойств из файла плагина', () => {
-        expect(templateFor(index, 'Button', 'iconMargin', 'buttonLeftContentMargin')).toBe('0 $1 -0.125rem');
+        expect(templateFor(index, 'Button', 'iconMargin', 'buttonLeftContentMargin')).toBe('0 $1 0 -0.125rem');
         expect(templateFor(index, 'Button', 'iconMargin', 'buttonRightContentMargin')).toBe('0 -0.125rem 0 $1');
         expect(templateFor(index, 'Button', 'height', 'buttonHeight')).toBeUndefined();
         // Первая конфигурация файла: у TabItem `horizontal`, затем `vertical`.
@@ -161,7 +161,7 @@ describe('resolvePayload: компонент', () => {
             '--plasma-button-font-weight': '600',
             '--plasma-button-letter-spacing': 'normal',
             '--plasma-button-line-height': '1.25rem',
-            '--plasma-button-left-content-margin': '0 0.5rem -0.125rem',
+            '--plasma-button-left-content-margin': '0 0.5rem 0 -0.125rem',
             '--plasma-button-right-content-margin': '0 -0.125rem 0 0.5rem',
             '--plasma-button-disabled-opacity': '0.4',
         });
@@ -594,7 +594,7 @@ describe('resolvePayload: связанные компоненты (related.ts)',
                 size: {
                     m: {
                         '--plasma-button-height': '3rem',
-                        '--plasma-button-left-content-margin': '0 0.5rem -0.125rem',
+                        '--plasma-button-left-content-margin': '0 0.5rem 0 -0.125rem',
                         '--plasma-button-right-content-margin': '0 -0.125rem 0 0.5rem',
                     },
                 },
@@ -612,7 +612,7 @@ describe('resolvePayload: связанные компоненты (related.ts)',
         expect(resolved.relatedVariables).toEqual({});
     });
 
-    it('Tabs → TabItem (compose): общие переменные — стиль с тем же именем вариации, остальные по умолчанию, затем инварианты', () => {
+    it('Tabs → TabItem (compose): общие переменные — инварианты, поверх них стиль с тем же именем вариации, остальные по умолчанию', () => {
         const resolved = resolvePayload(
             payloadOf({
                 theme: {},
@@ -658,8 +658,8 @@ describe('resolvePayload: связанные компоненты (related.ts)',
 
         expect(resolved.relatedVariables).toEqual({
             [tabsTokens.itemHeight]: '2.5rem',
-            // Инварианты после стилей вариаций перекрывают их.
-            [tabsTokens.itemSelectedDividerColor]: '#CDCDCDFF',
+            // Стили вариаций перекрывают инварианты.
+            [tabsTokens.itemSelectedDividerColor]: '#ABABABFF',
             [tabsTokens.itemColor]: '#999999FF',
         });
         expect(resolved.variables[tabsTokens.tabsDividerColor]).toBe('#111111FF');

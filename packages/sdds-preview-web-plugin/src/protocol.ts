@@ -118,6 +118,26 @@ export interface PreviewPayload {
     };
 }
 
+/** Рантайм-проп ядра по API-мете плагина: допустимые значения и значение по умолчанию (`RuntimeSpec.keys` ядра). */
+export interface ResolvedRuntimeKey {
+    values: string[];
+    default: string;
+}
+
+/** Ключ `runtimeProps` → значение рантайм-пропа. */
+export type ResolvedRuntimeValues = Record<string, string>;
+
+/**
+ * Рантайм-пропсы связанного компонента: ключи из меты и значения по стилям вариаций и инвариантам. Из них
+ * `registry.ts` собирает правила `withRuntimeProps` ядра.
+ */
+export interface ResolvedRelatedRuntime {
+    keys: Record<string, ResolvedRuntimeKey>;
+    /** Вариация → стиль → значения. */
+    variations: Record<string, Record<string, ResolvedRuntimeValues>>;
+    invariants: ResolvedRuntimeValues;
+}
+
 /**
  * Конфиг связанного компонента для story в CSS-переменных ядра: стиль по умолчанию каждой вариации,
  * CSS-переменные по стилям каждой вариации и инварианты. Из него `themeConfig.ts` собирает конфиг темы.
@@ -129,6 +149,8 @@ export interface ResolvedRelatedComponent {
     variations: Record<string, Record<string, Record<string, string>>>;
     /** CSS-переменная ядра → значение. */
     invariants: Record<string, string>;
+    /** Рантайм-пропсы: только у компонента, в мете которого они есть. */
+    runtime?: ResolvedRelatedRuntime;
 }
 
 /** Результат `resolvePayload`: всё, что нужно отрисовке, без DOM и React. */
@@ -144,6 +166,10 @@ export interface ResolvedPreview {
     relatedVariables: Record<string, string>;
     /** CSS-переменные цветов темы (`--text-primary` и т. п.). */
     themeVariables: Record<string, string>;
+    /** Рантайм-пропсы выбранного компонента по API-мете; пусто, если их у компонента нет. */
+    runtimeKeys: Record<string, ResolvedRuntimeKey>;
+    /** Значения рантайм-пропсов выбранного сочетания; ключ без значения получает запасное в `storyProps`. */
+    runtimeProps: ResolvedRuntimeValues;
     /** Конфиги связанных компонентов из `styles` по имени компонента. */
     relatedComponents: Record<string, ResolvedRelatedComponent>;
     /** Правила `@font-face` по ресурсам шрифтов. */

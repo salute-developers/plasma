@@ -1,3 +1,4 @@
+import { resolveRuntimeProps } from '@salutejs/plasma-new-hope/styled-components';
 import { Component, useEffect, useMemo } from 'react';
 import type { CSSProperties, ErrorInfo, ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -19,14 +20,34 @@ export type RenderOutcome =
 const toStoryArg = (styleName: string) => (styleName === 'true' ? true : styleName);
 
 /**
- * Пропсы story: значения по умолчанию, затем `example.props` (только отличные от умолчаний), затем имена стилей
- * вариаций.
+ * `runtimeProps` компонента с рантайм-пропсами в мете, как обёртка пакета (`resolveRuntimeProps` ядра): значение
+ * выбранного сочетания из payload, для ключа без значения — аргумент одноимённой вариации story, если он в списке,
+ * иначе `default` меты. Без рантайм-пропсов в мете — `undefined`.
  */
-export const storyProps = (request: WebPreviewRequest, story: WebStory): Record<string, unknown> => ({
-    ...storyDefaults(story),
-    ...Object.fromEntries(Object.entries(request.example.props).map(([name, value]) => [storyArgName(name), value])),
-    ...Object.fromEntries(Object.entries(request.variations).map(([name, style]) => [name, toStoryArg(style)])),
-});
+const storyRuntimeProps = (
+    request: WebPreviewRequest,
+    args: Record<string, unknown>,
+): Record<string, string> | undefined => {
+    const { runtimeKeys, runtimeProps } = request.resolved;
+    if (!Object.keys(runtimeKeys).length) return undefined;
+    return resolveRuntimeProps({ keys: runtimeKeys, rules: [{ when: {}, props: runtimeProps }] }, args, {});
+};
+
+/**
+ * Пропсы story: значения по умолчанию, затем `example.props` (только отличные от умолчаний), затем имена стилей
+ * вариаций; у компонента с рантайм-пропсами — служебный проп ядра `_runtimeProps`.
+ */
+export const storyProps = (request: WebPreviewRequest, story: WebStory): Record<string, unknown> => {
+    const args: Record<string, unknown> = {
+        ...storyDefaults(story),
+        ...Object.fromEntries(
+            Object.entries(request.example.props).map(([name, value]) => [storyArgName(name), value]),
+        ),
+        ...Object.fromEntries(Object.entries(request.variations).map(([name, style]) => [name, toStoryArg(style)])),
+    };
+    const runtimeProps = storyRuntimeProps(request, args);
+    return runtimeProps ? { ...args, _runtimeProps: runtimeProps } : args;
+};
 
 /**
  * Стиль области отрисовки: фон, цвет текста и CSS-переменные, как `StyledComponentWrapper` прежнего клиента
