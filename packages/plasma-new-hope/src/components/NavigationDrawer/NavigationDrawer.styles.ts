@@ -15,12 +15,12 @@ export const base = css`
 
     .${classes.navigationDrawerMenuLink} {
         text-decoration: none;
-        color: var(--text-primary);
+        color: var(${tokens.color});
 
         &:visited,
         &:hover,
         &:visited:hover {
-            color: var(--text-primary);
+            color: var(${tokens.color});
         }
     }
 
@@ -34,8 +34,6 @@ export const base = css`
         box-sizing: border-box;
         height: var(${tokens.sidebarWidthClosed});
         min-width: var(${tokens.sidebarWidthClosed});
-        line-height: var(${tokens.iconContainerSize});
-
         font-family: var(${tokens.menuItemFontFamily});
         font-size: var(${tokens.menuItemFontSize});
         font-style: var(${tokens.menuItemFontStyle});
@@ -93,7 +91,7 @@ export const base = css`
         flex-direction: column;
         overflow-y: auto;
         box-sizing: content-box;
-        color: var(--text-primary);
+        color: var(${tokens.color});
 
         height: calc(100% - 2rem);
         padding: var(${tokens.sidebarPadding});
@@ -106,24 +104,56 @@ export const base = css`
             width: 0.188rem;
         }
 
-        &::-webkit-scrollbar-thumb {
-            background-color: var(--surface-transparent-tertiary);
-            background-clip: content-box;
-            border: 0.063rem solid transparent;
-            border-radius: 1rem;
-        }
-
+        &::-webkit-scrollbar-thumb,
         &::-webkit-scrollbar-track {
-            background-color: var(--surface-transparent-primary);
+            background-color: var(${tokens.scrollbarColor});
             background-clip: content-box;
             border: 0.063rem solid transparent;
             border-radius: 1rem;
         }
     }
 
+    .${classes.navigationDrawerSectionIconPlacementEnd} {
+        width: 100%;
+
+        .${classes.navigationDrawerSectionIcon} {
+            order: 1;
+            margin-left: auto;
+        }
+
+        .${classes.navigationDrawerSectionLabel} {
+            flex: 1;
+            min-width: 0;
+        }
+    }
+
     .${classes.navigationDrawerSidebarClosed} {
         min-width: var(${tokens.sidebarWidthClosed});
         max-width: var(${tokens.sidebarWidthClosed});
+
+        .${classes.navigationDrawerMenuItem} {
+            justify-content: var(${tokens.menuItemClosedJustifyContent}, normal);
+            padding: var(${tokens.menuItemClosedPadding}, var(${tokens.menuItemPadding}));
+        }
+
+        .${classes.navigationDrawerMenuItemContentLeft} {
+            padding: var(${tokens.menuItemClosedPadding}, var(${tokens.menuItemContentLeftMargin}));
+        }
+
+        .${classes.navigationDrawerMenuItemWithoutContentLeft} {
+            justify-content: var(${tokens.menuItemClosedJustifyContent}, space-between);
+        }
+
+        .${classes.navigationDrawerSectionHeader} {
+            justify-content: var(${tokens.sectionClosedJustifyContent}, normal);
+            padding: var(${tokens.sectionClosedPadding}, var(${tokens.sectionPadding}));
+        }
+
+        .${classes.navigationDrawerSectionIconPlacementEnd} {
+            .${classes.navigationDrawerSectionIcon} {
+                margin-left: 0;
+            }
+        }
     }
 
     .${classes.navigationDrawerSidebarOverlay} {
