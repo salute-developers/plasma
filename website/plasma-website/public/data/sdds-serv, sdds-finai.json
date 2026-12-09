@@ -1,0 +1,79 @@
+{
+  "1.581.0": {
+    "date": "2026-12-09",
+    "core": [
+      {
+        "component": "makePolymorpic",
+        "children": [
+          {
+            "text": "исправлено ошибка составного типа, из-за которого ломалась запись типа `< Button as=\"a\" />`",
+            "link": "https://github.com/salute-developers/plasma/pull/3459",
+            "id": 3459
+          }
+        ]
+      },
+      {
+        "component": "Calendar",
+        "children": [
+          {
+            "text": "исправлена ошибка сборки Next `Parsing CSS source code failed`",
+            "link": "https://github.com/salute-developers/plasma/pull/3455",
+            "id": 3455
+          }
+        ]
+      },
+      {
+        "component": "Dropdown",
+        "children": [
+          {
+            "text": "добавлен `DropdownItemOption` тип по умолчанию",
+            "link": "https://github.com/salute-developers/plasma/pull/3447",
+            "id": 3447
+          },
+          {
+            "text": "Добавлено свойство flip для отключения коррекции выпадающего списка относительно границ viewport",
+            "link": "https://github.com/salute-developers/plasma/pull/3439",
+            "id": 3439
+          },
+          {
+            "text": "добавлена поддержка trigger=\"longPress\" для открытия списка по долгому нажатию с настраиваемой задержкой longPressDelay (по умолчанию — 500 мс)",
+            "link": "https://github.com/salute-developers/plasma/pull/3229",
+            "id": 3229
+          }
+        ]
+      },
+      {
+        "component": "Tooltip",
+        "children": [
+          {
+            "text": "Добавлен параметр для скрытия Tooltip при скролле без задержек",
+            "link": "https://github.com/salute-developers/plasma/pull/3443",
+            "id": 3443
+          }
+        ]
+      },
+      {
+        "component": "Editable",
+        "children": [
+          {
+            "text": "Исправлено отображение placeholder при пустом value",
+            "link": "https://github.com/salute-developers/plasma/pull/3450",
+            "id": 3450
+          }
+        ]
+      }
+    ],
+    "lib": [
+      {
+        "component": "Indicator",
+        "children": [
+          {
+            "text": "добавлен размер xs",
+            "link": "https://github.com/salute-developers/plasma/pull/3446",
+            "id": 3446
+          }
+        ]
+      }
+    ]
+  }
+}
