@@ -367,5 +367,90 @@ describe('plasma-web: NavigationDrawer', () => {
             cy.contains('Link to Google').should('exist');
             cy.contains('Link to Google').should('have.attr', 'href', 'https://google.com');
         });
+
+        it('collapses and expands section on header click', () => {
+            mount(
+                <Container>
+                    <NavigationDrawer sections={sectionsBasic} withContentLeft={false}>
+                        <div>Main content</div>
+                    </NavigationDrawer>
+                </Container>,
+            );
+
+            cy.contains('Item 1 Selected').should('exist');
+            cy.contains('Section 1').click();
+            cy.contains('Item 1 Selected').should('not.exist');
+            cy.get('.navigation-drawer-arrow-inverse').should('exist');
+
+            cy.contains('Section 1').click();
+            cy.contains('Item 1 Selected').should('exist');
+            cy.get('.navigation-drawer-arrow-inverse').should('not.exist');
+        });
+
+        it('calls onHide when overlay is clicked', () => {
+            const NavigationDrawerWithOverlay = () => {
+                const [opened, setOpened] = useState(true);
+
+                return (
+                    <NavigationDrawer
+                        sections={sectionsWithIcons}
+                        mode="overlay"
+                        opened={opened}
+                        onHide={() => setOpened(false)}
+                    >
+                        <div data-testid="overlay-state">{opened ? 'opened' : 'closed'}</div>
+                    </NavigationDrawer>
+                );
+            };
+
+            mount(
+                <Container>
+                    <NavigationDrawerWithOverlay />
+                </Container>,
+            );
+
+            cy.get('[data-testid="overlay-state"]').should('contain', 'opened');
+            cy.get('.navigation-drawer-sidebar').next().click({ force: true });
+            cy.get('[data-testid="overlay-state"]').should('contain', 'closed');
+        });
+    });
+
+    describe('sectionIconPlacement', () => {
+        it('does not pin icon to the end without explicit placement', () => {
+            mount(
+                <Container>
+                    <NavigationDrawer sections={sectionsBasic} withContentLeft={false}>
+                        <div>Main content</div>
+                    </NavigationDrawer>
+                </Container>,
+            );
+
+            cy.get('.navigation-drawer-section-icon-placement-end').should('not.exist');
+        });
+
+        it('marks section header when placement is end', () => {
+            mount(
+                <Container>
+                    <NavigationDrawer sections={sectionsWithIcons} sectionIconPlacement="end">
+                        <div>Main content</div>
+                    </NavigationDrawer>
+                </Container>,
+            );
+
+            cy.get('.navigation-drawer-section-icon-placement-end').should('exist');
+            cy.matchImageSnapshot();
+        });
+
+        it('keeps start placement without end class', () => {
+            mount(
+                <Container>
+                    <NavigationDrawer sections={sectionsWithIcons} sectionIconPlacement="start">
+                        <div>Main content</div>
+                    </NavigationDrawer>
+                </Container>,
+            );
+
+            cy.get('.navigation-drawer-section-icon-placement-end').should('not.exist');
+        });
     });
 });
