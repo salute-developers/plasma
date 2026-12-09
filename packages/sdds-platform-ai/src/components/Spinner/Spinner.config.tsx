@@ -6,7 +6,7 @@ import {
     textPrimary,
     textSecondary,
     textWarning,
-} from '@salutejs/sdds-themes/tokens/sdds_platform_ai';
+} from '@sddsjs/sdds_platform_ai';
 
 // TODO: Добавить view info
 export const config = {

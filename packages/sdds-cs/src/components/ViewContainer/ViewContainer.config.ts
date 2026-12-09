@@ -1,5 +1,5 @@
 import { css } from '@salutejs/plasma-new-hope/emotion';
-import { viewContainer } from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { viewContainer } from '@sddsjs/sdds_cs';
 
 export const config = {
     variations: {

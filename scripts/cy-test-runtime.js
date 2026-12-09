@@ -12,15 +12,15 @@ const theme = (dependency, name, directory = 'themes') => ({
 
 const packages = {
     'plasma-b2c': { ...theme('@salutejs/plasma-tokens-b2c', 'dark'), typography: true },
-    'plasma-giga': theme('@salutejs/plasma-themes', 'plasma_giga__light'),
+    'plasma-giga': theme('@sddsjs/plasma-giga', 'plasma_giga_default__light', 'theme/themes'),
     'plasma-web': theme('@salutejs/plasma-themes', 'plasma_web__light'),
     'plasma-homeds': theme('@salutejs/plasma-themes', 'plasma_homeds__light'),
-    'sdds-cs': { ...theme('@salutejs/sdds-themes', 'sdds_cs__light'), engine: 'emotion' },
+    'sdds-cs': { ...theme('@sddsjs/sdds_cs', 'sdds_cs_default__light', 'theme/themes'), engine: 'emotion' },
     'sdds-insol': theme('@salutejs/sdds-themes', 'sdds_insol__light'),
     'sdds-insol-next': theme('@salutejs/sdds-themes', 'sdds_insol_next__light'),
     'sdds-netology': theme('@salutejs/plasma-themes', 'plasma_b2c__light'),
     'sdds-bizcom': theme('@salutejs/sdds-themes', 'sdds_bizcom__light'),
-    'sdds-serv': theme('@salutejs/sdds-themes', 'sdds_serv__light'),
+    'sdds-serv': theme('@sddsjs/sdds_serv', 'sdds_serv_default__light', 'theme/themes'),
     'sdds-scan': theme('@salutejs/sdds-themes', 'sdds_scan__light'),
     'sdds-os': theme('@sddsjs/sdds_os', 'sdds_os_default__light', 'theme/themes'),
     'sdds-platform-ai': theme('@salutejs/sdds-themes', 'sdds_platform_ai__light'),

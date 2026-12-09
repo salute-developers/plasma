@@ -1,9 +1,15 @@
 import { composeOf, webAdapter } from '@sddsjs/design-system-builder-generator/web-mapping';
 
 import { toCoreCssVariables } from '../cssVariables';
-import type { PreviewPropertyValue, PreviewStyle, ResolvedRelatedComponent } from '../protocol';
+import type {
+    PreviewPropertyValue,
+    PreviewStyle,
+    ResolvedRelatedComponent,
+    ResolvedRelatedRuntime,
+    ResolvedRuntimeValues,
+} from '../protocol';
 
-import { resolveComponentParams } from './properties';
+import { resolveComponentParams, resolveRuntimeValues, runtimeKeysFor } from './properties';
 import type { ResolveContext } from './properties';
 import { pathKey } from './warnings';
 
@@ -19,7 +25,8 @@ export interface RelatedStyles {
 
 /**
  * Связанные компоненты из `styles`: записи с `variation` и `name` — стили вариаций, с `invariant: true` — инварианты.
- * Записи без этих полей — вложенные стили для `styleRef`, они сюда не входят. Порядок — порядок записей.
+ * Записи без этих полей — вложенные стили для `styleRef`, они сюда не входят. Порядок — порядок записей: клиент отдаёт
+ * вариации в порядке дерева, и в этом порядке их стили перекрывают друг друга.
  */
 export const groupRelatedStyles = (styles: Record<string, PreviewStyle>): Map<string, RelatedStyles> => {
     const groups = new Map<string, RelatedStyles>();
@@ -53,9 +60,52 @@ const stylesToCssVariables = (
         return { ...acc, ...toCoreCssVariables(component, params) };
     }, {});
 
+/** Значения рантайм-пропсов компонента по одной или нескольким записям `styles` (поздняя перекрывает раннюю). */
+const stylesToRuntimeValues = (
+    component: string,
+    styleIds: string[],
+    styles: Record<string, PreviewStyle>,
+    ctx: ResolveContext,
+): ResolvedRuntimeValues =>
+    styleIds.reduce<ResolvedRuntimeValues>(
+        (acc, styleId) => ({ ...acc, ...resolveRuntimeValues(component, styles[styleId]?.properties ?? {}, ctx) }),
+        {},
+    );
+
+/**
+ * Рантайм-пропсы связанного компонента по тем же записям, что и его CSS-переменные: значения по стилям каждой
+ * вариации и по инвариантам. Без рантайм-пропсов в мете — `undefined`.
+ */
+const relatedRuntime = (
+    component: string,
+    group: RelatedStyles,
+    styles: Record<string, PreviewStyle>,
+    ctx: ResolveContext,
+): ResolvedRelatedRuntime | undefined => {
+    const keys = runtimeKeysFor(component, ctx);
+    if (!Object.keys(keys).length) return undefined;
+    return {
+        keys,
+        variations: Object.fromEntries(
+            Object.entries(group.variations).map(([variation, byName]) => [
+                variation,
+                Object.fromEntries(
+                    Object.entries(byName).map(([name, styleId]) => [
+                        name,
+                        stylesToRuntimeValues(component, [styleId], styles, ctx),
+                    ]),
+                ),
+            ]),
+        ),
+        invariants: stylesToRuntimeValues(component, group.invariants, styles, ctx),
+    };
+};
+
 /**
  * Конфиги связанных компонентов для пропса story `relatedComponents`, как `createThemeConfig` прежнего клиента:
  * стиль по умолчанию каждой вариации, CSS-переменные ядра по каждому стилю каждой вариации и по инвариантам.
+ * Рантайм-пропсы ядра (`enum` меты) — не CSS-переменные, а `runtime` конфига: по нему `registry.ts` оборачивает
+ * компонент в `withRuntimeProps`.
  * Родители по `compose` (`Tabs` у `TabItem`) в конфиги не входят: от них нужны только общие переменные.
  */
 export const resolveRelatedComponents = (
@@ -67,24 +117,28 @@ export const resolveRelatedComponents = (
     Object.fromEntries(
         [...groups]
             .filter(([related]) => !composeParents(component).includes(related))
-            .map(([component, group]): [string, ResolvedRelatedComponent] => [
-                component,
-                {
-                    defaults: { ...group.defaults },
-                    variations: Object.fromEntries(
-                        Object.entries(group.variations).map(([variation, byName]) => [
-                            variation,
-                            Object.fromEntries(
-                                Object.entries(byName).map(([name, styleId]) => [
-                                    name,
-                                    stylesToCssVariables(component, [styleId], styles, ctx),
-                                ]),
-                            ),
-                        ]),
-                    ),
-                    invariants: stylesToCssVariables(component, group.invariants, styles, ctx),
-                },
-            ]),
+            .map(([component, group]): [string, ResolvedRelatedComponent] => {
+                const runtime = relatedRuntime(component, group, styles, ctx);
+                return [
+                    component,
+                    {
+                        defaults: { ...group.defaults },
+                        variations: Object.fromEntries(
+                            Object.entries(group.variations).map(([variation, byName]) => [
+                                variation,
+                                Object.fromEntries(
+                                    Object.entries(byName).map(([name, styleId]) => [
+                                        name,
+                                        stylesToCssVariables(component, [styleId], styles, ctx),
+                                    ]),
+                                ),
+                            ]),
+                        ),
+                        invariants: stylesToCssVariables(component, group.invariants, styles, ctx),
+                        ...(runtime ? { runtime } : {}),
+                    },
+                ];
+            }),
     );
 
 /**
@@ -116,6 +170,7 @@ export const composeRelatives = (component: string): string[] => [
  * с тем же именем, что выбран у него. Значения выбранных стилей (в порядке вариаций), затем инвариантов переводятся
  * в CSS-переменные ядра связанного компонента; следующий связанный перекрывает предыдущий.
  * Для зависимостей `reuse` переменные не задаются: им story передаёт полный конфиг через `relatedComponents`.
+ * Рантайм-пропсы связанных `compose` переменными не выражаются и сюда не входят.
  */
 export const resolveComposeVariables = (
     component: string,
@@ -132,9 +187,10 @@ export const resolveComposeVariables = (
         for (const [variation, styleName] of Object.entries(selected)) {
             if (group.variations[variation]?.[styleName]) args[variation] = styleName;
         }
+        // Порядок перекрытия: инварианты, затем стили вариаций в порядке записей (порядок дерева от клиента).
         const styleIds = [
-            ...Object.entries(args).flatMap(([variation, name]) => group.variations[variation]?.[name] ?? []),
             ...group.invariants,
+            ...Object.entries(args).flatMap(([variation, name]) => group.variations[variation]?.[name] ?? []),
         ];
         return { ...acc, ...stylesToCssVariables(relative, styleIds, styles, ctx) };
     }, {});

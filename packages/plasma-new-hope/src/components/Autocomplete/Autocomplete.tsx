@@ -26,6 +26,7 @@ export const autocompleteRoot = (Root: RootProps<HTMLInputElement, Omit<Autocomp
                 view,
                 size,
                 labelPlacement,
+                _runtimeProps: runtimeProps,
                 keepPlaceholder,
                 disabled,
                 readOnly,
@@ -214,6 +215,7 @@ export const autocompleteRoot = (Root: RootProps<HTMLInputElement, Omit<Autocomp
                                 aria-describedby={helperTextId}
                                 hintText={String(hintText || '')}
                                 labelPlacement={labelPlacement}
+                                _runtimeProps={runtimeProps}
                                 keepPlaceholder={keepPlaceholder}
                                 leftHelper={
                                     leftHelper && (

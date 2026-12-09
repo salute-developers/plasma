@@ -68,6 +68,18 @@ export type BasicTooltipProps = {
      * @default Без использования portal всплывающее окно рендерится перед </body>.
      */
     portal?: string | React.RefObject<HTMLElement | null>;
+    /**
+     * Закрывать окно при прокрутке: если target-элемент сдвинулся
+     * с момента открытия больше чем на closeOnScrollThreshold пикселей,
+     * @default false
+     */
+    closeOnScroll?: boolean;
+    /**
+     * Порог сдвига target-элемента при прокрутке, в px,
+     * после превышения которого окно закроется.
+     * @default 5
+     */
+    closeOnScrollThreshold?: number;
 };
 
 export type TooltipProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & BasicTooltipProps;

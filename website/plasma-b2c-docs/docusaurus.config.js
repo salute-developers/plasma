@@ -32,7 +32,9 @@ module.exports = {
     themes: ['@docusaurus/theme-live-codeblock', 'docusaurus-theme-search-typesense'],
     future: {
         v4: true,
-        faster: true,
+        faster: {
+            gitEagerVcs: false,
+        },
     },
     themeConfig: {
         navbar: {
@@ -200,8 +202,6 @@ module.exports = {
                             await fg([
                                 '../../packages/plasma-b2c/src/**/*.{ts,tsx}',
                                 '!../../packages/plasma-b2c/src/**/*.test.*',
-                                '../../packages/plasma-hope/src/**/*.{ts,tsx}',
-                                '!../../packages/plasma-hope/src/**/*.test.*',
                             ]),
                         );
                 },

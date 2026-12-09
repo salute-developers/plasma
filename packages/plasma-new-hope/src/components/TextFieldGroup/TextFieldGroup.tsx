@@ -51,6 +51,8 @@ export const textFieldGroupConfig = {
     name: 'TextFieldGroup',
     tag: 'div',
     layout: textFieldGroupRoot,
+    // INFO: Вариация, которую раскладка не передаёт корню: пересечения сопоставляют её по пропу компонента.
+    options: { intersectionsByComponentProps: ['stretching'] },
     base,
     variations: {
         size: {

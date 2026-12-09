@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import { RootProps, component } from 'src/engines';
 import { canUseDOM, cx } from 'src/utils';
 
+import { useCloseOnScroll } from '../../hooks/useCloseOnScroll';
 import { popoverConfig, popoverTokens } from '../Popover';
 
 import { useDelayedTooltip } from './hooks';
@@ -63,11 +64,16 @@ export const tooltipRoot = (Root: RootProps<HTMLDivElement, Omit<TooltipProps, '
                 mouseEnterDelay = 0,
                 mouseLeaveDelay,
                 trigger,
+                closeOnScroll = false,
+                closeOnScrollThreshold,
                 ...rest
             },
             outerRef,
         ) => {
             const [ref, setRef] = useState<HTMLDivElement | null>(null);
+            const popoverRef = useRef<HTMLDivElement | null>(null);
+            const isAnchorRef = typeof target === 'object' && target !== null && 'current' in target;
+            const scrollTargetRef = isAnchorRef ? target : popoverRef;
 
             mouseLeaveDelay = mouseLeaveDelay ?? hoverTimeout ?? 300;
 
@@ -79,10 +85,33 @@ export const tooltipRoot = (Root: RootProps<HTMLDivElement, Omit<TooltipProps, '
 
             const isTooltipOpened = Boolean(text) && (isVisible || isOpen || opened || openedState);
 
+            // При прокрутке тултип закрывается мгновенно, без задержки скрытия.
+            // Если тултип закреплён снаружи, о прокрутке сообщаем через onDismiss.
+            const isExternallyOpened = Boolean(opened || isVisible || isOpen);
+            const onScrollClose = () => {
+                resetTooltip();
+
+                if (onDismiss && isExternallyOpened) {
+                    onDismiss('scroll');
+                }
+            };
+
+            useCloseOnScroll({
+                enabled: closeOnScroll,
+                opened: isTooltipOpened,
+                targetRef: scrollTargetRef,
+                threshold: closeOnScrollThreshold,
+                onClose: onScrollClose,
+            });
+
             useEffect(() => {
+                if (!isTooltipOpened) {
+                    return undefined;
+                }
+
                 const onKeyDown = (event: KeyboardEvent) => {
-                    if (event.keyCode === ESCAPE_KEYCODE) {
-                        onDismiss?.();
+                    if (onDismiss && event.keyCode === ESCAPE_KEYCODE) {
+                        onDismiss('esc');
                     }
                 };
 
@@ -91,7 +120,7 @@ export const tooltipRoot = (Root: RootProps<HTMLDivElement, Omit<TooltipProps, '
                 return () => {
                     window.removeEventListener('keydown', onKeyDown);
                 };
-            }, []);
+            }, [isTooltipOpened, onDismiss]);
 
             useEffect(() => {
                 if (trigger !== 'hover') {
@@ -148,6 +177,7 @@ export const tooltipRoot = (Root: RootProps<HTMLDivElement, Omit<TooltipProps, '
 
             return (
                 <StyledPopover
+                    ref={popoverRef}
                     opened={isTooltipOpened}
                     placement={placement}
                     offset={offset}

@@ -20,7 +20,7 @@ import {
     textM,
     textS,
     textXS,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, skeletonTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

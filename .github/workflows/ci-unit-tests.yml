@@ -1,31 +1,40 @@
 name: Unit tests
 
 on:
+  pull_request:
+    branches:
+      - dev
+      - master
+  merge_group:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   # New commit on branch cancels running workflows of the same branch
   group: ${{ github.workflow }}-${{ github.head_ref }}
   cancel-in-progress: true
 
-env:
-  LERNA_IGNORE_LIST: "@salutejs/plasma-{cy-utils,sb-utils}"
-
 jobs:
   run:
-    runs-on: ubuntu-latest
+    name: Unit tests
+    # Playwright 1.58.2 supports Ubuntu 24.04; ubuntu-latest can select a newer unsupported OS.
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           show-progress: false
 
       - name: Prepare environment
         uses: ./.github/actions/prepare-environment
 
-      - name: Install dependencies
-        run: npm run setup:ci
+      - name: Install dependencies and prepare core
+        run: npm run setup:ci -- --scope @salutejs/plasma-new-hope --include-dependencies
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
 
       - name: Unit tests
-        run: npm run test
+        run: npm run unit-tests:run

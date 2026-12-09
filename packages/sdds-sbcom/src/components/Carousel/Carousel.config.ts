@@ -7,7 +7,7 @@ import {
     surfaceTransparentSecondaryHover,
     surfaceTransparentTertiary,
     textPrimary,
-} from '@salutejs-ds/sdds_sbcom/theme/tokens';
+} from '@sddsjs/sdds_sbcom/theme/tokens';
 
 const baseControlView = `
     ${tokens.controlIconButtonColor}: ${textPrimary};

@@ -54,6 +54,8 @@ export const buttonGroupConfig = {
     name: 'ButtonGroup',
     tag: 'div',
     layout: buttonGroupRoot,
+    // INFO: Вариация, которую раскладка не передаёт корню: пересечения сопоставляют её по пропу компонента.
+    options: { intersectionsByComponentProps: ['stretching'] },
     base,
     variations: {
         view: {

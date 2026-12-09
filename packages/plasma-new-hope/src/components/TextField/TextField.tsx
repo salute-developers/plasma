@@ -72,6 +72,7 @@ export const textFieldRoot = (Root: RootProps<HTMLDivElement, TextFieldRootProps
                 contentRight,
                 label,
                 labelPlacement,
+                _runtimeProps: runtimeProps,
                 keepPlaceholder,
                 textBefore,
                 textAfter,
@@ -175,24 +176,37 @@ export const textFieldRoot = (Root: RootProps<HTMLDivElement, TextFieldRootProps
             const isChipsVisible = isChipEnumeration && Boolean(chips?.length || _chips?.length);
             const withHasChips = isChipsVisible ? classes.hasChips : undefined;
 
+            // INFO: Поведение подписи. Если передан канал _runtimeProps.labelPlacement, поведение задаёт только он
+            // INFO: и не зависит от size; проп labelPlacement тогда выбирает только CSS вариации.
+            // INFO: Без канала поведение прежнее: на size = xs внутренняя подпись не рисуется.
+            const hasRuntimeLabelPlacement = runtimeProps?.labelPlacement !== undefined;
+            const labelPlacementBehavior = hasRuntimeLabelPlacement ? runtimeProps?.labelPlacement : labelPlacement;
+            const isInnerLabelAllowedBySize = hasRuntimeLabelPlacement || size !== 'xs';
+
             const hasLabelValue = Boolean(label);
-            const hasInnerLabel = size !== 'xs' && labelPlacement === 'inner' && !isChipsVisible && hasLabelValue;
-            const hasOuterLabel = labelPlacement === 'outer' && hasLabelValue;
-            const innerKeepPlaceholder = keepPlaceholder && labelPlacement === 'inner';
+            const hasInnerLabel =
+                isInnerLabelAllowedBySize && labelPlacementBehavior === 'inner' && !isChipsVisible && hasLabelValue;
+            const hasOuterLabel = labelPlacementBehavior === 'outer' && hasLabelValue;
+            const innerKeepPlaceholder = keepPlaceholder && labelPlacementBehavior === 'inner';
             const hasPlaceholder = Boolean(placeholder) && (innerKeepPlaceholder || !hasInnerLabel);
             let hasTextAfter = Boolean(textAfter);
             let hasTextBefore = textBefore && !isChipEnumeration;
-            if (labelPlacement === 'inner') {
+            if (labelPlacementBehavior === 'inner') {
                 if (!hasValue && !hasPlaceholder && !hasFocus) {
                     hasTextAfter = false;
                     hasTextBefore = false;
                 }
             }
 
-            const hasPlaceholderPadding = hasInnerLabel && keepPlaceholder && size !== 'xs';
+            const hasPlaceholderPadding = hasInnerLabel && keepPlaceholder && isInnerLabelAllowedBySize;
 
             const innerLabelValue = hasInnerLabel || hasOuterLabel ? label : undefined;
-            const innerLabelPlacementValue = labelPlacement === 'inner' && !hasInnerLabel ? undefined : labelPlacement;
+            // INFO: Классы раскладки подписи — от значения поведения.
+            const innerLabelPlacementValue =
+                labelPlacementBehavior === 'inner' && !hasInnerLabel ? undefined : labelPlacementBehavior;
+            // INFO: Корень получает значение вариации: от него зависят CSS вариации и пересечений.
+            // INFO: Без канала — прежнее значение, совпадающее с классом раскладки.
+            const rootLabelPlacementValue = hasRuntimeLabelPlacement ? labelPlacement : innerLabelPlacementValue;
 
             const innerPlaceholderValue = hasPlaceholder ? placeholder : undefined;
             const placeholderShown = Boolean(innerPlaceholderValue) && !hasValue;
@@ -420,7 +434,7 @@ export const textFieldRoot = (Root: RootProps<HTMLDivElement, TextFieldRootProps
                     size={size}
                     disabled={disabled}
                     readOnly={!disabled && readOnly}
-                    labelPlacement={innerLabelPlacementValue}
+                    labelPlacement={rootLabelPlacementValue}
                     data-root
                     className={cx(
                         labelPlacementClass,
@@ -434,7 +448,7 @@ export const textFieldRoot = (Root: RootProps<HTMLDivElement, TextFieldRootProps
                     {...(hintText && { hintView, hintSize })}
                 >
                     {(hasOuterLabel || titleCaption) && (
-                        <OuterLabelWrapper isInnerLabel={labelPlacement === 'inner'}>
+                        <OuterLabelWrapper isInnerLabel={labelPlacementBehavior === 'inner'}>
                             {hasOuterLabel && (
                                 <StyledIndicatorWrapper>
                                     <Label id={labelId} htmlFor={innerId}>
@@ -666,6 +680,8 @@ export const textFieldConfig = {
     name: 'TextField',
     tag: 'div',
     layout: textFieldRoot,
+    // INFO: Вариация, которую раскладка не передаёт корню: пересечения сопоставляют её по пропу компонента.
+    options: { intersectionsByComponentProps: ['chipView'] },
     base,
     variations: {
         view: {

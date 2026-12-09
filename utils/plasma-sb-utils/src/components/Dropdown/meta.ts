@@ -34,6 +34,7 @@ export const createMeta = ({
             alwaysOpened: false,
             closeOnOverlayClick: true,
             closeOnSelect: true,
+            flip: true,
             ...defaultArgs,
         },
         argTypes: {
@@ -48,6 +49,12 @@ export const createMeta = ({
                 control: {
                     type: 'select',
                 },
+            },
+            longPressDelay: {
+                control: {
+                    type: 'number',
+                },
+                if: { arg: 'trigger', eq: 'longPress' },
             },
             openByRightClick: {
                 control: {
@@ -74,6 +81,9 @@ export const createMeta = ({
             },
             listWidth: {
                 control: { type: 'text' },
+            },
+            flip: {
+                control: { type: 'boolean' },
             },
 
             ...additionalArgTypes,

@@ -14,7 +14,7 @@ import {
     h5,
     h5Bold,
     h5Medium,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, typographyTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const configH1 = {

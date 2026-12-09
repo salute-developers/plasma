@@ -12,7 +12,13 @@ import type {
 } from 'react';
 import type { SafeExtract, NeverProps } from 'src/types';
 
-import type { RequiredProps, LabelProps, HintProps, TextFieldProps } from '../TextField/TextField.types';
+import type {
+    RequiredProps,
+    LabelProps,
+    HintProps,
+    TextFieldProps,
+    TextFieldRuntimeProps,
+} from '../TextField/TextField.types';
 
 import { FocusedPathState, TreePathState, TreePathAction } from './reducers';
 import type { ValueToCheckedMapType } from './hooks/usePathMaps';
@@ -355,10 +361,23 @@ export interface BasicProps<K extends ItemOption> {
     hintView?: string;
 }
 
+/**
+ * Канал поведения ядра встроенного `TextField` (`_runtimeProps`). Если передан `_runtimeProps.labelPlacement`,
+ * поведение подписи задаёт только он и не зависит от `size`; проп `labelPlacement` выбирает только CSS вариации.
+ * У `target: 'button-like'` не используется.
+ */
+export type SelectRuntimeProps = {
+    /**
+     * @internal
+     */
+    _runtimeProps?: TextFieldRuntimeProps;
+};
+
 export type SelectProps<K extends ItemOption = ItemOption> = BasicProps<K> &
     IsMultiselect<K> &
     Target &
     SelectPrivateProps &
+    SelectRuntimeProps &
     Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'placeholder' | 'value' | 'onChange' | 'defaultValue' | 'onScroll'>;
 
 export type ItemContext = {

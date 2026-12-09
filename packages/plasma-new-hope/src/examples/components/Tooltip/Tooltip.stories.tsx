@@ -176,6 +176,14 @@ const StyledRow = styled.div`
     padding: 10rem;
 `;
 
+const StyledScrollArea = styled.div`
+    width: 18rem;
+    height: 18rem;
+    overflow: auto;
+    padding: 1rem;
+    border: 1px dashed;
+`;
+
 const StoryLive = (args: TooltipProps) => {
     const [text, setText] = useState('Type here');
 
@@ -232,4 +240,34 @@ export const Live: StoryObj<TooltipProps> = {
         size: 'm',
     },
     render: (args) => <StoryLive {...args} />,
+};
+
+const StoryCloseOnScroll = (args: TooltipProps) => (
+    <StyledScrollArea>
+        <Tooltip target={<Button>Target</Button>} text="Tooltip text" trigger="click" frame="theme-root" {...args} />
+        <div style={{ height: '20rem' }} />
+    </StyledScrollArea>
+);
+
+export const CloseOnScroll: StoryObj<TooltipProps> = {
+    parameters: {
+        docs: { story: { inline: false, iframeHeight: '24rem' } },
+    },
+    argTypes: {
+        closeOnScroll: {
+            control: {
+                type: 'boolean',
+            },
+        },
+        closeOnScrollThreshold: {
+            control: {
+                type: 'number',
+            },
+        },
+    },
+    args: {
+        closeOnScroll: true,
+        closeOnScrollThreshold: 5,
+    },
+    render: (args) => <StoryCloseOnScroll {...args} />,
 };

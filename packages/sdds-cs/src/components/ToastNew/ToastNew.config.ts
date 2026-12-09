@@ -1,10 +1,4 @@
-import {
-    bodyM,
-    surfaceSolidCardBrightness,
-    textAccent,
-    textAccentMinor,
-    textPrimary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { bodyM, surfaceSolidCardBrightness, textAccent, textAccentMinor, textPrimary } from '@sddsjs/sdds_cs';
 import { css, toastNewTokens as toastTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

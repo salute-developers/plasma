@@ -1,14 +1,10 @@
 name: Deploy documentations artefacts [PR]
 
 on:
-    pull_request_target:
+    pull_request:
         branches:
             - dev
             - next-sbcom
-        paths-ignore:
-            - 'docs/**'
-    pull_request:
-        branches:
             - master
         paths-ignore:
             - 'docs/**'
@@ -22,17 +18,12 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
-    authorize:
-        name: Authorize external pull request
-        if: ${{ !startsWith(github.head_ref, 'release') }}
-        uses: ./.github/workflows/authorize-external-pr.yml
-
     state:
         name: Handle lerna changed state
-        needs: [authorize]
+        # Для PR из fork секреты недоступны, а GITHUB_TOKEN только на чтение:
+        # preview не публикуется, остальные jobs пропускаются вслед за этой.
+        if: ${{ !startsWith(github.head_ref, 'release') && github.event.pull_request.head.repo.full_name == github.repository }}
         uses: ./.github/workflows/change-detection.yml
-        with:
-            ref: refs/pull/${{github.event.pull_request.number}}/merge
         secrets: inherit
 
     deploy-website:
@@ -47,11 +38,10 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
                 with:
-                    ref: refs/pull/${{github.event.pull_request.number}}/merge
                     show-progress: false
 
             -   name: Prepare environment
-                # Remote ref (а не локальный ./...) — обязательно для pull_request_target.
+                # Remote ref (а не локальный ./...)
                 # Иначе action.yml берётся из PR-checkout и его trust-логика обходится.
                 uses: salute-developers/plasma/.github/actions/prepare-environment@dev
 
@@ -106,10 +96,9 @@ jobs:
             -   uses: actions/checkout@v4
                 with:
                     show-progress: false
-                    ref: refs/pull/${{github.event.pull_request.number}}/merge
 
             -   name: Prepare environment
-                # Remote ref (а не локальный ./...) — обязательно для pull_request_target.
+                # Remote ref (а не локальный ./...)
                 # Иначе action.yml берётся из PR-checkout и его trust-логика обходится.
                 uses: salute-developers/plasma/.github/actions/prepare-environment@dev
 
@@ -151,17 +140,6 @@ jobs:
                     npm run storybook:build --prefix="./packages/${{ matrix.package }}"
                     cp -R ./packages/${{ matrix.package }}/build-sb ./s3_build/${PR_NAME}/${{ env.SHORT_NAME }}-storybook
 
-            ## Проверяем если в пакете скрипт отвечающий за сборку компонентов на основе черновика
-            -   name: Build draft components storybook - "${{ matrix.package }}"
-                run: |
-                  if grep -q '"storybook:draft"' "./packages/${{ matrix.package }}/package.json"; then
-                   npm run storybook:build:draft --prefix="./packages/${{ matrix.package }}"
-                   cp -R ./packages/${{ matrix.package }}/build-sb-draft ./s3_build/${PR_NAME}/${{ env.SHORT_NAME }}-draft-storybook
-                   echo "HAS_DRAFT_COMPONENTS=true" >> $GITHUB_ENV
-                  else
-                   echo "Package not have draft components"
-                  fi
-
             -   name: Install s3cmd
                 run: pip3 install s3cmd
 
@@ -180,22 +158,6 @@ jobs:
                     sync
                     ./s3_build/${PR_NAME}/${{ env.SHORT_NAME }}/
                     s3://${{ secrets.AWS_S3_BUCKET_2 }}/pr/${PR_NAME}/${{ env.SHORT_NAME }}/
-
-            -   name: s3 upload storybook by draft components
-                if: ${{ env.HAS_DRAFT_COMPONENTS == 'true' }}
-                run: >
-                    s3cmd
-                    --access_key ${{ secrets.AWS_ACCESS_KEY_ID }}
-                    --secret_key ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-                    --host ${{ secrets.AWS_ENDPOINT }}
-                    --host-bucket ${{ secrets.AWS_ENDPOINT }}
-                    --bucket-location ${{ secrets.AWS_REGION }}
-                    --signature-v2
-                    --delete-removed
-                    --no-mime-magic
-                    sync
-                    ./s3_build/${PR_NAME}/${{ env.SHORT_NAME }}-draft-storybook/
-                    s3://${{ secrets.AWS_S3_BUCKET_2 }}/pr/${PR_NAME}/${{ env.SHORT_NAME }}-draft-storybook/
 
             -   name: s3 upload storybook
                 run: >
@@ -226,8 +188,6 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
                 with:
-                    # Load helpers from the same revision as this workflow.
-                    ref: ${{ github.workflow_sha }}
                     show-progress: false
                     persist-credentials: false
 

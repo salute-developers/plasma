@@ -25,6 +25,7 @@ describe('describe: запрещённые протоколом имена ар�
         const request = ({
             example: { props: { storyVariant: 'tight' } },
             variations: {},
+            resolved: { runtimeKeys: {}, runtimeProps: {} },
         } as unknown) as WebPreviewRequest;
         expect(storyProps(request, story)).toMatchObject({ variant: 'tight' });
         expect(storyProps(request, story)).not.toHaveProperty('storyVariant');

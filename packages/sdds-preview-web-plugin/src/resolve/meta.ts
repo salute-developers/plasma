@@ -1,5 +1,9 @@
-import { STATE_PARAM_SUFFIX } from '@sddsjs/design-system-builder-generator/web-mapping';
-import type { ApiMeta, ApiMetaParam } from '@sddsjs/design-system-builder-generator/web-mapping';
+import {
+    RUNTIME_PROP_TYPE,
+    runtimeKeysOf,
+    STATE_PARAM_SUFFIX,
+} from '@sddsjs/design-system-builder-generator/web-mapping';
+import type { ApiMeta, ApiMetaParam, RuntimeKey } from '@sddsjs/design-system-builder-generator/web-mapping';
 
 export type { ApiMeta, ApiMetaComponent, ApiMetaParam } from '@sddsjs/design-system-builder-generator/web-mapping';
 
@@ -14,6 +18,11 @@ export interface ComponentMeta {
     properties: Map<string, PropertyMeta>;
     /** Все ключи ядра компонента: по ним узнаётся старый формат, где свойства назывались ключами ядра. */
     paramNames: Set<string>;
+    /**
+     * Рантайм-пропсы ядра (`enum` меты): их значения идут в служебный проп `_runtimeProps` компонента,
+     * а не в CSS-переменные.
+     */
+    runtimeKeys: RuntimeKey[];
 }
 
 export type MetaIndex = Map<string, ComponentMeta>;
@@ -39,11 +48,15 @@ export const indexMeta = (meta: ApiMeta): MetaIndex => {
             }
             properties.set(param.id, property);
         }
-        index.set(component.componentName, { properties, paramNames });
+        index.set(component.componentName, { properties, paramNames, runtimeKeys: runtimeKeysOf(component) });
     }
     indexCache.set(meta, index);
     return index;
 };
+
+/** Свойство — рантайм-проп ядра: у него есть параметр `enum` меты. */
+export const isRuntimeProperty = (property: PropertyMeta): boolean =>
+    property.base.some((param) => param.type === RUNTIME_PROP_TYPE);
 
 /**
  * Ключ ядра параметра `base` в состоянии `state`:

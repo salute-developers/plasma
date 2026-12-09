@@ -1,10 +1,5 @@
 import { css, tooltipTokens } from '@salutejs/plasma-new-hope/styled-components';
-import {
-    bodyS,
-    bodyXS,
-    inverseSurfaceSolidCardBrightness,
-    inverseTextPrimary,
-} from '@salutejs/plasma-themes/tokens/plasma_giga';
+import { bodyS, bodyXS, inverseSurfaceSolidCardBrightness, inverseTextPrimary } from '@sddsjs/plasma-giga';
 
 export const config = {
     defaults: {

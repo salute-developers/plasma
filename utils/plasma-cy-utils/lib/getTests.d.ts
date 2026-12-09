@@ -19,7 +19,7 @@ type GetBaseVisualTestsArgs = {
     /**
      * Дочерние элементы, передаваемые внутрь компонента.
      */
-    children?: ReactNode;
+    children?: ReactNode | ((combination: Record<string, any>) => ReactNode);
     /**
      * Действие, выполняемое перед снятием скриншота (например, открытие дропдауна).
      */

@@ -1,4 +1,17 @@
 import { css, notificationTokens } from '@salutejs/plasma-new-hope/styled-components';
+import {
+    bodyS,
+    bodySBold,
+    surfaceSolidCardBrightness,
+    surfaceTransparentCard,
+    textInfo,
+    textNegative,
+    textPositive,
+    textPrimary,
+    textSecondary,
+    textTertiary,
+    textWarning,
+} from '@salutejs/plasma-themes/tokens/plasma_b2c';
 
 export const config = {
     defaults: {
@@ -8,49 +21,49 @@ export const config = {
     variations: {
         view: {
             default: css`
-                ${notificationTokens.titleColor}: var(--text-primary);
-                ${notificationTokens.contentLeftIconColor}: var(--text-primary);
-                ${notificationTokens.contentColor}: var(--text-secondary);
-                ${notificationTokens.background}: var(--surface-solid-card-brightness);
+                ${notificationTokens.titleColor}: ${textPrimary};
+                ${notificationTokens.contentLeftIconColor}: ${textPrimary};
+                ${notificationTokens.contentColor}: ${textSecondary};
+                ${notificationTokens.background}: ${surfaceSolidCardBrightness};
 
-                ${notificationTokens.closeIconColor}: var(--text-tertiary);
-                ${notificationTokens.closeIconColorOnHover}: var(--text-primary);
+                ${notificationTokens.closeIconColor}: ${textTertiary};
+                ${notificationTokens.closeIconColorOnHover}: ${textPrimary};
             `,
             negative: css`
-                ${notificationTokens.titleColor}: var(--text-negative);
-                ${notificationTokens.contentLeftIconColor}: var(--text-negative);
-                ${notificationTokens.contentColor}: var(--text-secondary);
-                ${notificationTokens.background}: var(--surface-transparent-card);
+                ${notificationTokens.titleColor}: ${textNegative};
+                ${notificationTokens.contentLeftIconColor}: ${textNegative};
+                ${notificationTokens.contentColor}: ${textSecondary};
+                ${notificationTokens.background}: ${surfaceTransparentCard};
 
-                ${notificationTokens.closeIconColor}: var(--text-tertiary);
-                ${notificationTokens.closeIconColorOnHover}: var(--text-primary);
+                ${notificationTokens.closeIconColor}: ${textTertiary};
+                ${notificationTokens.closeIconColorOnHover}: ${textPrimary};
             `,
             positive: css`
-                ${notificationTokens.titleColor}: var(--text-positive);
-                ${notificationTokens.contentLeftIconColor}: var(--text-positive);
-                ${notificationTokens.contentColor}: var(--text-secondary);
-                ${notificationTokens.background}: var(--surface-transparent-card);
+                ${notificationTokens.titleColor}: ${textPositive};
+                ${notificationTokens.contentLeftIconColor}: ${textPositive};
+                ${notificationTokens.contentColor}: ${textSecondary};
+                ${notificationTokens.background}: ${surfaceTransparentCard};
 
-                ${notificationTokens.closeIconColor}: var(--text-tertiary);
-                ${notificationTokens.closeIconColorOnHover}: var(--text-primary);
+                ${notificationTokens.closeIconColor}: ${textTertiary};
+                ${notificationTokens.closeIconColorOnHover}: ${textPrimary};
             `,
             warning: css`
-                ${notificationTokens.titleColor}: var(--text-warning);
-                ${notificationTokens.contentLeftIconColor}: var(--text-warning);
-                ${notificationTokens.contentColor}: var(--text-secondary);
-                ${notificationTokens.background}: var(--surface-transparent-card);
+                ${notificationTokens.titleColor}: ${textWarning};
+                ${notificationTokens.contentLeftIconColor}: ${textWarning};
+                ${notificationTokens.contentColor}: ${textSecondary};
+                ${notificationTokens.background}: ${surfaceTransparentCard};
 
-                ${notificationTokens.closeIconColor}: var(--text-tertiary);
-                ${notificationTokens.closeIconColorOnHover}: var(--text-primary);
+                ${notificationTokens.closeIconColor}: ${textTertiary};
+                ${notificationTokens.closeIconColorOnHover}: ${textPrimary};
             `,
             info: css`
-                ${notificationTokens.titleColor}: var(--text-info);
-                ${notificationTokens.contentLeftIconColor}: var(--text-info);
-                ${notificationTokens.contentColor}: var(--text-secondary);
-                ${notificationTokens.background}: var(--surface-transparent-card);
+                ${notificationTokens.titleColor}: ${textInfo};
+                ${notificationTokens.contentLeftIconColor}: ${textInfo};
+                ${notificationTokens.contentColor}: ${textSecondary};
+                ${notificationTokens.background}: ${surfaceTransparentCard};
 
-                ${notificationTokens.closeIconColor}: var(--text-tertiary);
-                ${notificationTokens.closeIconColorOnHover}: var(--text-primary);
+                ${notificationTokens.closeIconColor}: ${textTertiary};
+                ${notificationTokens.closeIconColorOnHover}: ${textPrimary};
             `,
         },
         layout: {
@@ -89,19 +102,19 @@ export const config = {
                 ${notificationTokens.contentLeftIconMargin}: 0.375rem;
                 ${notificationTokens.contentTopIconMargin}: 0.5rem;
 
-                ${notificationTokens.contentFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${notificationTokens.contentFontSize}: var(--plasma-typo-body-s-font-size);
-                ${notificationTokens.contentFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${notificationTokens.contentFontWeight}: var(--plasma-typo-body-s-font-weight);
-                ${notificationTokens.contentFontLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${notificationTokens.contentFontLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${notificationTokens.contentFontFamily}: ${bodyS.fontFamily};
+                ${notificationTokens.contentFontSize}: ${bodyS.fontSize};
+                ${notificationTokens.contentFontStyle}: ${bodyS.fontStyle};
+                ${notificationTokens.contentFontWeight}: ${bodyS.fontWeight};
+                ${notificationTokens.contentFontLetterSpacing}: ${bodyS.letterSpacing};
+                ${notificationTokens.contentFontLineHeight}: ${bodyS.lineHeight};
 
-                ${notificationTokens.titleFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${notificationTokens.titleFontSize}: var(--plasma-typo-body-s-font-size);
-                ${notificationTokens.titleFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${notificationTokens.titleFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${notificationTokens.titleFontLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${notificationTokens.titleFontLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${notificationTokens.titleFontFamily}: ${bodyS.fontFamily};
+                ${notificationTokens.titleFontSize}: ${bodyS.fontSize};
+                ${notificationTokens.titleFontStyle}: ${bodyS.fontStyle};
+                ${notificationTokens.titleFontWeight}: ${bodySBold.fontWeight};
+                ${notificationTokens.titleFontLetterSpacing}: ${bodyS.letterSpacing};
+                ${notificationTokens.titleFontLineHeight}: ${bodyS.lineHeight};
 
                 ${notificationTokens.horizontalLayoutGap}: 0.375rem;
                 ${notificationTokens.horizontalLayoutLeftIconMargin}: 0.75rem;
@@ -139,19 +152,19 @@ export const config = {
                 ${notificationTokens.contentLeftIconMargin}: 0.375rem;
                 ${notificationTokens.contentTopIconMargin}: 0.5rem;
 
-                ${notificationTokens.contentFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${notificationTokens.contentFontSize}: var(--plasma-typo-body-s-font-size);
-                ${notificationTokens.contentFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${notificationTokens.contentFontWeight}: var(--plasma-typo-body-s-font-weight);
-                ${notificationTokens.contentFontLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${notificationTokens.contentFontLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${notificationTokens.contentFontFamily}: ${bodyS.fontFamily};
+                ${notificationTokens.contentFontSize}: ${bodyS.fontSize};
+                ${notificationTokens.contentFontStyle}: ${bodyS.fontStyle};
+                ${notificationTokens.contentFontWeight}: ${bodyS.fontWeight};
+                ${notificationTokens.contentFontLetterSpacing}: ${bodyS.letterSpacing};
+                ${notificationTokens.contentFontLineHeight}: ${bodyS.lineHeight};
 
-                ${notificationTokens.titleFontFamily}: var(--plasma-typo-body-s-font-family);
-                ${notificationTokens.titleFontSize}: var(--plasma-typo-body-s-font-size);
-                ${notificationTokens.titleFontStyle}: var(--plasma-typo-body-s-font-style);
-                ${notificationTokens.titleFontWeight}: var(--plasma-typo-body-s-bold-font-weight);
-                ${notificationTokens.titleFontLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-                ${notificationTokens.titleFontLineHeight}: var(--plasma-typo-body-s-line-height);
+                ${notificationTokens.titleFontFamily}: ${bodyS.fontFamily};
+                ${notificationTokens.titleFontSize}: ${bodyS.fontSize};
+                ${notificationTokens.titleFontStyle}: ${bodyS.fontStyle};
+                ${notificationTokens.titleFontWeight}: ${bodySBold.fontWeight};
+                ${notificationTokens.titleFontLetterSpacing}: ${bodyS.letterSpacing};
+                ${notificationTokens.titleFontLineHeight}: ${bodyS.lineHeight};
 
                 ${notificationTokens.horizontalLayoutGap}: 0.375rem;
                 ${notificationTokens.horizontalLayoutLeftIconMargin}: 0.75rem;

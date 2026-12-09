@@ -452,6 +452,34 @@ describeFn('Dropdown', () => {
         cy.matchImageSnapshot();
     });
 
+    it('prop: flip=false', () => {
+        cy.viewport(400, 360);
+
+        const flipItems = [
+            { value: 'one', label: 'Пункт 1' },
+            { value: 'two', label: 'Пункт 2' },
+            { value: 'three', label: 'Пункт 3' },
+            { value: 'four', label: 'Пункт 4' },
+        ];
+
+        mount(
+            <div style={{ width: '300px', paddingTop: '100px' }}>
+                <Dropdown items={flipItems} flip={false} placement="top" closeOnOverlayClick={false}>
+                    <Button id="flip-false" text="flip false" />
+                </Dropdown>
+            </div>,
+        );
+
+        cy.get('#flip-false').click();
+        cy.contains('Пункт 4').should(($item) => {
+            expect($item[0].getBoundingClientRect().top).to.be.greaterThan(0);
+        });
+        cy.contains('Пункт 1').should(($item) => {
+            expect($item[0].getBoundingClientRect().bottom).to.be.lessThan(0);
+        });
+        cy.matchImageSnapshot();
+    });
+
     it('prop: placement, alwaysOpened', () => {
         cy.viewport(500, 700);
 

@@ -1,4 +1,4 @@
-import { surfaceSolidPrimary, textAccent } from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { surfaceSolidPrimary, textAccent } from '@sddsjs/sdds_cs';
 import { css, segmentTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

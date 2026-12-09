@@ -9,7 +9,7 @@ import {
     textAccent,
     textPrimary,
     textSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, checkboxTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

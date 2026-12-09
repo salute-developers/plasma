@@ -16,10 +16,16 @@ const Inner: FC<DropdownInnerProps> = ({
     dispatchPath,
     index,
     trigger,
+    longPressDelay,
     listWidth,
     portal,
+    flip,
 }) => {
     const handleToggle = (opened: boolean): void => {
+        if (opened && item.disabled) {
+            return;
+        }
+
         if (opened) {
             dispatchPath({ type: 'changed_on_level', value: item.value.toString(), level: currentLevel + 1 });
         } else {
@@ -42,6 +48,7 @@ const Inner: FC<DropdownInnerProps> = ({
                 opened={isCurrentListOpen}
                 onToggle={handleToggle}
                 trigger={item.trigger || trigger}
+                longPressDelay={longPressDelay}
                 target={
                     <Item
                         item={item}
@@ -56,6 +63,7 @@ const Inner: FC<DropdownInnerProps> = ({
                 }
                 isInner
                 portal={portal}
+                flip={flip}
             >
                 <ListWrapper ref={listWrapperRef} listWidth={listWidth}>
                     <Ul id={listId} role="group" listMaxHeight={item.listMaxHeight}>
@@ -70,8 +78,10 @@ const Inner: FC<DropdownInnerProps> = ({
                                 dispatchPath={dispatchPath}
                                 index={innerIndex}
                                 trigger={trigger}
+                                longPressDelay={longPressDelay}
                                 listWidth={listWidth}
                                 portal={listWrapperRef}
+                                flip={flip}
                             />
                         ))}
                     </Ul>

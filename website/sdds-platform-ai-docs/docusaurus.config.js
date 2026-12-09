@@ -23,6 +23,12 @@ const config = {
     organizationName: 'Salute-Developers',
     trailingSlash: true,
     themes: ['@docusaurus/theme-live-codeblock'],
+    future: {
+        v4: true,
+        faster: {
+            gitEagerVcs: false,
+        },
+    },
     themeConfig: {
         navbar: {
             title: 'SDDS-PLATFORM-AI',
@@ -224,9 +230,9 @@ const config = {
                     'form/**',
                 ],
                 rootContent: [
-                    'Установка: `npm install @salutejs/sdds-platform-ai @salutejs/sdds-themes` (peer-зависимости: react и react-dom версии 16.13.1 или выше).',
+                    'Установка: `npm install @salutejs/sdds-platform-ai @sddsjs/sdds_platform_ai` (peer-зависимости: react и react-dom версии 16.13.1 или выше).',
                     'Точки входа: `@salutejs/sdds-platform-ai` — предсобранный CSS (поставка по умолчанию), `@salutejs/sdds-platform-ai/styled-components` — нужен styled-components@5.3.11.',
-                    'Темы: `sdds_platform_ai__light`, `sdds_platform_ai__dark` из `@salutejs/sdds-themes`; дизайн-токены — из `@salutejs/sdds-themes/tokens`.',
+                    'Темы: `sdds_platform_ai_default__light`, `sdds_platform_ai_default__dark` из `@sddsjs/sdds_platform_ai`; дизайн-токены — из `@sddsjs/sdds_platform_ai`.',
                     'MCP-сервер с актуальной документацией: `npx -y @salutejs/sdds-mcp@latest --lib sdds-platform-ai`.',
                 ].join('\n\n'),
             },

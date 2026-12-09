@@ -6,6 +6,7 @@ import type {
     LabelProps,
     TextFieldProps,
     TextValueProps,
+    TextFieldRuntimeProps,
 } from 'src/components/TextField/TextField.types';
 
 import { FocusedPathState, TreePathState, TreePathAction } from './reducers';
@@ -344,8 +345,20 @@ type PrivateProps = {
     _offset?: [number, number];
 };
 
+/**
+ * Канал поведения ядра встроенного `TextField` (`_runtimeProps`). Если передан `_runtimeProps.labelPlacement`,
+ * поведение подписи задаёт только он и не зависит от `size`; проп `labelPlacement` выбирает только CSS вариации.
+ */
+export type ComboboxRuntimeProps = {
+    /**
+     * @internal
+     */
+    _runtimeProps?: TextFieldRuntimeProps;
+};
+
 export type ComboboxProps<T extends ItemOption = ItemOption> = BasicProps<T> &
     LabelProps &
+    ComboboxRuntimeProps &
     Pick<TextFieldProps, 'hasDivider'> &
     IsMultiple<T> &
     RequiredProps &

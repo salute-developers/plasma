@@ -1,0 +1,32 @@
+{
+    "projectId": "be2f6351-e8ee-405c-ae08-99b57bf62537",
+    "designSystemId": "c456673e-9a99-4b27-b1f1-7707769e7362",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [
+        {
+            "id": "26e045e3-e7ef-4db2-9938-d6ff9fc4a4a6",
+            "designSystemId": "c456673e-9a99-4b27-b1f1-7707769e7362",
+            "name": "sdds_serv_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_serv_default",
+            "alias": null,
+            "createdAt": "2026-12-07T11:40:33.875965Z",
+            "updatedAt": "2026-12-07T11:40:33.875965Z"
+        },
+        {
+            "id": "c7c4cd1b-3c03-4215-90db-e2e8d1b86af1",
+            "designSystemId": "c456673e-9a99-4b27-b1f1-7707769e7362",
+            "name": "sdds_serv_malachite",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_serv_malachite",
+            "alias": null,
+            "createdAt": "2026-12-07T11:45:13.020895Z",
+            "updatedAt": "2026-12-07T11:45:13.020895Z"
+        }
+    ],
+    "palettePath": ".sdds/tenants/palette.json",
+    "platforms": []
+}

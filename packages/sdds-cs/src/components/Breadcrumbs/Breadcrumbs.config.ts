@@ -1,4 +1,4 @@
-import { bodyS, surfaceAccent, textAccent, textPrimary, textSecondary } from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { bodyS, surfaceAccent, textAccent, textPrimary, textSecondary } from '@sddsjs/sdds_cs';
 import { css, breadcrumbsTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

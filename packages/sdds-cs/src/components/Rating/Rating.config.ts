@@ -7,7 +7,7 @@ import {
     textSecondary,
     textTertiary,
     textWarning,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, ratingTokens as tokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

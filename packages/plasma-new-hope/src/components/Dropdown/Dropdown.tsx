@@ -25,6 +25,7 @@ export const dropdownRoot = (Root: RootProps<HTMLDivElement, Omit<DropdownProps,
                 items,
                 trigger = 'click',
                 placement = 'bottom-start',
+                longPressDelay,
                 children,
                 variant = 'normal',
                 zIndex = 1000,
@@ -44,6 +45,7 @@ export const dropdownRoot = (Root: RootProps<HTMLDivElement, Omit<DropdownProps,
                 closeOnOverlayClick = true,
                 itemRole = 'option',
                 disabled,
+                flip = true,
 
                 size,
                 view,
@@ -124,6 +126,7 @@ export const dropdownRoot = (Root: RootProps<HTMLDivElement, Omit<DropdownProps,
                         offset={offset}
                         portal={portal}
                         trigger={trigger}
+                        longPressDelay={longPressDelay}
                         target={childrenWithProps(children, {
                             role: 'combobox',
                             'aria-controls': `${treeId}_tree_level_1`,
@@ -136,6 +139,7 @@ export const dropdownRoot = (Root: RootProps<HTMLDivElement, Omit<DropdownProps,
                         })}
                         zIndex={zIndex}
                         isInner={false}
+                        flip={flip}
                     >
                         <Root
                             className={cx(className, classes.dropdownRoot)}
@@ -154,11 +158,13 @@ export const dropdownRoot = (Root: RootProps<HTMLDivElement, Omit<DropdownProps,
                                             item={item}
                                             currentLevel={0}
                                             trigger={trigger}
+                                            longPressDelay={longPressDelay}
                                             path={path}
                                             dispatchPath={dispatchPath}
                                             index={index}
                                             listWidth={listWidth}
                                             portal={listWrapperRef}
+                                            flip={flip}
                                         />
                                     ))}
                                 </Ul>

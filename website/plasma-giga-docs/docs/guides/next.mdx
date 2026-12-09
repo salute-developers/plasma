@@ -33,10 +33,10 @@ import { Button } from '@salutejs/plasma-giga';
 
 ```tsx
 import type { AppProps } from "next/app";
-import { plasma_giga__light } from '@salutejs/plasma-themes';
+import { plasma_giga_default__light } from '@sddsjs/plasma-giga';
 import { createGlobalStyle } from "styled-components";
 
-const PlasmaTheme = createGlobalStyle(plasma_giga__light);
+const PlasmaTheme = createGlobalStyle(plasma_giga_default__light);
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -53,7 +53,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
 ```tsx
 import type { AppProps } from "next/app";
-import '@salutejs/plasma-themes/css/plasma_giga__light.css';
+import '@sddsjs/plasma-giga/css/plasma_giga_default__light.css';
 
 export default function App({ Component, pageProps }: AppProps) {
   return <Component {...pageProps} />;

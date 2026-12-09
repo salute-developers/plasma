@@ -13,7 +13,7 @@ import {
     textPrimaryActive,
     textPrimaryHover,
     textSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 
 export const config = {
     defaults: {

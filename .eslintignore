@@ -14,8 +14,6 @@ packages/plasma-colors/*
 packages/plasma-tokens-core/*
 !packages/plasma-tokens-core/src
 
-packages/plasma-core/*
-!packages/plasma-core/src
 
 packages/plasma-tokens/*
 !packages/plasma-tokens/src
@@ -68,10 +66,6 @@ packages/sdds-insol/*
 
 packages/plasma-b2c/*
 !packages/plasma-b2c/src
-
-packages/plasma-hope/*
-!packages/plasma-hope/src
-
 
 packages/plasma-web/*
 !packages/plasma-web/src

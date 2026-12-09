@@ -11,6 +11,7 @@ export type TargetProps = {
     label: SelectProps['label'];
     titleCaption: SelectProps['titleCaption'];
     labelPlacement: SelectProps['labelPlacement'];
+    _runtimeProps?: SelectProps['_runtimeProps'];
     keepPlaceholder: SelectProps['keepPlaceholder'];
     placeholder: SelectProps['placeholder'];
     contentLeft: SelectProps['contentLeft'];

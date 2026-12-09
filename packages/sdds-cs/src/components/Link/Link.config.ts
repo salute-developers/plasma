@@ -21,7 +21,7 @@ import {
     textWarning,
     textWarningActive,
     textWarningHover,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, linkTokens as tokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

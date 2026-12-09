@@ -282,11 +282,28 @@ export type TextFieldPropsBase = {
     HintProps &
     TextFieldChipProps;
 
+/**
+ * Значения поведения ядра, которые задаются отдельно от вариаций.
+ */
+export type TextFieldRuntimeProps = {
+    /**
+     * Поведение подписи: `none` — подписи нет, `outer` — снаружи, `inner` — внутри.
+     * Если передано, поведение не зависит от `size`, а проп `labelPlacement` выбирает только CSS вариации.
+     */
+    labelPlacement?: 'none' | 'outer' | 'inner';
+};
+
 export type TextFieldProps = {
     /**
      * @internal
      */
     appearance?: string;
+    /**
+     * Рантайм-пропсы: поведение ядра, независимое от одноимённых вариаций. Передаёт обёртка `withRuntimeProps`
+     * сгенерированного пакета.
+     * @internal
+     */
+    _runtimeProps?: TextFieldRuntimeProps;
     /**
      * Размер контрола.
      */

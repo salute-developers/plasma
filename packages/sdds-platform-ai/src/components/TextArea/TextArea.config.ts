@@ -33,7 +33,7 @@ import {
     textSecondaryHover,
     textTertiary,
     textWarning,
-} from '@salutejs/sdds-themes/tokens/sdds_platform_ai';
+} from '@sddsjs/sdds_platform_ai';
 
 export const config = {
     defaults: {

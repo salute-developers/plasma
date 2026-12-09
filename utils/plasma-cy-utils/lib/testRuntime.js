@@ -9,21 +9,25 @@ exports.getTestConfig = exports.getTestPackage = exports.TestTheme = exports.isT
 var react_1 = __importDefault(require("react"));
 var styled_components_1 = require("styled-components");
 var plasma_themes_1 = require("@salutejs/plasma-themes");
+var plasma_giga_1 = require("@sddsjs/plasma-giga");
 var sdds_themes_1 = require("@salutejs/sdds-themes");
+var sdds_serv_1 = require("@sddsjs/sdds_serv");
+var sdds_platform_ai_1 = require("@sddsjs/sdds_platform_ai");
+var sdds_cs_1 = require("@sddsjs/sdds_cs");
 var sdds_os_1 = require("@sddsjs/sdds_os");
 var sdds_finai_1 = require("@sddsjs/sdds_finai");
 var themes_1 = require("@salutejs/plasma-tokens-b2c/themes");
 var plasma_typo_1 = require("@salutejs/plasma-typo");
-var ThemeGIGA = (0, styled_components_1.createGlobalStyle)(plasma_themes_1.plasma_giga__light);
-var ThemeCS = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_cs__light);
+var ThemeGIGA = (0, styled_components_1.createGlobalStyle)(plasma_giga_1.plasma_giga_default__light);
+var ThemeCS = (0, styled_components_1.createGlobalStyle)(sdds_cs_1.sdds_cs_default__light);
 var ThemeINSOL = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_insol__light);
 var ThemeINSOLNext = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_insol_next__light);
 var ThemeNETOLOGY = (0, styled_components_1.createGlobalStyle)(plasma_themes_1.plasma_b2c__light);
 var ThemeBIZCOM = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_bizcom__light);
-var ThemeSERV = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_serv__light);
+var ThemeSERV = (0, styled_components_1.createGlobalStyle)(sdds_serv_1.sdds_serv_default__light);
 var ThemeSCAN = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_scan__light);
 var ThemeOS = (0, styled_components_1.createGlobalStyle)(sdds_os_1.sdds_os_default__light);
-var ThemePLATFORMAI = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_platform_ai__light);
+var ThemePLATFORMAI = (0, styled_components_1.createGlobalStyle)(sdds_platform_ai_1.sdds_platform_ai_default__light);
 var ThemeFINAI = (0, styled_components_1.createGlobalStyle)(sdds_finai_1.sdds_finai_default__light);
 var ThemeDFA = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_dfa__light);
 var ThemeHOMEDS = (0, styled_components_1.createGlobalStyle)(plasma_themes_1.plasma_homeds__light);
@@ -96,7 +100,7 @@ var getTestPackage = function (packageName) {
         case 'plasma-homeds':
             return require('../../../packages/plasma-homeds/dist/styled-components/cjs/index.js');
         default:
-            throw new Error("Library ".concat(packageName, " is not required in plasma-core/CypressHelpers:getComponent"));
+            throw new Error("Library ".concat(packageName, " is not required in CypressHelpers:getComponent"));
     }
     /* eslint-enable @typescript-eslint/no-var-requires, global-require */
 };

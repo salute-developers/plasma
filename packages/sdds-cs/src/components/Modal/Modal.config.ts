@@ -1,10 +1,4 @@
-import {
-    surfaceAccent,
-    surfaceSolidCard,
-    textAccent,
-    textAccentActive,
-    textAccentMinor,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { surfaceAccent, surfaceSolidCard, textAccent, textAccentActive, textAccentMinor } from '@sddsjs/sdds_cs';
 import { css, modalTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

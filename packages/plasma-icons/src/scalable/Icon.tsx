@@ -781,6 +781,12 @@ export const iconSectionsSet = {
         queueDashFill: 'QueueDashFill',
         code: 'Code',
         closePanelOutline: 'ClosePanelOutline',
+        magicOffFill: 'MagicOffFill',
+        magicOffOutline: 'MagicOffOutline',
+        mopFill: 'MopFill',
+        mopOutline: 'MopOutline',
+        toothbrushFill: 'ToothbrushFill',
+        toothbrushOutline: 'ToothbrushOutline',
     },
     Toggle: {
         bellDashFill: 'BellDashFill',
@@ -967,6 +973,8 @@ export const iconSectionsSet = {
         blankGenerateFill: 'BlankGenerateFill',
         blankGenerateAltOutline: 'BlankGenerateAltOutline',
         blankGenerateAltFill: 'BlankGenerateAltFill',
+        fileEditFill: 'FileEditFill',
+        fileEditOutline: 'FileEditOutline',
     },
     Instruments: {
         boxFill: 'BoxFill',
@@ -1114,6 +1122,8 @@ export const iconSectionsSet = {
         messageNewOutline: 'MessageNewOutline',
         messageAddOutline: 'MessageAddOutline',
         messageAddFill: 'MessageAddFill',
+        chatOffFill: 'ChatOffFill',
+        chatOffOutline: 'ChatOffOutline',
     },
     Media: {
         cameraDashFill: 'CameraDashFill',
@@ -1225,6 +1235,8 @@ export const iconSectionsSet = {
         transparencyOutline: 'TransparencyOutline',
         transparencyFill: 'TransparencyFill',
         soundNoiseOutline: 'SoundNoiseOutline',
+        videoRecordOffFill: 'VideoRecordOffFill',
+        videoRecordOffOutline: 'VideoRecordOffOutline',
     },
     Navigation: {
         arrowsMove: 'ArrowsMove',
@@ -1451,6 +1463,8 @@ export const iconSectionsSet = {
         ruTubeFill: 'RuTubeFill',
         ruTubeAltFill: 'RuTubeAltFill',
         appleLogoFill: 'AppleLogoFill',
+        mAppFill: 'MAppFill',
+        mAppOutline: 'MAppOutline',
     },
     Status: {
         attentionCircleFill: 'AttentionCircleFill',

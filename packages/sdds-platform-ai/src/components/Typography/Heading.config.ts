@@ -18,7 +18,7 @@ import {
     h6,
     h6Bold,
     h6Medium,
-} from '@salutejs/sdds-themes/tokens/sdds_platform_ai';
+} from '@sddsjs/sdds_platform_ai';
 
 export const configH1 = {
     defaults: {

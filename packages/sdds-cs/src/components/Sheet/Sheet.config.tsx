@@ -1,4 +1,4 @@
-import { surfaceSolidCard, surfaceSolidTertiary } from '@salutejs/sdds-themes/tokens/sdds_cs';
+import { surfaceSolidCard, surfaceSolidTertiary } from '@sddsjs/sdds_cs';
 import { css, sheetTokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

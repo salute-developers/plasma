@@ -54,9 +54,21 @@ export interface TooltipProps extends React.HTMLAttributes<HTMLDivElement> {
      */
     maxWidth?: number | string;
     /**
-     * Событие закрытия тултипа по кнопке Esc.
+     * Событие закрытия тултипа по кнопке Esc или при прокрутке (closeOnScroll).
      */
-    onDismiss?: () => void;
+    onDismiss?: (reason: 'esc' | 'scroll') => void;
+    /**
+     * Закрывать тултип при прокрутке: если target-элемент сдвинулся
+     * с момента открытия больше чем на closeOnScrollThreshold пикселей.
+     * @default false
+     */
+    closeOnScroll?: boolean;
+    /**
+     * Порог сдвига target-элемента при прокрутке, в px,
+     * после превышения которого тултип закроется.
+     * @default 5
+     */
+    closeOnScrollThreshold?: number;
     /**
      * Слот для контента слева, например `Icon`.
      */

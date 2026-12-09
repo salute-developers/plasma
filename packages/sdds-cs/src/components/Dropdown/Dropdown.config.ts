@@ -11,7 +11,7 @@ import {
     surfaceTransparentAccent,
     textAccent,
     textPrimary,
-} from '@salutejs/sdds-themes/tokens/sdds_cs';
+} from '@sddsjs/sdds_cs';
 import { css, dropdownTokens as tokens } from '@salutejs/plasma-new-hope/emotion';
 
 export const config = {

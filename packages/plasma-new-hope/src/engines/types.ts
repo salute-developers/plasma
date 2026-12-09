@@ -98,6 +98,22 @@ export type MediaQueryRule = {
     size: string;
 };
 
+/** Настройки движка в `options` конфига компонента. */
+export interface ComponentConfigOptions {
+    /**
+     * Порядок стилей корня «инвариант → вариации → пересечения»: `invariants` сразу после `base`.
+     * Без настройки — прежний порядок, `invariants` последними.
+     */
+    invariantsFirst?: boolean;
+    /**
+     * Вариации, которые раскладка не передаёт главному корню (у `TextField` — `chipView`). Объявляет базовый конфиг
+     * компонента. Пара пересечения с ключом из списка берёт значение корня, а если корень этот проп не получил —
+     * значение пропа компонента, сведённого с `defaults`; пара с другим ключом — только значение корня.
+     * Без списка (или не массив) — только пропсы корня.
+     */
+    intersectionsByComponentProps?: readonly string[];
+}
+
 export interface ComponentConfig<
     Tag extends HTMLTagList = React.ElementType,
     VariantList extends Variants = Variants,
@@ -115,6 +131,11 @@ export interface ComponentConfig<
     defaults: Partial<Record<string, string>>;
     intersections?: Intersection[];
     invariants?: PolymorphicClassName;
+    /**
+     * Поведение движка, которое включает конфиг, а не ядро: конфиги, написанные вручную, его не задают и работают
+     * как до появления этих настроек.
+     */
+    options?: ComponentConfigOptions;
     /**
      * Предсобранный CSS-блок для @media запроса
      * @experimental

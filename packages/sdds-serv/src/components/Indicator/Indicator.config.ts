@@ -8,7 +8,7 @@ import {
     surfaceSolidDefault,
     surfaceSolidTertiary,
     surfaceWarning,
-} from '@salutejs/sdds-themes/tokens/sdds_serv';
+} from '@sddsjs/sdds_serv';
 
 export const config = {
     defaults: {
@@ -51,6 +51,9 @@ export const config = {
             `,
             s: css`
                 ${tokens.size}: 0.375rem;
+            `,
+            xs: css`
+                ${tokens.size}: 0.25rem;
             `,
         },
     },

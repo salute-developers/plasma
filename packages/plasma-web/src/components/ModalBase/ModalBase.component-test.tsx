@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
-import type { FC, PropsWithChildren } from 'react';
-import styled, { createGlobalStyle } from 'styled-components';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
-import { mount, CypressTestDecorator, getComponent } from '@salutejs/plasma-cy-utils';
+import styled from 'styled-components';
+import { mount, getComponent } from '@salutejs/plasma-cy-utils';
 import { surfaceSolid02 } from '@salutejs/plasma-tokens-web';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
 
 const Content = styled.div`
     background: ${surfaceSolid02};
@@ -19,13 +15,6 @@ describe('plasma-web: ModalBase', () => {
     const ModalBase = getComponent('ModalBase');
     const Button = getComponent('Button');
     const Headline3 = getComponent('Headline3');
-
-    const CypressTestDecoratorWithTypo: FC<PropsWithChildren> = ({ children }) => (
-        <CypressTestDecorator>
-            <StandardTypoStyle />
-            {children}
-        </CypressTestDecorator>
-    );
 
     function Demo({
         open = false,
@@ -139,11 +128,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('simple', () => {
-        mount(
-            <CypressTestDecoratorWithTypo>
-                <Demo />
-            </CypressTestDecoratorWithTypo>,
-        );
+        mount(<Demo />);
 
         cy.get('button').click();
 
@@ -151,11 +136,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('close', () => {
-        mount(
-            <CypressTestDecoratorWithTypo>
-                <Demo />
-            </CypressTestDecoratorWithTypo>,
-        );
+        mount(<Demo />);
 
         cy.get('button').click();
         cy.get('#modal-content').should('be.visible');
@@ -164,11 +145,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('close overlay', () => {
-        mount(
-            <CypressTestDecoratorWithTypo>
-                <Demo />
-            </CypressTestDecoratorWithTypo>,
-        );
+        mount(<Demo />);
 
         cy.get('button').click();
         cy.get('#modal-content').should('be.visible');
@@ -177,11 +154,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('double close', () => {
-        mount(
-            <CypressTestDecoratorWithTypo>
-                <Double />
-            </CypressTestDecoratorWithTypo>,
-        );
+        mount(<Double />);
 
         cy.get('button').contains('Open modal A').click();
         cy.get('button').contains('Open modal B').click();
@@ -194,11 +167,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('withBlur', () => {
-        mount(
-            <CypressTestDecoratorWithTypo>
-                <Demo withBlur />
-            </CypressTestDecoratorWithTypo>,
-        );
+        mount(<Demo withBlur />);
 
         cy.get('button').click();
 
@@ -206,11 +175,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('hasBody', () => {
-        mount(
-            <CypressTestDecoratorWithTypo>
-                <DemoWithBody hasClose={false} />
-            </CypressTestDecoratorWithTypo>,
-        );
+        mount(<DemoWithBody hasClose={false} />);
 
         cy.get('[data-test="open-modal"]').click();
 
@@ -220,11 +185,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('hasBody: hasClose', () => {
-        mount(
-            <CypressTestDecoratorWithTypo>
-                <DemoWithBody />
-            </CypressTestDecoratorWithTypo>,
-        );
+        mount(<DemoWithBody />);
 
         cy.get('[data-test="open-modal"]').click();
 
@@ -235,11 +196,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('check focus trap', () => {
-        mount(
-            <CypressTestDecoratorWithTypo>
-                <Double />
-            </CypressTestDecoratorWithTypo>,
-        );
+        mount(<Double />);
 
         cy.get('button').first().click();
         cy.get('button').contains('Open modal B').click();
@@ -262,10 +219,10 @@ describe('plasma-web: ModalBase', () => {
 
     it('check disabled focus trap', () => {
         mount(
-            <CypressTestDecoratorWithTypo>
+            <>
                 <Demo isFocusTrapped={false} />
                 <Button>Outer</Button>
-            </CypressTestDecoratorWithTypo>,
+            </>,
         );
 
         cy.get('button').contains('Open modal').type('{enter}');
@@ -284,11 +241,7 @@ describe('plasma-web: ModalBase', () => {
     });
 
     it('check document.body overflow-y style', () => {
-        mount(
-            <CypressTestDecoratorWithTypo>
-                <ManualMount />
-            </CypressTestDecoratorWithTypo>,
-        );
+        mount(<ManualMount />);
 
         cy.get('body').should('not.have.css', 'overflow-y', 'hidden');
         cy.get('button').contains('Toggle Modal mount').click();
@@ -321,11 +274,9 @@ describe('plasma-web: ModalBase', () => {
         }
 
         mount(
-            <CypressTestDecoratorWithTypo>
-                <PopupBaseProvider>
-                    <Draggable />
-                </PopupBaseProvider>
-            </CypressTestDecoratorWithTypo>,
+            <PopupBaseProvider>
+                <Draggable />
+            </PopupBaseProvider>,
         );
 
         cy.get('button').click();
@@ -354,11 +305,9 @@ describe('plasma-web: ModalBase', () => {
         }
 
         mount(
-            <CypressTestDecoratorWithTypo>
-                <PopupBaseProvider>
-                    <Resizable />
-                </PopupBaseProvider>
-            </CypressTestDecoratorWithTypo>,
+            <PopupBaseProvider>
+                <Resizable />
+            </PopupBaseProvider>,
         );
 
         cy.get('button').click();
@@ -369,5 +318,16 @@ describe('plasma-web: ModalBase', () => {
             .trigger('mouseup');
 
         cy.matchImageSnapshot();
+    });
+
+    (['top', 'bottom', 'right', 'left'] as const).forEach((placement) => {
+        it(`placement=${placement}`, () => {
+            mount(<Demo placement={placement} />);
+
+            cy.get('button').click();
+            cy.get('#modal-content').should('be.visible');
+
+            cy.matchImageSnapshot();
+        });
     });
 });

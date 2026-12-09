@@ -10,7 +10,11 @@ const StyledText = styled.span`
 `;
 
 const packageDependencies = Object.entries(packageJson.dependencies)
-    .filter(([key]) => (key.startsWith('@salutejs') || key.startsWith('@emotion')) && !key.includes('plasma-docs-ui'))
+    .filter(
+        ([key]) =>
+            (key.startsWith('@salutejs') || key.startsWith('@sddsjs') || key.startsWith('@emotion')) &&
+            !key.includes('plasma-docs-ui'),
+    )
     .reduce((acc: Record<string, string>, [key, value]) => {
         acc[key] = value;
         return acc;
@@ -20,12 +24,12 @@ const indexSource = `import React from "react";
 import ReactDOM from "react-dom";
 import { Global, css } from '@emotion/react';
 import styled from '@emotion/styled';
-import { sdds_cs__light } from '@salutejs/sdds-themes';
+import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 
 import { App } from "./App";
 import "./style.css";
 
-const themeStyle = css(sdds_cs__light);
+const themeStyle = css(sdds_cs_default__light);
 
 const StyledPreview = styled.div\`
     padding: 1rem;
