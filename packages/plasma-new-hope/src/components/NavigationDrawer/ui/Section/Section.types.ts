@@ -8,4 +8,5 @@ export type SectionProps<T extends boolean = false> = {
     withContentLeft?: boolean;
     isOpen?: boolean;
     hasDivider?: boolean;
+    sectionIconPlacement?: 'start' | 'end';
 } & HTMLAttributes<HTMLDivElement>;

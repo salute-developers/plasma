@@ -1,0 +1,240 @@
+---
+id: navigationrail
+title: NavigationRail
+---
+
+import { PropsTable, Description } from '@site/src/components';
+
+# NavigationRail
+
+<Description name="NavigationRail" />
+<PropsTable name="NavigationRail" exclude={['css']} />
+
+## Назначение
+
+`NavigationRail` — боковая навигация со **сворачиванием** и режимами показа поверх контента.
+В свёрнутом состоянии (`opened={false}`) остаются иконки; в развёрнутом — подписи пунктов.
+
+### Когда использовать NavigationRail
+
+- Нужно сворачивать меню до иконок (`opened`)
+- Нужны режимы `drawer` или `overlay` поверх контента
+
+### Когда использовать NavigationDrawer
+
+Если меню должно быть **статичным** с видимыми подписями и без сценария collapse всей панели, используйте [`NavigationDrawer`](./NavigationDrawer.mdx).
+
+## Использование
+
+`NavigationRail` содержит следующие параметры:
+
+- `mode` — режим отображения
+  - `static` — меню слева от контента; можно сворачивать через `opened`
+  - `drawer` — поверх контента без затемнения, контент кликабелен
+  - `overlay` — поверх контента с затемнением, контент недоступен
+- `opened` — открыт / свёрнут; по умолчанию открыт
+- `onHide` — callback закрытия; только при `mode="overlay"`
+- `header` / `footer` — слоты в начале и конце меню
+- `size` / `view` — размер и вид
+- `sections` — список секций меню
+
+### Структура меню
+
+Меню состоит из секций, каждая из которых может содержать:
+
+- `label` — заголовок секции (опционально)
+- `hasDivider` — разделитель; по умолчанию `false`. Отображается только если нет заголовка
+- `items` — список элементов меню
+
+### Элементы меню
+
+Каждый элемент меню может содержать:
+
+- `label` — текст
+- `icon` — иконку
+- `contentLeft` — контент слева вместо иконки
+- `counter` — счётчик
+- `hasIndicator` — индикатор
+- `extraPlacement` — расположение счётчика или индикатора (`none` | `absolute` | `end`)
+- `onClick` / `href` / `target` — действие или ссылка
+
+## Примеры
+
+### Базовое использование
+
+```tsx live
+import React, { useState } from 'react';
+import { NavigationRail } from '@salutejs/{{ package }}';
+import { IconBlankOutline, IconSettingsFill, IconHomeAltFill, IconLogout, IconStacksOutline } from '@salutejs/{{ package }}';
+
+export function App() {
+    const [isOpen, setIsOpen] = useState(true);
+
+    return (
+        <div style={{position: 'relative'}}>
+            <NavigationRail
+                opened={isOpen}
+                sections={[
+                    {
+                        label: 'Основная секция',
+                        items: [
+                            {
+                                label: 'Главная',
+                                icon: <IconHomeAltFill />,
+                                selected: true,
+                                onClick: () => console.log('Главная')
+                            },
+                            {
+                                label: 'Настройки',
+                                icon: <IconSettingsFill />,
+                                onClick: () => console.log('Настройки'),
+                            },
+                        ]
+                    },
+                    {
+                        label: 'Документы',
+                        items: [
+                            {
+                                label: 'Обзор документов',
+                                icon: <IconBlankOutline />,
+                                onClick: () => console.log('Обзор документов'),
+                            },
+                            {
+                                label: 'С индикатором',
+                                icon: <IconStacksOutline />,
+                                onClick: () => console.log('С индикатором'),
+                                hasIndicator: true
+                            },
+                        ]
+                    },
+                    {
+                        items: [
+                            {
+                                label: 'Выход',
+                                icon: <IconLogout />,
+                                onClick: () => console.log('Выход')
+                            },
+                        ]
+                    }
+                ]}
+            >
+                <div style={{ padding: '20px' }}>
+                    <button onClick={() => setIsOpen(!isOpen)}>
+                        Переключить меню
+                    </button>
+                    <p>Основной контент приложения</p>
+                </div>
+            </NavigationRail>
+        </div>
+    );
+}
+```
+
+### Режим overlay
+
+```tsx live
+import React, { useState } from 'react';
+import { NavigationRail } from '@salutejs/{{ package }}';
+import { IconBlankOutline } from '@salutejs/{{ package }}';
+
+export function App() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+        <div
+            style={{
+            width: 500,
+            height: 300,
+            position: 'relative',
+            overflow: 'hidden',
+            transform: 'translateZ(0)',
+            }}
+        >
+            <NavigationRail
+                mode="overlay"
+                opened={isOpen}
+                onHide={() => setIsOpen(false)}
+                sections={[
+                    {
+                        hasDivider: false,
+                        items: [
+                            {
+                                label: 'Пункт меню',
+                                onClick: () => console.log('Клик'),
+                                icon: <IconBlankOutline />,
+                            }
+                        ]
+                    }
+                ]}
+            >
+                <div style={{ padding: '20px', width: '100%' }}>
+                    <button onClick={() => setIsOpen(true)}>
+                        Открыть меню
+                    </button>
+                    <p>Основной контент</p>
+                </div>
+            </NavigationRail>
+        </div>
+    );
+}
+```
+
+### Режим drawer
+
+```tsx live
+import React, { useState, useRef, useEffect } from 'react';
+import { NavigationRail } from '@salutejs/{{ package }}';
+import { IconBlankOutline } from '@salutejs/{{ package }}';
+
+export function App() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const ref = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (ref.current) {
+            const sidebar = ref.current.childNodes[0] as HTMLDivElement;
+            sidebar.onmouseenter = () => {
+                setIsOpen(true);
+            };
+            sidebar.onmouseleave = () => {
+                setIsOpen(false);
+            };
+        }
+    }, [ref]);
+
+    return (
+        <div
+            style={{
+            width: 500,
+            height: 300,
+            position: 'relative',
+            overflow: 'hidden',
+            transform: 'translateZ(0)',
+            }}
+        >
+            <NavigationRail
+                mode="drawer"
+                opened={isOpen}
+                ref={ref}
+                sections={[
+                    {
+                        hasDivider: false,
+                        items: [
+                            {
+                                label: 'Пункт меню',
+                                onClick: () => console.log('Клик'),
+                                icon: <IconBlankOutline />,
+                            }
+                        ]
+                    }
+                ]}
+            >
+                <div style={{ padding: '20px' }}>
+                    <p>Основной контент</p>
+                </div>
+            </NavigationRail>
+        </div>
+    );
+}
+```

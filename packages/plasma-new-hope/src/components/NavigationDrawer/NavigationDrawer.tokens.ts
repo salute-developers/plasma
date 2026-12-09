@@ -11,6 +11,11 @@ export const classes = {
     navigationDrawerMenuItemSelected: 'navigation-drawer-menu-item-selected',
     navigationDrawerMenuItemDisabled: 'navigation-drawer-menu-item-disabled',
     navigationDrawerMenuItemContentLeft: 'navigation-drawer-menu-item-content-left',
+    navigationDrawerMenuItemIcon: 'navigation-drawer-menu-item-icon',
+    navigationDrawerSectionHeader: 'navigation-drawer-section-header',
+    navigationDrawerSectionIcon: 'navigation-drawer-section-icon',
+    navigationDrawerSectionLabel: 'navigation-drawer-section-label',
+    navigationDrawerSectionIconPlacementEnd: 'navigation-drawer-section-icon-placement-end',
 
     navigationDrawerContentOverlay: 'navigation-drawer-content-overlay',
     navigationDrawerArrowInverse: 'navigation-drawer-arrow-inverse',
@@ -18,23 +23,35 @@ export const classes = {
 
 export const tokens = {
     // Sidebar
+    color: '--plasma-navigation-drawer-color',
     sidebarPadding: '--plasma-navigation-drawer-sidebar-padding',
     sidebarGap: '--plasma-navigation-drawer-sidebar-gap',
     sidebarWidth: '--plasma-navigation-drawer-sidebar-width',
     sidebarWidthClosed: '--plasma-navigation-drawer-sidebar-width-closed',
     sidebarBoxShadow: '--plasma-navigation-drawer-sidebar-box-shadow',
     sidebarBackground: '--plasma-navigation-drawer-sidebar-background',
+    scrollbarColor: '--plasma-navigation-drawer-scrollbar-color',
 
     // Section
     sectionFontSize: '--plasma-navigation-drawer-section-font-size',
+    sectionFontFamily: '--plasma-navigation-drawer-section-font-family',
+    sectionFontStyle: '--plasma-navigation-drawer-section-font-style',
+    sectionFontWeight: '--plasma-navigation-drawer-section-font-weight',
+    sectionLetterSpacing: '--plasma-navigation-drawer-section-letter-spacing',
+    sectionLineHeight: '--plasma-navigation-drawer-section-line-height',
     sectionColor: '--plasma-navigation-drawer-section-color',
     sectionHeaderGap: '--plasma-navigation-drawer-section-header-gap',
     sectionPadding: '--plasma-navigation-drawer-section-padding',
+    sectionClosedPadding: '--plasma-navigation-drawer-section-closed-padding',
+    sectionClosedJustifyContent: '--plasma-navigation-drawer-section-closed-justify-content',
     sectionBorderRadius: '--plasma-navigation-drawer-section-border-radius',
+    sectionIconSize: '--plasma-navigation-drawer-section-icon-size',
 
     // Menu Item
     menuItemGap: '--plasma-navigation-drawer-menu-item-gap',
     menuItemPadding: '--plasma-navigation-drawer-menu-item-padding',
+    menuItemClosedPadding: '--plasma-navigation-drawer-menu-item-closed-padding',
+    menuItemClosedJustifyContent: '--plasma-navigation-drawer-menu-item-closed-justify-content',
     menuItemBorderRadius: '--plasma-navigation-drawer-menu-item-border-radius',
     menuItemHoverColor: '--plasma-navigation-drawer-menu-item-hover-color',
     menuItemSelectedColor: '--plasma-navigation-drawer-menu-item-selected-color',
@@ -55,11 +72,15 @@ export const tokens = {
     // Divider
     dividerColor: '--plasma-navigation-drawer-divider-color',
     dividerHeight: '--plasma-navigation-drawer-divider-height',
+    dividerMargin: '--plasma-navigation-drawer-divider-margin',
 
     // Icon
     iconSize: '--plasma-navigation-drawer-icon-size',
     iconContainerSize: '--plasma-navigation-drawer-icon-container-size',
     iconMargin: '--plasma-navigation-drawer-icon-margin',
+    iconContainerDisplay: '--plasma-navigation-drawer-icon-container-display',
+    iconAlignItems: '--plasma-navigation-drawer-icon-align-items',
+    iconJustifyContent: '--plasma-navigation-drawer-icon-justify-content',
 
     // Overlay
     overlayBackground: '--plasma-navigation-drawer-overlay-background',
