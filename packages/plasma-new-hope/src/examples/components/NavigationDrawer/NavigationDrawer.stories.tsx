@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import type { ComponentProps } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
@@ -6,7 +6,6 @@ import styled from 'styled-components';
 
 import { WithTheme } from '../../_helpers';
 import { IconBlankDocOutline, IconBlankOutline } from '../../../components/_Icon';
-import { Button } from '../Button/Button';
 
 import { NavigationDrawer } from './NavigationDrawer';
 
@@ -90,33 +89,25 @@ const sections = [
 ];
 
 const NavigationDrawerDemo = (props: ComponentProps<typeof NavigationDrawer>) => {
-    const [isOpen, setIsOpen] = useState(true);
-
     return (
         <Container>
             <NavigationDrawer
                 {...props}
-                opened={isOpen}
                 header={<SlotContainer>Header</SlotContainer>}
                 footer={<SlotContainer>Footer</SlotContainer>}
                 sections={sections}
-                onHide={() => setIsOpen(false)}
             >
-                <span>Main content container (can be hidden in drawer and overlay mode)</span>
-                <Button onClick={() => setIsOpen(!isOpen)}>Toggle</Button>
+                <span>Main content</span>
             </NavigationDrawer>
         </Container>
     );
 };
 
 const NavigationDrawerWithContentLeft = (props: ComponentProps<typeof NavigationDrawer>) => {
-    const [isOpen, setIsOpen] = useState(true);
-
     return (
         <Container>
             <NavigationDrawer
                 {...props}
-                opened={isOpen}
                 sections={[
                     {
                         label: 'Section 1',
@@ -151,7 +142,7 @@ const NavigationDrawerWithContentLeft = (props: ComponentProps<typeof Navigation
                 ]}
                 withContentLeft
             >
-                <Button onClick={() => setIsOpen(!isOpen)}>Toggle</Button>
+                <span>Main content</span>
             </NavigationDrawer>
         </Container>
     );
@@ -173,12 +164,9 @@ const meta: Meta<typeof NavigationDrawer> = {
                 type: 'boolean',
             },
         },
-        mode: {
-            options: ['static', 'drawer', 'overlay'],
-            control: {
-                type: 'select',
-            },
-        },
+        mode: { control: false, table: { disable: true } },
+        opened: { control: false, table: { disable: true } },
+        onHide: { control: false, table: { disable: true } },
     },
     args: {
         size: 's',
@@ -191,10 +179,10 @@ export default meta;
 type Story = StoryObj<typeof NavigationDrawer>;
 
 export const Default: Story = {
+    render: (args) => <NavigationDrawerDemo {...args} />,
     args: {
         size: 's',
         withContentLeft: true,
-        mode: 'static',
     },
 };
 

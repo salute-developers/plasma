@@ -22,11 +22,11 @@ export const SectionHeader = styled.div`
 
     color: var(${tokens.sectionColor});
     font-size: var(${tokens.sectionFontSize});
-    font-family: var(--plasma-typo-body-s-font-family);
-    font-style: var(--plasma-typo-text-s-font-style);
-    font-weight: var(--plasma-typo-text-s-font-weight);
-    line-height: var(--plasma-typo-text-s-line-height);
-    letter-spacing: var(--plasma-typo-text-s-letter-spacing);
+    font-family: var(${tokens.sectionFontFamily}, var(--plasma-typo-body-s-font-family));
+    font-style: var(${tokens.sectionFontStyle}, var(--plasma-typo-text-s-font-style));
+    font-weight: var(${tokens.sectionFontWeight}, var(--plasma-typo-text-s-font-weight));
+    line-height: var(${tokens.sectionLineHeight}, var(--plasma-typo-text-s-line-height));
+    letter-spacing: var(${tokens.sectionLetterSpacing}, var(--plasma-typo-text-s-letter-spacing));
 
     border-radius: var(${tokens.sectionBorderRadius});
 
@@ -36,18 +36,20 @@ export const SectionHeader = styled.div`
 export const SectionDivider = styled.div`
     height: var(${tokens.dividerHeight});
     background: var(${tokens.dividerColor});
-    margin: 10px 0;
+    margin: var(${tokens.dividerMargin}) 0;
 `;
 
 export const SectionIcon = styled.div`
-    width: var(${tokens.iconContainerSize});
-    min-width: var(${tokens.iconContainerSize});
-    height: var(${tokens.iconContainerSize});
+    width: var(${tokens.sectionIconSize}, var(${tokens.iconContainerSize}));
+    min-width: var(${tokens.sectionIconSize}, var(${tokens.iconContainerSize}));
+    height: var(${tokens.sectionIconSize}, var(${tokens.iconContainerSize}));
+    flex-shrink: 0;
     display: flex;
 
     div {
         width: var(${tokens.iconSize});
         height: var(${tokens.iconSize});
+        flex: 0 0 var(${tokens.iconSize});
     }
 `;
 
