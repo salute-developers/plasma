@@ -28,7 +28,7 @@ import {
     textSecondary,
     textSecondaryHover,
     textWarning,
-} from '@salutejs/plasma-themes/tokens/plasma_homeds';
+} from '@sddsjs/plasma_homeds';
 
 const baseItemView = `
     ${tokens.activeTitleColor}: ${textPrimary};

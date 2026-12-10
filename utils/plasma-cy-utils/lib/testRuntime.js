@@ -9,8 +9,8 @@ exports.getTestConfig = exports.getTestPackage = exports.TestTheme = exports.isT
 // The repository replaces this module with the selected vertical at build time.
 const react_1 = __importDefault(require('react'));
 const styled_components_1 = require('styled-components');
-const plasma_themes_1 = require('@salutejs/plasma-themes');
 const plasma_giga_1 = require('@sddsjs/plasma-giga');
+const plasma_homeds_1 = require('@sddsjs/plasma_homeds');
 const sdds_themes_1 = require('@salutejs/sdds-themes');
 const sdds_serv_1 = require('@sddsjs/sdds_serv');
 const sdds_platform_ai_1 = require('@sddsjs/sdds_platform_ai');
@@ -34,8 +34,8 @@ const ThemeOS = (0, styled_components_1.createGlobalStyle)(sdds_os_1.sdds_os_def
 const ThemePLATFORMAI = (0, styled_components_1.createGlobalStyle)(sdds_platform_ai_1.sdds_platform_ai_default__light);
 const ThemeFINAI = (0, styled_components_1.createGlobalStyle)(sdds_finai_1.sdds_finai_default__light);
 const ThemeDFA = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_dfa__light);
-const ThemeHOMEDS = (0, styled_components_1.createGlobalStyle)(plasma_themes_1.plasma_homeds__light);
 const ThemeWEB = (0, styled_components_1.createGlobalStyle)(plasma_web_1.plasma_web_default__light);
+const ThemeHOMEDS = (0, styled_components_1.createGlobalStyle)(plasma_homeds_1.plasma_homeds_default__light);
 const StandardTypoStyle = (0, styled_components_1.createGlobalStyle)(plasma_typo_1.standard);
 const CompatibleTypoStyle = (0, styled_components_1.createGlobalStyle)(plasma_typo_1.compatible);
 const ColorB2CStyle = (0, styled_components_1.createGlobalStyle)(themes_1.dark);

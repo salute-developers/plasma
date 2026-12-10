@@ -1,10 +1,5 @@
 import { css } from '@salutejs/plasma-new-hope/styled-components';
-import {
-    bodyXS,
-    onDarkTextPrimary,
-    outlineTransparentPrimary,
-    surfacePositive,
-} from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { bodyXS, onDarkTextPrimary, outlineTransparentPrimary, surfacePositive } from '@sddsjs/plasma_homeds';
 
 import { bubbleTokens as tokens } from './component';
 

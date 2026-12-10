@@ -11,7 +11,7 @@ import {
     textAccent,
     textPrimary,
     textSecondary,
-} from '@salutejs/plasma-themes/tokens/plasma_homeds';
+} from '@sddsjs/plasma_homeds';
 
 const commonView = css`
     ${tokens.animationDuration}: 200ms;
