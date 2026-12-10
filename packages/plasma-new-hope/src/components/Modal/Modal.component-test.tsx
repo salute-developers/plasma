@@ -15,9 +15,6 @@ const modalStyle = { '--plasma-modal-width': '25rem' } as React.CSSProperties;
 
 describeFn('Modal', () => {
     const getHeadlineComponent = () => {
-        if (hasComponent('Headline3')) {
-            return getComponent('Headline3');
-        }
         if (hasComponent('H3')) {
             return getComponent('H3');
         }
@@ -25,9 +22,6 @@ describeFn('Modal', () => {
     };
 
     const getTextComponent = () => {
-        if (hasComponent('P1')) {
-            return getComponent('P1');
-        }
         if (hasComponent('BodyM')) {
             return getComponent('BodyM');
         }
@@ -41,8 +35,8 @@ describeFn('Modal', () => {
     }>;
     const Modal = componentExists ? getComponent<ModalProps>(componentName) : () => null;
     const Button = (hasComponent('Button') ? getComponent('Button') : 'button') as React.ElementType;
-    const P1 = getTextComponent() as React.ElementType;
-    const Headline3 = getHeadlineComponent() as React.ElementType;
+    const BodyM = getTextComponent() as React.ElementType;
+    const H3 = getHeadlineComponent() as React.ElementType;
 
     afterEach(() => {
         // некоторые тесты оставляют открытые модалки и не сбрасывают overflowY у body
@@ -77,8 +71,8 @@ describeFn('Modal', () => {
                     closeOnOverlayClick={closeOnOverlayClick}
                     style={modalStyle}
                 >
-                    <Headline3>{heading}</Headline3>
-                    <P1>{text}</P1>
+                    <H3>{heading}</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="Закрыть" onClick={() => setIsOpen(false)} />
                 </Modal>
             </PopupProvider>
@@ -93,14 +87,14 @@ describeFn('Modal', () => {
             <PopupProvider>
                 <Button text="Open modal A" onClick={() => setIsOpenA(true)} />
                 <Modal id="modalA" opened={isOpenA} onClose={() => setIsOpenA(false)} hasBody style={modalStyle}>
-                    <Headline3>Modal A</Headline3>
-                    <P1>{text}</P1>
+                    <H3>Modal A</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="Open modal B" onClick={() => setIsOpenB(true)} />
                     <Button text="Close-A" onClick={() => setIsOpenA(false)} />
                 </Modal>
                 <Modal id="modalB" opened={isOpenB} onClose={() => setIsOpenB(false)} hasBody style={modalStyle}>
-                    <Headline3>Modal B</Headline3>
-                    <P1>{text}</P1>
+                    <H3>Modal B</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="Close-B" onClick={() => setIsOpenB(false)} />
                 </Modal>
             </PopupProvider>
@@ -133,8 +127,8 @@ describeFn('Modal', () => {
                     style={modalStyle}
                     {...props}
                 >
-                    <Headline3>Modal A</Headline3>
-                    <P1>{text}</P1>
+                    <H3>Modal A</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="First button" onClick={() => setIsOpenA(false)} />
                     <Button
                         style={{ margin: '0 10px' }}
@@ -151,8 +145,8 @@ describeFn('Modal', () => {
                     style={modalStyle}
                     {...props}
                 >
-                    <Headline3>Modal B</Headline3>
-                    <P1>{text}</P1>
+                    <H3>Modal B</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="Close-B" onClick={() => setIsOpenB(false)} />
                 </Modal>
             </PopupProvider>
