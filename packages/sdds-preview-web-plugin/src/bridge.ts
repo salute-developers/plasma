@@ -168,6 +168,23 @@ export const startBridge = (win: Window, options: BridgeOptions = {}): (() => vo
             return;
         }
 
+        // Story берёт обязательный вложенный компонент из `relatedComponents`: без его стилей она упала бы в React.
+        const missingRelated = (entry.related?.required ?? []).filter(
+            (name) => !(name in request.resolved.relatedComponents),
+        );
+        if (missingRelated.length) {
+            sendResult(target, origin, {
+                type: 'failure',
+                requestId: request.requestId,
+                code: 'related_component_missing',
+                message: `Story ${request.componentId}/${story.name} needs styles of ${missingRelated.join(
+                    ', ',
+                )} in payload styles`,
+                path: '$.styles',
+            });
+            return;
+        }
+
         const outcome = await getRenderer().render(request, story);
         if (outcome.ok) {
             const warnings = [...request.warnings, ...(outcome.warnings ?? [])];

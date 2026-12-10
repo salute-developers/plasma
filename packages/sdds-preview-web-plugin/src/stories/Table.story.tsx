@@ -23,7 +23,8 @@ const fallbackComponents: Record<string, any> = {
     ButtonGroup: component(mergeConfig(buttonGroupConfig as any, {})),
     Button: component(mergeConfig(buttonConfig as any, {})),
     Pagination: component(mergeConfig(paginationConfig as any, {})),
-    LineSkeleton: component(mergeConfig(lineSkeletonConfig as any, {})),
+    // Линия загрузки — `LineSkeleton` sdds-serv; в дизайн-системе это компонент `Skeleton` (`lineSkeletonConfig`).
+    Skeleton: component(mergeConfig(lineSkeletonConfig as any, {})),
 };
 
 /** Связанный компонент дизайн-системы, а без него — компонент ядра без темы. */
@@ -591,7 +592,7 @@ const TableInfiniteLoading = {
         },
     ],
     render: function Story({ relatedComponents, ...args }: any) {
-        const LineSkeleton = related(relatedComponents, 'LineSkeleton');
+        const LineSkeleton = related(relatedComponents, 'Skeleton');
         const [data, setData] = useState(() => rowsPagination.slice(0, itemsPerLoad));
         const [loading, setLoading] = useState(false);
 
