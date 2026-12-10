@@ -230,6 +230,23 @@ import TabItem from '@theme/TabItem';
     </TabItem>
 </Tabs>
 
+### Растягивание поля и выпадающего календаря
+
+Свойство `stretched` управляет шириной поля ввода и размерами выпадающего календаря:
+
+-   `stretched` или `stretched={true}` растягивает поле на всю доступную ширину, а календарь — на всю доступную ширину и высоту;
+-   `stretched=\{{ field: true }}` растягивает только поле;
+-   `stretched=\{{ dropdown: true }}` растягивает только календарь;
+-   `stretched={false}` отключает растягивание. Это значение используется по умолчанию.
+
+Свойства `calendarContainerWidth` и `calendarContainerHeight` задают размеры календаря и имеют приоритет над растягиванием по соответствующей оси.
+
+```tsx
+<DateTimePicker stretched=\{{ field: true }} />
+<DateTimePicker stretched=\{{ dropdown: true }} />
+<DateTimePicker stretched=\{{ field: true, dropdown: true }} />
+```
+
 ### Выравнивание переключателя периода
 
 Свойство `periodSelectorAlign` управляет выравниванием переключателя периода в одиночном календаре: `start` (по умолчанию) — слева, `center` — по центру между стрелками навигации. Применяется при `isDouble={false}`.
