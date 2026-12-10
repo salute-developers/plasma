@@ -32,6 +32,7 @@
 
         /* Module Resolution Options */
         "moduleResolution": "bundler",
+        "allowImportingTsExtensions": true,
         "esModuleInterop": true,
 
         /* Advanced Options */
