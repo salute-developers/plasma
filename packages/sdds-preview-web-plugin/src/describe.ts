@@ -1,6 +1,7 @@
 import { PREVIEW_PROTOCOL_VERSION } from './protocol';
 import type { PreviewComponentDescription, PreviewExamplePropertyDescription } from './protocol';
 import type { PreviewComponentEntry } from './registry';
+import { composeRelatives } from './resolve/related';
 import type { StoryArg, WebStory } from './stories/types';
 
 /**
@@ -45,13 +46,31 @@ export const describeStory = (
     componentId: string,
     entry: PreviewComponentEntry,
     story: WebStory,
-): PreviewComponentDescription => ({
-    protocolVersion: PREVIEW_PROTOCOL_VERSION,
-    componentId,
-    storyId: story.name,
-    stories: entry.stories.map(({ name }) => ({ id: name, name })),
-    properties: story.args.map(describeArg),
-});
+): PreviewComponentDescription => {
+    const relatedComponents = describedRelatedComponents(componentId, entry);
+    return {
+        protocolVersion: PREVIEW_PROTOCOL_VERSION,
+        componentId,
+        storyId: story.name,
+        stories: entry.stories.map(({ name }) => ({ id: name, name })),
+        properties: story.args.map(describeArg),
+        ...(relatedComponents.length ? { relatedComponents } : {}),
+    };
+};
+
+/**
+ * Связанные компоненты для `relatedComponents` описания: вложенные компоненты всех story компонента (обязательные,
+ * затем необязательные) и связи `compose` из `web-adapter.json` в обе стороны. Без повторов и самого компонента.
+ */
+export const describedRelatedComponents = (componentId: string, entry: PreviewComponentEntry): string[] => [
+    ...new Set(
+        [
+            ...(entry.related?.required ?? []),
+            ...(entry.related?.optional ?? []),
+            ...composeRelatives(componentId),
+        ].filter((name) => name !== componentId),
+    ),
+];
 
 /** Значения аргументов story по умолчанию. */
 export const storyDefaults = (story: WebStory): Record<string, string | boolean | number> =>

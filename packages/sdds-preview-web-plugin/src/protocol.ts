@@ -106,6 +106,8 @@ export interface PreviewPayload {
     theme: Record<string, PreviewTokenValue>;
     component: {
         id: string;
+        /** Имя конфигурации компонента (`clear`): по нему выбираются шаблоны многозначных свойств. */
+        configuration?: string;
         variations: Record<string, string>;
         properties: Record<string, PreviewPropertyValue>;
     };
@@ -224,6 +226,11 @@ export interface PreviewComponentDescription {
     /** Все story компонента; первая — по умолчанию. */
     stories: PreviewStoryDescription[];
     properties: PreviewExamplePropertyDescription[];
+    /**
+     * Компоненты, стили которых нужны story компонента в `styles`: вложенные компоненты story и связи `compose`.
+     * Хост догружает их данные до payload. Поля нет, если связанных компонентов нет.
+     */
+    relatedComponents?: string[];
 }
 
 export interface PreviewWarning {

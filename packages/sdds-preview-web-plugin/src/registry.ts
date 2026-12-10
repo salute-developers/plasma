@@ -98,13 +98,33 @@ export interface PreviewComponentEntry {
     tokens?: Record<string, string>;
     /** Конфиг ядра (по манифесту генератора или `<component>Config`). */
     coreConfig?: unknown;
+    /** Компоненты, которые story берут из `relatedComponents` (вложенные компоненты story, без связей `compose`). */
+    related?: StoryRelated;
 }
 
-const entry = (name: string, stories: WebStory[]): PreviewComponentEntry => {
+/** Вложенные компоненты story компонента. */
+export interface StoryRelated {
+    /** Story берут компонент без запасного варианта: без его стилей в `styles` отрисовать story нельзя. */
+    required?: string[];
+    /** У story есть запасной компонент ядра: без стилей ДС story рисуется, но не в теме дизайн-системы. */
+    optional?: string[];
+}
+
+const entry = (name: string, stories: WebStory[], related?: StoryRelated): PreviewComponentEntry => {
     const tokens = getCoreTokens(name);
     const coreConfig = getCoreConfig(name);
-    return { stories, ...(tokens ? { tokens } : {}), ...(coreConfig ? { coreConfig } : {}) };
+    return {
+        stories,
+        ...(tokens ? { tokens } : {}),
+        ...(coreConfig ? { coreConfig } : {}),
+        ...(related ? { related } : {}),
+    };
 };
+
+/** Вложенный компонент, без которого story не рисуется. */
+const requires = (...names: string[]): StoryRelated => ({ required: names });
+/** Вложенные компоненты, вместо которых story возьмёт компонент ядра. */
+const optional = (...names: string[]): StoryRelated => ({ optional: names });
 
 /**
  * Компоненты плагина — web-компоненты с story в порядке бывшего `componentMapper` клиента DS Builder
@@ -138,44 +158,44 @@ export const registry: Record<string, PreviewComponentEntry> = {
     Tabs: entry('Tabs', TabsStories),
     TabItem: entry('TabItem', TabItemStories),
     IconTabItem: entry('IconTabItem', IconTabItemStories),
-    ButtonGroup: entry('ButtonGroup', ButtonGroupStories),
+    ButtonGroup: entry('ButtonGroup', ButtonGroupStories, requires('Button')),
     Breadcrumbs: entry('Breadcrumbs', BreadcrumbsStories),
-    ChipGroup: entry('ChipGroup', ChipGroupStories),
+    ChipGroup: entry('ChipGroup', ChipGroupStories, requires('Chip')),
     Card: entry('Card', CardStories),
-    Popover: entry('Popover', PopoverStories),
-    TextFieldGroup: entry('TextFieldGroup', TextFieldGroupStories),
+    Popover: entry('Popover', PopoverStories, requires('Button')),
+    TextFieldGroup: entry('TextFieldGroup', TextFieldGroupStories, requires('TextField')),
     Avatar: entry('Avatar', AvatarStories),
     Pagination: entry('Pagination', PaginationStories),
     Progress: entry('Progress', ProgressStories),
-    Sheet: entry('Sheet', SheetStories),
+    Sheet: entry('Sheet', SheetStories, requires('Button')),
     Loader: entry('Loader', LoaderStories),
     ProgressBarCircular: entry('ProgressBarCircular', ProgressBarCircularStories),
     NumberInput: entry('NumberInput', NumberInputStories),
     Rating: entry('Rating', RatingStories),
     Image: entry('Image', ImageStories),
-    AvatarGroup: entry('AvatarGroup', AvatarGroupStories),
+    AvatarGroup: entry('AvatarGroup', AvatarGroupStories, requires('Avatar')),
     Price: entry('Price', PriceStories),
-    Tooltip: entry('Tooltip', TooltipStories),
-    Modal: entry('Modal', ModalStories),
-    Popup: entry('Popup', PopupStories),
+    Tooltip: entry('Tooltip', TooltipStories, requires('Button')),
+    Modal: entry('Modal', ModalStories, requires('Button')),
+    Popup: entry('Popup', PopupStories, requires('Button')),
     Dropzone: entry('Dropzone', DropzoneStories),
     Select: entry('Select', SelectStories),
     Combobox: entry('Combobox', ComboboxStories),
-    Dropdown: entry('Dropdown', DropdownStories),
-    Toolbar: entry('Toolbar', ToolbarStories),
-    Drawer: entry('Drawer', DrawerStories),
-    Toast: entry('Toast', ToastStories),
-    Notification: entry('Notification', NotificationStories),
+    Dropdown: entry('Dropdown', DropdownStories, requires('Button')),
+    Toolbar: entry('Toolbar', ToolbarStories, requires('Button')),
+    Drawer: entry('Drawer', DrawerStories, requires('Button')),
+    Toast: entry('Toast', ToastStories, requires('Button')),
+    Notification: entry('Notification', NotificationStories, requires('Button')),
     Steps: entry('Steps', StepsStories),
     StepItem: entry('StepItem', StepItemStories),
     Body: entry('Body', BodyStories),
     Dspl: entry('Dspl', DsplStories),
     Heading: entry('Heading', HeadingStories),
     Text: entry('Text', TextStories),
-    SegmentGroup: entry('SegmentGroup', SegmentGroupStories),
-    SegmentItem: entry('SegmentItem', SegmentItemStories),
+    SegmentGroup: entry('SegmentGroup', SegmentGroupStories, optional('SegmentItem', 'Counter')),
+    SegmentItem: entry('SegmentItem', SegmentItemStories, optional('SegmentGroup', 'Counter')),
     RatingInput: entry('RatingInput', RatingInputStories),
-    Group: entry('Group', GroupStories),
+    Group: entry('Group', GroupStories, optional('Button', 'IconButton', 'Chip')),
     Attach: entry('Attach', AttachStories),
     Autocomplete: entry('Autocomplete', AutocompleteStories),
     Calendar: entry('Calendar', CalendarStories),
@@ -188,18 +208,22 @@ export const registry: Record<string, PreviewComponentEntry> = {
     File: entry('File', FileStories),
     Grid: entry('Grid', GridStories),
     InformationWrapper: entry('InformationWrapper', InformationWrapperStories),
-    Table: entry('Table', TableStories),
+    Table: entry(
+        'Table',
+        TableStories,
+        optional('Dropdown', 'IconButton', 'ButtonGroup', 'Button', 'Pagination', 'Skeleton'),
+    ),
     TextFieldSlider: entry('TextFieldSlider', TextFieldSliderStories),
     TimePicker: entry('TimePicker', TimePickerStories),
     Tour: entry('Tour', TourStories),
     Tree: entry('Tree', TreeStories),
     Carousel: entry('Carousel', CarouselStories),
     Flow: entry('Flow', FlowStories),
-    Mask: entry('Mask', MaskStories),
-    NumberFormat: entry('NumberFormat', NumberFormatStories),
+    Mask: entry('Mask', MaskStories, optional('TextField')),
+    NumberFormat: entry('NumberFormat', NumberFormatStories, optional('TextField')),
     ButtonBase: entry('ButtonBase', ButtonBaseStories),
-    Overlay: entry('Overlay', OverlayStories),
-    Portal: entry('Portal', PortalStories),
+    Overlay: entry('Overlay', OverlayStories, optional('Button')),
+    Portal: entry('Portal', PortalStories, optional('Button')),
     ViewContainer: entry('ViewContainer', ViewContainerStories),
 };
 

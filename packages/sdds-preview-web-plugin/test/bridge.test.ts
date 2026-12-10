@@ -213,6 +213,57 @@ describe('startBridge', () => {
         });
     });
 
+    it('describe называет вложенные компоненты story в relatedComponents', async () => {
+        send({ type: 'sdds.preview.describe', protocolVersion: 1, requestId: 'd-r', componentId: 'AvatarGroup' });
+
+        const [message] = await lastMessage('sdds.preview.description');
+        expect(message.result.description.relatedComponents).toEqual(['Avatar']);
+    });
+
+    it('payload без стилей обязательного вложенного компонента — related_component_missing', async () => {
+        send(
+            payloadEnvelope({
+                ...webButtonPayload(),
+                requestId: 'r-related',
+                component: { id: 'AvatarGroup', variations: {}, properties: {} },
+                example: { id: 'Default', props: {} },
+                styles: {},
+            }),
+        );
+
+        const [message] = await lastMessage('sdds.preview.result');
+        expect(message.result).toMatchObject({
+            type: 'failure',
+            requestId: 'r-related',
+            code: 'related_component_missing',
+            path: '$.styles',
+        });
+        expect(message.result.message).toContain('Avatar');
+    });
+
+    it('payload со стилями вложенного компонента отрисовывает story', async () => {
+        send(
+            payloadEnvelope({
+                ...webButtonPayload(),
+                requestId: 'r-related-ok',
+                component: { id: 'AvatarGroup', variations: {}, properties: {} },
+                example: { id: 'Default', props: {} },
+                styles: {
+                    'Avatar/size/xxl': {
+                        component: 'Avatar',
+                        variation: 'size',
+                        name: 'xxl',
+                        default: true,
+                        properties: {},
+                    },
+                },
+            }),
+        );
+
+        const [message] = await lastMessage('sdds.preview.result');
+        expect(message.result).toMatchObject({ type: 'success', requestId: 'r-related-ok' });
+    });
+
     it.each([
         ['чужая платформа', { platform: 'COMPOSE' }, '$.platform'],
         ['корневое поле web (старый формат)', { web: { themeVariables: {} } }, '$.web'],

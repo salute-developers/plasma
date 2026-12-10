@@ -267,6 +267,10 @@ const parse = (value: Record<string, unknown>, requestId: string): WebPreviewReq
         fail('component.variations must map variation names to style names', '$.component.variations');
     }
     const properties = parseProperties(componentRecord.properties, '$.component.properties');
+    const { configuration } = componentRecord;
+    if (configuration !== undefined && (typeof configuration !== 'string' || !configuration.trim())) {
+        fail('component.configuration must be a non-empty string', '$.component.configuration');
+    }
 
     const { example } = value;
     if (!isRecord(example) || typeof example.id !== 'string' || !example.id.trim()) {
@@ -306,6 +310,7 @@ const parse = (value: Record<string, unknown>, requestId: string): WebPreviewReq
         theme,
         component: {
             id: (component as { id: string }).id,
+            ...(configuration !== undefined ? { configuration: configuration as string } : {}),
             variations: variations as Record<string, string>,
             properties,
         },
