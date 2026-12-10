@@ -16,6 +16,7 @@ import {
     getFormattedDates,
     hasCustomCalendarContainerSize,
     invokeOnCommitDate,
+    resolveStretched,
 } from '../utils';
 import { StyledShortcutList } from '../ui';
 import { FloatingPopover } from '../FloatingPopover';
@@ -169,11 +170,12 @@ export const datePickerRoot = (Root: RootProps<HTMLDivElement, RootDatePickerPro
 
             const calendarValue: DateType = initialValues.originalDate;
             const inputValue = initialValues.formattedDate;
+            const { field: isFieldStretched, dropdown: isDropdownStretched } = resolveStretched(stretched);
 
-            const calendarContainerWidthValue = getCalendarContainerSize(calendarContainerWidth, stretched);
-            const calendarContainerHeightValue = getCalendarContainerSize(calendarContainerHeight, stretched);
+            const calendarContainerWidthValue = getCalendarContainerSize(calendarContainerWidth, isDropdownStretched);
+            const calendarContainerHeightValue = getCalendarContainerSize(calendarContainerHeight, isDropdownStretched);
             const isCalendarHeightStretched = Boolean(
-                stretched && !hasCustomCalendarContainerSize(calendarContainerHeight),
+                isDropdownStretched && !hasCustomCalendarContainerSize(calendarContainerHeight),
             );
 
             const {
@@ -232,7 +234,7 @@ export const datePickerRoot = (Root: RootProps<HTMLDivElement, RootDatePickerPro
                     return;
                 }
 
-                if (isInnerOpen && stretched && event.target === calendarRootRef?.current) {
+                if (isInnerOpen && isDropdownStretched && event.target === calendarRootRef?.current) {
                     setIsInnerOpen(false);
 
                     if (onToggle) {
@@ -321,7 +323,9 @@ export const datePickerRoot = (Root: RootProps<HTMLDivElement, RootDatePickerPro
                 <Root
                     view={view}
                     size={size}
-                    className={cls(classes.datePickerRoot, className, { [classes.datePickerstretched]: stretched })}
+                    className={cls(classes.datePickerRoot, className, {
+                        [classes.datePickerstretched]: isFieldStretched,
+                    })}
                     disabled={disabled}
                     readOnly={!disabled && readOnly}
                     eventTooltipSize={eventTooltipOptions?.size}
@@ -398,7 +402,7 @@ export const datePickerRoot = (Root: RootProps<HTMLDivElement, RootDatePickerPro
                             view={view}
                             size={size}
                             className={cls(classes.datePickerRoot, className, {
-                                [classes.datePickerstretched]: stretched,
+                                [classes.datePickerstretched]: isDropdownStretched,
                                 [classes.datePickerCalendarstretched]: isCalendarHeightStretched,
                             })}
                             disabled={disabled}
@@ -420,7 +424,7 @@ export const datePickerRoot = (Root: RootProps<HTMLDivElement, RootDatePickerPro
                                 ) : null}
 
                                 <StyledCalendar
-                                    className={cls({ [classes.datePickerCalendarstretched]: stretched })}
+                                    className={cls({ [classes.datePickerCalendarstretched]: isDropdownStretched })}
                                     innerWidth={calendarContainerWidthValue}
                                     innerHeight={calendarContainerHeightValue}
                                     size={size}
