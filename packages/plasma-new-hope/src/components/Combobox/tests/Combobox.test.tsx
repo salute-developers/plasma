@@ -168,6 +168,150 @@ describe('Combobox', () => {
     });
 
     describe('keyboard navigation', () => {
+        for (const treeView of [false, true]) {
+            for (const multiple of [false, true]) {
+                it(`moves the caret and selects text without dismissing the search (treeView=${treeView}, multiple=${multiple})`, async () => {
+                    const onChange = vi.fn();
+                    const onChangeValue = vi.fn();
+                    const onToggle = vi.fn();
+                    await render(
+                        <Combobox
+                            items={items}
+                            treeView={treeView}
+                            multiple={multiple}
+                            onChange={onChange}
+                            onChangeValue={onChangeValue}
+                            onToggle={onToggle}
+                        />,
+                    );
+
+                    await input().fill('Америка');
+                    const field = input().element() as HTMLInputElement;
+
+                    await userEvent.keyboard('{ArrowLeft}');
+
+                    await expect.element(input()).toHaveValue('Америка');
+                    expect([field.selectionStart, field.selectionEnd]).toEqual([6, 6]);
+
+                    await userEvent.keyboard('{ArrowRight}{Shift>}{ArrowLeft}{/Shift}');
+
+                    expect([field.selectionStart, field.selectionEnd]).toEqual([6, 7]);
+
+                    await userEvent.keyboard('{Backspace}');
+
+                    await expect.element(input()).toHaveValue('Америк');
+                    await expect.element(input()).toHaveFocus();
+                    await expect.element(item('Северная Америка')).toBeVisible();
+                    await expect.element(input()).toHaveAttribute('aria-expanded', 'true');
+                    expect(onChangeValue.mock.calls).toEqual([['Америка'], ['Америк']]);
+                    expect(onChange).not.toHaveBeenCalled();
+                    expect(onToggle).not.toHaveBeenCalledWith(false);
+                });
+            }
+        }
+
+        it('keeps the edited query instead of restoring the selected label', async () => {
+            await render(<Combobox items={items} defaultValue="north" />);
+
+            await input().fill('Америка');
+            await userEvent.keyboard('{ArrowLeft}');
+
+            await expect.element(input()).toHaveValue('Америка');
+            await expect.element(page.getByRole('tree')).toBeVisible();
+        });
+
+        it('returns from a flat result to moving the caret without closing the list', async () => {
+            const onChange = vi.fn();
+            await render(<Combobox items={items} onChange={onChange} />);
+
+            await input().fill('Америка');
+            await userEvent.keyboard('{ArrowDown}{ArrowLeft}');
+
+            await expect.element(input()).toHaveValue('Америка');
+            expect((input().element() as HTMLInputElement).selectionStart).toBe(6);
+            await expect.element(input()).toHaveAttribute('aria-activedescendant', '');
+            await expect.element(page.getByRole('tree')).toBeVisible();
+            expect(onChange).not.toHaveBeenCalled();
+        });
+
+        it.each(['Shift', 'Control', 'Alt', 'Meta'])(
+            'preserves text editing with %s even when a nested result is active',
+            async (modifier) => {
+                await render(<Combobox items={[{ value: 'regions', label: 'Регионы', items }]} />);
+
+                await input().fill('Америка');
+                await userEvent.keyboard(`{ArrowDown}{${modifier}>}{ArrowLeft}{/${modifier}}`);
+
+                await expect.element(input()).toHaveValue('Америка');
+                await expect.element(input()).toHaveFocus();
+                await expect.element(input()).toHaveAttribute('aria-activedescendant', '');
+                await expect.element(page.getByRole('tree')).toBeVisible();
+            },
+        );
+
+        it('collapses a text selection at the start without moving focus to a chip', async () => {
+            await render(<Combobox multiple items={items} defaultValue={['north']} />);
+
+            await input().fill('Америка');
+            const field = input().element() as HTMLInputElement;
+            field.setSelectionRange(0, 7);
+
+            await userEvent.keyboard('{ArrowLeft}');
+
+            await expect.element(input()).toHaveFocus();
+            await expect.element(input()).toHaveValue('Америка');
+            expect([field.selectionStart, field.selectionEnd]).toEqual([0, 0]);
+            await expect.element(page.getByRole('tree')).toBeVisible();
+
+            await userEvent.keyboard('{Shift>}{ArrowLeft}{/Shift}');
+
+            await expect.element(input()).toHaveFocus();
+            expect([field.selectionStart, field.selectionEnd]).toEqual([0, 0]);
+        });
+
+        it.each([false, true])(
+            'collapses selected text when a nested result is active (treeView=%s)',
+            async (treeView) => {
+                await render(
+                    <Combobox
+                        multiple
+                        items={[{ value: 'regions', label: 'Регионы', items }]}
+                        defaultValue={['north']}
+                        treeView={treeView}
+                    />,
+                );
+
+                await input().fill('Америка');
+                await userEvent.keyboard('{ArrowDown}');
+                const field = input().element() as HTMLInputElement;
+                field.setSelectionRange(0, 7);
+
+                await userEvent.keyboard('{ArrowLeft}');
+
+                await expect.element(input()).toHaveFocus();
+                await expect.element(input()).toHaveValue('Америка');
+                await expect.element(input()).toHaveAttribute('aria-activedescendant', '');
+                await expect.element(input()).toHaveAttribute('aria-expanded', 'true');
+                expect([field.selectionStart, field.selectionEnd]).toEqual([0, 0]);
+            },
+        );
+
+        it.each([false, true])('preserves nested list navigation (treeView=%s)', async (treeView) => {
+            await render(<Combobox items={[{ value: 'regions', label: 'Регионы', items }]} treeView={treeView} />);
+
+            await input().click();
+            await userEvent.keyboard('{ArrowDown}{ArrowRight}');
+
+            await expect.element(item('Северная Америка')).toBeVisible();
+
+            await userEvent.keyboard('{ArrowLeft}');
+
+            await expect.element(item('Северная Америка')).not.toBeInTheDocument();
+            await expect.element(item('Регионы')).toBeVisible();
+            await expect.element(input()).toHaveAttribute('aria-expanded', 'true');
+            await expect.element(input()).toHaveFocus();
+        });
+
         it('dismisses a search with Escape without committing the highlighted result', async () => {
             const onChange = vi.fn();
             const onToggle = vi.fn();

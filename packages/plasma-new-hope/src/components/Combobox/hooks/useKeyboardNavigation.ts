@@ -100,6 +100,43 @@ export const useKeyNavigation = ({
             return;
         }
 
+        const { target } = event;
+        const isHorizontalArrow = event.key === keys.ArrowLeft || event.key === keys.ArrowRight;
+        const isTextInput = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+        const isEditable = isTextInput || (target instanceof HTMLElement && target.isContentEditable);
+
+        if (isHorizontalArrow && isEditable) {
+            const hasModifier = event.shiftKey || event.ctrlKey || event.altKey || event.metaKey;
+            const hasTextSelection = isTextInput && target.selectionStart !== target.selectionEnd;
+            const focusedItem = getItemByFocused(focusedPath, focusedToValueMap);
+            const isNestedNavigation =
+                focusedPath.length > 0 && (treeView || path.length > 1 || Boolean(focusedItem?.items?.length));
+            const isChipNavigation =
+                multiple &&
+                Array.isArray(value) &&
+                value.length > 0 &&
+                isTextInput &&
+                target.value === '' &&
+                event.key === keys.ArrowLeft &&
+                !hasModifier;
+
+            // При редактировании текста оставляем стрелки браузеру. Вложенные списки
+            // обрабатывают их только после перехода к пунктам с помощью клавиатуры.
+            if (!isChipNavigation && (!isNestedNavigation || hasModifier || hasTextSelection)) {
+                if (focusedPath.length) {
+                    dispatchFocusedPath({ type: 'reset' });
+                }
+
+                // Не даем TextField перевести фокус на чип при выделении текста
+                // или перемещении курсора с модификатором в начале строки.
+                if (hasModifier || hasTextSelection) {
+                    event.stopPropagation();
+                }
+
+                return;
+            }
+        }
+
         onKeyDown(event);
     };
 
