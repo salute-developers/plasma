@@ -1,0 +1,22 @@
+{
+    "projectId": "758d0697-3bc2-4021-9d5b-8e28bb0ed78e",
+    "designSystemId": "bab8ceb1-8c62-4e03-bb1b-c5cc240555f1",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [
+        {
+            "id": "e29b532e-76b9-42c3-8205-4b47cdf30ae0",
+            "designSystemId": "bab8ceb1-8c62-4e03-bb1b-c5cc240555f1",
+            "name": "plasma_homeds_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/plasma_homeds_default",
+            "alias": null,
+            "createdAt": "2026-06-15T09:25:17.623715Z",
+            "updatedAt": "2026-06-15T09:25:17.623715Z"
+        }
+    ],
+    "palettePath": ".sdds/tenants/palette.json",
+    "platforms": []
+}
