@@ -1,39 +1,39 @@
-import type { WebAdapter } from '@sddsjs/design-system-builder-generator/web-mapping';
+import { configurationPairTemplates, selectTemplate } from '@sddsjs/design-system-builder-generator/web-mapping';
+import type { WebAdapter, WebAdapterStyle } from '@sddsjs/design-system-builder-generator/web-mapping';
 
 export { applyTemplate, webAdapter } from '@sddsjs/design-system-builder-generator/web-mapping';
 export type { WebAdapter, WebAdapterEntry } from '@sddsjs/design-system-builder-generator/web-mapping';
 
-/** Компонент → `свойство\0ключ ядра` → шаблон. */
-export type TemplateIndex = Map<string, Map<string, string>>;
-
-const templateKey = (property: string, param: string) => `${property}\u0000${param}`;
+/** Компонент → записи `styles` адаптера по конфигурациям. */
+export type TemplateIndex = Map<string, Readonly<Record<string, WebAdapterStyle | undefined>>>;
 
 const indexCache = new WeakMap<WebAdapter, TemplateIndex>();
 
-/**
- * Индекс шаблонов. Шаблон принадлежит конфигурации компонента, а плагин её не знает, поэтому берётся первый
- * найденный по конфигурациям в порядке файла — как `templateLookup` клиента, который шёл по конфигурациям компонента.
- */
+/** Индекс записей адаптера по компоненту; выбор записи по конфигурации — правило `web-mapping`, общее с генератором. */
 export const indexTemplates = (adapter: WebAdapter): TemplateIndex => {
     const cached = indexCache.get(adapter);
     if (cached) return cached;
 
     const index: TemplateIndex = new Map();
     for (const entry of adapter) {
-        const templates = index.get(entry.name) ?? new Map<string, string>();
-        for (const style of Object.values(entry.styles ?? {})) {
-            for (const [property, params] of Object.entries(style?.templates ?? {})) {
-                for (const [param, template] of Object.entries(params)) {
-                    const key = templateKey(property, param);
-                    if (template && !templates.has(key)) templates.set(key, template);
-                }
-            }
-        }
-        if (templates.size) index.set(entry.name, templates);
+        if (entry.styles && !index.has(entry.name)) index.set(entry.name, entry.styles);
     }
     indexCache.set(adapter, index);
     return index;
 };
 
-export const templateFor = (index: TemplateIndex, component: string, property: string, param: string) =>
-    index.get(component)?.get(templateKey(property, param));
+/**
+ * Шаблон пары для конфигурации и выбранных значений вариаций (вариация → значение). Без имени конфигурации (связанные
+ * компоненты, payload без `component.configuration`) выбор начинается с `default`, как у генератора.
+ */
+export const templateFor = (
+    index: TemplateIndex,
+    component: string,
+    property: string,
+    param: string,
+    selection: Readonly<Record<string, string>> = {},
+    configuration?: string,
+) => {
+    const { base, byVariation } = configurationPairTemplates(index.get(component), configuration, property, param);
+    return selectTemplate(base, byVariation, selection);
+};

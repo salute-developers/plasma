@@ -132,9 +132,27 @@ describe('templates.ts: web-adapter.json', () => {
         expect(templateFor(index, 'Button', 'iconMargin', 'buttonLeftContentMargin')).toBe('0 $1 0 -0.125rem');
         expect(templateFor(index, 'Button', 'iconMargin', 'buttonRightContentMargin')).toBe('0 -0.125rem 0 $1');
         expect(templateFor(index, 'Button', 'height', 'buttonHeight')).toBeUndefined();
-        // Первая конфигурация файла: у TabItem `horizontal`, затем `vertical`.
+        // У TabItem нет `default`: без имени конфигурации — первая запись с шаблоном (`horizontal`), как у генератора.
         expect(templateFor(index, 'TabItem', 'itemPaddingOrientationVertical', 'itemPaddingOrientationVertical')).toBe(
             '1rem $1',
+        );
+    });
+
+    it('шаблон по значению вариации выбирается по выбранным значениям, иначе базовый', () => {
+        const pair = ['TextField', 'contentLabelInnerPadding', 'contentLabelInnerPadding'] as const;
+        expect(templateFor(index, ...pair, { size: 'xl', view: 'default' })).toBe('$1 0 0.813rem 0');
+        expect(templateFor(index, ...pair, { size: 'm' })).toBe('$1 0 0.375rem 0');
+        expect(templateFor(index, ...pair)).toBe('$1 0 0.375rem 0');
+    });
+
+    it('шаблоны конфигурации clear выбираются по её имени, без имени — шаблоны default', () => {
+        const pair = ['Range', 'indicatorWithoutLabelInner', 'indicatorWithoutLabelInner'] as const;
+        expect(templateFor(index, ...pair, { size: 'm' }, 'clear')).toBe('$1 -1rem auto auto');
+        expect(templateFor(index, ...pair, { size: 'xs' }, 'clear')).toBe('$1 -0.75rem auto auto');
+        expect(templateFor(index, ...pair, { size: 'm' })).toBe('auto 0 $1 auto');
+        // Пара без шаблона clear берёт default.
+        expect(templateFor(index, 'Button', 'iconMargin', 'buttonLeftContentMargin', {}, 'clear')).toBe(
+            '0 $1 0 -0.125rem',
         );
     });
 
@@ -169,6 +187,28 @@ describe('resolvePayload: компонент', () => {
             expect.arrayContaining([buttonTokens.buttonBackgroundColorActive, buttonTokens.buttonHeight]),
         );
         expect(resolved.warnings).toEqual([]);
+    });
+
+    it('конфигурация payload выбирает шаблоны только самого компонента', () => {
+        const range = (configuration?: string) =>
+            resolvePayload(
+                payloadOf({
+                    theme: {},
+                    component: {
+                        id: 'Range',
+                        ...(configuration ? { configuration } : {}),
+                        variations: { size: 'm' },
+                        properties: { indicatorWithoutLabelInner: { base: { type: 'literal', value: 37.008 } } },
+                    },
+                    styles: {},
+                    surface: undefined,
+                }),
+            );
+        const name = Object.keys(range('clear').componentVariables).find((key) =>
+            key.endsWith('indicator-without-label-inner'),
+        )!;
+        expect(range('clear').componentVariables[name]).toBe('2.313rem -1rem auto auto');
+        expect(range().componentVariables[name]).toBe('auto 0 2.313rem auto');
     });
 
     it('спецификация: dimension-токен 48 → 3rem', () => {
@@ -692,5 +732,65 @@ describe('findPreconvertedCss: старый формат', () => {
                 }),
             ),
         ).toBeUndefined();
+    });
+});
+
+describe('resolvePayload: шаблоны по значению вариации', () => {
+    const textField = (variations: Record<string, string>) =>
+        resolvePayload(
+            payloadOf({
+                theme: {} as PreviewPayload['theme'],
+                component: {
+                    id: 'TextField',
+                    variations,
+                    properties: { contentLabelInnerPadding: { base: { type: 'literal', value: 29.008 } } },
+                },
+                styles: {},
+                surface: undefined,
+            }),
+        );
+
+    it('TextField xl: шаблон размера из web-adapter.json пакета генератора', () => {
+        const resolved = textField({ size: 'xl', labelPlacement: 'inner', view: 'default' });
+        expect(resolved.componentVariables['--plasma-textfield-placement_inner__content-padding']).toBe(
+            '1.813rem 0 0.813rem 0',
+        );
+    });
+
+    it('значение без шаблона по значению — базовый шаблон', () => {
+        const resolved = textField({ size: 'm' });
+        expect(resolved.componentVariables['--plasma-textfield-placement_inner__content-padding']).toBe(
+            '1.813rem 0 0.375rem 0',
+        );
+    });
+
+    it('стиль связанного компонента выбирает шаблон по своей паре и в relatedComponents, и в compose', () => {
+        const adapter = JSON.parse(JSON.stringify(webAdapter)) as typeof webAdapter;
+        const tabItem = adapter.find((entry) => entry.componentName === 'tab-item')!;
+        tabItem.styles!.vertical.variationTemplates = {
+            size: { l: { itemPaddingOrientationVertical: { itemPaddingOrientationVertical: '2rem $1' } } },
+        };
+        const style = (name: string, isDefault: boolean): PreviewStyle => ({
+            component: 'TabItem',
+            variation: 'size',
+            name,
+            default: isDefault,
+            properties: { itemPaddingOrientationVertical: { base: { type: 'literal', value: 8 } } },
+        });
+        const resolved = resolvePayload(
+            payloadOf({
+                theme: {} as PreviewPayload['theme'],
+                component: { id: 'Tabs', variations: { size: 'l' }, properties: {} },
+                styles: { 'TabItem/size/l': style('l', true), 'TabItem/size/m': style('m', false) },
+                surface: undefined,
+            }),
+            apiMeta,
+            adapter,
+        );
+        const key = tabsTokens.itemPaddingOrientationVertical;
+        expect(resolved.relatedVariables[key]).toBe('2rem 0.5rem');
+        const related = resolved.relatedComponents.TabItem.variations.size;
+        expect(related.l[key]).toBe('2rem 0.5rem');
+        expect(related.m[key]).toBe('1rem 0.5rem');
     });
 });
