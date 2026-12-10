@@ -3,8 +3,8 @@
 import React from 'react';
 import type { FC } from 'react';
 import { createGlobalStyle } from 'styled-components';
-import { plasma_homeds__light } from '@salutejs/plasma-themes';
 import { plasma_giga_default__light } from '@sddsjs/plasma-giga';
+import { plasma_homeds_default__light } from '@sddsjs/plasma_homeds';
 import {
     sdds_insol__light,
     sdds_insol_next__light,
@@ -34,8 +34,8 @@ const ThemeOS = createGlobalStyle(sdds_os_default__light);
 const ThemePLATFORMAI = createGlobalStyle(sdds_platform_ai_default__light);
 const ThemeFINAI = createGlobalStyle(sdds_finai_default__light);
 const ThemeDFA = createGlobalStyle(sdds_dfa__light);
-const ThemeHOMEDS = createGlobalStyle(plasma_homeds__light);
 const ThemeWEB = createGlobalStyle(plasma_web_default__light);
+const ThemeHOMEDS = createGlobalStyle(plasma_homeds_default__light);
 const StandardTypoStyle = createGlobalStyle(standardTypo);
 const CompatibleTypoStyle = createGlobalStyle(compatibleTypo);
 const ColorB2CStyle = createGlobalStyle(dark);

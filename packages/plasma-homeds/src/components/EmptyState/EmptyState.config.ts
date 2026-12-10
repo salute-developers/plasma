@@ -1,5 +1,5 @@
 import { css, emptyStateTokens as tokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyL, bodyM, bodyS, bodyXS } from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { bodyL, bodyM, bodyS, bodyXS } from '@sddsjs/plasma_homeds';
 
 export const config = {
     defaults: {

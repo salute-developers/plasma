@@ -1,6 +1,6 @@
 import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_homeds__light, plasma_homeds__dark } from '@salutejs/plasma-themes/es/themes';
+import { plasma_homeds_default__light, plasma_homeds_default__dark } from '@sddsjs/plasma_homeds';
 import { InSpacingDecorator, getGroupedSpacingTokens } from '@salutejs/plasma-sb-utils';
 import type { GroupedNumberTokens } from '@salutejs/plasma-sb-utils';
 
@@ -24,8 +24,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, GroupedNumberTokens> = {
-    'plasma-homeds:light': getGroupedSpacingTokens(plasma_homeds__light[0]),
-    'plasma-homeds:dark': getGroupedSpacingTokens(plasma_homeds__dark[0]),
+    'plasma-homeds:light': getGroupedSpacingTokens(plasma_homeds_default__light[0]),
+    'plasma-homeds:dark': getGroupedSpacingTokens(plasma_homeds_default__dark[0]),
 };
 
 const StoryDemo = ({ context }) => {

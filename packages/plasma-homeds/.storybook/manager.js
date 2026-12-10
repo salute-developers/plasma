@@ -3,7 +3,7 @@ import { registerPackageVersions } from '@salutejs/plasma-sb-utils/managerVersio
 
 import theme from './theme';
 import { version as libVersion } from '../package.json';
-import { version as themeVersion } from '../../themes/plasma-themes/package.json';
+import { version as themeVersion } from '@sddsjs/plasma_homeds/package.json';
 
 addons.setConfig({
     theme,
@@ -11,5 +11,5 @@ addons.setConfig({
 
 registerPackageVersions([
     { name: 'plasma-homeds', version: libVersion },
-    { name: 'plasma-themes', version: themeVersion },
+    { name: 'plasma_homeds', version: themeVersion },
 ]);

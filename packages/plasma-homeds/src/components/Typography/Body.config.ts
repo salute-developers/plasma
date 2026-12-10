@@ -15,7 +15,7 @@ import {
     bodyXXS,
     bodyXXSBold,
     bodyXXSMedium,
-} from '@salutejs/plasma-themes/tokens/plasma_homeds';
+} from '@sddsjs/plasma_homeds';
 
 export const configL = {
     defaults: {

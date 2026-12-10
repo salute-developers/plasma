@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import type { Meta, Decorator, StoryFn, StoryObj } from '@storybook/react-vite';
 import { disableProps, InSpacingDecorator } from '@salutejs/plasma-sb-utils';
-import { inverseBackgroundPrimary } from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { inverseBackgroundPrimary } from '@sddsjs/plasma_homeds';
 
 import { Bubble } from '.';
 import type { BubbleProps } from '.';
