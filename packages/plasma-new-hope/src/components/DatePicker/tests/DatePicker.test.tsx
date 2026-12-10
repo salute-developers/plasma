@@ -879,6 +879,26 @@ describe('DatePickerRange', () => {
         });
     });
 
+    describe('disableMinMaxValidation', () => {
+        it('displays controlled values outside min/max without normalizing them', async () => {
+            const startDate = new Date(2026, 10, 8);
+            const endDate = new Date(2026, 10, 20);
+
+            await render(
+                <DatePickerRange
+                    value={[startDate, endDate]}
+                    min={new Date(2026, 10, 11)}
+                    max={new Date(2026, 10, 15)}
+                    preserveInvalidOnBlur
+                    disableMinMaxValidation
+                />,
+            );
+
+            await expect.element(getFirstInput()).toHaveValue('08.11.2026');
+            await expect.element(getSecondInput()).toHaveValue('20.11.2026');
+        });
+    });
+
     describe('controlled value', () => {
         const ControlledDemo = ({ resetValue }: { resetValue: '' | null }) => {
             const [date, setDate] = useState<[Date | string | null, Date | string | null] | undefined>();
