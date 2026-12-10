@@ -15,7 +15,7 @@ import {
     h5,
     h5Bold,
     h5Medium,
-} from '@salutejs/plasma-themes/tokens/plasma_homeds';
+} from '@sddsjs/plasma_homeds';
 
 export const configH1 = {
     defaults: {

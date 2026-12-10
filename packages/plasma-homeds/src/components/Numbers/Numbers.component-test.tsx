@@ -1,7 +1,7 @@
 import React, { createRef } from 'react';
 import type { RefAttributes } from 'react';
 import { mount, getComponent, getDescribeFN, hasComponent, getBaseVisualTests } from '@salutejs/plasma-cy-utils';
-import { inverseBackgroundPrimary } from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { inverseBackgroundPrimary } from '@sddsjs/plasma_homeds';
 
 import type { NumbersProps } from './component/Numbers.types';
 import { classes } from './component/Numbers.tokens';

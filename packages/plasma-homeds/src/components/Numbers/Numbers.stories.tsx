@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, Decorator, StoryFn, StoryObj } from '@storybook/react-vite';
 import { disableProps, getConfigVariations, InSpacingDecorator } from '@salutejs/plasma-sb-utils';
-import { inverseBackgroundPrimary } from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { inverseBackgroundPrimary } from '@sddsjs/plasma_homeds';
 
 import { config } from './Numbers.config';
 

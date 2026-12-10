@@ -1,6 +1,6 @@
 import React, { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_homeds__light, plasma_homeds__dark } from '@salutejs/plasma-themes/es/themes';
+import { plasma_homeds_default__light, plasma_homeds_default__dark } from '@sddsjs/plasma_homeds';
 import {
     InSpacingDecorator,
     getGroupedTypographyTokens,
@@ -49,8 +49,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, TypographyStructure> = {
-    'plasma-homeds:light': getGroupedTypographyTokens(plasma_homeds__light[0]),
-    'plasma-homeds:dark': getGroupedTypographyTokens(plasma_homeds__dark[0]),
+    'plasma-homeds:light': getGroupedTypographyTokens(plasma_homeds_default__light[0]),
+    'plasma-homeds:dark': getGroupedTypographyTokens(plasma_homeds_default__dark[0]),
 };
 
 type FontWeightControllerProps = {

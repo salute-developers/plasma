@@ -3,12 +3,12 @@ import React, { useState } from 'react';
 import { createGlobalStyle } from 'styled-components';
 
 import { Switch } from '@salutejs/plasma-homeds';
-import { plasma_homeds__light, plasma_homeds__dark } from '@salutejs/plasma-themes';
+import { plasma_homeds_default__light, plasma_homeds_default__dark } from '@sddsjs/plasma_homeds';
 
 import './style.css';
 
-const LightTheme = createGlobalStyle(plasma_homeds__light);
-const DarkTheme = createGlobalStyle(plasma_homeds__dark);
+const LightTheme = createGlobalStyle(plasma_homeds_default__light);
+const DarkTheme = createGlobalStyle(plasma_homeds_default__dark);
 
 const App = () => {
     const [theme, setTheme] = useState('light');

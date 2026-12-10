@@ -14,7 +14,7 @@ const packages = {
     'plasma-b2c': { ...theme('@salutejs/plasma-tokens-b2c', 'dark'), typography: true },
     'plasma-giga': theme('@sddsjs/plasma-giga', 'plasma_giga_default__light', 'theme/themes'),
     'plasma-web': theme('@salutejs/plasma-themes', 'plasma_web__light'),
-    'plasma-homeds': theme('@salutejs/plasma-themes', 'plasma_homeds__light'),
+    'plasma-homeds': theme('@sddsjs/plasma_homeds', 'plasma_homeds_default__light', 'theme/themes'),
     'sdds-cs': { ...theme('@sddsjs/sdds_cs', 'sdds_cs_default__light', 'theme/themes'), engine: 'emotion' },
     'sdds-insol': theme('@salutejs/sdds-themes', 'sdds_insol__light'),
     'sdds-insol-next': theme('@salutejs/sdds-themes', 'sdds_insol_next__light'),

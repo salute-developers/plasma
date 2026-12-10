@@ -1,7 +1,7 @@
 import React, { createRef } from 'react';
 import type { CSSProperties, RefAttributes } from 'react';
 import { mount, getComponent, getDescribeFN, hasComponent } from '@salutejs/plasma-cy-utils';
-import { inverseBackgroundPrimary } from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { inverseBackgroundPrimary } from '@sddsjs/plasma_homeds';
 
 import type { BubblePlacement, BubbleProps } from './component/Bubble.types';
 import { classes, tokens } from './component/Bubble.tokens';

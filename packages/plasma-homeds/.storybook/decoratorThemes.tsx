@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Decorator } from '@storybook/react-vite';
 import { createGlobalStyle } from 'styled-components';
-import { plasma_homeds__light, plasma_homeds__dark } from '@salutejs/plasma-themes';
+import { plasma_homeds_default__light, plasma_homeds_default__dark } from '@sddsjs/plasma_homeds';
 
 import { ViewContainer } from '../src/components/ViewContainer/ViewContainer';
 
@@ -33,8 +33,8 @@ export const ON_DARK_MODE = 'onDark';
 export const ON_LIGHT_MODE = 'onLight';
 
 const themes = {
-    [PLASMA_HOMEDS_LIGHT_THEME]: createGlobalStyle(plasma_homeds__light),
-    [PLASMA_HOMEDS_DARK_THEME]: createGlobalStyle(plasma_homeds__dark),
+    [PLASMA_HOMEDS_LIGHT_THEME]: createGlobalStyle(plasma_homeds_default__light),
+    [PLASMA_HOMEDS_DARK_THEME]: createGlobalStyle(plasma_homeds_default__dark),
 };
 
 type ViewType = {

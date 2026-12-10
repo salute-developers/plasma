@@ -28,7 +28,7 @@ import WepAppExample from './_examples/_init_web_app.mdx';
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/plasma-homeds @salutejs/plasma-themes
+$ npm install --save @salutejs/plasma-homeds @sddsjs/plasma_homeds
 $ npm install --save styled-components@5.3.11
 ```
 
@@ -109,21 +109,14 @@ export const dsplL = ({
 } as unknown) as CSSObject;
 ```
 
-Есть два пути импорта токенов:
-
-:::tip
-Путь `@salutejs/plasma-themes/tokens/plasma_homeds` следует использовать, когда нужны токены, которые есть только в этой теме.
-:::
-
--   базовый набор — из `@salutejs/plasma-themes/tokens`
--   уникальные токены темы — из `@salutejs/plasma-themes/tokens/plasma_homeds`
+Все токены темы импортируются из `@sddsjs/plasma_homeds`.
 
 Пример использования:
 
 ```jsx
 import React from 'react';
 import styled from 'styled-components';
-import { textAccent, backgroundPrimary, textL } from '@salutejs/plasma-themes/tokens';
+import { textAccent, backgroundPrimary, textL } from '@sddsjs/plasma_homeds';
 
 const AppStyled = styled.div`
     padding: 2rem;

@@ -1,5 +1,5 @@
 import { css, listTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyM, bodyS, surfaceAccent, textPrimary } from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { bodyM, bodyS, surfaceAccent, textPrimary } from '@sddsjs/plasma_homeds';
 
 export const config = {
     defaults: {
