@@ -52,6 +52,35 @@ const helperLink = (onClick: (event: React.MouseEvent) => void) => (
 const quarterNames = ['Первый квартал', 'Второй квартал', 'Третий квартал', 'Четвертый квартал'];
 
 describe('DatePicker', () => {
+    describe('stretched', () => {
+        it('stretches only the field when field is set', async () => {
+            await render(<DatePicker data-testid="date-picker" stretched={{ field: true }} />);
+
+            const field = getElement('[data-testid="date-picker"]');
+            expect(field.classList.contains('date-picker-stretched')).toBe(true);
+
+            await getFirstInput().click();
+            await expect.poll(queryCalendar).not.toBeNull();
+
+            const dropdown = getElement('[data-floating-ui-portal] .date-picker-root');
+            expect(dropdown.classList.contains('date-picker-stretched')).toBe(false);
+            expect(queryPopover()?.style.height).toBe('');
+        });
+
+        it('stretches only the dropdown when dropdown is set', async () => {
+            await render(<DatePicker data-testid="date-picker" stretched={{ dropdown: true }} />);
+
+            const field = getElement('[data-testid="date-picker"]');
+            expect(field.classList.contains('date-picker-stretched')).toBe(false);
+
+            await getFirstInput().click();
+            await expect.poll(queryCalendar).not.toBeNull();
+
+            const dropdown = getElement('[data-floating-ui-portal] .date-picker-root');
+            expect(dropdown.classList.contains('date-picker-stretched')).toBe(true);
+        });
+    });
+
     describe('onToggle', () => {
         it('is called with true on field click and with false on outside click', async () => {
             const onToggle = vi.fn();
@@ -511,6 +540,49 @@ describe('DatePicker', () => {
 });
 
 describe('DatePickerRange', () => {
+    describe('stretched', () => {
+        it('stretches only the field when field is set', async () => {
+            await render(<DatePickerRange data-testid="date-picker-range" stretched={{ field: true }} />);
+
+            const field = getElement('[data-testid="date-picker-range"]');
+            expect(field.classList.contains('date-picker-stretched')).toBe(true);
+
+            await getFirstInput().click();
+            await expect.poll(queryCalendar).not.toBeNull();
+
+            const dropdown = getElement('[data-floating-ui-portal] .date-picker-root');
+            expect(dropdown.classList.contains('date-picker-stretched')).toBe(false);
+            expect(queryPopover()?.style.height).toBe('');
+        });
+
+        it('stretches only the dropdown when dropdown is set', async () => {
+            await render(<DatePickerRange data-testid="date-picker-range" stretched={{ dropdown: true }} />);
+
+            const field = getElement('[data-testid="date-picker-range"]');
+            expect(field.classList.contains('date-picker-stretched')).toBe(false);
+
+            await getFirstInput().click();
+            await expect.poll(queryCalendar).not.toBeNull();
+
+            const dropdown = getElement('[data-floating-ui-portal] .date-picker-root');
+            expect(dropdown.classList.contains('date-picker-stretched')).toBe(true);
+        });
+
+        it('does not collapse the dropdown in a scrollable container without available height', async () => {
+            await render(
+                <div style={{ height: 40, overflow: 'auto' }}>
+                    <DatePickerRange isDoubleCalendar stretched placement="top" />
+                    <div style={{ height: 160 }} />
+                </div>,
+            );
+
+            await getFirstInput().click();
+            await expect.poll(queryCalendar).not.toBeNull();
+            await expect.poll(() => queryPopover()?.getBoundingClientRect().height).toBeGreaterThan(160);
+            expect(queryPopover()?.style.height).toBe('auto');
+        });
+    });
+
     describe('onToggle', () => {
         it.each([false, true])(
             'is called with true on fields click and with false on outside click (isCalendarPositionedByInput=%s)',
