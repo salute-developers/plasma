@@ -87,7 +87,12 @@ const FloatingPopover = forwardRef<HTMLDivElement, DatePickerFloatingPopoverProp
                 shift(),
                 size({
                     apply({ availableHeight, elements }) {
-                        const nextHeight = stretchHeight ? `${Math.max(Math.floor(availableHeight), 0)}px` : '';
+                        const height = Math.floor(availableHeight);
+                        let nextHeight = '';
+
+                        if (stretchHeight) {
+                            nextHeight = height > 0 ? `${height}px` : 'auto';
+                        }
 
                         if (elements.floating.style.height !== nextHeight) {
                             elements.floating.style.height = nextHeight;

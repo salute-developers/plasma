@@ -153,9 +153,10 @@ export type DatePickerCalendarProps = {
      */
     calendarContainerHeight?: number | string;
     /**
-     * Растянуть поле ввода на всю доступную ширину, а календарь — на всю доступную ширину и высоту
+     * Растянуть поле ввода на всю доступную ширину, а календарь — на всю доступную ширину и высоту.
+     * Значение `true` растягивает оба элемента. Объект позволяет управлять ими независимо через `field` и `dropdown`.
      */
-    stretched?: boolean;
+    stretched?: boolean | { field?: boolean; dropdown?: boolean };
 
     /**
      * Ширина списка предустановленных дат

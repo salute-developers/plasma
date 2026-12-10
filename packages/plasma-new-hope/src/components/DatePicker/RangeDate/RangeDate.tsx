@@ -21,7 +21,7 @@ import { keys, useKeyNavigation } from '../hooks/useKeyboardNavigation';
 import { InputHidden } from '../DatePickerBase.styles';
 import { getSortedValues } from '../../Calendar/utils';
 import type { DateInfo, DateType } from '../../Calendar/Calendar.types';
-import { getFormattedDates, invokeOnCommitDate } from '../utils';
+import { getFormattedDates, invokeOnCommitDate, resolveStretched } from '../utils';
 
 import type { DatePickerRangeProps, RootDatePickerRangeProps } from './RangeDate.types';
 import { base as sizeCSS } from './variations/_size/base';
@@ -163,6 +163,7 @@ export const datePickerRangeRoot = (Root: RootProps<HTMLDivElement, RootDatePick
             },
             ref,
         ) => {
+            const { field: isFieldStretched, dropdown: isDropdownStretched } = resolveStretched(stretched);
             const rangeRef = ref && 'current' in ref ? ref : createRef<RangeInputRefs>();
             const rootRef = useRef<HTMLDivElement | null>(null);
 
@@ -699,7 +700,9 @@ export const datePickerRangeRoot = (Root: RootProps<HTMLDivElement, RootDatePick
                     view={view}
                     size={size}
                     eventTooltipSize={eventTooltipOptions?.size}
-                    className={cls(classes.datePickerRoot, className, { [classes.datePickerstretched]: stretched })}
+                    className={cls(classes.datePickerRoot, className, {
+                        [classes.datePickerstretched]: isFieldStretched,
+                    })}
                     disabled={disabled}
                     readOnly={!disabled && readOnly}
                     {...(hintText && {
@@ -735,7 +738,7 @@ export const datePickerRangeRoot = (Root: RootProps<HTMLDivElement, RootDatePick
                         closeOnOverlayClick={closeOnOverlayClick}
                         closeOnEsc={closeOnEsc}
                         offset={offset}
-                        stretched={stretched}
+                        stretched={isDropdownStretched}
                         calendarContainerWidth={calendarContainerWidth}
                         calendarContainerHeight={calendarContainerHeight}
                         type={type}
