@@ -52,6 +52,7 @@ export const datePickerRangeRoot = (Root: RootProps<HTMLDivElement, RootDatePick
                 defaultFirstDate = '',
                 defaultSecondDate = '',
                 preserveInvalidOnBlur,
+                disableMinMaxValidation = false,
 
                 // variations
                 view,
@@ -181,6 +182,8 @@ export const datePickerRangeRoot = (Root: RootProps<HTMLDivElement, RootDatePick
             const openedValue = outerOpened ?? isInnerOpen;
 
             const dateFormatDelimiter = getDateFormatDelimiter(format);
+            const validationMin = disableMinMaxValidation ? undefined : min;
+            const validationMax = disableMinMaxValidation ? undefined : max;
 
             const [startInnerDate, setStartInnerDate] = useState<string | DateType>(defaultFirstDate || '');
             const startDateValue = outerValue?.[0] ?? startInnerDate;
@@ -191,8 +194,8 @@ export const datePickerRangeRoot = (Root: RootProps<HTMLDivElement, RootDatePick
                 lang,
                 format,
                 includeEdgeDates,
-                min,
-                max,
+                min: validationMin,
+                max: validationMax,
             });
 
             const [endInnerDate, setEndInnerDate] = useState<string | DateType>(defaultSecondDate || '');
@@ -204,8 +207,8 @@ export const datePickerRangeRoot = (Root: RootProps<HTMLDivElement, RootDatePick
                 lang,
                 format,
                 includeEdgeDates,
-                min,
-                max,
+                min: validationMin,
+                max: validationMax,
             });
 
             const [correctStartDates, setCorrectStartDates] = useState({
@@ -274,8 +277,8 @@ export const datePickerRangeRoot = (Root: RootProps<HTMLDivElement, RootDatePick
                 maskWithFormat,
                 name,
                 type,
-                min,
-                max,
+                min: validationMin,
+                max: validationMax,
                 includeEdgeDates,
                 quarterNames,
                 dateFormatDelimiter,
@@ -361,7 +364,13 @@ export const datePickerRangeRoot = (Root: RootProps<HTMLDivElement, RootDatePick
                     return;
                 }
 
-                const commonArgs = { lang, format, includeEdgeDates, min, max };
+                const commonArgs = {
+                    lang,
+                    format,
+                    includeEdgeDates,
+                    min: validationMin,
+                    max: validationMax,
+                };
 
                 let { originalDate: startOriginalDate } = getFormattedDates({
                     value: inputFirstValue,
