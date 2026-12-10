@@ -68,6 +68,12 @@ export type DatePickerRangeFieldProps = {
      */
     preserveInvalidOnBlur?: boolean;
     /**
+     * Отключить валидацию значений полей ввода по диапазону min/max.
+     * Ограничения выбора дат в календаре сохраняются.
+     * @default false
+     */
+    disableMinMaxValidation?: boolean;
+    /**
      * Значение по умолчанию для первого поля.
      */
     defaultFirstDate?: Date;
