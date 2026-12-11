@@ -29,7 +29,7 @@
     "@salutejs/plasma-tokens-b2c": "0.86.0",
     "@salutejs/plasma-typo": "0.62.0",
     "@salutejs/sdds-themes": "0.89.0",
-    "@sddsjs/plasma_homeds": "0.1.1",
+    "@sddsjs/plasma_homeds": "0.1.2",
     "@sddsjs/plasma-giga": "0.1.0",
     "@sddsjs/sdds_cs": "0.1.0",
     "@sddsjs/plasma_web": "0.1.0",
