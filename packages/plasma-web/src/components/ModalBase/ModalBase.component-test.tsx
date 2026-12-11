@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import { mount, getComponent } from '@salutejs/plasma-cy-utils';
-import { surfaceSolid02 } from '@salutejs/plasma-tokens-web';
+import { surfaceSolidSecondary } from '@sddsjs/plasma_web';
 
 const Content = styled.div`
-    background: ${surfaceSolid02};
+    background: ${surfaceSolidSecondary};
     padding: 1rem;
     height: 100%;
     box-sizing: border-box;
@@ -14,7 +14,7 @@ describe('plasma-web: ModalBase', () => {
     const PopupBaseProvider = getComponent('PopupBaseProvider');
     const ModalBase = getComponent('ModalBase');
     const Button = getComponent('Button');
-    const Headline3 = getComponent('Headline3');
+    const H3 = getComponent('H3');
 
     function Demo({
         open = false,
@@ -40,7 +40,7 @@ describe('plasma-web: ModalBase', () => {
                     placement={placement}
                 >
                     <Content id="modal-content">
-                        <Headline3>Modal</Headline3>
+                        <H3>Modal</H3>
                         <Button text="Close" onClick={() => setIsOpen(false)} />
                     </Content>
                 </ModalBase>
@@ -72,7 +72,7 @@ describe('plasma-web: ModalBase', () => {
                     hasBody
                     hasClose={hasClose}
                 >
-                    <Headline3>Modal</Headline3>
+                    <H3>Modal</H3>
                     <Button text="Close" onClick={() => setIsOpen(false)} />
                 </ModalBase>
             </PopupBaseProvider>
@@ -88,12 +88,12 @@ describe('plasma-web: ModalBase', () => {
                 <Button text="Open modal A" onClick={() => setIsOpenA(true)} />
                 <ModalBase opened={isOpenA} onClose={() => setIsOpenA(false)}>
                     <Content id="modalA-content">
-                        <Headline3>ModalA</Headline3>
+                        <H3>ModalA</H3>
                         <Button text="Close A" onClick={() => setIsOpenA(false)} />
                         <Button text="Open modal B" onClick={() => setIsOpenB(true)} />
                         <ModalBase opened={isOpenB} onClose={() => setIsOpenB(false)} placement="left">
                             <Content id="modalB-content">
-                                <Headline3>ModalB</Headline3>
+                                <H3>ModalB</H3>
                                 <Button text="Close B" onClick={() => setIsOpenB(false)} />
                             </Content>
                         </ModalBase>
@@ -112,7 +112,7 @@ describe('plasma-web: ModalBase', () => {
                 <PopupBaseProvider>
                     {isMounted && (
                         <ModalBase isOpen={isOpen}>
-                            <Headline3>Test modal</Headline3>
+                            <H3>Test modal</H3>
                         </ModalBase>
                     )}
                 </PopupBaseProvider>

@@ -1,7 +1,6 @@
 import styled from 'styled-components';
-import { segmentTokens } from '@salutejs/plasma-new-hope/styled-components';
+import { segmentTokens, bodyXS, bodyM } from '@salutejs/plasma-new-hope/styled-components';
 
-import { bodyXS, bodyM } from '../../../tokens';
 import { AccordionItem } from '../../Accordion';
 import { SegmentItem } from '../../Segment/Segment';
 

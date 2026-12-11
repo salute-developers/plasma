@@ -7,7 +7,7 @@ import {
     textPositive,
     textPrimary,
     textWarning,
-} from '@salutejs/plasma-themes/tokens/plasma_web';
+} from '@sddsjs/plasma_web';
 
 import { pilled, sizeL, sizeM, sizeS, sizeXS } from './Badge.config.common';
 

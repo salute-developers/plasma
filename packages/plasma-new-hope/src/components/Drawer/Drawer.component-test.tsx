@@ -51,19 +51,13 @@ describeFn('Drawer', () => {
         }
         return () => null;
     };
-    const getHeadline3 = () => {
-        if (hasComponent('Headline3')) {
-            return getComponent('Headline3');
-        }
+    const getH3 = () => {
         if (hasComponent('H3')) {
             return getComponent('H3');
         }
         return 'h3';
     };
-    const getHeadline4 = () => {
-        if (hasComponent('Headline4')) {
-            return getComponent('Headline4');
-        }
+    const getH4 = () => {
         if (hasComponent('H4')) {
             return getComponent('H4');
         }
@@ -78,8 +72,8 @@ describeFn('Drawer', () => {
         : () => null;
     const DrawerFooter = hasComponent('DrawerFooter') ? getComponent<DrawerFooterProps>('DrawerFooter') : () => null;
     const Button = (hasComponent('Button') ? getComponent('Button') : 'button') as React.ElementType;
-    const Headline3 = getHeadline3() as React.ElementType;
-    const Headline4 = getHeadline4() as React.ElementType;
+    const H3 = getH3() as React.ElementType;
+    const H4 = getH4() as React.ElementType;
 
     const Icon = () => <IconDone color="inherit" size="s" />;
 
@@ -143,14 +137,14 @@ describeFn('Drawer', () => {
                                 )
                             }
                         >
-                            {showHeader && <Headline3>Header</Headline3>}
+                            {showHeader && <H3>Header</H3>}
                         </DrawerHeader>
                         <DrawerContent>
-                            <Headline4>Content</Headline4>
+                            <H4>Content</H4>
                         </DrawerContent>
                         {showFooter && (
                             <DrawerFooter>
-                                <Headline3>Footer</Headline3>
+                                <H3>Footer</H3>
                             </DrawerFooter>
                         )}
                     </Drawer>

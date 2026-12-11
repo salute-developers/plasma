@@ -10,5 +10,5 @@ export const Filler = styled.div`
     width: 100%;
     padding: 0.5rem 1rem;
 
-    background-color: var(--plasma-colors-surface-liquid01);
+    background-color: var(--surface-transparent-primary);
 `;

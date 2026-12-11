@@ -1,9 +1,6 @@
 import styled from 'styled-components';
-import { applySpacing, SpacingProps } from '@salutejs/plasma-typo';
 
-export const Filler = styled.div<SpacingProps>`
-    ${applySpacing}
-
+export const Filler = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
@@ -13,5 +10,5 @@ export const Filler = styled.div<SpacingProps>`
     width: 100%;
     padding: 0.5rem 1rem;
 
-    background-color: var(--plasma-colors-surface-liquid01);
+    background-color: var(--surface-transparent-primary);
 `;

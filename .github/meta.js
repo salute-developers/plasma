@@ -33,16 +33,8 @@ module.exports = {
         required: ['plasma-sb-utils', 'core-themes', 'plasma-themes'],
     },
     'plasma-web': {
-        scope: [
-            ...commonScope,
-            'plasma-new-hope',
-            'plasma-tokens-b2c',
-            'plasma-tokens-b2b',
-            'plasma-tokens-web',
-            'plasma-typo',
-        ],
+        scope: [...commonScope, 'plasma-new-hope'],
         required: ['plasma-sb-utils', 'plasma-new-hope'],
-        themes: 'plasma-themes',
     },
     'sdds-serv': {
         scope: [...commonScope, 'plasma-new-hope'],

@@ -1,14 +1,11 @@
 import React from 'react';
 import type { FC, PropsWithChildren } from 'react';
-import styled, { createGlobalStyle } from 'styled-components';
-import { standard as standardTypo } from '@salutejs/plasma-typo';
+import styled from 'styled-components';
 import { mount, CypressTestDecorator, getComponent } from '@salutejs/plasma-cy-utils';
-import { surfaceSolid02, surfaceSolid03 } from '@salutejs/plasma-tokens-web';
-
-const StandardTypoStyle = createGlobalStyle(standardTypo);
+import { surfaceSolidSecondary, surfaceSolidTertiary } from '@sddsjs/plasma_web';
 
 const Content = styled.div`
-    background: ${surfaceSolid02};
+    background: ${surfaceSolidSecondary};
     padding: 1rem;
     height: 100%;
     box-sizing: border-box;
@@ -19,7 +16,7 @@ const StyledInFrame = styled.div``;
 const OtherContent = styled.div`
     width: 50%;
     height: 50%;
-    background: ${surfaceSolid03};
+    background: ${surfaceSolidTertiary};
     position: absolute;
 
     display: flex;
@@ -43,13 +40,10 @@ describe('plasma-web: PopupBase', () => {
     const PopupBaseProvider = getComponent('PopupBaseProvider');
     const PopupBase = getComponent('PopupBase');
     const Button = getComponent('Button');
-    const Headline3 = getComponent('Headline3');
+    const H3 = getComponent('H3');
 
     const CypressTestDecoratorWithTypo: FC<PropsWithChildren> = ({ children }) => (
-        <CypressTestDecorator>
-            <StandardTypoStyle />
-            {children}
-        </CypressTestDecorator>
+        <CypressTestDecorator>{children}</CypressTestDecorator>
     );
 
     function Demo({ open = false, placement }: { open?: boolean; placement?: string }) {
@@ -60,7 +54,7 @@ describe('plasma-web: PopupBase', () => {
                 <Button text="Open popup" onClick={() => setIsOpen(true)} />
                 <PopupBase opened={isOpen} onClose={() => setIsOpen(false)} placement={placement}>
                     <Content id="popup-content">
-                        <Headline3>Popup</Headline3>
+                        <H3>Popup</H3>
                         <Button text="Close" onClick={() => setIsOpen(false)} />
                     </Content>
                 </PopupBase>
@@ -73,7 +67,7 @@ describe('plasma-web: PopupBase', () => {
             <>
                 <PopupBase opened placement={placement} offset={offset}>
                     <Content>
-                        <Headline3>{placement}</Headline3>
+                        <H3>{placement}</H3>
                         <Button text="Close" />
                     </Content>
                 </PopupBase>
@@ -94,25 +88,25 @@ describe('plasma-web: PopupBase', () => {
                 <Button text="Open popup C" onClick={() => setIsOpenC(true)} />
                 <PopupBase opened={isOpenA} frame={ref}>
                     <Content>
-                        <Headline3>Popup A</Headline3>
+                        <H3>Popup A</H3>
                         <Button text="Close A" onClick={() => setIsOpenA(false)} />
                     </Content>
                 </PopupBase>
 
                 <PopupBase opened={isOpenC} frame={ref} positionFixed>
                     <StyledInFrame>
-                        <Headline3>Popup C</Headline3>
+                        <H3>Popup C</H3>
                         <Button text="Close C" onClick={() => setIsOpenC(false)} />
                     </StyledInFrame>
                 </PopupBase>
 
                 <OtherContent ref={ref}>
-                    <Headline3>Frame</Headline3>
+                    <H3>Frame</H3>
                 </OtherContent>
 
                 <PopupBase opened={isOpenB}>
                     <Content>
-                        <Headline3>Popup B</Headline3>
+                        <H3>Popup B</H3>
                         <Button text="Close B" onClick={() => setIsOpenB(false)} />
                     </Content>
                 </PopupBase>
@@ -229,7 +223,7 @@ describe('plasma-web: PopupBase', () => {
                 <PopupBaseProvider>
                     <PopupBase opened data-testid="test-data-id">
                         <Content>
-                            <Headline3>Popup</Headline3>
+                            <H3>Popup</H3>
                         </Content>
                     </PopupBase>
                 </PopupBaseProvider>

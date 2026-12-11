@@ -5,8 +5,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import { usePrismTheme, useColorMode } from '@docusaurus/theme-common';
 import { PlaygroundPreview } from '@salutejs/plasma-docs-ui';
-import { light, dark } from '@salutejs/plasma-tokens-b2b/themes';
-import { standard } from '@salutejs/plasma-typo';
+import { plasma_web_default__light, plasma_web_default__dark } from '@sddsjs/plasma_web';
 import Translate from '@docusaurus/Translate';
 import clsx from 'clsx';
 
@@ -14,11 +13,8 @@ import { CodeSandbox } from '../../components';
 
 import styles from './styles.module.css';
 
-const lightTheme = light[':root'];
-const darkTheme = dark[':root'];
-const StyledPreview = styled(PlaygroundPreview)<{ theme?: 'light' | 'dark' }>`
-    ${({ theme = 'light' }) => (theme === 'light' ? lightTheme : darkTheme)}
-`;
+const LightTheme = createGlobalStyle(plasma_web_default__light);
+const DarkTheme = createGlobalStyle(plasma_web_default__dark);
 
 const StyledWrap = styled.div`
     width: fit-content;
@@ -30,8 +26,6 @@ const StyledWrap = styled.div`
 const StyledPlayground = styled.div`
     position: relative;
 `;
-
-const StandardTypo = createGlobalStyle(standard);
 
 const getSourceWithoutImports = (source: string) => {
     const regexp = /import\s+?(?:(?:(?:[\w*\s{},]*)\s+from\s+?)|)(?:(?:".*?")|(?:'.*?'))[\s]*?(?:;|$|)/g;
@@ -46,17 +40,17 @@ const Header: FC = ({ children }) => {
 };
 
 const ResultWithHeader: FC = () => {
-    const isDarkTheme = useColorMode().colorMode === 'dark';
+    const { colorMode } = useColorMode();
 
     return (
         <>
-            <StandardTypo />
+            {colorMode === 'dark' ? <DarkTheme /> : <LightTheme />}
             <Header>
                 <Translate id="theme.Playground.result" description="The result label of the live codeblocks">
                     Result
                 </Translate>
             </Header>
-            <LivePreview Component={StyledPreview} theme={isDarkTheme ? 'dark' : 'light'} />
+            <LivePreview Component={PlaygroundPreview} theme={colorMode} />
             <LiveError />
         </>
     );

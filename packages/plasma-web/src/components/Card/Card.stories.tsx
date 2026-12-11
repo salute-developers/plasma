@@ -2,6 +2,7 @@ import React from 'react';
 import { disableProps, getConfigVariations, InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import styled from 'styled-components';
+import { textAccent } from '@sddsjs/plasma_web';
 
 import { Flow } from '../Flow/Flow';
 
@@ -19,7 +20,7 @@ const GridDot = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--plasma-colors-accent);
+    background: ${textAccent};
 `;
 
 const Content = styled.div`

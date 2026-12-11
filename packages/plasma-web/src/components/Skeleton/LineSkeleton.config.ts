@@ -22,27 +22,31 @@ import {
     textM,
     textS,
     textXS,
-} from '@salutejs/plasma-themes/tokens/plasma_web';
+} from '@sddsjs/plasma_web';
 
 export const config = {
     defaults: {
-        size: 'body1',
+        size: 'bodyM',
         view: 'default',
     },
     variations: {
         view: {
             default: css`
-                ${skeletonTokens.gradientColor}: var(--plasma-colors-skeleton-gradient, ${surfaceSkeletonGradient});
+                ${skeletonTokens.gradientColor}: ${surfaceSkeletonGradient};
                 ${skeletonTokens.fadeInColor}: ${surfaceTransparentSecondary};
                 ${skeletonTokens.fadeOutColor}: ${surfaceTransparentTertiary};
             `,
             lighter: css`
-                ${skeletonTokens.gradientColor}: var(--plasma-colors-skeleton-gradient-lighter, ${surfaceSkeletonDeepGradient});
+                ${skeletonTokens.gradientColor}: ${surfaceSkeletonDeepGradient};
                 ${skeletonTokens.fadeInColor}: ${surfaceTransparentSecondary};
                 ${skeletonTokens.fadeOutColor}: ${surfaceTransparentTertiary};
             `,
         },
         size: {
+            /**
+             * @deprecated Размеры `body1` – `underline` ниже будут удалены: новая тема не объявляет их переменные.
+             * Замены — в документации Skeleton, раздел «Устаревшие размеры».
+             */
             body1: css`
                 ${skeletonTokens.lineHeight}: var(--plasma-typo-body1-line-height);
                 ${skeletonTokens.visibleLineHeight}: var(--plasma-typo-body1-font-size);
@@ -115,6 +119,7 @@ export const config = {
                 ${skeletonTokens.lineHeight}: var(--plasma-typo-underline-line-height);
                 ${skeletonTokens.visibleLineHeight}: var(--plasma-typo-underline-font-size);
             `,
+            // Актуальные размеры
             bodyL: css`
                 ${skeletonTokens.lineHeight}: ${bodyL.lineHeight};
                 ${skeletonTokens.visibleLineHeight}: ${bodyL.fontSize};

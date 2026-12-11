@@ -5,9 +5,10 @@ import type { ColorsGrid } from '../helpers/flattenPalette';
 
 import { Body1, Caption } from './LegacyTypography';
 
-const white = 'var(--plasma-colors-white)';
-const whiteSecondary = 'var(--plasma-colors-white-secondary)';
-const black = 'var(--plasma-colors-black)';
+// Подписи лежат на плитках палитры, а не на фоне темы, поэтому цвета фиксированные
+const white = '#FFFFFF';
+const whiteSecondary = 'rgba(255, 255, 255, 0.56)';
+const black = '#080808';
 
 const textColors = {
     1000: [white, whiteSecondary],

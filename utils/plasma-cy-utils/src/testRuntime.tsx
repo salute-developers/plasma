@@ -3,7 +3,7 @@
 import React from 'react';
 import type { FC } from 'react';
 import { createGlobalStyle } from 'styled-components';
-import { plasma_web__light, plasma_homeds__light, plasma_b2c__light } from '@salutejs/plasma-themes';
+import { plasma_homeds__light, plasma_b2c__light } from '@salutejs/plasma-themes';
 import { plasma_giga_default__light } from '@sddsjs/plasma-giga';
 import {
     sdds_insol__light,
@@ -17,6 +17,7 @@ import { sdds_platform_ai_default__light } from '@sddsjs/sdds_platform_ai';
 import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 import { sdds_os_default__light } from '@sddsjs/sdds_os';
 import { sdds_finai_default__light } from '@sddsjs/sdds_finai';
+import { plasma_web_default__light } from '@sddsjs/plasma_web';
 import { dark } from '@salutejs/plasma-tokens-b2c/themes';
 import { standard as standardTypo, compatible as compatibleTypo } from '@salutejs/plasma-typo';
 
@@ -33,7 +34,7 @@ const ThemePLATFORMAI = createGlobalStyle(sdds_platform_ai_default__light);
 const ThemeFINAI = createGlobalStyle(sdds_finai_default__light);
 const ThemeDFA = createGlobalStyle(sdds_dfa__light);
 const ThemeHOMEDS = createGlobalStyle(plasma_homeds__light);
-const ThemeWEB = createGlobalStyle(plasma_web__light);
+const ThemeWEB = createGlobalStyle(plasma_web_default__light);
 const StandardTypoStyle = createGlobalStyle(standardTypo);
 const CompatibleTypoStyle = createGlobalStyle(compatibleTypo);
 const ColorB2CStyle = createGlobalStyle(dark);
