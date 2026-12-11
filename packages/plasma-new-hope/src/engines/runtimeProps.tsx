@@ -21,7 +21,7 @@ export type RuntimeSpec = {
 // INFO: Та же семантика, что у mergeWithoutNullable движка: null, undefined и пустая строка — значения нет.
 const isMissing = (value: unknown) => value === null || value === undefined || value === '';
 
-const withDefaults = (props: Record<string, unknown>, defaults: Record<string, unknown>) => {
+export const withDefaults = (props: Record<string, unknown>, defaults: Record<string, unknown>) => {
     const merged: Record<string, unknown> = { ...props };
 
     Object.keys(defaults || {}).forEach((key) => {

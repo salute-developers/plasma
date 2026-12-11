@@ -7,9 +7,12 @@ export { mergeConfig, component } from './common';
 export { getResponsiveCSS } from './utils';
 export { resolveRuntimeProps, withRuntimeProps } from './runtimeProps';
 export type { RuntimeRule, RuntimeSpec } from './runtimeProps';
+export { resolveBetaConfiguration, withBetaConfig } from './betaConfig';
+export type { BetaConfig, BetaConfiguration } from './betaConfig';
 
 export type {
     Variant,
+    PropsType,
     ComponentConfig,
     ComponentConfigOptions,
     MediaQueryRule,

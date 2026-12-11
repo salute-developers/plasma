@@ -89,7 +89,7 @@ export const useChipNavigation = ({ chips, disabled, readOnly, inputRef }: ChipN
             return;
         }
 
-        chips?.onRemove?.(values[index]);
+        chips?.onRemove?.(values[index].value);
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
