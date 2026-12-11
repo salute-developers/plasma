@@ -60,17 +60,20 @@ const comboboxArgs = [
     },
 ];
 
+// У ядра нет `hasHint`: подсказка видна при непустом `hintText`, поэтому текст передаётся только при `hasHint`, как в
+// Storybook.
 const ComboboxSingle = {
     name: 'Default',
     args: comboboxArgs,
     render: function Story(args: any) {
         const [value, setValue] = useState('');
-        const { enableContentLeft, ...rest } = args;
+        const { enableContentLeft, hasHint, hintText, ...rest } = args;
 
         return (
             <div style={{ width: '400px' }}>
                 <Combobox
                     {...rest}
+                    hintText={hasHint ? hintText : undefined}
                     items={regionItems}
                     value={value}
                     onChange={setValue}
@@ -86,12 +89,13 @@ const ComboboxMultiple = {
     args: comboboxArgs,
     render: function Story(args: any) {
         const [value, setValue] = useState<string[]>([]);
-        const { enableContentLeft, ...rest } = args;
+        const { enableContentLeft, hasHint, hintText, ...rest } = args;
 
         return (
             <div style={{ width: '400px' }}>
                 <Combobox
                     {...rest}
+                    hintText={hasHint ? hintText : undefined}
                     multiple
                     items={regionItems}
                     value={value}
