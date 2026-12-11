@@ -19,20 +19,23 @@ const CalendarRange = withRange<CalendarBaseProps>(Calendar);
 export const StyledCalendarDouble = styled(CalendarDoubleRange)<{ innerWidth?: string; innerHeight?: string }>`
     /* NOTE: помимо умножения ширины на 2, добавляется место под разделитель */
         ${privateTokens.calendarDoubleWidth}: calc(var(${tokens.calendarWidth}) * 2 + 2.063rem);
-        
+
         flex-shrink: ${({ innerWidth }) => (innerWidth && innerWidth !== '0' ? '1' : '0')};
-        width: ${({ innerWidth }) =>
-            innerWidth && innerWidth !== '0' ? '100%' : `var(${privateTokens.calendarDoubleWidth})`};
-        height: ${({ innerHeight }) => (innerHeight && innerHeight !== '0' ? '100%' : `var(${tokens.calendarHeight})`)};
-        
+        ${calendarBaseTokens.calendarContainerWidth}: ${({ innerWidth }) =>
+    innerWidth && innerWidth !== '0' ? '100%' : `var(${privateTokens.calendarDoubleWidth})`};
+        ${calendarBaseTokens.calendarContainerHeight}: ${({ innerHeight }) =>
+    innerHeight && innerHeight !== '0' ? '100%' : `var(${tokens.calendarHeight})`};
+
         ${baseCalendarTokens}
         ${calendarBaseTokens.calendarSeparatorBackground}: var(${tokens.popoverSeparatorBackground});
 `;
 
 export const StyledCalendar = styled(CalendarRange)<{ innerWidth?: string; innerHeight?: string }>`
     flex-shrink: ${({ innerWidth }) => (innerWidth && innerWidth !== '0' ? '1' : '0')};
-    width: ${({ innerWidth }) => (innerWidth && innerWidth !== '0' ? '100%' : `var(${tokens.calendarWidth})`)};
-    height: ${({ innerHeight }) => (innerHeight && innerHeight !== '0' ? '100%' : `var(${tokens.calendarHeight})`)};
+    ${calendarBaseTokens.calendarContainerWidth}: ${({ innerWidth }) =>
+        innerWidth && innerWidth !== '0' ? '100%' : `var(${tokens.calendarWidth})`};
+    ${calendarBaseTokens.calendarContainerHeight}: ${({ innerHeight }) =>
+        innerHeight && innerHeight !== '0' ? '100%' : `var(${tokens.calendarHeight})`};
 
     ${baseCalendarTokens}
 `;
