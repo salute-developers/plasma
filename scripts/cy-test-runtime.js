@@ -18,7 +18,7 @@ const packages = {
     'sdds-cs': { ...theme('@sddsjs/sdds_cs', 'sdds_cs_default__light', 'theme/themes'), engine: 'emotion' },
     'sdds-insol': theme('@salutejs/sdds-themes', 'sdds_insol__light'),
     'sdds-insol-next': theme('@salutejs/sdds-themes', 'sdds_insol_next__light'),
-    'sdds-netology': theme('@salutejs/plasma-themes', 'plasma_b2c__light'),
+    'sdds-netology': theme('@sddsjs/sdds_netology', 'sdds_netology_default__light', 'theme/themes'),
     'sdds-bizcom': theme('@salutejs/sdds-themes', 'sdds_bizcom__light'),
     'sdds-serv': theme('@sddsjs/sdds_serv', 'sdds_serv_default__light', 'theme/themes'),
     'sdds-scan': theme('@salutejs/sdds-themes', 'sdds_scan__light'),

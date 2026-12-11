@@ -1,9 +1,5 @@
 import { css, toolbarTokens } from '@salutejs/plasma-new-hope/styled-components';
-import {
-    shadowDownSoftS,
-    surfaceSolidCardBrightness,
-    surfaceTransparentTertiary,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+import { shadowDownSoftS, surfaceSolidCardBrightness, surfaceTransparentTertiary } from '@sddsjs/sdds_netology';
 
 export const config = {
     defaults: {
