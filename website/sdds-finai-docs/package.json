@@ -39,7 +39,7 @@
     "@salutejs/sdds-finai": "0.374.0",
     "@salutejs/sdds-icons": "0.19.0",
     "@salutejs/sdds-themes": "0.89.0",
-    "@sddsjs/sdds_finai": "0.2.3",
+    "@sddsjs/sdds_finai": "0.2.4",
     "@svgr/webpack": "8.1.0",
     "clsx": "1.1.1",
     "docusaurus-theme-search-typesense": "0.27.0",

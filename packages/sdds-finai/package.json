@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@salutejs/plasma-new-hope": "0.395.0",
-    "@sddsjs/sdds_finai": "0.2.3",
+    "@sddsjs/sdds_finai": "0.2.4",
     "classnames": "2.5.1"
   },
   "devDependencies": {
