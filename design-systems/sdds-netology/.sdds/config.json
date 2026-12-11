@@ -1,0 +1,22 @@
+{
+    "projectId": "905e38af-2b2f-410e-9cff-90c67b327d25",
+    "designSystemId": "349c8ab8-5eb4-4a57-84d0-ba2e37cc021b",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [
+        {
+            "id": "6878b2e3-3483-4ba1-9065-bac9ae00ebf4",
+            "designSystemId": "349c8ab8-5eb4-4a57-84d0-ba2e37cc021b",
+            "name": "sdds_netology_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_netology_default",
+            "alias": null,
+            "createdAt": "2026-12-10T10:16:47.513851Z",
+            "updatedAt": "2026-12-10T10:40:22.339266Z"
+        }
+    ],
+    "palettePath": ".sdds/tenants/palette.json",
+    "platforms": []
+}
