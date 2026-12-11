@@ -1,6 +1,6 @@
 {
   "name": "@salutejs/plasma-homeds",
-  "version": "0.378.0",
+  "version": "0.379.0",
   "description": "Salute Design System / React UI kit for PLASMA-HOMEDS web applications",
   "author": "Salute Frontend Team <salute.developers@gmail.com>",
   "publishConfig": {
@@ -27,7 +27,7 @@
     "styled-components": "^5.3.11"
   },
   "dependencies": {
-    "@salutejs/plasma-new-hope": "0.395.0",
+    "@salutejs/plasma-new-hope": "0.396.0",
     "@salutejs/plasma-themes": "0.72.0"
   },
   "devDependencies": {
@@ -47,7 +47,7 @@
     "@rollup/plugin-commonjs": "^25.0.4",
     "@rollup/plugin-node-resolve": "^15.1.0",
     "@salutejs/plasma-colors": "0.30.0",
-    "@salutejs/plasma-cy-utils": "0.184.0",
+    "@salutejs/plasma-cy-utils": "0.185.0",
     "@salutejs/plasma-icons": "1.262.0",
     "@salutejs/plasma-sb-utils": "0.258.0",
     "@types/node": "16.7.13",
