@@ -1438,7 +1438,7 @@ describeFn('Combobox', () => {
         cy.get('@onToggle').its('callCount').should('equal', 5);
         cy.get('@onToggle').should('have.been.calledWith', true);
 
-        cy.pressKey('ArrowLeft');
+        cy.pressKey('Escape');
         cy.get('[id$="tree_level_1"]').should('not.exist');
         cy.get('input#combobox').should('be.focused');
         cy.get('@onToggle').its('callCount').should('equal', 6);
