@@ -54,11 +54,23 @@ const stepsArgs = [
         name: 'loading',
         value: false,
     },
+    {
+        // Пройденные шаги видны в превью сразу: цвета пройденного шага и линии задаёт StepItem.
+        name: 'completedSteps',
+        value: 0,
+    },
 ];
 
-const buildItems = ({ quantity, title, content, indicatorType, simple, size }: any) =>
+/** Статус шага: первые `completed` шагов пройдены, следующий активен. */
+const statusOf = (index: number, completed: number) => {
+    if (index < completed) return 'completed';
+
+    return index === completed ? 'active' : 'inactive';
+};
+
+const buildItems = ({ quantity, title, content, indicatorType, simple, size, completedSteps }: any) =>
     Array.from({ length: Math.max(1, Number(quantity) || 1) }, (_, index) => {
-        const status = index === 0 ? 'active' : 'inactive';
+        const status = statusOf(index, Math.max(0, Number(completedSteps) || 0));
         const indicator =
             // eslint-disable-next-line no-nested-ternary
             indicatorType === 'bullet' ? undefined : indicatorType === 'icon' ? (
@@ -71,12 +83,12 @@ const buildItems = ({ quantity, title, content, indicatorType, simple, size }: a
     });
 
 const useSteps = (args: any) => {
-    const { quantity, title, content, indicatorType, simple, size, disabled } = args;
+    const { quantity, title, content, indicatorType, simple, size, disabled, completedSteps } = args;
     const [items, setItems] = useState<any[]>([]);
 
     useEffect(() => {
-        setItems(buildItems({ quantity, title, content, indicatorType, simple, size }));
-    }, [quantity, title, content, indicatorType, simple, size]);
+        setItems(buildItems({ quantity, title, content, indicatorType, simple, size, completedSteps }));
+    }, [quantity, title, content, indicatorType, simple, size, completedSteps]);
 
     useEffect(() => {
         setItems((current) => current.map((item) => ({ ...item, disabled })));
@@ -104,7 +116,7 @@ const StepsDefault = {
     name: 'Default',
     args: stepsArgs,
     render: function Story({ relatedComponents, ...args }: any) {
-        const { quantity, title, content, indicatorType, simple, ...rest } = args;
+        const { quantity, title, content, indicatorType, simple, loading, completedSteps, ...rest } = args;
         const Steps = buildSteps(relatedComponents.StepsConfig, relatedComponents.StepItemConfig);
         const { items, onChange } = useSteps({
             quantity,
@@ -114,11 +126,13 @@ const StepsDefault = {
             simple,
             size: rest.size,
             disabled: rest.disabled,
+            completedSteps,
         });
 
         return (
             <div style={{ width: '100%', minWidth: 0, overflowX: 'auto' }}>
-                <Steps {...rest} items={items} onChange={onChange} />
+                {/* Ядро ждёт `hasLoader`; имя аргумента `loading` — как в Storybook. */}
+                <Steps {...rest} hasLoader={loading} items={items} onChange={onChange} />
             </div>
         );
     },
@@ -130,11 +144,21 @@ const StepItemDefault = {
     name: 'Default',
     args: stepsArgs.filter((arg) => !['quantity', 'orientation', 'contentAlign'].includes(arg.name)),
     render: function Story({ relatedComponents, ...args }: any) {
-        const { title, content, indicatorType, simple, ...rest } = args;
+        const { title, content, indicatorType, simple, loading, completedSteps, ...rest } = args;
         const Steps = buildSteps(relatedComponents.StepsConfig, relatedComponents.StepItemConfig);
-        const items = buildItems({ quantity: 1, title, content, indicatorType, simple, size: rest.size });
+        // Один шаг, как в Storybook; с пройденными шагами — они и активный шаг, чтобы была видна линия.
+        const completed = Math.max(0, Number(completedSteps) || 0);
+        const items = buildItems({
+            quantity: completed + 1,
+            title,
+            content,
+            indicatorType,
+            simple,
+            size: rest.size,
+            completedSteps: completed,
+        });
 
-        return <Steps {...rest} items={items} />;
+        return <Steps {...rest} hasLoader={loading} items={items} />;
     },
 };
 

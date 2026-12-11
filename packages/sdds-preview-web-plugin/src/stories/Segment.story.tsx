@@ -23,6 +23,12 @@ const segmentArgs = [
         items: toItems(segmentItemViews),
     },
     {
+        // Вид счётчика в пунктах (contentRight=counter); счётчик стилизует свой компонент Counter.
+        name: 'counterView',
+        value: 'positive',
+        items: toItems(['accent', 'positive', 'default', 'warning', 'negative']),
+    },
+    {
         name: 'selectionMode',
         value: 'single',
         items: toItems(['single', 'multiple']),
@@ -56,7 +62,16 @@ const segmentArgs = [
 ];
 
 const renderGroup = (relatedComponents: any, args: any, itemProps: Record<string, any> = {}) => {
-    const { itemsCount, segmentItemView, selectionMode, contentLeft, contentRight, maxItemWidth, ...rest } = args;
+    const {
+        itemsCount,
+        segmentItemView,
+        counterView,
+        selectionMode,
+        contentLeft,
+        contentRight,
+        maxItemWidth,
+        ...rest
+    } = args;
     const count = Math.max(1, Number(itemsCount) || 1);
 
     const Counter = component(mergeConfig(counterConfig as any, relatedComponents?.CounterConfig ?? {}));
@@ -70,7 +85,7 @@ const renderGroup = (relatedComponents: any, args: any, itemProps: Record<string
             case 'icon':
                 return <IconPlasma size={iconSize} color="inherit" />;
             case 'counter':
-                return <Counter size={iconSize} count={1} view="positive" />;
+                return <Counter size={iconSize} count={1} view={counterView} />;
             case 'text':
                 return 'Text';
             default:
