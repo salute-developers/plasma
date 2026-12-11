@@ -3,12 +3,12 @@ import React, { useState } from 'react';
 import { createGlobalStyle } from 'styled-components';
 
 import { Switch } from '@salutejs/sdds-netology/styled-components';
-import { plasma_b2c__light, plasma_b2c__dark } from '@salutejs/plasma-themes';
+import { sdds_netology_default__light, sdds_netology_default__dark } from '@sddsjs/sdds_netology';
 
 import './style.css';
 
-const LightTheme = createGlobalStyle(plasma_b2c__light);
-const DarkTheme = createGlobalStyle(plasma_b2c__dark);
+const LightTheme = createGlobalStyle(sdds_netology_default__light);
+const DarkTheme = createGlobalStyle(sdds_netology_default__dark);
 
 const App = () => {
     const [theme, setTheme] = useState('light');

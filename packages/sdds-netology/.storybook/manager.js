@@ -3,7 +3,7 @@ import { registerPackageVersions } from '@salutejs/plasma-sb-utils/managerVersio
 
 import theme from './theme';
 import { version as libVersion } from '../package.json';
-import { version as themeVersion } from '../../themes/plasma-themes/package.json';
+import { version as themeVersion } from '@sddsjs/sdds_netology/package.json';
 
 addons.setConfig({
     theme,
@@ -11,5 +11,5 @@ addons.setConfig({
 
 registerPackageVersions([
     { name: 'sdds-netology', version: libVersion },
-    { name: 'plasma-themes', version: themeVersion },
+    { name: 'sdds_netology', version: themeVersion },
 ]);
