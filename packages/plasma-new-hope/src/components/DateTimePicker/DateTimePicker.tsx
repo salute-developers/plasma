@@ -4,7 +4,7 @@ import cls from 'classnames';
 import type { RootProps } from 'src/engines';
 import { useForkRef } from 'src/hooks';
 
-import { getCalendarContainerSize } from '../DatePicker/utils';
+import { getCalendarContainerSize, resolveStretched } from '../DatePicker/utils';
 import { getMeridiemTextAfter } from '../TimePickerGrid/utils';
 
 import type { DateTimePickerProps, DateTimePickerRootProps } from './DateTimePicker.types';
@@ -132,9 +132,10 @@ export const dateTimePickerRoot = (Root: RootProps<HTMLDivElement, DateTimePicke
         ) => {
             const inputRef = useRef<HTMLInputElement | null>(null);
             const inputInnerRef = useForkRef(inputRef, ref);
+            const { field: isFieldStretched, dropdown: isDropdownStretched } = resolveStretched(stretched);
 
-            const calendarContainerWidthValue = getCalendarContainerSize(calendarContainerWidth, stretched);
-            const calendarContainerHeightValue = getCalendarContainerSize(calendarContainerHeight, stretched);
+            const calendarContainerWidthValue = getCalendarContainerSize(calendarContainerWidth, isDropdownStretched);
+            const calendarContainerHeightValue = getCalendarContainerSize(calendarContainerHeight, isDropdownStretched);
 
             const calendarOverlayRef = useRef<HTMLDivElement | null>(null);
             const [isInnerOpen, setIsInnerOpen] = useState(false);
@@ -198,7 +199,7 @@ export const dateTimePickerRoot = (Root: RootProps<HTMLDivElement, DateTimePicke
 
                 event.stopPropagation();
 
-                if (isInnerOpen && stretched && event.target === calendarOverlayRef?.current) {
+                if (isInnerOpen && isDropdownStretched && event.target === calendarOverlayRef?.current) {
                     setIsInnerOpen(false);
 
                     if (onToggle) {
@@ -251,7 +252,7 @@ export const dateTimePickerRoot = (Root: RootProps<HTMLDivElement, DateTimePicke
                     view={view}
                     size={size}
                     className={cls(classes.root, className, {
-                        [classes.stretched]: stretched,
+                        [classes.stretched]: isFieldStretched,
                     })}
                     disabled={disabled}
                     readOnly={!disabled && readOnly}
@@ -321,7 +322,7 @@ export const dateTimePickerRoot = (Root: RootProps<HTMLDivElement, DateTimePicke
                         zIndex={zIndex}
                         calendarContainerWidth={calendarContainerWidth}
                         calendarContainerHeight={calendarContainerHeight}
-                        stretched={stretched}
+                        stretched={isDropdownStretched}
                         onToggle={handleToggle}
                     >
                         <CalendarContainerOverlay ref={calendarOverlayRef} onClick={handleCalendarOverlayClick} />
@@ -330,7 +331,7 @@ export const dateTimePickerRoot = (Root: RootProps<HTMLDivElement, DateTimePicke
                             view={view}
                             size={size}
                             className={cls(classes.root, className, {
-                                [classes.stretched]: stretched,
+                                [classes.stretched]: isDropdownStretched,
                             })}
                             disabled={disabled}
                             readOnly={!disabled && readOnly}
