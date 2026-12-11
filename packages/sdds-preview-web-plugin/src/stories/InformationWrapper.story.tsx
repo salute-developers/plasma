@@ -117,12 +117,27 @@ const InformationWrapperDefault = {
         },
     ],
     render: function Story(args: any) {
-        const { enableLeftHelperIcon, leftHelper, ...rest } = args;
+        const {
+            enableLeftHelperIcon,
+            leftHelper,
+            hasHint,
+            hintText,
+            hintTrigger,
+            hintPlacement,
+            hintWidth,
+            hintHasArrow,
+            ...rest
+        } = args;
+        // Подсказка ядра включается непустым `hintText`: её параметры передаются только при `hasHint`.
+        const hintProps = hasHint
+            ? { hintText, hintTrigger, hintPlacement, hintWidth: hintWidth || undefined, hintHasArrow }
+            : {};
 
         return (
             <div style={{ width: '70%', margin: '0 auto' }}>
                 <InformationWrapper
                     {...rest}
+                    {...hintProps}
                     leftHelper={
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                             {enableLeftHelperIcon && <IconFolder size="xs" />}

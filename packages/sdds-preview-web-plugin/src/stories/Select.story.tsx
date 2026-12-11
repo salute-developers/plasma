@@ -61,17 +61,20 @@ const selectArgs = [
     },
 ];
 
+// У ядра нет `hasHint`: подсказка видна при непустом `hintText`, поэтому текст передаётся только при `hasHint`, как в
+// Storybook.
 const SelectSingle = {
     name: 'Default',
     args: selectArgs,
     render: function Story(args: any) {
         const [value, setValue] = useState('');
-        const { enableContentLeft, ...rest } = args;
+        const { enableContentLeft, hasHint, hintText, ...rest } = args;
 
         return (
             <div style={{ width: '300px' }}>
                 <Select
                     {...rest}
+                    hintText={hasHint ? hintText : undefined}
                     items={regionItems}
                     value={value}
                     onChange={setValue}
@@ -91,12 +94,13 @@ const SelectMultiple = {
     args: selectArgs,
     render: function Story(args: any) {
         const [value, setValue] = useState<string[]>([]);
-        const { enableContentLeft, ...rest } = args;
+        const { enableContentLeft, hasHint, hintText, ...rest } = args;
 
         return (
             <div style={{ width: '300px' }}>
                 <Select
                     {...rest}
+                    hintText={hasHint ? hintText : undefined}
                     multiselect
                     items={regionItems}
                     value={value}

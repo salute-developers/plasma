@@ -39,6 +39,9 @@ export const resolvePayload = (
     const ctx: ResolveContext = {
         meta: indexMeta(meta),
         templates: indexTemplates(adapter),
+        ...(payload.component.configuration
+            ? { configuration: { component: payload.component.id, name: payload.component.configuration } }
+            : {}),
         theme: payload.theme,
         warnings,
     };
@@ -46,7 +49,13 @@ export const resolvePayload = (
 
     const componentVariables = toCoreCssVariables(
         component,
-        resolveComponentParams(component, payload.component.properties, ctx, '$.component.properties'),
+        resolveComponentParams(
+            component,
+            payload.component.properties,
+            ctx,
+            '$.component.properties',
+            payload.component.variations ?? {},
+        ),
     );
     const runtimeKeys = runtimeKeysFor(component, ctx);
     const runtimeProps = resolveRuntimeValues(component, payload.component.properties, ctx);
