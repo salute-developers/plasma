@@ -880,7 +880,7 @@ export const onLightOutlineWarningMinorHover = 'var(--on-light-outline-warning-m
 export const overlayBlur = 'var(--overlay-blur, #08080847)';
 
 /** Цвет фона паранжи темный */
-export const overlayHard = 'var(--overlay-hard, #080808E6)';
+export const overlayHard = 'var(--overlay-hard, #080808E5)';
 
 /** Цвет фона паранжи светлый */
 export const overlaySoft = 'var(--overlay-soft, #0808088F)';
@@ -889,7 +889,7 @@ export const overlaySoft = 'var(--overlay-soft, #0808088F)';
 export const inverseOverlayBlur = 'var(--inverse-overlay-blur, #F9F9F947)';
 
 /** Инвертированный цвет фона паранжи темный */
-export const inverseOverlayHard = 'var(--inverse-overlay-hard, #F9F9F9E6)';
+export const inverseOverlayHard = 'var(--inverse-overlay-hard, #F9F9F9E5)';
 
 /** Инвертированный цвет фона паранжи светлый */
 export const inverseOverlaySoft = 'var(--inverse-overlay-soft, #F9F9F98F)';
@@ -898,7 +898,7 @@ export const inverseOverlaySoft = 'var(--inverse-overlay-soft, #F9F9F98F)';
 export const onDarkOverlayBlur = 'var(--on-dark-overlay-blur, #08080847)';
 
 /** Цвет фона паранжи темный на темном фоне */
-export const onDarkOverlayHard = 'var(--on-dark-overlay-hard, #080808E6)';
+export const onDarkOverlayHard = 'var(--on-dark-overlay-hard, #080808E5)';
 
 /** Цвет фона паранжи светлый на темном фоне */
 export const onDarkOverlaySoft = 'var(--on-dark-overlay-soft, #0808088F)';
@@ -907,7 +907,7 @@ export const onDarkOverlaySoft = 'var(--on-dark-overlay-soft, #0808088F)';
 export const onLightOverlayBlur = 'var(--on-light-overlay-blur, #F9F9F947)';
 
 /** Цвет фона паранжи темный на светлом фоне */
-export const onLightOverlayHard = 'var(--on-light-overlay-hard, #F9F9F9E6)';
+export const onLightOverlayHard = 'var(--on-light-overlay-hard, #F9F9F9E5)';
 
 /** Цвет фона паранжи светлый на светлом фоне */
 export const onLightOverlaySoft = 'var(--on-light-overlay-soft, #F9F9F98F)';
@@ -2443,22 +2443,22 @@ export const overlayGradientDown = 'var(--overlay-gradient-down, linear-gradient
 export const overlayGradientUp = 'var(--overlay-gradient-up, linear-gradient(0deg, rgba(8, 8, 8, 0.00) 0%, rgba(8, 8, 8, 0.01) 0.77%, rgba(8, 8, 8, 0.04) 1.54%, rgba(8, 8, 8, 0.08) 2.31%, rgba(8, 8, 8, 0.15) 3.08%, rgba(8, 8, 8, 0.23) 3.86%, rgba(8, 8, 8, 0.33) 4.63%, rgba(8, 8, 8, 0.44) 5.4%, rgba(8, 8, 8, 0.56) 6.17%, rgba(8, 8, 8, 0.67) 6.94%, rgba(8, 8, 8, 0.77) 7.71%, rgba(8, 8, 8, 0.85) 8.48%, rgba(8, 8, 8, 0.92) 9.25%, rgba(8, 8, 8, 0.96) 10.02%, rgba(8, 8, 8, 0.99) 10.8%, #080808 11.57%))';
 
 /** dark overlay inverse overlayGradientDown */
-export const inverseOverlayGradientDown = 'var(--inverse-overlay-gradient-down, linear-gradient(180deg, rgba(249, 249, 249, 0.00) 0%, rgba(249, 249, 249, 0.01) 0.95%, rgba(249, 249, 249, 0.04) 1.9%, rgba(249, 249, 249, 0.08) 2.86%, rgba(249, 249, 249, 0.15) 3.81%, rgba(249, 249, 249, 0.23) 4.76%, rgba(249, 249, 249, 0.33) 5.71%, rgba(249, 249, 249, 0.44) 6.67%, rgba(249, 249, 249, 0.56) 7.62%, rgba(249, 249, 249, 0.67) 8.57%, rgba(249, 249, 249, 0.77) 9.52%, rgba(249, 249, 249, 0.85) 10.48%, rgba(249, 249, 249, 0.92) 11.43%, rgba(249, 249, 249, 0.96) 12.38%, rgba(249, 249, 249, 0.99) 13.33%, #F9F9F9 14.29%))';
+export const inverseOverlayGradientDown = 'var(--inverse-overlay-gradient-down, linear-gradient(180deg, #F9F9F900 0%, #F9F9F903 0.95%, #F9F9F90A 1.9%, #F9F9F914 2.86%, #F9F9F926 3.81%, #F9F9F93B 4.76%, #F9F9F954 5.71%, #F9F9F970 6.67%, #F9F9F98F 7.62%, #F9F9F9AB 8.57%, #F9F9F9C4 9.52%, #F9F9F9D9 10.48%, #F9F9F9EB 11.43%, #F9F9F9F5 12.38%, #F9F9F9FC 13.33%, #FFFFFFFF 14.29%))';
 
 /** dark overlay inverse overlayGradientUp */
-export const inverseOverlayGradientUp = 'var(--inverse-overlay-gradient-up, linear-gradient(0deg, rgba(249, 249, 249, 0.00) 0%, rgba(249, 249, 249, 0.01) 0.77%, rgba(249, 249, 249, 0.04) 1.54%, rgba(249, 249, 249, 0.08) 2.31%, rgba(249, 249, 249, 0.15) 3.08%, rgba(249, 249, 249, 0.23) 3.86%, rgba(249, 249, 249, 0.33) 4.63%, rgba(249, 249, 249, 0.44) 5.4%, rgba(249, 249, 249, 0.56) 6.17%, rgba(249, 249, 249, 0.67) 6.94%, rgba(249, 249, 249, 0.77) 7.71%, rgba(249, 249, 249, 0.85) 8.48%, rgba(249, 249, 249, 0.92) 9.25%, rgba(249, 249, 249, 0.96) 10.02%, rgba(249, 249, 249, 0.99) 10.8%, #F9F9F9 11.57%))';
+export const inverseOverlayGradientUp = 'var(--inverse-overlay-gradient-up, linear-gradient(0deg, #F9F9F900 0%, #F9F9F903 0.77%, #F9F9F90A 1.54%, #F9F9F914 2.31%, #F9F9F926 3.08%, #F9F9F93B 3.86%, #F9F9F954 4.63%, #F9F9F970 5.4%, #F9F9F98F 6.17%, #F9F9F9AB 6.94%, #F9F9F9C4 7.71%, #F9F9F9D9 8.48%, #F9F9F9EB 9.25%, #F9F9F9F5 10.02%, #F9F9F9FC 10.8%, #FFFFFFFF 11.57%))';
 
 /** dark overlay onDark overlayGradientDown */
 export const onDarkOverlayGradientDown = 'var(--on-dark-overlay-gradient-down, linear-gradient(180deg, #08080800 0%, #08080803 0.9524%, #0808080A 1.9048%, #08080814 2.8571%, #08080826 3.8095%, #0808083B 4.7619%, #08080854 5.7143%, #08080870 6.6667%, #0808088F 7.619%, #080808AB 8.5714%, #080808FF 9.5238%, #080808FC 10.4762%, #080808F5 11.4286%, #080808EB 12.381%, #080808D9 13.3333%, #080808C4 14.2857%))';
 
 /** dark overlay onDark overlayGradientUp */
-export const onDarkOverlayGradientUp = 'var(--on-dark-overlay-gradient-up, linear-gradient(0deg, rgba(8, 8, 8, 0.00) 0%, rgba(8, 8, 8, 0.01) 0.77%, rgba(8, 8, 8, 0.04) 1.54%, rgba(8, 8, 8, 0.08) 2.31%, rgba(8, 8, 8, 0.15) 3.08%, rgba(8, 8, 8, 0.23) 3.86%, rgba(8, 8, 8, 0.33) 4.63%, rgba(8, 8, 8, 0.44) 5.4%, rgba(8, 8, 8, 0.56) 6.17%, rgba(8, 8, 8, 0.67) 6.94%, rgba(8, 8, 8, 0.77) 7.71%, rgba(8, 8, 8, 0.85) 8.48%, rgba(8, 8, 8, 0.92) 9.25%, rgba(8, 8, 8, 0.96) 10.02%, rgba(8, 8, 8, 0.99) 10.8%, #080808 11.57%))';
+export const onDarkOverlayGradientUp = 'var(--on-dark-overlay-gradient-up, linear-gradient(0deg, #08080800 0%, #08080803 0.77%, #0808080A 1.54%, #08080814 2.31%, #08080826 3.08%, #0808083B 3.86%, #08080854 4.63%, #08080870 5.4%, #0808088F 6.17%, #080808AB 6.94%, #080808FF 7.71%, #080808FC 8.48%, #080808F5 9.25%, #080808EB 10.02%, #080808D9 10.8%, #080808C4 11.57%))';
 
 /** dark overlay onLight overlayGradientDown */
-export const onLightOverlayGradientDown = 'var(--on-light-overlay-gradient-down, linear-gradient(180deg, rgba(249, 249, 249, 0.00) 0%, rgba(249, 249, 249, 0.01) 0.95%, rgba(249, 249, 249, 0.04) 1.9%, rgba(249, 249, 249, 0.08) 2.86%, rgba(249, 249, 249, 0.15) 3.81%, rgba(249, 249, 249, 0.23) 4.76%, rgba(249, 249, 249, 0.33) 5.71%, rgba(249, 249, 249, 0.44) 6.67%, rgba(249, 249, 249, 0.56) 7.62%, rgba(249, 249, 249, 0.67) 8.57%, rgba(249, 249, 249, 0.77) 9.52%, rgba(249, 249, 249, 0.85) 10.48%, rgba(249, 249, 249, 0.92) 11.43%, rgba(249, 249, 249, 0.96) 12.38%, rgba(249, 249, 249, 0.99) 13.33%, #F9F9F9 14.29%))';
+export const onLightOverlayGradientDown = 'var(--on-light-overlay-gradient-down, linear-gradient(180deg, #F9F9F900 0%, #F9F9F903 0.95%, #F9F9F90A 1.9%, #F9F9F914 2.86%, #F9F9F926 3.81%, #F9F9F93B 4.76%, #F9F9F954 5.71%, #F9F9F970 6.67%, #F9F9F98F 7.62%, #F9F9F9AB 8.57%, #F9F9F9FF 9.52%, #F9F9F9FC 10.48%, #F9F9F9F5 11.43%, #F9F9F9EB 12.38%, #F9F9F9D9 13.33%, #F9F9F9C4 14.29%))';
 
 /** dark overlay onLight overlayGradientUp */
-export const onLightOverlayGradientUp = 'var(--on-light-overlay-gradient-up, linear-gradient(0deg, rgba(249, 249, 249, 0.00) 0%, rgba(249, 249, 249, 0.01) 0.77%, rgba(249, 249, 249, 0.04) 1.54%, rgba(249, 249, 249, 0.08) 2.31%, rgba(249, 249, 249, 0.15) 3.08%, rgba(249, 249, 249, 0.23) 3.86%, rgba(249, 249, 249, 0.33) 4.63%, rgba(249, 249, 249, 0.44) 5.4%, rgba(249, 249, 249, 0.56) 6.17%, rgba(249, 249, 249, 0.67) 6.94%, rgba(249, 249, 249, 0.77) 7.71%, rgba(249, 249, 249, 0.85) 8.48%, rgba(249, 249, 249, 0.92) 9.25%, rgba(249, 249, 249, 0.96) 10.02%, rgba(249, 249, 249, 0.99) 10.8%, #F9F9F9 11.57%))';
+export const onLightOverlayGradientUp = 'var(--on-light-overlay-gradient-up, linear-gradient(0deg, #F9F9F900 0%, #F9F9F903 0.77%, #F9F9F90A 1.54%, #F9F9F914 2.31%, #F9F9F926 3.08%, #F9F9F93B 3.86%, #F9F9F954 4.63%, #F9F9F970 5.4%, #F9F9F98F 6.17%, #F9F9F9AB 6.94%, #F9F9F9FF 7.71%, #F9F9F9FC 8.48%, #F9F9F9F5 9.25%, #F9F9F9EB 10.02%, #F9F9F9D9 10.8%, #F9F9F9C4 11.57%))';
 
 /** Акцентный фон поверхности/контрола с градиентом */
 export const surfaceAccentGradient = 'var(--surface-accent-gradient, linear-gradient(45deg, #1A9E32FF 0%, #04C6C9FF 100%))';
