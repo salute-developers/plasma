@@ -62,7 +62,7 @@ module.exports = {
         scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-insol-next-docs'],
     },
     'sdds-netology': {
-        scope: [...commonScope, 'plasma-themes', 'plasma-docs-ui', 'sdds-netology-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'sdds-netology-docs'],
     },
     'sdds-scan': {
         scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-scan-docs'],

@@ -33,10 +33,10 @@ import { Button } from '@salutejs/sdds-netology';
 
 ```tsx
 import type { AppProps } from "next/app";
-import { plasma_b2c__light } from '@salutejs/plasma-themes';
+import { sdds_netology_default__light } from '@sddsjs/sdds_netology';
 import { createGlobalStyle } from "styled-components";
 
-const PlasmaTheme = createGlobalStyle(plasma_b2c__light);
+const PlasmaTheme = createGlobalStyle(sdds_netology_default__light);
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -53,7 +53,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
 ```tsx
 import type { AppProps } from "next/app";
-import '@salutejs/plasma-themes/css/plasma_b2c__light.css';
+import '@sddsjs/sdds_netology/css/sdds_netology_default__light.css';
 
 export default function App({ Component, pageProps }: AppProps) {
   return <Component {...pageProps} />;

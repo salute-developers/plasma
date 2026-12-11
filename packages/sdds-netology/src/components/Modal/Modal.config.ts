@@ -6,7 +6,7 @@ import {
     textSecondary,
     textSecondaryActive,
     textSecondaryHover,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+} from '@sddsjs/sdds_netology';
 
 export const config = {
     defaults: {

@@ -18,7 +18,7 @@ import {
     h6,
     h6Bold,
     h6Medium,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+} from '@sddsjs/sdds_netology';
 
 export const configH1 = {
     defaults: {

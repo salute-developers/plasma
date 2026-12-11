@@ -19,12 +19,12 @@ const sberdevicesDependencies = Object.entries(packageJson.dependencies)
 const indexSource = `import React from "react";
 import ReactDOM from "react-dom";
 import styled, { createGlobalStyle } from "styled-components";
-import { plasma_b2c__light } from "@salutejs/plasma-themes";
+import { sdds_netology_default__light } from "@sddsjs/sdds_netology";
 
 import { App } from "./App";
 import "./style.css";
 
-const Theme = createGlobalStyle(plasma_b2c__light);
+const Theme = createGlobalStyle(sdds_netology_default__light);
 
 const StyledPreview = styled.div\`
     padding: 1rem; 
