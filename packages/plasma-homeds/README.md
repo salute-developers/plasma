@@ -3,7 +3,7 @@
 [![license](https://img.shields.io/github/license/salute-developers/plasma)](https://github.com/salute-developers/plasma/blob/master/LICENSE.txt)
 [![npm version](https://img.shields.io/npm/v/@salutejs/plasma-homeds.svg)](https://www.npmjs.com/package/@salutejs/plasma-homeds)
 [![typescript](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/dev/typescript)](https://www.typescriptlang.org/)
-[![plasma-themes](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@salutejs/plasma-themes?filename=packages%2Fplasma-homeds%2Fpackage.json)](https://www.npmjs.com/package/@salutejs/plasma-themes)
+[![plasma_homeds](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/plasma_homeds?filename=packages%2Fplasma-homeds%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/plasma_homeds)
 
 Реализация компонентов для создания веб-приложений.
 
@@ -21,7 +21,7 @@
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/plasma-homeds @salutejs/plasma-themes
+$ npm install --save @salutejs/plasma-homeds @sddsjs/plasma_homeds
 $ npm install --save styled-components@5.3.11
 ```
 
@@ -55,14 +55,21 @@ import { Button } from '@salutejs/plasma-homeds';
 
 Тема включает в себя цветовые и типографические токены.
 
-Доступны светлая и тёмная темы — `plasma_homeds__light` и `plasma_homeds__dark`.
+Доступны светлая и тёмная темы — `plasma_homeds_default__light` и `plasma_homeds_default__dark`.
+
+### Через импорт css-файла
 
 ```jsx
-import React from 'react';
-import { createGlobalStyle } from 'styled-components';
-import { plasma_homeds__light } from '@salutejs/plasma-themes';
+import '@sddsjs/plasma_homeds/css/plasma_homeds_default__light.css';
+```
 
-const Theme = createGlobalStyle(plasma_homeds__light);
+### Через styled-components
+
+```jsx
+import { createGlobalStyle } from 'styled-components';
+import { plasma_homeds_default__light } from '@sddsjs/plasma_homeds';
+
+const Theme = createGlobalStyle(plasma_homeds_default__light);
 
 // вызовите <Theme /> в корне приложения
 ```
@@ -72,17 +79,12 @@ const Theme = createGlobalStyle(plasma_homeds__light);
 ## Использование компонентов
 
 ```jsx
-import React from 'react';
-import { createGlobalStyle } from 'styled-components';
 import { Button, BodyL } from '@salutejs/plasma-homeds';
-import { plasma_homeds__light } from '@salutejs/plasma-themes';
-
-const Theme = createGlobalStyle(plasma_homeds__light);
+import '@sddsjs/plasma_homeds/css/plasma_homeds_default__light.css';
 
 export const App = () => {
     return (
         <>
-            <Theme />
             <BodyL>Hello, PLASMA HOMEDS!</BodyL>
             <Button>Кнопка</Button>
         </>
@@ -90,13 +92,10 @@ export const App = () => {
 };
 ```
 
-Дизайн-токены доступны в виде js-переменных:
-
--   базовый набор — из `@salutejs/plasma-themes/tokens`
--   уникальные токены темы — из `@salutejs/plasma-themes/tokens/plasma_homeds`.
+Дизайн-токены доступны в виде js-переменных из `@sddsjs/plasma_homeds`.
 
 ```jsx
-import { textAccent } from '@salutejs/plasma-themes/tokens';
+import { textAccent } from '@sddsjs/plasma_homeds';
 
 <p style={{ color: textAccent }}>Пример использования токена</p>;
 ```

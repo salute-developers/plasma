@@ -1,5 +1,5 @@
 import { css, segmentTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { surfaceTransparentSecondary, textAccent, textSecondary } from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { surfaceTransparentSecondary, textAccent, textSecondary } from '@sddsjs/plasma_homeds';
 
 export const config = {
     defaults: {

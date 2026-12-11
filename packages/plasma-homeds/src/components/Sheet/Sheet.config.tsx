@@ -1,10 +1,5 @@
 import { css, sheetTokens } from '@salutejs/plasma-new-hope/styled-components';
-import {
-    overlayBlur,
-    overlaySoft,
-    surfaceSolidCard,
-    surfaceSolidTertiary,
-} from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { overlayBlur, overlaySoft, surfaceSolidCard, surfaceSolidTertiary } from '@sddsjs/plasma_homeds';
 
 export const config = {
     defaults: {

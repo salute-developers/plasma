@@ -6,7 +6,7 @@ import {
     surfaceTransparentPrimary,
     surfaceTransparentSecondary,
     textPrimary,
-} from '@salutejs/plasma-themes/tokens/plasma_homeds';
+} from '@sddsjs/plasma_homeds';
 
 export const config = {
     defaults: {
