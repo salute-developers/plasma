@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Decorator } from '@storybook/react-vite';
 import { createGlobalStyle } from 'styled-components';
-import { plasma_b2c__light, plasma_b2c__dark } from '@salutejs/plasma-themes';
+import { sdds_netology_default__light, sdds_netology_default__dark } from '@sddsjs/sdds_netology';
 
 import { ViewContainer } from '../src/components/ViewContainer/ViewContainer';
 
@@ -33,8 +33,8 @@ export const ON_DARK_MODE = 'onDark';
 export const ON_LIGHT_MODE = 'onLight';
 
 const themes = {
-    [SDDS_NETOLOGY_LIGHT_THEME]: createGlobalStyle(plasma_b2c__light),
-    [SDDS_NETOLOGY_DARK_THEME]: createGlobalStyle(plasma_b2c__dark),
+    [SDDS_NETOLOGY_LIGHT_THEME]: createGlobalStyle(sdds_netology_default__light),
+    [SDDS_NETOLOGY_DARK_THEME]: createGlobalStyle(sdds_netology_default__dark),
 };
 
 type ViewType = {

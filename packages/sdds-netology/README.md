@@ -3,7 +3,7 @@
 [![license](https://img.shields.io/github/license/salute-developers/plasma)](https://github.com/salute-developers/plasma/blob/master/LICENSE.txt)
 [![npm version](https://img.shields.io/npm/v/@salutejs/sdds-netology.svg)](https://www.npmjs.com/package/@salutejs/sdds-netology)
 [![typescript](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/dev/typescript)](https://www.typescriptlang.org/)
-[![plasma-themes](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@salutejs/plasma-themes?filename=packages%2Fsdds-netology%2Fpackage.json)](https://www.npmjs.com/package/@salutejs/plasma-themes)
+[![sdds_netology](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/sdds_netology?filename=packages%2Fsdds-netology%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/sdds_netology)
 
 Реализация компонентов для создания веб-приложений.
 
@@ -25,7 +25,7 @@
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/sdds-netology @salutejs/plasma-themes
+$ npm install --save @salutejs/sdds-netology @sddsjs/sdds_netology
 ```
 
 Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
@@ -75,21 +75,21 @@ import { Button } from '@salutejs/sdds-netology/styled-components';
 
 Тема включает в себя цветовые и типографические токены.
 
-Доступны светлая и тёмная темы — `plasma_b2c__light` и `plasma_b2c__dark`.
+Доступны светлая и тёмная темы — `sdds_netology_default__light` и `sdds_netology_default__dark`.
 
 ### Через импорт css-файла
 
 ```jsx
-import '@salutejs/plasma-themes/css/plasma_b2c__light.css';
+import '@sddsjs/sdds_netology/css/sdds_netology_default__light.css';
 ```
 
 ### Через styled-components
 
 ```jsx
 import { createGlobalStyle } from 'styled-components';
-import { plasma_b2c__light } from '@salutejs/plasma-themes';
+import { sdds_netology_default__light } from '@sddsjs/sdds_netology';
 
-const Theme = createGlobalStyle(plasma_b2c__light);
+const Theme = createGlobalStyle(sdds_netology_default__light);
 
 // вызовите <Theme /> в корне приложения
 ```
@@ -101,7 +101,7 @@ const Theme = createGlobalStyle(plasma_b2c__light);
 ```jsx
 // App.tsx
 import { Button, BodyL } from '@salutejs/sdds-netology';
-import '@salutejs/plasma-themes/css/plasma_b2c__light.css';
+import '@sddsjs/sdds_netology/css/sdds_netology_default__light.css';
 
 export const App = () => {
     return (
@@ -113,13 +113,10 @@ export const App = () => {
 };
 ```
 
-Дизайн-токены доступны в виде js-переменных:
-
--   базовый набор — из `@salutejs/plasma-themes/tokens`
--   уникальные токены темы — из `@salutejs/plasma-themes/tokens/plasma_b2c`.
+Дизайн-токены доступны в виде js-переменных из `@sddsjs/sdds_netology`.
 
 ```jsx
-import { textAccent } from '@salutejs/plasma-themes/tokens';
+import { textAccent } from '@sddsjs/sdds_netology';
 
 <p style={{ color: textAccent }}>Пример использования токена</p>;
 ```

@@ -33,6 +33,6 @@ export {
     textSBold,
     textXS,
     textXSBold,
-} from '@salutejs/plasma-themes/tokens';
+} from '@sddsjs/sdds_netology';
 
-export * from '@salutejs/plasma-themes/tokens/plasma_b2c';
+export * from '@sddsjs/sdds_netology';

@@ -1,6 +1,6 @@
 import React, { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_b2c__dark, plasma_b2c__light } from '@salutejs/plasma-themes/es/themes';
+import { sdds_netology_default__dark, sdds_netology_default__light } from '@sddsjs/sdds_netology';
 import {
     InSpacingDecorator,
     getGroupedTypographyTokens,
@@ -49,8 +49,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, TypographyStructure> = {
-    'sdds-netology:light': getGroupedTypographyTokens(plasma_b2c__light[0]),
-    'sdds-netology:dark': getGroupedTypographyTokens(plasma_b2c__dark[0]),
+    'sdds-netology:light': getGroupedTypographyTokens(sdds_netology_default__light[0]),
+    'sdds-netology:dark': getGroupedTypographyTokens(sdds_netology_default__dark[0]),
 };
 
 type FontWeightControllerProps = {

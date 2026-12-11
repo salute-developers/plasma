@@ -73,9 +73,8 @@ module.exports = {
         themes: 'sdds-themes',
     },
     'sdds-netology': {
-        scope: [...commonScope, 'plasma-themes', 'plasma-new-hope'],
+        scope: [...commonScope, 'plasma-new-hope'],
         required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
-        themes: 'plasma-themes',
     },
     'sdds-scan': {
         scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
