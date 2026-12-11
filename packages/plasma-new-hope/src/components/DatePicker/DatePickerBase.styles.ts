@@ -96,7 +96,7 @@ export const baseCalendarTokens = `
     ${calendarBaseTokens.calendarQuarterFontLineHeight}: var(${tokens.calendarQuarterFontLineHeight});
     ${calendarBaseTokens.calendarQuarterFontWeight}: var(${tokens.calendarQuarterFontWeight});
     ${calendarBaseTokens.calendarQuarterSelectedFontWeight}: var(${tokens.calendarQuarterSelectedFontWeight});
-    
+
     ${calendarBaseTokens.calendarDaysPadding}: var(${tokens.calendarDaysPadding});
     ${calendarBaseTokens.calendarDayItemBorderRadius}: var(${tokens.calendarDayItemBorderRadius});
     ${calendarBaseTokens.calendarDayFontFamily}: var(${tokens.calendarDayFontFamily});
@@ -107,9 +107,9 @@ export const baseCalendarTokens = `
     ${calendarBaseTokens.calendarDayFontWeight}: var(${tokens.calendarDayFontWeight});
     ${calendarBaseTokens.calendarDaySelectedFontWeight}: var(${tokens.calendarDaySelectedFontWeight});
     ${calendarBaseTokens.calendarDayOfWeekColor}: var(${tokens.calendarDayOfWeekColor});
-    
+
     ${calendarBaseTokens.calendarEventItemBottom}: var(${tokens.calendarEventItemBottom});
-    
+
     ${calendarBaseTokens.calendarHeaderWrapperPadding}: var(${tokens.calendarHeaderWrapperPadding});
     ${calendarBaseTokens.calendarHeaderArrowGap}: var(${tokens.calendarHeaderArrowGap});
     ${calendarBaseTokens.calendarHeaderArrowPadding}: var(${tokens.calendarHeaderArrowPadding});
@@ -124,42 +124,47 @@ export const baseCalendarTokens = `
     ${calendarBaseTokens.calendarHeaderFontWeightBold}: var(${tokens.calendarHeaderFontWeightBold});
     ${calendarBaseTokens.calendarHeaderArrowColor}: var(${tokens.calendarHeaderArrowColor});
     ${calendarBaseTokens.calendarArrowHeaderCustomSize}: var(${tokens.calendarHeaderArrowCustomSize});
-    
+
     ${calendarBaseTokens.iconButtonHeight}: var(${tokens.iconButtonHeight});
     ${calendarBaseTokens.iconButtonWidth}: var(${tokens.iconButtonWidth});
     ${calendarBaseTokens.iconButtonPadding}: var(${tokens.iconButtonPadding});
     ${calendarBaseTokens.iconButtonRadius}: var(${tokens.iconButtonRadius});
     ${calendarBaseTokens.iconButtonFocusColor}: var(${tokens.iconButtonFocusColor});
 
-    ${calendarBaseTokens.tooltipPaddingTop} var(${tokens.tooltipPaddingTop});
-    ${calendarBaseTokens.tooltipPaddingRight} var(${tokens.tooltipPaddingRight});
-    ${calendarBaseTokens.tooltipPaddingBottom} var(${tokens.tooltipPaddingBottom});
-    ${calendarBaseTokens.tooltipPaddingLeft} var(${tokens.tooltipPaddingLeft});
-    ${calendarBaseTokens.tooltipMinHeight} var(${tokens.tooltipMinHeight});
-    ${calendarBaseTokens.tooltipBackgroundColor} var(${tokens.tooltipBackgroundColor});
-    ${calendarBaseTokens.tooltipBoxShadow} var(${tokens.tooltipBoxShadow});
-    ${calendarBaseTokens.tooltipBorderRadius} var(${tokens.tooltipBorderRadius});
-    ${calendarBaseTokens.tooltipColor} var(${tokens.tooltipColor});
-    ${calendarBaseTokens.tooltipTextFontFamily} var(${tokens.tooltipTextFontFamily});
-    ${calendarBaseTokens.tooltipTextFontSize} var(${tokens.tooltipTextFontSize});
-    ${calendarBaseTokens.tooltipTextFontStyle} var(${tokens.tooltipTextFontStyle});
-    ${calendarBaseTokens.tooltipTextFontWeight} var(${tokens.tooltipTextFontWeight});
-    ${calendarBaseTokens.tooltipTextFontLetterSpacing} var(${tokens.tooltipTextFontLetterSpacing});
-    ${calendarBaseTokens.tooltipTextFontLineHeight} var(${tokens.tooltipTextFontLineHeight});
-    ${calendarBaseTokens.tooltipContentLeftMargin} var(${tokens.tooltipContentLeftMargin});
-    ${calendarBaseTokens.tooltipArrowMaskWidth} var(${tokens.tooltipArrowMaskWidth});
-    ${calendarBaseTokens.tooltipArrowMaskHeight} var(${tokens.tooltipArrowMaskHeight});
-    ${calendarBaseTokens.tooltipArrowMaskImage} var(${tokens.tooltipArrowMaskImage});
-    ${calendarBaseTokens.tooltipArrowBackground} var(${tokens.tooltipArrowBackground});
-    ${calendarBaseTokens.tooltipArrowHeight} var(${tokens.tooltipArrowHeight});
-    ${calendarBaseTokens.tooltipArrowEdgeMargin} var(${tokens.tooltipArrowEdgeMargin});
+    ${calendarBaseTokens.tooltipPaddingTop}: var(${tokens.tooltipPaddingTop});
+    ${calendarBaseTokens.tooltipPaddingRight}: var(${tokens.tooltipPaddingRight});
+    ${calendarBaseTokens.tooltipPaddingBottom}: var(${tokens.tooltipPaddingBottom});
+    ${calendarBaseTokens.tooltipPaddingLeft}: var(${tokens.tooltipPaddingLeft});
+    ${calendarBaseTokens.tooltipMinHeight}: var(${tokens.tooltipMinHeight});
+    ${calendarBaseTokens.tooltipBackgroundColor}: var(${tokens.tooltipBackgroundColor});
+    ${calendarBaseTokens.tooltipBoxShadow}: var(${tokens.tooltipBoxShadow});
+    ${calendarBaseTokens.tooltipBorderRadius}: var(${tokens.tooltipBorderRadius});
+    ${calendarBaseTokens.tooltipColor}: var(${tokens.tooltipColor});
+    ${calendarBaseTokens.tooltipTextFontFamily}: var(${tokens.tooltipTextFontFamily});
+    ${calendarBaseTokens.tooltipTextFontSize}: var(${tokens.tooltipTextFontSize});
+    ${calendarBaseTokens.tooltipTextFontStyle}: var(${tokens.tooltipTextFontStyle});
+    ${calendarBaseTokens.tooltipTextFontWeight}: var(${tokens.tooltipTextFontWeight});
+    ${calendarBaseTokens.tooltipTextFontLetterSpacing}: var(${tokens.tooltipTextFontLetterSpacing});
+    ${calendarBaseTokens.tooltipTextFontLineHeight}: var(${tokens.tooltipTextFontLineHeight});
+    ${calendarBaseTokens.tooltipContentLeftMargin}: var(${tokens.tooltipContentLeftMargin});
+    ${calendarBaseTokens.tooltipArrowMaskWidth}: var(${tokens.tooltipArrowMaskWidth});
+    ${calendarBaseTokens.tooltipArrowMaskHeight}: var(${tokens.tooltipArrowMaskHeight});
+    ${calendarBaseTokens.tooltipArrowMaskImage}: var(${tokens.tooltipArrowMaskImage});
+    ${calendarBaseTokens.tooltipArrowBackground}: var(${tokens.tooltipArrowBackground});
+    ${calendarBaseTokens.tooltipArrowHeight}: var(${tokens.tooltipArrowHeight});
+    ${calendarBaseTokens.tooltipArrowEdgeMargin}: var(${tokens.tooltipArrowEdgeMargin});
 `;
 
 // NOTE: переопределение токенов Calendar
+// Размеры задаются токенами Calendar, а не напрямую через width/height: в css-сборке (linaria)
+// у обёртки и у базового класса Calendar одинаковая специфичность, и прямое переопределение
+// зависит от порядка подключения CSS-файлов.
 export const StyledCalendar = styled(Calendar)<{ innerWidth?: string; innerHeight?: string }>`
     flex-shrink: ${({ innerWidth }) => (innerWidth && innerWidth !== '0' ? '1' : '0')};
-    width: ${({ innerWidth }) => (innerWidth && innerWidth !== '0' ? '100%' : `var(${tokens.calendarWidth})`)};
-    height: ${({ innerHeight }) => (innerHeight && innerHeight !== '0' ? '100%' : `var(${tokens.calendarHeight})`)};
+    ${calendarBaseTokens.calendarContainerWidth}: ${({ innerWidth }) =>
+        innerWidth && innerWidth !== '0' ? '100%' : `var(${tokens.calendarWidth})`};
+    ${calendarBaseTokens.calendarContainerHeight}: ${({ innerHeight }) =>
+        innerHeight && innerHeight !== '0' ? '100%' : `var(${tokens.calendarHeight})`};
 
     ${baseCalendarTokens}
 `;
