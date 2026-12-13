@@ -1,13 +1,5 @@
 import { css, radioboxTokens } from '@salutejs/plasma-new-hope/styled-components';
-import {
-    bodyM,
-    bodyS,
-    bodyXS,
-    onDarkTextPrimary,
-    surfaceAccent,
-    textAccent,
-    textSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_scan';
+import { bodyM, bodyS, bodyXS, onDarkTextPrimary, surfaceAccent, textAccent, textSecondary } from '@sddsjs/sdds_scan';
 
 export const config = {
     defaults: {

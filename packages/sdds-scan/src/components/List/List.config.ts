@@ -1,12 +1,5 @@
 import { css, listTokens } from '@salutejs/plasma-new-hope/styled-components';
-import {
-    bodyL,
-    bodyM,
-    bodyS,
-    surfaceAccent,
-    surfaceTransparentSecondary,
-    textPrimary,
-} from '@salutejs/sdds-themes/tokens/sdds_scan';
+import { bodyL, bodyM, bodyS, surfaceAccent, surfaceTransparentSecondary, textPrimary } from '@sddsjs/sdds_scan';
 
 export const config = {
     defaults: {

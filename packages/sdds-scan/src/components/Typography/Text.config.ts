@@ -12,7 +12,7 @@ import {
     textXS,
     textXSBold,
     textXSMedium,
-} from '@salutejs/sdds-themes/tokens/sdds_scan';
+} from '@sddsjs/sdds_scan';
 
 export const configL = {
     defaults: {
