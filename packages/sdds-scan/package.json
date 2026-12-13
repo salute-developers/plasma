@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "@salutejs/plasma-new-hope": "0.398.0",
-    "@salutejs/sdds-themes": "0.89.0"
+    "@sddsjs/sdds_scan": "0.1.1"
   },
   "devDependencies": {
     "@babel/cli": "7.24.1",

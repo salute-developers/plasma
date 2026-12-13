@@ -21,7 +21,7 @@ const packages = {
     'sdds-netology': theme('@sddsjs/sdds_netology', 'sdds_netology_default__light', 'theme/themes'),
     'sdds-bizcom': theme('@salutejs/sdds-themes', 'sdds_bizcom__light'),
     'sdds-serv': theme('@sddsjs/sdds_serv', 'sdds_serv_default__light', 'theme/themes'),
-    'sdds-scan': theme('@salutejs/sdds-themes', 'sdds_scan__light'),
+    'sdds-scan': theme('@sddsjs/sdds_scan', 'sdds_scan_default__light', 'theme/themes'),
     'sdds-os': theme('@sddsjs/sdds_os', 'sdds_os_default__light', 'theme/themes'),
     'sdds-platform-ai': theme('@salutejs/sdds-themes', 'sdds_platform_ai__light'),
     'sdds-finai': theme('@sddsjs/sdds_finai', 'sdds_finai_default__light', 'theme/themes'),

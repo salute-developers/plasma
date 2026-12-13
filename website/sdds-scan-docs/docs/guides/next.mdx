@@ -33,10 +33,10 @@ import { Button } from '@salutejs/sdds-scan';
 
 ```tsx
 import type { AppProps } from "next/app";
-import { sdds_scan__light } from '@salutejs/sdds-themes';
+import { sdds_scan_default__light } from '@sddsjs/sdds_scan';
 import { createGlobalStyle } from "styled-components";
 
-const PlasmaTheme = createGlobalStyle(sdds_scan__light);
+const PlasmaTheme = createGlobalStyle(sdds_scan_default__light);
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -53,7 +53,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
 ```tsx
 import type { AppProps } from "next/app";
-import '@salutejs/sdds-themes/css/sdds_scan__light.css';
+import '@sddsjs/sdds_scan/css/sdds_scan_default__light.css';
 
 export default function App({ Component, pageProps }: AppProps) {
   return <Component {...pageProps} />;

@@ -29,7 +29,7 @@ import {
     textWarning,
     textWarningActive,
     textWarningHover,
-} from '@salutejs/sdds-themes/tokens/sdds_scan';
+} from '@sddsjs/sdds_scan';
 
 export const config = {
     defaults: {

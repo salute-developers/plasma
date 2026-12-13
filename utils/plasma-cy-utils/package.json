@@ -37,6 +37,7 @@
     "@sddsjs/sdds_netology": "0.1.2",
     "@sddsjs/sdds_os": "0.1.1",
     "@sddsjs/sdds_platform_ai": "0.3.0",
+    "@sddsjs/sdds_scan": "0.1.1",
     "@sddsjs/sdds_serv": "0.1.0",
     "@types/node": "18.16.20",
     "@types/react": "18.0.28",
