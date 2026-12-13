@@ -1,6 +1,7 @@
 import { generalReverted } from '@salutejs/plasma-colors';
 
 import { convertTheme } from './convertTheme';
+import { compareTokenNames } from './tokenOrder';
 
 type TokenState = 'active' | 'hover' | 'brightness';
 export type TokenData = {
@@ -30,6 +31,9 @@ export type GroupedTokens = {
 const tokensExclude = ['border-radius', 'shadow', 'plasma-typo', 'plasma-colors', 'spacing'];
 const hexLength = 7;
 const hexWithAlphaLength = 9;
+const categoryOrder = ['Default', 'OnDark', 'OnLight', 'Inverse'];
+const subcategoryOrder = ['Text', 'Surface', 'Outline', 'Background', 'Overlay', 'Data', 'Syntax'];
+const stateOrder = ['', 'hover', 'active', 'brightness'];
 const categoryPattern = /^(on-dark|dark|on-light|light|inverse)-/g;
 const stateSuffixPattern = (withHyphen = false) => new RegExp(`${withHyphen ? '-' : ''}(active|hover|brightness)`, 'g');
 
@@ -60,6 +64,18 @@ const getTokenNameInfo = (name: string) => {
     const subcategory = upperFirstLetter(nameWithState.split('-')[0]);
 
     return { clearName, subcategory, stateSuffix: stateSuffixName?.at(0) || null };
+};
+
+const compareColorTokens = (firstName: string, secondName: string) => {
+    const first = getTokenNameInfo(firstName);
+    const second = getTokenNameInfo(secondName);
+
+    return (
+        compareTokenNames(getTokenCategory(firstName), getTokenCategory(secondName), categoryOrder) ||
+        compareTokenNames(first.subcategory, second.subcategory, subcategoryOrder) ||
+        compareTokenNames(camelize(first.clearName), camelize(second.clearName)) ||
+        compareTokenNames(first.stateSuffix ?? '', second.stateSuffix ?? '', stateOrder)
+    );
 };
 
 const getTokenColorInfo = (value: string) => {
@@ -96,11 +112,11 @@ export const getOpacityFromHex = (color: string) => {
 export const getGroupedTokens = (themes: string): GroupedTokens => {
     const processedTokens = convertTheme(themes);
 
-    const filteredTokens = Object.entries(processedTokens).filter(
-        ([name]) => !tokensExclude.find((token) => name.includes(token)),
-    );
+    const sortedTokens = Object.entries(processedTokens)
+        .filter(([name]) => !tokensExclude.find((token) => name.includes(token)))
+        .sort(([first], [second]) => compareColorTokens(first, second));
 
-    return filteredTokens.reduce((acc, [name, value]) => {
+    return sortedTokens.reduce((acc, [name, value]) => {
         const category = getTokenCategory(name);
         const { clearName, subcategory, stateSuffix } = getTokenNameInfo(name);
         const tokenColorInfo = getTokenColorInfo(value);
