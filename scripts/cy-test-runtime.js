@@ -25,7 +25,7 @@ const packages = {
     'sdds-os': theme('@sddsjs/sdds_os', 'sdds_os_default__light', 'theme/themes'),
     'sdds-platform-ai': theme('@salutejs/sdds-themes', 'sdds_platform_ai__light'),
     'sdds-finai': theme('@sddsjs/sdds_finai', 'sdds_finai_default__light', 'theme/themes'),
-    'sdds-dfa': theme('@salutejs/sdds-themes', 'sdds_dfa__light'),
+    'sdds-dfa': theme('@sddsjs/sdds_dfa', 'sdds_dfa_default__light', 'theme/themes'),
 };
 
 const generateTestRuntime = ({ packageName, rootDir = path.resolve(__dirname, '..') }) => {

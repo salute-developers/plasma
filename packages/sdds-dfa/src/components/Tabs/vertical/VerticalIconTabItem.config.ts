@@ -1,11 +1,5 @@
 import { css, tabsTokens } from '@salutejs/plasma-new-hope/styled-components';
-import {
-    surfaceAccent,
-    textPrimary,
-    textSecondary,
-    textSecondaryActive,
-    textSecondaryHover,
-} from '@salutejs/sdds-themes/tokens/sdds_dfa';
+import { surfaceAccent, textPrimary, textSecondary, textSecondaryActive, textSecondaryHover } from '@sddsjs/sdds_dfa';
 
 export const config = {
     defaults: {

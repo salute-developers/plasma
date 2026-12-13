@@ -28,7 +28,7 @@ import WepAppExample from './_examples/_init_web_app.mdx';
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/sdds-dfa @salutejs/sdds-themes
+$ npm install --save @salutejs/sdds-dfa @sddsjs/sdds_dfa
 $ npm install --save styled-components@5.3.11
 ```
 
@@ -109,21 +109,14 @@ export const dsplL = ({
 } as unknown) as CSSObject;
 ```
 
-Есть два пути импорта токенов:
-
-:::tip
-Путь `@salutejs/sdds-themes/tokens/sdds_dfa` следует использовать, когда нужны токены, которые есть только в этой теме.
-:::
-
--   базовый набор — из `@salutejs/sdds-themes/tokens`
--   уникальные токены темы — из `@salutejs/sdds-themes/tokens/sdds_dfa`
+Все токены темы доступны из `@sddsjs/sdds_dfa`.
 
 Пример использования:
 
 ```jsx
 import React from 'react';
 import styled from 'styled-components';
-import { textAccent, backgroundPrimary, textL } from '@salutejs/sdds-themes/tokens';
+import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_dfa';
 
 const AppStyled = styled.div`
     padding: 2rem;

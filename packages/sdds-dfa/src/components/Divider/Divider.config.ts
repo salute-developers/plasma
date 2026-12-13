@@ -4,7 +4,7 @@ import {
     onDarkSurfaceTransparentTertiary,
     onLightSurfaceTransparentTertiary,
     surfaceTransparentTertiary,
-} from '@salutejs/sdds-themes/tokens/sdds_dfa';
+} from '@sddsjs/sdds_dfa';
 
 export const config = {
     defaults: {

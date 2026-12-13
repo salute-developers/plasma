@@ -35,7 +35,7 @@ import {
     textNegativeHover,
     textWarningHover,
     textPositiveHover,
-} from '@salutejs/sdds-themes/tokens/sdds_dfa';
+} from '@sddsjs/sdds_dfa';
 
 const baseItemView = `
     ${tokens.activeTitleColor}: ${textPrimary};

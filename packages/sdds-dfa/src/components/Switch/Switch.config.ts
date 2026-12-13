@@ -11,7 +11,7 @@ import {
     surfaceTransparentTertiaryHover,
     textPrimary,
     textSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_dfa';
+} from '@sddsjs/sdds_dfa';
 
 export const config = {
     defaults: {
