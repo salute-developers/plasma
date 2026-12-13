@@ -27,7 +27,7 @@ import {
     textAccent,
     textPrimary,
     textSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_dfa';
+} from '@sddsjs/sdds_dfa';
 
 const commonView = css`
     ${tokens.animationDuration}: 200ms;

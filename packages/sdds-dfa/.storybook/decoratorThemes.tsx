@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Decorator } from '@storybook/react-vite';
 import { createGlobalStyle } from 'styled-components';
-import { sdds_dfa__light, sdds_dfa__dark } from '@salutejs/sdds-themes';
+import { sdds_dfa_default__light, sdds_dfa_default__dark } from '@sddsjs/sdds_dfa';
 
 import { ViewContainer } from '../src/components/ViewContainer/ViewContainer';
 
@@ -33,8 +33,8 @@ export const ON_DARK_MODE = 'onDark';
 export const ON_LIGHT_MODE = 'onLight';
 
 const themes = {
-    [SDDS_DFA_LIGHT_THEME]: createGlobalStyle(sdds_dfa__light),
-    [SDDS_DFA_DARK_THEME]: createGlobalStyle(sdds_dfa__dark),
+    [SDDS_DFA_LIGHT_THEME]: createGlobalStyle(sdds_dfa_default__light),
+    [SDDS_DFA_DARK_THEME]: createGlobalStyle(sdds_dfa_default__dark),
 };
 
 type ViewType = {

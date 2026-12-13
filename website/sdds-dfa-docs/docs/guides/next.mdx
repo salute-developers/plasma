@@ -33,10 +33,10 @@ import { Button } from '@salutejs/sdds-dfa';
 
 ```tsx
 import type { AppProps } from "next/app";
-import { sdds_dfa__light } from '@salutejs/sdds-themes';
+import { sdds_dfa_default__light } from '@sddsjs/sdds_dfa';
 import { createGlobalStyle } from "styled-components";
 
-const PlasmaTheme = createGlobalStyle(sdds_dfa__light);
+const PlasmaTheme = createGlobalStyle(sdds_dfa_default__light);
 
 export default function App({ Component, pageProps }: AppProps) {
   return (

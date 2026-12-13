@@ -18,7 +18,7 @@ import {
     h6,
     h6Bold,
     h6Medium,
-} from '@salutejs/sdds-themes/tokens/sdds_dfa';
+} from '@sddsjs/sdds_dfa';
 
 export const configH1 = {
     defaults: {
