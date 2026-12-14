@@ -1,4 +1,18 @@
 {
+  "0.19.0": {
+    "date": "2026-12-14",
+    "core": [
+      {
+        "component": "DatePicker",
+        "children": [
+          {
+            "text": "исправлено схлопывание календаря в css-сборке: сетка дней и ячейки теряли размеры, если на странице подключён только DatePicker (без Calendar);\n\nтип `stretched` расширен до `boolean | { field?: boolean; dropdown?: boolean }`\n\nв FloatingPopove при нулевой доступной высоте теперь устанавливается height: auto, а не 0px\n\nдобавлено свойство `disableMinMaxValidation`  для отключения приведения некорректно выбранного промежутка к min/max значениям"
+          }
+        ]
+      }
+    ],
+    "lib": []
+  },
   "0.17.0": {
     "date": "2026-12-09",
     "core": [
