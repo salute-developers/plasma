@@ -251,7 +251,7 @@ describe('Examples', () => {
 npm run test --workspace=@salutejs/sdds-api-tests
 ```
 
-Это выполнит `rm -rf tests && node script.mjs && NODE_OPTIONS=--max-old-space-size=8192 tsc --noEmit -p ./tsconfig.typecheck.json` — сгенерирует тесты для всех библиотек и запустит typecheck.
+Это выполнит `rm -rf tests && node script.mjs && NODE_OPTIONS=--max-old-space-size=8192 tsc --noEmit -p ./tsconfig.typecheck.json` — сгенерирует тесты для всех библиотек и запустит typecheck. В PR ту же команду выполняет CI (`.github/workflows/ci-api-tests.yml`), поэтому ошибка в любой библиотеке блокирует PR.
 
 Если есть ошибки типов, определи, вызваны ли они ошибкой реализации или неверным ожиданием теста. Исправляй исходный файл в `src/`, а не сгенерированную копию в `tests/`, и перезапускай полную команду.
 
@@ -269,6 +269,7 @@ npm run test --workspace=@salutejs/sdds-api-tests
 8. **Юнионы с обеих сторон** — валидные комбинации И `@ts-expect-error` для невалидных, или `// TODO` если юнион "дырявый"
 9. **Не редактировать `utils/api-tests/tests/`** — каталог полностью пересоздаётся при запуске
 10. **Не оставлять временные фильтры** — список библиотек и `includeComponents` / `excludeComponents` задаются в `script.mjs`; CLI-флага для одного компонента нет
+11. **Значения `appearance` — в отдельном файле** — набор `appearance` каждая библиотека задаёт сама, поэтому проверки конкретных значений лежат в `{ComponentName}.appearance.api.test.tsx` рядом с основным тестом. Для библиотек без такого значения файл исключается в `script.mjs` записью вида `'TextField/TextField.appearance'`
 
 ---
 
