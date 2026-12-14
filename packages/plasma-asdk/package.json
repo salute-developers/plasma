@@ -1,6 +1,6 @@
 {
   "name": "@salutejs/plasma-asdk",
-  "version": "0.410.0",
+  "version": "0.411.0",
   "description": "Salute Design System / React UI kit for Assistant web applications",
   "author": "Salute Frontend Team <salute.developers@gmail.com>",
   "publishConfig": {
@@ -22,7 +22,7 @@
     "styled-components": "^5.3.11"
   },
   "dependencies": {
-    "@salutejs/plasma-new-hope": "0.396.0",
+    "@salutejs/plasma-new-hope": "0.397.0",
     "@salutejs/plasma-tokens": "1.163.0",
     "@salutejs/plasma-tokens-b2b": "1.75.0",
     "@salutejs/plasma-typo": "0.62.0"
