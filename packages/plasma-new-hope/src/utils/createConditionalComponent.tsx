@@ -5,6 +5,8 @@ import type {
     ComponentType,
     ComponentProps,
     ForwardRefExoticComponent,
+    PropsWithoutRef,
+    RefAttributes,
 } from 'react';
 
 import { DistributiveOmit, RefOf } from '../types';
@@ -47,15 +49,26 @@ type BuildProps<T extends ConditionalMap> =
 // `ref` должен подходить любому компоненту из ConditionalMap, поэтому берем объединение всех вариантов.
 type BuildRef<T extends ConditionalMap> = RefOf<T[keyof T]>;
 
+// Обычный forwardRef-компонент: пропсы всех вариантов и `ref`, подходящий любому из них.
+type ForwardRefComponent<T extends ConditionalMap> = ForwardRefExoticComponent<
+    PropsWithoutRef<BuildProps<T>> & RefAttributes<BuildRef<T>>
+>;
+
 // `ComponentProps` приводит перегруженный компонент к его сигнатуре по умолчанию,
-// поэтому для компонентов, обернутых в createConditionalComponent нужно сохранить полиморфную сигнатуру.
+// поэтому для полиморфных компонентов, обернутых в createConditionalComponent, нужно сохранить полиморфную сигнатуру.
+//
+// Проверка `extends PolymorphicForwardRefComponent` структурная: ей удовлетворяет и обычный forwardRef-компонент.
+// У него `DefaultElement` вывести не из чего, и он расширяется до `ElementType`.
+// Такой компонент не полиморфный: полиморфная сигнатура добавила бы ему индексную сигнатуру в пропсы.
 type ConditionalComponent<T extends ConditionalMap> = T['default'] extends PolymorphicForwardRefComponent<
     infer DefaultElement,
     infer _OwnProps
 >
-    ? ForwardRefExoticComponent<BuildProps<T>> &
-          PolymorphicForwardRefComponent<DefaultElement, DistributiveOmit<BuildProps<T>, 'as'>>
-    : ForwardRefExoticComponent<BuildProps<T>>;
+    ? ElementType extends DefaultElement
+        ? ForwardRefComponent<T>
+        : ForwardRefExoticComponent<BuildProps<T>> &
+              PolymorphicForwardRefComponent<DefaultElement, DistributiveOmit<BuildProps<T>, 'as'>>
+    : ForwardRefComponent<T>;
 
 /**
  * Утилита для создания компонента, который выбирает реализацию по `appearance`

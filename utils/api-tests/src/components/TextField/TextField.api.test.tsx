@@ -1,6 +1,15 @@
 import * as React from 'react';
-import type { ComponentProps, ReactNode, CSSProperties, AriaRole, ReactElement, KeyboardEvent } from 'react';
-import { useState } from 'react';
+import type {
+    ComponentProps,
+    ReactNode,
+    CSSProperties,
+    AriaRole,
+    ReactElement,
+    KeyboardEvent,
+    ChangeEvent,
+    RefObject,
+} from 'react';
+import { forwardRef, useState } from 'react';
 import { describe, it } from 'node:test';
 import { expectTypeOf } from 'expect-type';
 import { TextField } from '@salutejs/plasma-b2c';
@@ -279,5 +288,41 @@ describe('Examples', () => {
                 />
             );
         };
+    });
+});
+
+// https://github.com/salute-developers/plasma/issues/3479
+describe('ComponentProps', () => {
+    it('does not accept unknown props', () => {
+        // Индексная сигнатура в пропсах делает допустимым любой ключ
+        expectTypeOf<string>().not.toExtend<keyof TextFieldProps>();
+
+        // @ts-expect-error
+        expectTypeOf<TextFieldProps>({ notAProp: 123 });
+
+        // @ts-expect-error
+        void (<TextField notAProp={123} />);
+    });
+
+    it('keeps ref type', () => {
+        expectTypeOf<RefObject<HTMLInputElement>>().toExtend<TextFieldProps['ref']>();
+        expectTypeOf<RefObject<HTMLButtonElement>>().not.toExtend<TextFieldProps['ref']>();
+    });
+
+    it('forwardRef wrapper keeps callback types', () => {
+        const Wrapper = forwardRef<HTMLInputElement, TextFieldProps>((props, ref) => (
+            <TextField {...props} ref={ref} />
+        ));
+
+        void (
+            <Wrapper
+                onChange={(event) => {
+                    expectTypeOf(event).toEqualTypeOf<ChangeEvent<HTMLInputElement>>();
+                }}
+            />
+        );
+
+        // @ts-expect-error
+        void (<Wrapper notAProp={123} />);
     });
 });
