@@ -58,6 +58,18 @@ describe('аргументы story доходят до ядра', () => {
         }
     });
 
+    it.each(['Steps', 'StepItem'])('%s: disabled остаётся при смене числа пройденных шагов', (component) => {
+        const { container, rerender } = renderStory(component, { quantity: 3, completedSteps: 1, disabled: true });
+        const { args, render: Story } = story(component);
+        const props = { ...Object.fromEntries(args.map((arg) => [arg.name, arg.value])), quantity: 3, disabled: true };
+
+        rerender(<Story relatedComponents={{}} {...props} completedSteps={2} />);
+        const steps = [...container.querySelectorAll('.step-item')];
+
+        expect(steps.length).toBeGreaterThan(1);
+        expect(steps.every((step) => step.classList.contains('item-disabled'))).toBe(true);
+    });
+
     it('Steps и StepItem: огромное число шагов ограничено 20', () => {
         const huge = 1_000_000_000;
 
