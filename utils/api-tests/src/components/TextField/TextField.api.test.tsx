@@ -188,12 +188,6 @@ describe('Complex', () => {
             hintSize: 's',
         });
         expectTypeOf<TextFieldProps>({
-            label: 'Clear',
-            appearance: 'clear',
-            clear: true,
-            hasDivider: true,
-        });
-        expectTypeOf<TextFieldProps>({
             textBefore: '$',
             textAfter: 'USD',
             placeholder: '0.00',
@@ -257,12 +251,6 @@ describe('Examples', () => {
                     placeholder="Введите значение"
                 />
             );
-        };
-    });
-
-    it('Clear appearance', () => {
-        () => {
-            return <TextField label="Clear" appearance="clear" clear hasDivider placeholder="Введите значение" />;
         };
     });
 

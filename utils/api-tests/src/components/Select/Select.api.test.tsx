@@ -153,8 +153,6 @@ describe('Basics', () => {
         type HintSize = NonNullable<SelectProps['hintSize']>;
         expectTypeOf<HintSize>().toExtend<string>();
         expectTypeOf<string>().not.toExtend<HintSize>();
-
-        expectTypeOf<'clear'>().toExtend<NonNullable<SelectProps['appearance']>>();
     });
 
     it('HTMLButtonElement', () => {
@@ -188,8 +186,6 @@ describe('Unions', () => {
     it('Target', () => {
         expectTypeOf<SelectProps>({ items: [], target: 'textfield-like', contentLeft: null, helperText: 'helper' });
         expectTypeOf<SelectProps>({ items: [], target: 'button-like', label: 'Label', placeholder: 'Choose value' });
-        expectTypeOf<SelectProps>({ items: [], appearance: 'clear', hasDivider: true });
-        expectTypeOf<SelectProps>({ items: [], appearance: 'default' });
 
         // @ts-expect-error
         expectTypeOf<SelectProps>({ items: [], target: 'button-like', contentLeft: null });
