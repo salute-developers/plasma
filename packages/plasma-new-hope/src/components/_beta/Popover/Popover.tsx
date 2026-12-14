@@ -30,7 +30,7 @@ import type { PopoverProps } from './Popover.types';
 import styles from './Popover.module.css';
 
 const CloseIcon = () => (
-    <svg className={styles.closeIcon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg className={cls(styles.closeIcon, classes.popoverCloseIcon)} viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M5 19L19 5M5 5l14 14" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
     </svg>
 );
@@ -144,7 +144,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
 
     return (
         <>
-            <Slot ref={refs.setReference} {...getReferenceProps()}>
+            <Slot ref={refs.setReference} {...getReferenceProps({ className: classes.popoverTarget })}>
                 {target}
             </Slot>
 
@@ -153,7 +153,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
                     <FloatingFocusManager context={context}>
                         <div
                             ref={refs.setFloating}
-                            className={cls(styles.root, _configClassName)}
+                            className={cls(styles.root, _configClassName, classes.popoverPositioner)}
                             style={{
                                 ...floatingStyles,
                                 zIndex,
@@ -177,14 +177,14 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
                                     {hasTail && (
                                         <div
                                             ref={arrowRef}
-                                            className={styles.tail}
+                                            className={cls(styles.tail, classes.popoverTail)}
                                             data-side={side}
                                             style={tailStyle}
                                             aria-hidden="true"
                                         />
                                     )}
 
-                                    <div className={styles.content}>{children}</div>
+                                    <div className={cls(styles.content, classes.popoverContent)}>{children}</div>
 
                                     {appearance === 'closeInner' && (
                                         <button

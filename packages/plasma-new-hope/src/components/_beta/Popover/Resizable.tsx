@@ -17,6 +17,17 @@ const publicClasses = {
     containerNoSelect: 'resizable-container-no-select',
 };
 
+const handleClasses = {
+    top: 'resizable-top-handle',
+    right: 'resizable-right-handle',
+    bottom: 'resizable-bottom-handle',
+    left: 'resizable-left-handle',
+    topRight: 'resizable-top-right-handle',
+    bottomRight: 'resizable-bottom-right-handle',
+    bottomLeft: 'resizable-bottom-left-handle',
+    topLeft: 'resizable-top-left-handle',
+};
+
 const getResizeDirections = (directions?: ResizeDirections) => {
     if (!directions) {
         return {
@@ -192,6 +203,7 @@ export const Resizable: FC<PropsWithChildren<ResizableProps>> = ({
                 topLeft: getIcon('topLeft', resizable),
             }}
             className={publicClasses.container}
+            handleClasses={handleClasses}
             handleStyles={handleStyles}
             handleWrapperClass={publicClasses.handleWrapper}
         >
