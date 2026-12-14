@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { mount, getComponent, getDescribeFN, hasComponent, getBaseVisualTests, PadMe } from '@salutejs/plasma-cy-utils';
+import {
+    mount,
+    getComponent,
+    getDescribeFN,
+    hasComponent,
+    getBaseVisualTests,
+    PadMe,
+    skipForPackages,
+} from '@salutejs/plasma-cy-utils';
 // @ts-ignore
 import { IconPlasma } from 'override/_Icon';
 
@@ -15,6 +23,8 @@ const componentButtonExists = hasComponent('Button');
 const componentIconButtonExists = hasComponent('IconButton');
 const describeFn = getDescribeFN('DatePicker');
 const describeFnRange = getDescribeFN('DatePickerRange');
+const itSkipCs = skipForPackages(['sdds-cs']);
+const longHintText = 'Текст подсказки Текст подсказкиТекст подсказки Текст подсказки';
 
 const matchImageSnapshotWithTreshold = () =>
     cy.matchImageSnapshot({
@@ -438,6 +448,28 @@ describeFn('DatePicker', () => {
         cy.get('button.reset-null-btn').click();
         cy.get('input').first().click();
 
+        cy.matchImageSnapshot();
+    });
+
+    itSkipCs('long hint above open calendar', () => {
+        mount(
+            <div style={{ width: 360 }}>
+                <Demo
+                    label="Label"
+                    renderFromDate={new Date(2024, 11, 14)}
+                    hintText={longHintText}
+                    hintTrigger="hover"
+                    hintWidth="10rem"
+                    hintPlacement="bottom"
+                />
+            </div>,
+        );
+
+        cy.get('input').first().click();
+        assertDatePickerPopoverOpen();
+        cy.get('.popover-target svg').trigger('mouseover');
+        cy.contains(longHintText).should('be.visible');
+        assertDatePickerPopoverOpen();
         cy.matchImageSnapshot();
     });
 });

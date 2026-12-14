@@ -441,6 +441,7 @@ export const textFieldRoot = (Root: RootProps<HTMLDivElement, TextFieldRootProps
                         clearClass,
                         hasDividerClass,
                         hasInnerHintClass,
+                        isHintVisible && classes.hintOpened,
                         classes.textFieldGroupItem,
                         className,
                     )}

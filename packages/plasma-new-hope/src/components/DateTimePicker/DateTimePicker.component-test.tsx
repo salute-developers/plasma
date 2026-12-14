@@ -19,6 +19,8 @@ const componentExists = hasComponent('DateTimePicker');
 const componentButtonExists = hasComponent('Button');
 const describeFn = getDescribeFN('DateTimePicker');
 const itSkip = skipForPackages(['plasma-b2c', 'plasma-web']);
+const itSkipLongHint = skipForPackages(['plasma-b2c', 'plasma-web', 'sdds-cs']);
+const longHintText = 'Текст подсказки Текст подсказкиТекст подсказки Текст подсказки';
 const itSkipClear = skipForPackages([
     'sdds-cs',
     'sdds-dfa',
@@ -799,6 +801,36 @@ describeFn('DateTimePicker', () => {
 
         cy.get('body').find('[data-active="true"]').last().should('be.visible');
         cy.get('[data-column][data-active="true"]').should(expectTimeItemsAtTop);
+        cy.matchImageSnapshot();
+    });
+
+    itSkipLongHint('long hint above open calendar', () => {
+        cy.viewport(750, 700);
+
+        mount(
+            <div style={{ width: 360 }}>
+                <DateTimePicker
+                    label="Label"
+                    renderFromDate={new Date(2026, 3, 1)}
+                    hintText={longHintText}
+                    hintTrigger="hover"
+                    hintWidth="10rem"
+                    hintPlacement="bottom"
+                />
+            </div>,
+        );
+
+        cy.get('input').first().click();
+        cy.get('.plasma_date-time-picker-root').should('be.visible');
+        cy.get('input')
+            .first()
+            .parents('[data-root]')
+            .first()
+            .within(() => {
+                cy.get('.popover-target svg').trigger('mouseover');
+            });
+        cy.contains(longHintText).should('be.visible');
+        cy.get('.plasma_date-time-picker-root').should('be.visible');
         cy.matchImageSnapshot();
     });
 });
