@@ -1,10 +1,14 @@
-import React, { useRef, CSSProperties } from 'react';
-import type { ReactNode, UIEvent } from 'react';
+import React, { useRef, useCallback, useImperativeHandle, CSSProperties } from 'react';
+import type { ReactNode, UIEvent, Key, Ref } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { getHeightAsNumber } from 'src/utils';
 
 import { tokens } from '../../Combobox.tokens';
 import { VirtualScrollContainer } from '../../Combobox.styles';
+
+export interface VirtualListApi {
+    scrollToIndex: (index: number) => void;
+}
 
 interface Props<T> {
     items: T[];
@@ -13,6 +17,9 @@ interface Props<T> {
     onScroll?: (e: UIEvent<HTMLElement>) => void;
     estimateSize?: number;
     rowGap?: string;
+    // Стабильный ключ строки. Нужен, когда индексы строк меняются без изменения самих элементов.
+    getItemKey?: (item: T, index: number) => Key;
+    apiRef?: Ref<VirtualListApi>;
 }
 
 export function VirtualList<T>({
@@ -22,14 +29,32 @@ export function VirtualList<T>({
     estimateSize = 48,
     renderItem,
     rowGap = `var(${tokens.listGap}, 0)`,
+    getItemKey,
+    apiRef,
 }: Props<T>) {
     const parentRef = useRef<HTMLDivElement>(null);
+
+    // Ссылка на функцию должна меняться только вместе с items,
+    // иначе виртуализатор пересчитывает измерения всех строк на каждый рендер.
+    const getVirtualItemKey = useCallback((index: number) => (getItemKey ? getItemKey(items[index], index) : index), [
+        items,
+        getItemKey,
+    ]);
 
     const virtualizer = useVirtualizer({
         count: items.length,
         getScrollElement: () => parentRef.current,
         estimateSize: () => estimateSize,
+        getItemKey: getItemKey ? getVirtualItemKey : undefined,
     });
+
+    useImperativeHandle(
+        apiRef,
+        () => ({
+            scrollToIndex: (index) => virtualizer.scrollToIndex(index, { align: 'auto' }),
+        }),
+        [virtualizer],
+    );
 
     const virtualItems = virtualizer.getVirtualItems();
 

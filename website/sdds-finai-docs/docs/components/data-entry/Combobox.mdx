@@ -443,6 +443,46 @@ export function App() {
         }
         ```
     </TabItem>
+    <TabItem value="virtualTree" label="Virtual TreeView">
+        В режиме `treeView` свойство `virtual` виртуализирует все раскрытые уровни дерева: в DOM находятся только видимые строки, даже если у одного узла тысячи дочерних элементов.
+        Высота списка задаётся свойством `listMaxHeight`.
+
+        В примере у каждого из двух узлов по 10 000 дочерних элементов. Раскройте узел или начните вводить текст, например `9999`.
+
+       ```tsx live
+        import React from 'react';
+        import { Combobox } from '@salutejs/sdds-finai';
+
+        const createLeaves = (group, count) =>
+            Array.from({ length: count }, (_, i) => ({
+                value: `${group}-${i}`,
+                label: `${group} ${i}`,
+            }));
+
+        const items = [
+            { value: 'clients', label: 'Клиенты', items: createLeaves('Клиент', 10000) },
+            { value: 'contracts', label: 'Договоры', items: createLeaves('Договор', 10000) },
+        ];
+
+        export function App() {
+            return (
+                <div style={{ height: "300px" }}>
+                    <div style={{width: "300px" }}>
+                        <Combobox
+                            items={items}
+                            treeView
+                            virtual
+                            arrowPlacement="left"
+                            listMaxHeight="200px"
+                            placeholder="Выберите значение"
+                            label="Справочник"
+                        />
+                    </div>
+                </div>
+            );
+        }
+        ```
+    </TabItem>
     <TabItem value="infinite" label="Infinite Loading">
         Пример с бесконечной загрузкой элементов в списке.
 

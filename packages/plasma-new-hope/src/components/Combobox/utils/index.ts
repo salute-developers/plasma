@@ -9,3 +9,4 @@ export * from './getTextValue';
 export * from './mapCheckedVariants';
 export * from './syncCheckedState';
 export * from './hasOuterValue';
+export * from './flattenVisibleTree';
