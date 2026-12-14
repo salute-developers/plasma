@@ -2,7 +2,8 @@
  * basicLib - библиотека для исходных файлов. Компоненты для тестов должны браться только из нее.
  * libs - массив с библиотеками, в которых будет проверяться API.
  * Происходит это заменой импорта с basicLib на нужную в данный момент библиотеку.
- * Далее скрипт генерирует файлы на основе этих мета-данных и уже после этого запускается тестирование. */
+ * Далее скрипт генерирует файлы на основе этих мета-данных и уже после этого запускается тестирование.
+ * Файлы из sharedDir копируются в tests/shared без вариантов для отдельных библиотек. */
 
 import fs from 'fs';
 import path from 'path';
@@ -62,6 +63,7 @@ const config = {
     ],
     includeComponents: [],
     excludeComponents: [],
+    sharedDir: 'utils',
     srcDir: 'src',
     outDir: 'tests',
 };
@@ -109,12 +111,21 @@ const config = {
         let generatedFilesCount = 0;
 
         files.forEach((filePath) => {
-            if (shouldSkipComponent(filePath, config)) {
+            const relPath = path.relative(SRC_DIR, filePath);
+            const originalContent = fs.readFileSync(filePath, 'utf8');
+
+            if (relPath.split(path.sep)[0] === config.sharedDir) {
+                const targetPath = path.join(OUT_DIR, 'shared', path.relative(config.sharedDir, relPath));
+
+                fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+                fs.writeFileSync(targetPath, originalContent);
+                generatedFilesCount += 1;
                 return;
             }
 
-            const relPath = path.relative(SRC_DIR, filePath);
-            const originalContent = fs.readFileSync(filePath, 'utf8');
+            if (shouldSkipComponent(filePath, config)) {
+                return;
+            }
 
             config.libs.forEach(({ name, includeComponents, excludeComponents }) => {
                 if (shouldSkipComponent(filePath, { includeComponents, excludeComponents })) {

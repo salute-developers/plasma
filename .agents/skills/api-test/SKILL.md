@@ -14,6 +14,7 @@ allowed-tools: Glob, Grep, Read, Write, Edit, Bash, Agent
 
 -   Тесты: `utils/api-tests/src/components/{ComponentName}/{ComponentName}.api.test.tsx`
 -   `utils/api-tests/script.mjs` копирует тесты из `src/` в `tests/{lib}/`, заменяя импорт `@salutejs/plasma-b2c` на каждую целевую библиотеку
+-   Общие тесты утилит из `src/utils/` копируются один раз в `tests/shared/` без генерации вариантов для вертикалей и замены импортов
 -   `utils/api-tests/tests/` генерируется при запуске, исключён из Git и не редактируется вручную
 
 ---
@@ -258,7 +259,7 @@ npm run test --workspace=@salutejs/sdds-api-tests
 
 ## Важные правила
 
-1. **Только `@salutejs/plasma-b2c`** в импортах — `script.mjs` заменит на остальные библиотеки
+1. **Только `@salutejs/plasma-b2c`** в импортах компонентных тестов — `script.mjs` заменит на остальные библиотеки. В общих тестах из `src/utils/` импортируй публичный API `@salutejs/plasma-new-hope`
 2. **Типы из `plasma-new-hope`** как источник истины — не тестировать b2c-only пропсы (например `status`, `caption`, `animatedHint` для TextField). Проп может быть b2c-only для одного компонента, но общим для другого (например `helperText` — b2c-only в TextField, но общий в Combobox). Всегда проверять по new-hope типам конкретного компонента
 3. **Вариативные пропсы** — паттерн `toExtend`, НЕ `toEqualTypeOf` — конфиги сужают по-разному в каждой библиотеке
 4. **Не проверять `@deprecated` пропсы** (помеченные `@deprecated`)
