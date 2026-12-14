@@ -92,13 +92,15 @@ const useSteps = (args: any) => {
     const { quantity, title, content, indicatorType, simple, size, disabled, completedSteps } = args;
     const [items, setItems] = useState<any[]>([]);
 
+    // `disabled` входит в каждое построение шагов: иначе смена другого аргумента снимала бы его с шагов.
     useEffect(() => {
-        setItems(buildItems({ quantity, title, content, indicatorType, simple, size, completedSteps }));
-    }, [quantity, title, content, indicatorType, simple, size, completedSteps]);
-
-    useEffect(() => {
-        setItems((current) => current.map((item) => ({ ...item, disabled })));
-    }, [disabled]);
+        setItems(
+            buildItems({ quantity, title, content, indicatorType, simple, size, completedSteps }).map((item) => ({
+                ...item,
+                disabled,
+            })),
+        );
+    }, [quantity, title, content, indicatorType, simple, size, completedSteps, disabled]);
 
     const onChange = (_item: any, index: number, prevIndex?: number) => {
         setItems((current) =>
