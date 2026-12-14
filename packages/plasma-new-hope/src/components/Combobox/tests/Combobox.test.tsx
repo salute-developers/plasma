@@ -304,3 +304,60 @@ describe('Combobox', () => {
         expect(onChange).toHaveBeenCalledTimes(1);
     });
 });
+
+describe('Combobox treeView virtual', () => {
+    const LEAVES_COUNT = 10000;
+    const hugeTree = [
+        {
+            value: 'parent',
+            label: 'Родитель',
+            items: Array.from({ length: LEAVES_COUNT }, (_, index) => ({
+                value: `leaf-${index}`,
+                label: `Лист ${index}`,
+            })),
+        },
+        { value: 'sibling', label: 'Сосед' },
+    ];
+    const mountedRowsCount = () => document.querySelectorAll('[role="treeitem"]').length;
+
+    it('mounts only visible rows of an expanded node', async () => {
+        await render(<Combobox items={hugeTree} treeView virtual listMaxHeight="300px" />);
+        await input().click();
+        await item('Родитель').click();
+
+        await expect.element(item('Лист 0')).toBeInTheDocument();
+        expect(mountedRowsCount()).toBeLessThan(100);
+        await expect.element(item('Родитель')).toHaveAttribute('aria-expanded', 'true');
+        await expect.element(item('Лист 0')).toHaveAttribute('aria-level', '2');
+        await expect.element(item('Лист 0')).toHaveAttribute('aria-setsize', String(LEAVES_COUNT));
+
+        await item('Родитель').click();
+        await expect.element(item('Лист 0')).not.toBeInTheDocument();
+        await expect.element(item('Сосед')).toBeInTheDocument();
+    });
+
+    it('scrolls to the focused row that is not mounted yet', async () => {
+        await render(<Combobox items={hugeTree} treeView virtual listMaxHeight="300px" />);
+        await input().click();
+        // Фокус на «Сосед», затем раскрываем «Родитель»: ArrowUp ведёт к его последнему листу.
+        await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+        await item('Родитель').click();
+        await expect.element(item('Лист 0')).toBeInTheDocument();
+        // Клик по строке забирает фокус у поля ввода, возвращаем его без повторного клика.
+        (input().element() as HTMLElement).focus();
+        await userEvent.keyboard('{ArrowUp}');
+
+        await expect.element(item(`Лист ${LEAVES_COUNT - 1}`)).toBeInTheDocument();
+        await expect.element(item('Лист 0')).not.toBeInTheDocument();
+        expect(mountedRowsCount()).toBeLessThan(100);
+    });
+
+    it('selects a leaf from the virtualized level', async () => {
+        const onChange = vi.fn();
+        await render(<Combobox items={hugeTree} treeView virtual listMaxHeight="300px" onChange={onChange} />);
+        await input().click();
+        await item('Родитель').click();
+        await item('Лист 3').click();
+        expect(onChange).toHaveBeenLastCalledWith('leaf-3', expect.objectContaining({ value: 'leaf-3' }));
+    });
+});
