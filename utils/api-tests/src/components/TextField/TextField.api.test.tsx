@@ -17,7 +17,6 @@ describe('Basics', () => {
         expectTypeOf<TextFieldProps>().toHaveProperty('contentRight').toEqualTypeOf<ReactElement | undefined>();
         expectTypeOf<TextFieldProps>().toHaveProperty('textBefore').toEqualTypeOf<string | undefined>();
         expectTypeOf<TextFieldProps>().toHaveProperty('textAfter').toEqualTypeOf<string | undefined>();
-        expectTypeOf<TextFieldProps>().toHaveProperty('appearance').toEqualTypeOf<'default' | 'clear' | undefined>();
         expectTypeOf<TextFieldProps>().toHaveProperty('disabled').toEqualTypeOf<boolean | undefined>();
         expectTypeOf<TextFieldProps>().toHaveProperty('readOnly').toEqualTypeOf<boolean | undefined>();
         expectTypeOf<TextFieldProps>().toHaveProperty('keepPlaceholder').toEqualTypeOf<boolean | undefined>();
@@ -41,9 +40,16 @@ describe('Basics', () => {
         expectTypeOf<TextFieldProps>().toHaveProperty('hintOffset').toEqualTypeOf<[number, number] | undefined>();
         expectTypeOf<TextFieldProps>().toHaveProperty('hintWidth').toEqualTypeOf<string | undefined>();
         expectTypeOf<TextFieldProps>().toHaveProperty('hintContentLeft').toEqualTypeOf<ReactNode>();
+        expectTypeOf<string>().not.toExtend<keyof TextFieldProps>();
+        // @ts-expect-error
+        expectTypeOf<TextFieldProps>({ notAProp: 123 });
     });
 
     it('Variations', () => {
+        type Appearance = NonNullable<TextFieldProps['appearance']>;
+        expectTypeOf<Appearance>().toExtend<string>();
+        expectTypeOf<string>().not.toExtend<Appearance>();
+
         type View = NonNullable<TextFieldProps['view']>;
         expectTypeOf<View>().toExtend<string>();
         expectTypeOf<string>().not.toExtend<View>();
@@ -196,6 +202,16 @@ describe('Complex', () => {
 });
 
 describe('Examples', () => {
+    it('ComponentProps inference', () => {
+        () => {
+            const Wrapper = React.forwardRef<HTMLInputElement, TextFieldProps>((props, ref) => (
+                <TextField {...props} ref={ref} />
+            ));
+
+            return <Wrapper onChange={(event) => event.currentTarget.value} />;
+        };
+    });
+
     it('Basic', () => {
         () => {
             const [value, setValue] = useState('');

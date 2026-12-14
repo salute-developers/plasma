@@ -4,7 +4,9 @@ import type {
     ComponentPropsWithoutRef,
     ComponentType,
     ComponentProps,
-    ForwardRefExoticComponent,
+    NamedExoticComponent,
+    PropsWithoutRef,
+    RefAttributes,
 } from 'react';
 
 import { DistributiveOmit, RefOf } from '../types';
@@ -47,15 +49,57 @@ type BuildProps<T extends ConditionalMap> =
 // `ref` должен подходить любому компоненту из ConditionalMap, поэтому берем объединение всех вариантов.
 type BuildRef<T extends ConditionalMap> = RefOf<T[keyof T]>;
 
+// Для настоящего полиморфного компонента извлекает только его собственные пропсы,
+// без HTML-пропсов и ref элемента по умолчанию. Обычный forwardRef тоже проходит
+// структурную проверку, поэтому при широком DefaultElement возвращает полные ComponentPropsWithoutRef.
+type OwnPropsOf<C extends ElementType> = C extends PolymorphicForwardRefComponent<infer DefaultElement, infer OwnProps>
+    ? ElementType extends DefaultElement
+        ? PropsOf<C>
+        : OwnProps
+    : PropsOf<C>;
+
+// Собирает собственные пропсы вариантов для полиморфной сигнатуры.
+// HTML-пропсы и ref добавляются позже через PolymorphicForwardRefComponent:
+// повторное их включение через PropsOf ломало проверку union по appearance.
+type BuildOwnProps<T extends ConditionalMap> =
+    | Merge<
+          OwnPropsOf<T['default']>,
+          {
+              /**
+               * Стиль для UI конфигурации
+               * Влияет на выбор предустановленного набора токенов
+               * @default default
+               */
+              appearance?: 'default';
+          }
+      >
+    | {
+          [K in VariantKeys<T>]: Merge<
+              OwnPropsOf<T[K]>,
+              {
+                  appearance: K;
+              }
+          >;
+      }[VariantKeys<T>];
+
+type ForwardRefProps<T extends ConditionalMap> = PropsWithoutRef<BuildProps<T>> & RefAttributes<BuildRef<T>>;
+
+// NamedExoticComponent использует тип возврата установленной версии @types/react
+// и не добавляет defaultProps и propTypes, несовместимые со styled-components для union-пропсов.
+type ForwardRefComponent<T extends ConditionalMap> = NamedExoticComponent<ForwardRefProps<T>>;
+
 // `ComponentProps` приводит перегруженный компонент к его сигнатуре по умолчанию,
-// поэтому для компонентов, обернутых в createConditionalComponent нужно сохранить полиморфную сигнатуру.
+// поэтому для полиморфных компонентов, обернутых в createConditionalComponent, нужно сохранить полиморфную сигнатуру.
 type ConditionalComponent<T extends ConditionalMap> = T['default'] extends PolymorphicForwardRefComponent<
     infer DefaultElement,
-    infer _OwnProps
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    any
 >
-    ? ForwardRefExoticComponent<BuildProps<T>> &
-          PolymorphicForwardRefComponent<DefaultElement, DistributiveOmit<BuildProps<T>, 'as'>>
-    : ForwardRefExoticComponent<BuildProps<T>>;
+    ? ElementType extends DefaultElement
+        ? ForwardRefComponent<T>
+        : ForwardRefComponent<T> &
+              PolymorphicForwardRefComponent<DefaultElement, DistributiveOmit<BuildOwnProps<T>, 'as'>>
+    : ForwardRefComponent<T>;
 
 /**
  * Утилита для создания компонента, который выбирает реализацию по `appearance`
