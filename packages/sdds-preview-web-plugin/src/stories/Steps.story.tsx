@@ -61,6 +61,12 @@ const stepsArgs = [
     },
 ];
 
+/** Предел числа шагов: инспектор принимает любое целое, а массив шагов строится по нему. */
+const MAX_STEPS = 20;
+
+/** Число шагов от 1 до `MAX_STEPS`. */
+const stepCount = (value: unknown) => Math.min(MAX_STEPS, Math.max(1, Math.trunc(Number(value)) || 1));
+
 /** Статус шага: первые `completed` шагов пройдены, следующий активен. */
 const statusOf = (index: number, completed: number) => {
     if (index < completed) return 'completed';
@@ -69,7 +75,7 @@ const statusOf = (index: number, completed: number) => {
 };
 
 const buildItems = ({ quantity, title, content, indicatorType, simple, size, completedSteps }: any) =>
-    Array.from({ length: Math.max(1, Number(quantity) || 1) }, (_, index) => {
+    Array.from({ length: stepCount(quantity) }, (_, index) => {
         const status = statusOf(index, Math.max(0, Number(completedSteps) || 0));
         const indicator =
             // eslint-disable-next-line no-nested-ternary
@@ -147,18 +153,20 @@ const StepItemDefault = {
         const { title, content, indicatorType, simple, loading, completedSteps, ...rest } = args;
         const Steps = buildSteps(relatedComponents.StepsConfig, relatedComponents.StepItemConfig);
         // Один шаг, как в Storybook; с пройденными шагами — они и активный шаг, чтобы была видна линия.
-        const completed = Math.max(0, Number(completedSteps) || 0);
-        const items = buildItems({
+        const completed = stepCount(Number(completedSteps) + 1) - 1;
+        // Шаги кликабельны, как в Steps: ядро ставит состояние `hovered` только интерактивному шагу.
+        const { items, onChange } = useSteps({
             quantity: completed + 1,
             title,
             content,
             indicatorType,
             simple,
             size: rest.size,
+            disabled: rest.disabled,
             completedSteps: completed,
         });
 
-        return <Steps {...rest} hasLoader={loading} items={items} />;
+        return <Steps {...rest} hasLoader={loading} items={items} onChange={onChange} />;
     },
 };
 

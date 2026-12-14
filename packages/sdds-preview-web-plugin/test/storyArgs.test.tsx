@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { registry } from '../src/registry';
@@ -45,6 +45,26 @@ describe('аргументы story доходят до ядра', () => {
         const steps = [...renderStory('StepItem', { completedSteps: 1 }).container.querySelectorAll('.step-item')];
 
         expect(steps.map((step) => step.classList.contains('item-active'))).toEqual([false, true]);
+    });
+
+    it('StepItem: пройденный шаг получает hovered при наведении, как в Steps', () => {
+        for (const component of ['Steps', 'StepItem']) {
+            const { container, unmount } = renderStory(component, { quantity: 3, completedSteps: 1 });
+            const completed = container.querySelector('.step-item')!;
+
+            fireEvent.mouseOver(completed.firstElementChild!);
+            expect(completed.classList.contains('item-hovered')).toBe(true);
+            unmount();
+        }
+    });
+
+    it('Steps и StepItem: огромное число шагов ограничено 20', () => {
+        const huge = 1_000_000_000;
+
+        expect(renderStory('Steps', { quantity: huge }).container.querySelectorAll('.step-item')).toHaveLength(20);
+        expect(renderStory('StepItem', { completedSteps: huge }).container.querySelectorAll('.step-item')).toHaveLength(
+            20,
+        );
     });
 
     it.each(['Select', 'Combobox'])('%s: подсказка только при hasHint', (component) => {
