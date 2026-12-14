@@ -1,6 +1,11 @@
 export const classes = {
+    popoverTarget: 'popover-target',
+    popoverPositioner: 'popover-positioner',
     popoverRoot: 'popover-root',
+    popoverTail: 'popover-tail',
+    popoverContent: 'popover-content',
     popoverCloseIconButton: 'popover-close-icon-button',
+    popoverCloseIcon: 'popover-close-icon',
 };
 
 export const tokens = {
