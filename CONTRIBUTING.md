@@ -92,7 +92,15 @@ CI запускает lint изменённых пакетов относите�
 npm run test --workspace=@salutejs/sdds-api-tests
 ```
 
-Перед запуском должны быть собраны пакеты вертикалей и их декларации типов. Устройство тестов, подготовка и примеры описаны в навыке [api-test](./.agents/skills/api-test/SKILL.md).
+Перед запуском должны быть собраны пакеты вертикалей и их декларации типов:
+
+```sh
+npx lerna run prepare --scope @salutejs/sdds-api-tests --include-dependencies
+```
+
+В PR и merge group CI выполняет те же две команды (`.github/workflows/ci-api-tests.yml`). Список библиотек Lerna берёт из `devDependencies` пакета `@salutejs/sdds-api-tests`.
+
+Устройство тестов, подготовка и примеры описаны в навыке [api-test](./.agents/skills/api-test/SKILL.md).
 
 ## Issues
 
@@ -104,7 +112,7 @@ npm run test --workspace=@salutejs/sdds-api-tests
 
 ## Unit тесты
 
-Поведение компонента (колбэки, события, значения, фокус) проверяется unit-тестами, внешний вид — снимками Cypress. Проверки между ними не дублируются.
+Поведение компонента (колбэки, события, значения, фокус) проверяется unit-тестами, внешний вид — снимками Cypress, публичные типы — API-тестами в `utils/api-tests`. Проверки между ними не дублируются: утверждений о типах (`expectTypeOf` и подобных) в unit-тестах быть не должно.
 
 -   `*.test.ts` — логика, выполняется в Node.
 -   `*.test.tsx` — поведение компонентов, выполняется в Chromium. Компоненты берутся из `src/examples/components`, поэтому тест запускается один раз, а не в каждой вертикали.
