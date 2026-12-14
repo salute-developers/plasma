@@ -1,0 +1,36 @@
+name: API tests
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  # New commit on branch cancels running workflows of the same branch
+  group: ${{ github.workflow }}-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    name: API tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          show-progress: false
+
+      - name: Prepare environment
+        uses: ./.github/actions/prepare-environment
+
+      # The tests type-check built declarations, so the libraries themselves have to be built.
+      # Lerna takes their list from devDependencies of the tests package.
+      - name: Install dependencies and prepare packages
+        run: npm run setup:ci -- --scope @salutejs/sdds-api-tests --include-dependencies
+
+      - name: API tests
+        run: npm run test --workspace=@salutejs/sdds-api-tests
