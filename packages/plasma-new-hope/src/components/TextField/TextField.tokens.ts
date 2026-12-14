@@ -12,6 +12,7 @@ export const classes = {
     clear: 'textfield-clear',
     hasDivider: 'textfield-has-divider',
     hasHint: 'textfield-has-hint',
+    hintOpened: 'textfield-hint-opened',
     textFieldGroupItem: 'text-field-group-item',
     requiredAlignRight: 'required-align-right',
     inputWrapper: 'input-wrapper',

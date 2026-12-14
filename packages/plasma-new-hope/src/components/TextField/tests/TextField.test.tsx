@@ -126,6 +126,24 @@ describe('TextField', () => {
         });
     });
 
+    it('removes read-only isolation while the hint is open and restores it after close', async () => {
+        await render(<TextField readOnly label="Field" hintText="Подсказка" hintTrigger="click" />);
+        const root = () => getInput().element().closest('[data-root]') as HTMLElement;
+
+        const hintTarget = document.querySelector('.popover-target');
+
+        expect(hintTarget).not.toBeNull();
+        expect(getComputedStyle(root()).isolation).toBe('isolate');
+
+        await userEvent.click(hintTarget as HTMLElement);
+
+        await expect.poll(() => getComputedStyle(root()).isolation).toBe('auto');
+
+        await getInput().click();
+
+        await expect.poll(() => getComputedStyle(root()).isolation).toBe('isolate');
+    });
+
     it('keeps a read-only value unchanged while allowing keyboard focus', async () => {
         const onChange = vi.fn();
         await render(<TextField readOnly value="Saved" onChange={onChange} />);

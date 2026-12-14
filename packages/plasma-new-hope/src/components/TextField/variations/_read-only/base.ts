@@ -14,16 +14,21 @@ import {
 } from '../../TextField.styles';
 
 export const base = css`
-    isolation: isolate;
-    
+    /* Изоляция держит внутренние слои поля. Пока hint открыт, её нужно снять:
+       иначе подсказка остаётся под выпадающим списком, у которого z-index снаружи поля. */
+    &:not(.${classes.hintOpened}) {
+        isolation: isolate;
+    }
+
     &[readonly] {
         ${InputWrapper} {
             position: relative;
+            z-index: 0;
             color: var(${tokens.colorReadOnly});
             background: transparent;
             box-shadow: none;
 
-            :before {
+            &::before {
                 position: absolute;
                 content: '';
                 top: 0;
@@ -52,7 +57,7 @@ export const base = css`
         &.${classes.hasDivider} ${InputWrapper} {
             background-color: var(${tokens.backgroundColorReadOnly});
 
-            &:before {
+            &::before {
                 top: unset;
                 background-color: var(${tokens.dividerColorReadOnly}, var(${tokens.dividerColor}));
                 opacity: 1;

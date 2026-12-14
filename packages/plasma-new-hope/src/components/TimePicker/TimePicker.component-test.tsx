@@ -23,6 +23,7 @@ const componentPopupProviderExists = hasComponent('PopupProvider');
 const describeFn = getDescribeFN('TimePicker');
 const itSkip = skipForPackages(['plasma-b2c', 'plasma-web', 'sdds-dfa', 'sdds-netology']);
 const itSkipHint = skipForPackages(['plasma-b2c', 'plasma-web', 'sdds-cs']);
+const longHintText = 'Текст подсказки Текст подсказкиТекст подсказки Текст подсказки';
 const itSkipClear = skipForPackages([
     'plasma-b2c',
     'plasma-giga',
@@ -845,6 +846,27 @@ describeFn('TimePicker', () => {
 
         cy.get('[data-column][data-active="true"]').should(expectTimeItemsAtTop);
 
+        cy.matchImageSnapshot();
+    });
+
+    itSkipHint('long hint above open list', () => {
+        mount(
+            <div style={{ width: 360 }}>
+                <TimePicker
+                    label="Label"
+                    hintText={longHintText}
+                    hintTrigger="hover"
+                    hintWidth="10rem"
+                    hintPlacement="bottom"
+                />
+            </div>,
+        );
+
+        cy.get('input').first().click();
+        cy.get('.sdds-core-time-picker-grid-root').should('be.visible');
+        cy.get('.popover-target svg').trigger('mouseover');
+        cy.contains(longHintText).should('be.visible');
+        cy.get('.sdds-core-time-picker-grid-root').should('be.visible');
         cy.matchImageSnapshot();
     });
 });

@@ -1,5 +1,12 @@
 import React, { useState, useRef } from 'react';
-import { mount, getComponent, getDescribeFN, hasComponent, getBaseVisualTests } from '@salutejs/plasma-cy-utils';
+import {
+    mount,
+    getComponent,
+    getDescribeFN,
+    hasComponent,
+    getBaseVisualTests,
+    skipForPackages,
+} from '@salutejs/plasma-cy-utils';
 import { Controller, useForm } from 'react-hook-form';
 
 import type { ComboboxProps } from './Combobox.types';
@@ -249,6 +256,8 @@ const flatItems = [
 
 const componentExists = hasComponent('Combobox');
 const describeFn = getDescribeFN('Combobox');
+const itSkipCs = skipForPackages(['sdds-cs']);
+const longHintText = 'Текст подсказки Текст подсказкиТекст подсказки Текст подсказки';
 const openMultipleCombobox = () => {
     cy.get('#combobox').click();
     cy.contains('div', 'Северная Америка').click();
@@ -3287,6 +3296,32 @@ describeFn('Combobox', () => {
 
         cy.contains('[role="treeitem"]', 'Южная Америка').click();
         cy.contains('[role="treeitem"]', 'Бразилия').find('svg').filter(':visible').should('have.length.at.least', 1);
+    });
+
+    itSkipCs('long hint above open list', () => {
+        mount(
+            <div style={{ width: 360 }}>
+                <Combobox
+                    label="Label"
+                    items={[
+                        { value: 'smirnov', label: 'Алексей Смирнов' },
+                        { value: 'morozova', label: 'Наталья Морозова' },
+                        { value: 'gusev', label: 'Александр Гусев' },
+                    ]}
+                    hintText={longHintText}
+                    hintTrigger="hover"
+                    hintWidth="10rem"
+                    hintPlacement="bottom"
+                />
+            </div>,
+        );
+
+        cy.get('input').click();
+        cy.get('[id$="tree_level_1"]').should('be.visible');
+        cy.get('.popover-target svg').trigger('mouseover');
+        cy.contains(longHintText).should('be.visible');
+        cy.get('[id$="tree_level_1"]').should('be.visible');
+        cy.matchImageSnapshot();
     });
 });
 
