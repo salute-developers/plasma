@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import { SelectProps } from 'src/components/Select';
 
 import { constants, tokens, classes } from '../../Select.tokens';
+import { getListMaxHeight } from '../../utils';
 import { scrollbar } from '../../Select.styles';
 
 export const ListWrapper = styled.div`
@@ -21,7 +22,7 @@ export const ListWrapper = styled.div`
 export const ScrollContainer = styled.div<{
     listMaxHeight?: SelectProps['listMaxHeight'];
 }>`
-    max-height: ${({ listMaxHeight }) => listMaxHeight || 'auto'};
+    max-height: ${({ listMaxHeight }) => getListMaxHeight(listMaxHeight ? String(listMaxHeight) : undefined)};
     overflow-x: hidden;
     overflow-y: auto;
     ${scrollbar}

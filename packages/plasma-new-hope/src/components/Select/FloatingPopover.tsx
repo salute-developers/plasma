@@ -8,14 +8,17 @@ import {
     autoUpdate,
     limitShift,
 } from '@floating-ui/react';
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect, useRef } from 'react';
 import { safeUseId } from 'src/utils';
 
 import { getPlacement } from './utils';
 import type { FloatingPopoverProps } from './Select.types';
+import { classes, privateTokens } from './Select.tokens';
 
 // TODO: #2003
 const LIST_PADDING = 2;
+const VERTICAL_BOUNDARY_PADDING = { top: 4, bottom: 4 };
+const HEIGHT_ROUNDING_OFFSET = 1;
 
 const FloatingPopover = forwardRef<HTMLDivElement, FloatingPopoverProps>(
     (
@@ -35,6 +38,14 @@ const FloatingPopover = forwardRef<HTMLDivElement, FloatingPopoverProps>(
         },
         ref,
     ) => {
+        const overflowFallbackRef = useRef<HTMLElement | null>(null);
+
+        useEffect(() => {
+            if (!opened) {
+                overflowFallbackRef.current = null;
+            }
+        }, [opened]);
+
         const { refs, floatingStyles } = useFloating({
             whileElementsMounted: autoUpdate,
             placement: getPlacement(placement),
@@ -46,16 +57,46 @@ const FloatingPopover = forwardRef<HTMLDivElement, FloatingPopoverProps>(
                 }),
                 outsideShift &&
                     shift({
+                        padding: VERTICAL_BOUNDARY_PADDING,
                         limiter: limitShift(),
                     }),
                 outsideFlip && flip(),
                 size({
-                    apply({ rects, elements }) {
+                    padding: VERTICAL_BOUNDARY_PADDING,
+                    apply({ rects, elements, availableHeight }) {
                         Object.assign(elements.floating.style, {
                             width:
                                 listWidth ||
                                 `${isInner ? rects.reference.width + LIST_PADDING * 2 : rects.reference.width}px`,
                         });
+
+                        const scrollContainer = elements.floating.querySelector<HTMLElement>(
+                            `.${classes.scrollContainer}`,
+                        );
+
+                        if (scrollContainer) {
+                            // Оставляем место для padding, beforeList и afterList; скроллится только список.
+                            const nonScrollableHeight = elements.floating.offsetHeight - scrollContainer.offsetHeight;
+                            // clientHeight и координаты Floating UI округляются независимо друг от друга.
+                            // Запас в 1px не даёт popup создать дробный overflow у scroll-контейнера.
+                            const maxHeight = Math.max(
+                                0,
+                                Math.floor(availableHeight - nonScrollableHeight) - HEIGHT_ROUNDING_OFFSET,
+                            );
+
+                            const firstItem = scrollContainer.querySelector<HTMLElement>('[role="treeitem"]');
+                            const minHeight = firstItem?.offsetHeight || rects.reference.height;
+                            const preserveOverflow =
+                                !outsideFlip &&
+                                (maxHeight < minHeight || overflowFallbackRef.current === elements.floating);
+
+                            // Сохраняем fallback до закрытия, иначе сжатие списка сбрасывает scroll страницы по кругу.
+                            overflowFallbackRef.current = preserveOverflow ? elements.floating : null;
+                            scrollContainer.style.setProperty(
+                                privateTokens.availableHeight,
+                                preserveOverflow ? 'initial' : `${maxHeight}px`,
+                            );
+                        }
                     },
                 }),
             ],

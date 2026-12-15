@@ -3,7 +3,7 @@ import { addScrollbar } from 'src/mixins';
 import { component, mergeConfig } from 'src/engines';
 import { emptyStateConfig, emptyStateTokens } from 'src/components/EmptyState';
 
-import { getCorrectHeight } from './utils';
+import { getCorrectHeight, getListMaxHeight } from './utils';
 import { SelectProps } from './Select.types';
 import { tokens, constants, classes } from './Select.tokens';
 
@@ -44,7 +44,7 @@ export const Ul = styled.ul<{
 }>`
     max-height: ${({ virtual, listMaxHeight }) =>
         // eslint-disable-next-line no-nested-ternary
-        virtual ? 'auto' : listMaxHeight ? getCorrectHeight(listMaxHeight) : 'auto'};
+        virtual ? 'auto' : getListMaxHeight(listMaxHeight ? getCorrectHeight(listMaxHeight) : undefined)};
     overflow-x: hidden;
     overflow-y: ${({ virtual }) => (virtual ? 'visible' : 'auto')};
     ${scrollbar}

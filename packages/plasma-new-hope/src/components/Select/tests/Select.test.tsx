@@ -4,6 +4,8 @@ import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { Select } from 'src/examples/components/Select/Select';
 
+import { classes } from '../Select.tokens';
+
 const items = [
     { value: 'blue', label: 'Blue' },
     { value: 'red', label: 'Red' },
@@ -81,6 +83,71 @@ describe('Select', () => {
             await expect.poll(() => onScroll.mock.lastCall?.[0].target).toBe(list);
             expect(onScroll).toHaveReturnedWith(64);
             expect(onChange).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('available height', () => {
+        describe.each([
+            ['flat', {}],
+            ['tree', { treeView: true }],
+            ['virtual', { virtual: true }],
+            ['virtual tree', { virtual: true, treeView: true }],
+        ] as const)('%s list', (_kind, props) => {
+            it.each([8, 32])('keeps options reachable without flip with %ipx below the field', async (gap) => {
+                const choices = Array.from({ length: 6 }, (_, index) => ({
+                    value: String(index),
+                    label: `Option ${index}`,
+                }));
+                const onChange = vi.fn();
+                await render(
+                    <div style={{ position: 'absolute', bottom: gap, left: 16, width: 240 }}>
+                        <Select items={choices} onChange={onChange} {...props} />
+                    </div>,
+                );
+
+                await page.getByRole('combobox').click();
+
+                const firstOption = page.getByRole('treeitem', { name: 'Option 0' }).element();
+                const list = firstOption.closest(`.${classes.scrollContainer}`) as HTMLElement;
+
+                await expect.poll(() => list.clientHeight).toBeGreaterThanOrEqual(firstOption.clientHeight);
+                await page.getByRole('treeitem', { name: 'Option 5' }).click();
+
+                expect(onChange).toHaveBeenCalledExactlyOnceWith('5', expect.objectContaining(choices[5]));
+                window.scrollTo(0, 0);
+            });
+        });
+
+        it('recalculates the height after closing an overflowing list and reopening with more space', async () => {
+            const choices = Array.from({ length: 20 }, (_, index) => ({
+                value: String(index),
+                label: `Option ${index}`,
+            }));
+            const screen = await render(
+                <div style={{ position: 'absolute', bottom: 8, left: 16, width: 240 }}>
+                    <Select items={choices} />
+                </div>,
+            );
+            const trigger = page.getByRole('combobox');
+
+            await trigger.click();
+
+            const firstList = page.getByRole('tree').element();
+
+            await expect.poll(() => firstList.clientHeight).toBeGreaterThan(48);
+            await trigger.click();
+            await screen.rerender(
+                <div style={{ position: 'absolute', top: 16, left: 16, width: 240 }}>
+                    <Select items={choices} />
+                </div>,
+            );
+            window.scrollTo(0, 0);
+            await trigger.click();
+
+            const list = page.getByRole('tree').element();
+
+            await expect.poll(() => list.getBoundingClientRect().bottom).toBeLessThan(window.innerHeight);
+            expect(list.clientHeight).toBeGreaterThan(48);
         });
     });
 

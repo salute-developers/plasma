@@ -4,6 +4,7 @@ import { getHeightAsNumber, isEmpty } from 'src/utils';
 
 import { StyledEmptyState, VirtualScrollContainer } from '../../Select.styles';
 import { classes } from '../../Select.tokens';
+import { getListMaxHeight } from '../../utils';
 
 import { Props } from './TreeList.types';
 import { Item } from './ui/Item/Item';
@@ -35,7 +36,7 @@ export const TreeList: React.FC<Props> = ({
         <ListWrapper>
             {beforeList}
 
-            <ScrollContainer listMaxHeight={listMaxHeight} onScroll={onScroll}>
+            <ScrollContainer className={classes.scrollContainer} listMaxHeight={listMaxHeight} onScroll={onScroll}>
                 {isEmpty(items) ? (
                     <StyledEmptyState
                         className={classes.emptyStateWrapper}
@@ -85,9 +86,10 @@ const VirtualTreeList: React.FC<Props> = ({
             ) : (
                 <VirtualScrollContainer
                     ref={parentRef}
+                    className={classes.scrollContainer}
                     style={{
                         height: 'auto',
-                        maxHeight: getHeightAsNumber(listMaxHeight),
+                        maxHeight: getListMaxHeight(`${getHeightAsNumber(listMaxHeight)}px`),
                         overflowY: 'auto',
                     }}
                     onScroll={onScroll}
