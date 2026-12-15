@@ -4191,6 +4191,222 @@ export const onLightSurfaceWarningMinorActive = 'var(--on-light-surface-warning-
 /** Минорный цвет фона поверхности/контрола предупреждение на светлом фоне */
 export const onLightSurfaceWarningMinorHover = 'var(--on-light-surface-warning-minor-hover, #FEDBCDFF)';
 
+/** dark syntax default syntaxOrange */
+export const syntaxOrange = 'var(--syntax-orange, #FFB38A)';
+
+/** dark syntax default syntaxOrangeActive */
+export const syntaxOrangeActive = 'var(--syntax-orange-active, #FF9F6BFF)';
+
+/** dark syntax default syntaxOrangeHover */
+export const syntaxOrangeHover = 'var(--syntax-orange-hover, #FFE8DBFF)';
+
+/** dark syntax default syntaxPink */
+export const syntaxPink = 'var(--syntax-pink, #FF4791)';
+
+/** dark syntax default syntaxPinkActive */
+export const syntaxPinkActive = 'var(--syntax-pink-active, #FF297EFF)';
+
+/** dark syntax default syntaxPinkHover */
+export const syntaxPinkHover = 'var(--syntax-pink-hover, #FF99C2FF)';
+
+/** dark syntax default syntaxRed */
+export const syntaxRed = 'var(--syntax-red, #FF8F9A)';
+
+/** dark syntax default syntaxRedActive */
+export const syntaxRedActive = 'var(--syntax-red-active, #FF707EFF)';
+
+/** dark syntax default syntaxRedHover */
+export const syntaxRedHover = 'var(--syntax-red-hover, #FFE0E3FF)';
+
+/** dark syntax default syntaxSkyBlue */
+export const syntaxSkyBlue = 'var(--syntax-sky-blue, #8AE6FF)';
+
+/** dark syntax default syntaxSkyBlueActive */
+export const syntaxSkyBlueActive = 'var(--syntax-sky-blue-active, #6BDFFFFF)';
+
+/** dark syntax default syntaxSkyBlueHover */
+export const syntaxSkyBlueHover = 'var(--syntax-sky-blue-hover, #DBF7FFFF)';
+
+/** dark syntax default syntaxSpring */
+export const syntaxSpring = 'var(--syntax-spring, #C5FC5F)';
+
+/** dark syntax default syntaxSpringActive */
+export const syntaxSpringActive = 'var(--syntax-spring-active, #BAFB41FF)';
+
+/** dark syntax default syntaxSpringHover */
+export const syntaxSpringHover = 'var(--syntax-spring-hover, #E2FDAFFF)';
+
+/** dark syntax default syntaxYellow */
+export const syntaxYellow = 'var(--syntax-yellow, #F3A912)';
+
+/** dark syntax default syntaxYellowActive */
+export const syntaxYellowActive = 'var(--syntax-yellow-active, #DA950BFF)';
+
+/** dark syntax default syntaxYellowHover */
+export const syntaxYellowHover = 'var(--syntax-yellow-hover, #F7C45FFF)';
+
+/** dark syntax inverse syntaxOrange */
+export const inverseSyntaxOrange = 'var(--inverse-syntax-orange, #85380C)';
+
+/** dark syntax inverse syntaxOrangeActive */
+export const inverseSyntaxOrangeActive = 'var(--inverse-syntax-orange-active, #5D2809FF)';
+
+/** dark syntax inverse syntaxOrangeHover */
+export const inverseSyntaxOrangeHover = 'var(--inverse-syntax-orange-hover, #B14B10FF)';
+
+/** dark syntax inverse syntaxPink */
+export const inverseSyntaxPink = 'var(--inverse-syntax-pink, #9B0D46)';
+
+/** dark syntax inverse syntaxPinkActive */
+export const inverseSyntaxPinkActive = 'var(--inverse-syntax-pink-active, #760A35FF)';
+
+/** dark syntax inverse syntaxPinkHover */
+export const inverseSyntaxPinkHover = 'var(--inverse-syntax-pink-hover, #CB105BFF)';
+
+/** dark syntax inverse syntaxRed */
+export const inverseSyntaxRed = 'var(--inverse-syntax-red, #FF3D51)';
+
+/** dark syntax inverse syntaxRedActive */
+export const inverseSyntaxRedActive = 'var(--inverse-syntax-red-active, #FF142CFF)';
+
+/** dark syntax inverse syntaxRedHover */
+export const inverseSyntaxRedHover = 'var(--inverse-syntax-red-hover, #FF8F9AFF)';
+
+/** dark syntax inverse syntaxSkyBlue */
+export const inverseSyntaxSkyBlue = 'var(--inverse-syntax-sky-blue, #0492B9)';
+
+/** dark syntax inverse syntaxSkyBlueActive */
+export const inverseSyntaxSkyBlueActive = 'var(--inverse-syntax-sky-blue-active, #037291FF)';
+
+/** dark syntax inverse syntaxSkyBlueHover */
+export const inverseSyntaxSkyBlueHover = 'var(--inverse-syntax-sky-blue-hover, #05B9EBFF)';
+
+/** dark syntax inverse syntaxSpring */
+export const inverseSyntaxSpring = 'var(--inverse-syntax-spring, #629405)';
+
+/** dark syntax inverse syntaxSpringActive */
+export const inverseSyntaxSpringActive = 'var(--inverse-syntax-spring-active, #486C04FF)';
+
+/** dark syntax inverse syntaxSpringHover */
+export const inverseSyntaxSpringHover = 'var(--inverse-syntax-spring-hover, #82C507FF)';
+
+/** dark syntax inverse syntaxYellow */
+export const inverseSyntaxYellow = 'var(--inverse-syntax-yellow, #F3A912)';
+
+/** dark syntax inverse syntaxYellowActive */
+export const inverseSyntaxYellowActive = 'var(--inverse-syntax-yellow-active, #DA950BFF)';
+
+/** dark syntax inverse syntaxYellowHover */
+export const inverseSyntaxYellowHover = 'var(--inverse-syntax-yellow-hover, #F8CB72FF)';
+
+/** dark syntax onDark syntaxOrange */
+export const onDarkSyntaxOrange = 'var(--on-dark-syntax-orange, #FFB38A)';
+
+/** dark syntax onDark syntaxOrangeActive */
+export const onDarkSyntaxOrangeActive = 'var(--on-dark-syntax-orange-active, #FF9F6BFF)';
+
+/** dark syntax onDark syntaxOrangeHover */
+export const onDarkSyntaxOrangeHover = 'var(--on-dark-syntax-orange-hover, #FFE8DBFF)';
+
+/** dark syntax onDark syntaxPink */
+export const onDarkSyntaxPink = 'var(--on-dark-syntax-pink, #FF4791)';
+
+/** dark syntax onDark syntaxPinkActive */
+export const onDarkSyntaxPinkActive = 'var(--on-dark-syntax-pink-active, #FF297EFF)';
+
+/** dark syntax onDark syntaxPinkHover */
+export const onDarkSyntaxPinkHover = 'var(--on-dark-syntax-pink-hover, #FF99C2FF)';
+
+/** dark syntax onDark syntaxRed */
+export const onDarkSyntaxRed = 'var(--on-dark-syntax-red, #FF8F9A)';
+
+/** dark syntax onDark syntaxRedActive */
+export const onDarkSyntaxRedActive = 'var(--on-dark-syntax-red-active, #FF707EFF)';
+
+/** dark syntax onDark syntaxRedHover */
+export const onDarkSyntaxRedHover = 'var(--on-dark-syntax-red-hover, #FFE0E3FF)';
+
+/** dark syntax onDark syntaxSkyBlue */
+export const onDarkSyntaxSkyBlue = 'var(--on-dark-syntax-sky-blue, #8AE6FF)';
+
+/** dark syntax onDark syntaxSkyBlueActive */
+export const onDarkSyntaxSkyBlueActive = 'var(--on-dark-syntax-sky-blue-active, #6BDFFFFF)';
+
+/** dark syntax onDark syntaxSkyBlueHover */
+export const onDarkSyntaxSkyBlueHover = 'var(--on-dark-syntax-sky-blue-hover, #DBF7FFFF)';
+
+/** dark syntax onDark syntaxSpring */
+export const onDarkSyntaxSpring = 'var(--on-dark-syntax-spring, #C5FC5F)';
+
+/** dark syntax onDark syntaxSpringActive */
+export const onDarkSyntaxSpringActive = 'var(--on-dark-syntax-spring-active, #BAFB41FF)';
+
+/** dark syntax onDark syntaxSpringHover */
+export const onDarkSyntaxSpringHover = 'var(--on-dark-syntax-spring-hover, #E2FDAFFF)';
+
+/** dark syntax onDark syntaxYellow */
+export const onDarkSyntaxYellow = 'var(--on-dark-syntax-yellow, #F3A912)';
+
+/** dark syntax onDark syntaxYellowActive */
+export const onDarkSyntaxYellowActive = 'var(--on-dark-syntax-yellow-active, #DA950BFF)';
+
+/** dark syntax onDark syntaxYellowHover */
+export const onDarkSyntaxYellowHover = 'var(--on-dark-syntax-yellow-hover, #F7C45FFF)';
+
+/** dark syntax onLight syntaxOrange */
+export const onLightSyntaxOrange = 'var(--on-light-syntax-orange, #85380C)';
+
+/** dark syntax onLight syntaxOrangeActive */
+export const onLightSyntaxOrangeActive = 'var(--on-light-syntax-orange-active, #5D2809FF)';
+
+/** dark syntax onLight syntaxOrangeHover */
+export const onLightSyntaxOrangeHover = 'var(--on-light-syntax-orange-hover, #B14B10FF)';
+
+/** dark syntax onLight syntaxPink */
+export const onLightSyntaxPink = 'var(--on-light-syntax-pink, #9B0D46)';
+
+/** dark syntax onLight syntaxPinkActive */
+export const onLightSyntaxPinkActive = 'var(--on-light-syntax-pink-active, #760A35FF)';
+
+/** dark syntax onLight syntaxPinkHover */
+export const onLightSyntaxPinkHover = 'var(--on-light-syntax-pink-hover, #CB105BFF)';
+
+/** dark syntax onLight syntaxRed */
+export const onLightSyntaxRed = 'var(--on-light-syntax-red, #FF3D51)';
+
+/** dark syntax onLight syntaxRedActive */
+export const onLightSyntaxRedActive = 'var(--on-light-syntax-red-active, #FF142CFF)';
+
+/** dark syntax onLight syntaxRedHover */
+export const onLightSyntaxRedHover = 'var(--on-light-syntax-red-hover, #FF8F9AFF)';
+
+/** dark syntax onLight syntaxSkyBlue */
+export const onLightSyntaxSkyBlue = 'var(--on-light-syntax-sky-blue, #0492B9)';
+
+/** dark syntax onLight syntaxSkyBlueActive */
+export const onLightSyntaxSkyBlueActive = 'var(--on-light-syntax-sky-blue-active, #037291FF)';
+
+/** dark syntax onLight syntaxSkyBlueHover */
+export const onLightSyntaxSkyBlueHover = 'var(--on-light-syntax-sky-blue-hover, #05B9EBFF)';
+
+/** dark syntax onLight syntaxSpring */
+export const onLightSyntaxSpring = 'var(--on-light-syntax-spring, #629405)';
+
+/** dark syntax onLight syntaxSpringActive */
+export const onLightSyntaxSpringActive = 'var(--on-light-syntax-spring-active, #486C04FF)';
+
+/** dark syntax onLight syntaxSpringHover */
+export const onLightSyntaxSpringHover = 'var(--on-light-syntax-spring-hover, #82C507FF)';
+
+/** dark syntax onLight syntaxYellow */
+export const onLightSyntaxYellow = 'var(--on-light-syntax-yellow, #F3A912)';
+
+/** dark syntax onLight syntaxYellowActive */
+export const onLightSyntaxYellowActive = 'var(--on-light-syntax-yellow-active, #DA950BFF)';
+
+/** dark syntax onLight syntaxYellowHover */
+export const onLightSyntaxYellowHover = 'var(--on-light-syntax-yellow-hover, #F8CB72FF)';
+
 /** Акцентный цвет */
 export const textAccent = 'var(--text-accent, #1F9EEB)';
 
@@ -6467,6 +6683,42 @@ export const viewContainer = {
         --inverse-surface-warning-minor: var(--on-light-surface-warning-minor);
         --inverse-surface-warning-minor-active: var(--on-light-surface-warning-minor-active);
         --inverse-surface-warning-minor-hover: var(--on-light-surface-warning-minor-hover);
+        --syntax-orange: var(--on-dark-syntax-orange);
+        --syntax-orange-active: var(--on-dark-syntax-orange-active);
+        --syntax-orange-hover: var(--on-dark-syntax-orange-hover);
+        --syntax-pink: var(--on-dark-syntax-pink);
+        --syntax-pink-active: var(--on-dark-syntax-pink-active);
+        --syntax-pink-hover: var(--on-dark-syntax-pink-hover);
+        --syntax-red: var(--on-dark-syntax-red);
+        --syntax-red-active: var(--on-dark-syntax-red-active);
+        --syntax-red-hover: var(--on-dark-syntax-red-hover);
+        --syntax-sky-blue: var(--on-dark-syntax-sky-blue);
+        --syntax-sky-blue-active: var(--on-dark-syntax-sky-blue-active);
+        --syntax-sky-blue-hover: var(--on-dark-syntax-sky-blue-hover);
+        --syntax-spring: var(--on-dark-syntax-spring);
+        --syntax-spring-active: var(--on-dark-syntax-spring-active);
+        --syntax-spring-hover: var(--on-dark-syntax-spring-hover);
+        --syntax-yellow: var(--on-dark-syntax-yellow);
+        --syntax-yellow-active: var(--on-dark-syntax-yellow-active);
+        --syntax-yellow-hover: var(--on-dark-syntax-yellow-hover);
+        --inverse-syntax-orange: var(--on-light-syntax-orange);
+        --inverse-syntax-orange-active: var(--on-light-syntax-orange-active);
+        --inverse-syntax-orange-hover: var(--on-light-syntax-orange-hover);
+        --inverse-syntax-pink: var(--on-light-syntax-pink);
+        --inverse-syntax-pink-active: var(--on-light-syntax-pink-active);
+        --inverse-syntax-pink-hover: var(--on-light-syntax-pink-hover);
+        --inverse-syntax-red: var(--on-light-syntax-red);
+        --inverse-syntax-red-active: var(--on-light-syntax-red-active);
+        --inverse-syntax-red-hover: var(--on-light-syntax-red-hover);
+        --inverse-syntax-sky-blue: var(--on-light-syntax-sky-blue);
+        --inverse-syntax-sky-blue-active: var(--on-light-syntax-sky-blue-active);
+        --inverse-syntax-sky-blue-hover: var(--on-light-syntax-sky-blue-hover);
+        --inverse-syntax-spring: var(--on-light-syntax-spring);
+        --inverse-syntax-spring-active: var(--on-light-syntax-spring-active);
+        --inverse-syntax-spring-hover: var(--on-light-syntax-spring-hover);
+        --inverse-syntax-yellow: var(--on-light-syntax-yellow);
+        --inverse-syntax-yellow-active: var(--on-light-syntax-yellow-active);
+        --inverse-syntax-yellow-hover: var(--on-light-syntax-yellow-hover);
         --text-accent: var(--on-dark-text-accent);
         --text-accent-active: var(--on-dark-text-accent-active);
         --text-accent-hover: var(--on-dark-text-accent-hover);
@@ -7321,6 +7573,42 @@ export const viewContainer = {
         --inverse-surface-warning-minor: var(--on-dark-surface-warning-minor);
         --inverse-surface-warning-minor-active: var(--on-dark-surface-warning-minor-active);
         --inverse-surface-warning-minor-hover: var(--on-dark-surface-warning-minor-hover);
+        --syntax-orange: var(--on-light-syntax-orange);
+        --syntax-orange-active: var(--on-light-syntax-orange-active);
+        --syntax-orange-hover: var(--on-light-syntax-orange-hover);
+        --syntax-pink: var(--on-light-syntax-pink);
+        --syntax-pink-active: var(--on-light-syntax-pink-active);
+        --syntax-pink-hover: var(--on-light-syntax-pink-hover);
+        --syntax-red: var(--on-light-syntax-red);
+        --syntax-red-active: var(--on-light-syntax-red-active);
+        --syntax-red-hover: var(--on-light-syntax-red-hover);
+        --syntax-sky-blue: var(--on-light-syntax-sky-blue);
+        --syntax-sky-blue-active: var(--on-light-syntax-sky-blue-active);
+        --syntax-sky-blue-hover: var(--on-light-syntax-sky-blue-hover);
+        --syntax-spring: var(--on-light-syntax-spring);
+        --syntax-spring-active: var(--on-light-syntax-spring-active);
+        --syntax-spring-hover: var(--on-light-syntax-spring-hover);
+        --syntax-yellow: var(--on-light-syntax-yellow);
+        --syntax-yellow-active: var(--on-light-syntax-yellow-active);
+        --syntax-yellow-hover: var(--on-light-syntax-yellow-hover);
+        --inverse-syntax-orange: var(--on-dark-syntax-orange);
+        --inverse-syntax-orange-active: var(--on-dark-syntax-orange-active);
+        --inverse-syntax-orange-hover: var(--on-dark-syntax-orange-hover);
+        --inverse-syntax-pink: var(--on-dark-syntax-pink);
+        --inverse-syntax-pink-active: var(--on-dark-syntax-pink-active);
+        --inverse-syntax-pink-hover: var(--on-dark-syntax-pink-hover);
+        --inverse-syntax-red: var(--on-dark-syntax-red);
+        --inverse-syntax-red-active: var(--on-dark-syntax-red-active);
+        --inverse-syntax-red-hover: var(--on-dark-syntax-red-hover);
+        --inverse-syntax-sky-blue: var(--on-dark-syntax-sky-blue);
+        --inverse-syntax-sky-blue-active: var(--on-dark-syntax-sky-blue-active);
+        --inverse-syntax-sky-blue-hover: var(--on-dark-syntax-sky-blue-hover);
+        --inverse-syntax-spring: var(--on-dark-syntax-spring);
+        --inverse-syntax-spring-active: var(--on-dark-syntax-spring-active);
+        --inverse-syntax-spring-hover: var(--on-dark-syntax-spring-hover);
+        --inverse-syntax-yellow: var(--on-dark-syntax-yellow);
+        --inverse-syntax-yellow-active: var(--on-dark-syntax-yellow-active);
+        --inverse-syntax-yellow-hover: var(--on-dark-syntax-yellow-hover);
         --text-accent: var(--on-light-text-accent);
         --text-accent-active: var(--on-light-text-accent-active);
         --text-accent-hover: var(--on-light-text-accent-hover);
