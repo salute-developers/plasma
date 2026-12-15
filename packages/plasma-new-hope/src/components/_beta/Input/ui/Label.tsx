@@ -20,7 +20,7 @@ export const Label = ({ label, hint, indicator, disabled, htmlFor }: LabelProps)
     const isOuter = label.placement !== 'inner';
 
     return (
-        <div className={cls(styles.labelGroup, classes.inputLabelGroup)}>
+        <div className={cls(styles.labelGroup, classes.inputLabelGroup)} data-input-part="label-group">
             <label className={cls(styles.label, classes.inputLabel)} htmlFor={htmlFor}>
                 <span className={cls(styles.labelText, classes.inputLabelText)}>{label.value}</span>
             </label>

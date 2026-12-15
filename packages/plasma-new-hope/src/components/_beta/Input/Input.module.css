@@ -48,6 +48,10 @@
     gap: var(--sdds-core-input-indicator-gap, 0.25rem);
 }
 
+.header .labelGroup {
+    min-height: var(--sdds-core-input-header-hint-size, 0);
+}
+
 .label {
     display: flex;
     min-width: 0;
@@ -132,9 +136,25 @@
 }
 
 .viewport {
+    position: relative;
     flex: 1;
     flex-wrap: wrap;
     gap: var(--sdds-core-input-editor-gap);
+}
+
+.root[data-single-line] .viewport {
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+.root[data-single-line] .chips {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+    gap: var(--sdds-core-input-editor-gap);
+    overflow: hidden;
 }
 
 .inputContainer {
@@ -216,6 +236,10 @@
 }
 
 .input:focus {
+    text-overflow: clip;
+}
+
+.root[data-text-overflow='none'] .input {
     text-overflow: clip;
 }
 
@@ -347,6 +371,58 @@
     display: contents;
 }
 
+.inputMinWidthMeasurement {
+    position: absolute;
+    width: 0;
+    min-width: min(var(--sdds-core-input-min-width, 1ch), 100%);
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.chipsContainerWidthMeasurement {
+    position: absolute;
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.counterMeasurement {
+    position: absolute;
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.chipsMeasurement {
+    position: absolute;
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    height: 0;
+    gap: var(--sdds-core-input-editor-gap);
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.collapsedCounter {
+    flex: none;
+    justify-content: center;
+    min-width: var(--sdds-core-input-chip-height);
+    white-space: nowrap;
+}
+
+.collapsedCounterHidden {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+}
+
 .chip {
     display: inline-flex;
     flex: none;
@@ -382,6 +458,43 @@
 
 .chipFull .chipRemove {
     cursor: inherit;
+}
+
+.customChip,
+.customCounter {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+}
+
+.customChip {
+    max-width: 100%;
+    text-align: start;
+    appearance: none;
+}
+
+.customChipRemovable {
+    outline: none;
+    cursor: pointer;
+}
+
+.customChipRemovable:disabled {
+    cursor: default;
+}
+
+.customCounter {
+    white-space: nowrap;
 }
 
 .chipRemove,

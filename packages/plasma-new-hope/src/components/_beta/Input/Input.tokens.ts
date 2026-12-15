@@ -20,6 +20,7 @@ export const classes = {
     inputCaption: 'sdds-core-input-caption',
     inputCounter: 'sdds-core-input-counter',
     inputChips: 'sdds-core-input-chips',
+    inputCollapsedChipCounter: 'sdds-core-input-collapsed-chip-counter',
     inputChip: 'sdds-core-input-chip',
     inputChipFull: 'sdds-core-input-chip-full',
     inputChipText: 'sdds-core-input-chip-text',
