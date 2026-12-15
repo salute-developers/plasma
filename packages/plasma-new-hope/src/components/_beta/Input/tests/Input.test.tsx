@@ -197,6 +197,23 @@ describe('Input', () => {
             await userEvent.keyboard('a');
             await expect.element(getInput()).toHaveValue('');
         });
+
+        it.each([undefined, 'ellipsis', 'none'] as const)(
+            'uses textOverflow=%s only outside the focused input',
+            async (textOverflow) => {
+                expectTypeOf<InputProps>()
+                    .toHaveProperty('textOverflow')
+                    .toEqualTypeOf<'ellipsis' | 'none' | undefined>();
+                await renderInput({ textOverflow, defaultValue: 'Длинное значение' });
+                const expectedBlurStyle = textOverflow === 'none' ? 'clip' : 'ellipsis';
+
+                expect(getComputedStyle(getControl()).textOverflow).toBe(expectedBlurStyle);
+                await getInput().click();
+                expect(getComputedStyle(getControl()).textOverflow).toBe('clip');
+                await userEvent.tab();
+                expect(getComputedStyle(getControl()).textOverflow).toBe(expectedBlurStyle);
+            },
+        );
     });
 
     describe('accessibility', () => {

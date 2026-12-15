@@ -1,0 +1,75 @@
+.default,
+.success,
+.warning,
+.error {
+    --sdds-core-tagsinput-border-color: transparent;
+    --sdds-core-tagsinput-border-color-focus: var(--surface-accent);
+    --sdds-core-tagsinput-focus-color: var(--surface-accent);
+    --sdds-core-tagsinput-color: var(--text-primary);
+    --sdds-core-tagsinput-caret-color: var(--text-accent);
+    --sdds-core-tagsinput-content-after-opacity-readonly: 0.4;
+    --sdds-core-tagsinput-disabled-opacity: 0.4;
+    --sdds-core-tagsinput-placeholder-color: var(--text-secondary);
+    --sdds-core-tagsinput-content-color: var(--text-secondary);
+    --sdds-core-tagsinput-affix-color: var(--text-tertiary);
+    --sdds-core-tagsinput-content-after-color: var(--text-tertiary);
+    --sdds-core-tagsinput-label-color: var(--text-primary);
+    --sdds-core-tagsinput-title-caption-color: var(--text-secondary);
+    --sdds-core-tagsinput-indicator-color: var(--text-tertiary);
+    --sdds-core-tagsinput-required-color: var(--surface-negative);
+    --sdds-core-tagsinput-hint-color: var(--text-secondary);
+    --sdds-core-tagsinput-divider-color-hover: var(--text-primary-hover);
+    --sdds-core-tagsinput-divider-color-focus: var(--surface-accent);
+    --sdds-core-tagsinput-background-color: transparent;
+    --sdds-core-tagsinput-background-color-hover: transparent;
+    --sdds-core-tagsinput-background-color-focus: transparent;
+    --sdds-core-tagsinput-background-color-disabled: transparent;
+    --sdds-core-tagsinput-background-color-readonly: transparent;
+    --sdds-core-tagsinput-chip-background-color: var(--surface-transparent-secondary);
+    --sdds-core-tagsinput-chip-background-color-hover: var(--surface-transparent-secondary-hover);
+    --sdds-core-tagsinput-chip-color: var(--text-primary);
+    --sdds-core-tagsinput-chip-remove-color: var(--text-secondary);
+    --sdds-core-tagsinput-chip-remove-color-hover: var(--text-secondary);
+    --sdds-core-tagsinput-chip-focus-color: var(--surface-accent);
+}
+
+.default {
+    --sdds-core-tagsinput-caption-color: var(--text-secondary);
+    --sdds-core-tagsinput-counter-color: var(--text-secondary);
+    --sdds-core-tagsinput-divider-color: var(--text-tertiary);
+}
+
+.success {
+    --sdds-core-tagsinput-color: var(--text-positive);
+    --sdds-core-tagsinput-content-color: var(--text-positive);
+    --sdds-core-tagsinput-affix-color: var(--text-positive);
+    --sdds-core-tagsinput-divider-color-hover: var(--text-positive-hover);
+    --sdds-core-tagsinput-caption-color: var(--text-positive);
+    --sdds-core-tagsinput-divider-color: var(--text-positive);
+    --sdds-core-tagsinput-divider-color-focus: var(--text-positive-active);
+}
+
+.warning {
+    --sdds-core-tagsinput-color: var(--text-warning);
+    --sdds-core-tagsinput-content-color: var(--text-warning);
+    --sdds-core-tagsinput-affix-color: var(--text-warning);
+    --sdds-core-tagsinput-divider-color-hover: var(--text-warning-hover);
+    --sdds-core-tagsinput-caption-color: var(--text-warning);
+    --sdds-core-tagsinput-divider-color: var(--text-warning);
+    --sdds-core-tagsinput-divider-color-focus: var(--text-warning-active);
+}
+
+.error {
+    --sdds-core-tagsinput-color: var(--text-negative);
+    --sdds-core-tagsinput-content-color: var(--text-negative);
+    --sdds-core-tagsinput-affix-color: var(--text-negative);
+    --sdds-core-tagsinput-divider-color-hover: var(--text-negative-hover);
+    --sdds-core-tagsinput-caption-color: var(--text-negative);
+    --sdds-core-tagsinput-divider-color: var(--text-negative);
+    --sdds-core-tagsinput-divider-color-focus: var(--text-negative-active);
+}
+
+.xs {
+    --sdds-core-tagsinput-chip-remove-color: var(--text-primary);
+    --sdds-core-tagsinput-chip-remove-color-hover: var(--text-primary);
+}

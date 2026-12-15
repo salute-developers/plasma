@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, InputHTMLAttributes, ReactNode, Ref } from 'react';
+import type { ComponentPropsWithRef, CSSProperties, InputHTMLAttributes, ReactNode, Ref } from 'react';
 
 export type InputChip = {
     /** Значение чипа, передаваемое в onRemove. */
@@ -65,6 +65,16 @@ export type InputProps = Omit<
      */
     hidePlaceholderOnChips?: boolean;
     /**
+     * Режим одной строки. Непоместившиеся чипы заменяются счётчиком.
+     * @default false
+     */
+    singleLine?: boolean;
+    /**
+     * Отображение переполненного текста нативного поля при потере фокуса.
+     * @default 'ellipsis'
+     */
+    textOverflow?: 'ellipsis' | 'none';
+    /**
      * Chips.
      */
     chips?: {
@@ -81,6 +91,18 @@ export type InputProps = Omit<
          * Запрос на удаление чипа. Получает его value; список обновляет потребитель.
          */
         onRemove?: (value: string) => void;
+        /**
+         * Максимальная ширина одного чипа. Длинная подпись обрезается многоточием.
+         */
+        maxWidth?: CSSProperties['maxWidth'];
+        /**
+         * Максимальная ширина контейнера чипов в режиме singleLine.
+         */
+        containerMaxWidth?: CSSProperties['maxWidth'];
+        /**
+         * Кастомный счётчик чипов, скрытых в режиме singleLine.
+         */
+        renderCounter?: (count: number) => ReactNode;
     };
     /**
      * Свойства индикатора.

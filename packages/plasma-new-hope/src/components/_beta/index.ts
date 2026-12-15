@@ -3,3 +3,4 @@ export * from './Popover';
 export * from './Tooltip';
 export * from './Input';
 export * from './TextField';
+export * from './TagsInput';
