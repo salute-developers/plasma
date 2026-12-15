@@ -345,6 +345,7 @@ export const selectRoot = (Root: RootProps<HTMLDivElement, Omit<SelectProps, 'it
                                     {beforeList}
 
                                     <Ul
+                                        className={virtual ? undefined : classes.scrollContainer}
                                         role="tree"
                                         id={`${treeId}_tree_level_1`}
                                         aria-multiselectable={Boolean(multiselect)}
