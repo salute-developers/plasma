@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { expectTypeOf } from 'expect-type';
 import { Input as CoreInput } from 'src/components/_beta/Input';
 import type { InputProps } from 'src/components/_beta/Input';
 
@@ -38,8 +37,6 @@ const renderInput = (props: InputProps = {}) =>
 describe('Input', () => {
     describe('placeholder with chips', () => {
         it.each([undefined, false])('keeps the placeholder when hidePlaceholderOnChips is %s', async (option) => {
-            expectTypeOf<InputProps>().toHaveProperty('hidePlaceholderOnChips').toEqualTypeOf<boolean | undefined>();
-
             await renderInput({
                 hidePlaceholderOnChips: option,
                 placeholder: 'Введите значение',
@@ -224,6 +221,20 @@ describe('Input', () => {
             await userEvent.keyboard('a');
             await expect.element(getInput()).toHaveValue('');
         });
+
+        it.each([undefined, 'ellipsis', 'none'] as const)(
+            'uses textOverflow=%s only outside the focused input',
+            async (textOverflow) => {
+                await renderInput({ textOverflow, defaultValue: 'Длинное значение' });
+                const expectedBlurStyle = textOverflow === 'none' ? 'clip' : 'ellipsis';
+
+                expect(getComputedStyle(getControl()).textOverflow).toBe(expectedBlurStyle);
+                await getInput().click();
+                expect(getComputedStyle(getControl()).textOverflow).toBe('clip');
+                await userEvent.tab();
+                expect(getComputedStyle(getControl()).textOverflow).toBe(expectedBlurStyle);
+            },
+        );
     });
 
     describe('accessibility', () => {

@@ -26,6 +26,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             textBefore,
             textAfter,
             chips,
+            singleLine,
+            textOverflow = 'ellipsis',
             hidePlaceholderOnChips,
             indicator,
             label,
@@ -73,6 +75,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                 data-label-placement={hasLabel ? label?.placement ?? 'outer' : undefined}
                 data-keep-placeholder={label?.keepPlaceholder || undefined}
                 data-has-chips={hasChips || undefined}
+                data-single-line={singleLine || undefined}
+                data-text-overflow={textOverflow}
                 data-has-outer-hint={hasOuterHint || undefined}
                 data-has-inner-hint={hasInnerHint || undefined}
                 data-hint-size={hasOuterLabel ? 's' : 'm'}
@@ -83,14 +87,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                     contentBefore={contentBefore}
                     contentAfter={contentAfter}
                     chips={chips}
+                    textBefore={textBefore}
+                    textAfter={textAfter}
+                    singleLine={singleLine}
                     disabled={disabled}
                     readOnly={readOnly}
                     label={hasInnerLabel && labelNode}
-                    indicator={
-                        (!hasLabel || (!hasOuterLabel && indicator?.value === 'required')) && (
-                            <Indicator indicator={indicator} />
-                        )
-                    }
+                    indicator={!hasOuterLabel && indicator?.value === 'required' && <Indicator indicator={indicator} />}
                     hint={hasInnerHint && hintNode}
                     outerHint={hasOuterHint && hintNode}
                 >

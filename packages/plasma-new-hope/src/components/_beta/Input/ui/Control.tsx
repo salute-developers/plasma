@@ -77,6 +77,7 @@ export const Control = forwardRef<HTMLInputElement, ControlProps>(
                     contentSized && styles.inputContainerContentSized,
                     classes.inputContainer,
                 )}
+                data-input-part="input-container"
                 role="presentation"
                 onClick={(event) => {
                     const target = event.target as Node;
