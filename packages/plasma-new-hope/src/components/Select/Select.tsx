@@ -5,7 +5,7 @@ import { useOutsideClick } from 'src/hooks';
 
 import { useKeyNavigation, useCheckedState, usePathMaps, useValue, useListState } from './hooks';
 import { Inner, Target, VirtualList, SelectAll, TreeList } from './ui';
-import { Ul, base, ListWrapper, StyledEmptyState } from './Select.styles';
+import { Ul, base, ListHeightLimit, ListWrapper, StyledEmptyState } from './Select.styles';
 import { classes } from './Select.tokens';
 import type { SelectProps } from './Select.types';
 import { FloatingPopover } from './FloatingPopover';
@@ -344,50 +344,52 @@ export const selectRoot = (Root: RootProps<HTMLDivElement, Omit<SelectProps, 'it
                                 <ListWrapper ref={listWrapperRef} listWidth={listWidth}>
                                     {beforeList}
 
-                                    <Ul
-                                        role="tree"
-                                        id={`${treeId}_tree_level_1`}
-                                        aria-multiselectable={Boolean(multiselect)}
-                                        listMaxHeight={listMaxHeight}
-                                        onScroll={virtual ? undefined : onScroll}
-                                        virtual={virtual}
-                                    >
-                                        {multiselect && selectAllOptions && (
-                                            <SelectAll selectAllOptions={selectAllOptions} variant={variant} />
-                                        )}
+                                    <ListHeightLimit listMaxHeight={virtual ? undefined : listMaxHeight}>
+                                        <Ul
+                                            className={virtual ? undefined : classes.scrollContainer}
+                                            role="tree"
+                                            id={`${treeId}_tree_level_1`}
+                                            aria-multiselectable={Boolean(multiselect)}
+                                            onScroll={virtual ? undefined : onScroll}
+                                            virtual={virtual}
+                                        >
+                                            {multiselect && selectAllOptions && (
+                                                <SelectAll selectAllOptions={selectAllOptions} variant={variant} />
+                                            )}
 
-                                        {isEmpty(transformedItems) ? (
-                                            <StyledEmptyState
-                                                className={classes.emptyStateWrapper}
-                                                description={emptyStateDescription || 'Ничего не найдено'}
-                                            />
-                                        ) : (
-                                            <>
-                                                {virtual ? (
-                                                    <VirtualList
-                                                        items={transformedItems}
-                                                        listMaxHeight={listMaxHeight}
-                                                        onScroll={onScroll}
-                                                    />
-                                                ) : (
-                                                    transformedItems.map((item, index) => (
-                                                        <Inner
-                                                            key={`${index}/0`}
-                                                            item={item}
-                                                            currentLevel={0}
-                                                            path={path}
-                                                            dispatchPath={dispatchPath}
-                                                            index={index}
-                                                            listWidth={listWidth}
-                                                            portal={listWrapperRef}
-                                                            shift={shift}
-                                                            flip={flip}
+                                            {isEmpty(transformedItems) ? (
+                                                <StyledEmptyState
+                                                    className={classes.emptyStateWrapper}
+                                                    description={emptyStateDescription || 'Ничего не найдено'}
+                                                />
+                                            ) : (
+                                                <>
+                                                    {virtual ? (
+                                                        <VirtualList
+                                                            items={transformedItems}
+                                                            listMaxHeight={listMaxHeight}
+                                                            onScroll={onScroll}
                                                         />
-                                                    ))
-                                                )}
-                                            </>
-                                        )}
-                                    </Ul>
+                                                    ) : (
+                                                        transformedItems.map((item, index) => (
+                                                            <Inner
+                                                                key={`${index}/0`}
+                                                                item={item}
+                                                                currentLevel={0}
+                                                                path={path}
+                                                                dispatchPath={dispatchPath}
+                                                                index={index}
+                                                                listWidth={listWidth}
+                                                                portal={listWrapperRef}
+                                                                shift={shift}
+                                                                flip={flip}
+                                                            />
+                                                        ))
+                                                    )}
+                                                </>
+                                            )}
+                                        </Ul>
+                                    </ListHeightLimit>
 
                                     {afterList}
                                 </ListWrapper>
