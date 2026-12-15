@@ -4,6 +4,8 @@ import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { Select } from 'src/examples/components/Select/Select';
 
+import { classes } from '../Select.tokens';
+
 const items = [
     { value: 'blue', label: 'Blue' },
     { value: 'red', label: 'Red' },
@@ -81,6 +83,362 @@ describe('Select', () => {
             await expect.poll(() => onScroll.mock.lastCall?.[0].target).toBe(list);
             expect(onScroll).toHaveReturnedWith(64);
             expect(onChange).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('available height', () => {
+        const choices = Array.from({ length: 20 }, (_, index) => ({
+            value: String(index),
+            label: `Option ${index}`,
+        }));
+
+        const getList = (name = 'Option 0') => {
+            const firstOption = page.getByRole('treeitem', { name }).element();
+            const list = firstOption.closest(`.${classes.scrollContainer}`) as HTMLElement;
+
+            return { firstOption, list };
+        };
+
+        const expectScrollableList = async () => {
+            const { list, firstOption } = getList();
+
+            await expect.poll(() => list.getBoundingClientRect().bottom).toBeLessThan(window.innerHeight);
+            expect(list.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
+            expect(list.clientHeight).toBeGreaterThanOrEqual(firstOption.clientHeight);
+            expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
+        };
+
+        describe.each([
+            ['flat', {}],
+            ['tree', { treeView: true }],
+            ['virtual', { virtual: true }],
+            ['virtual tree', { virtual: true, treeView: true }],
+        ] as const)('%s list', (_kind, props) => {
+            it.each(['calc(100% - 20px)', 'var(--missing-height, 100%)'])(
+                'keeps the available height limit for listMaxHeight=%s',
+                async (listMaxHeight) => {
+                    await render(<Select items={choices} listMaxHeight={listMaxHeight} {...props} />);
+
+                    await page.getByRole('combobox').click();
+
+                    await expectScrollableList();
+                },
+            );
+
+            it('scrolls within the space below the field', async () => {
+                await render(
+                    <div style={{ position: 'absolute', bottom: 180, left: 16, width: 240 }}>
+                        <Select items={choices} {...props} />
+                    </div>,
+                );
+
+                await page.getByRole('combobox').click();
+
+                await expectScrollableList();
+            });
+
+            it.each([8, 32])('keeps options reachable without flip with %ipx below the field', async (gap) => {
+                const onChange = vi.fn();
+                await render(
+                    <div style={{ position: 'absolute', bottom: gap, left: 16, width: 240 }}>
+                        <Select items={choices.slice(0, 6)} onChange={onChange} {...props} />
+                    </div>,
+                );
+
+                await page.getByRole('combobox').click();
+
+                const { list, firstOption } = getList();
+
+                await expect.poll(() => list.clientHeight).toBeGreaterThanOrEqual(firstOption.clientHeight);
+                await page.getByRole('treeitem', { name: 'Option 5' }).click();
+
+                expect(onChange).toHaveBeenCalledExactlyOnceWith('5', expect.objectContaining(choices[5]));
+                window.scrollTo(0, 0);
+            });
+        });
+
+        it.each([
+            ['var(--list-limit, 100%)', 140],
+            ['calc(var(--list-limit, 100%) - 20px)', 120],
+            ['var(--missing-height, var(--list-limit, 100%))', 140],
+        ] as const)('uses the resolved CSS limit for listMaxHeight=%s', async (listMaxHeight, expectedHeight) => {
+            await render(
+                <div style={{ '--list-limit': '140px' } as React.CSSProperties}>
+                    <Select items={choices} listMaxHeight={listMaxHeight} />
+                </div>,
+            );
+
+            await page.getByRole('combobox').click();
+
+            const { list } = getList();
+            await expect.poll(() => list.clientHeight).toBe(expectedHeight);
+        });
+
+        it('keeps the focused option below the sticky select-all row when navigating with arrow keys', async () => {
+            const onChange = vi.fn();
+            const onClick = vi.fn();
+            await render(
+                <div style={{ position: 'absolute', bottom: 130, left: 16, width: 240 }}>
+                    <Select
+                        multiselect
+                        items={choices}
+                        selectAllOptions={{ label: 'All options', sticky: true, onClick }}
+                        onChange={onChange}
+                    />
+                </div>,
+            );
+
+            await page.getByRole('combobox').click();
+            await userEvent.keyboard('{ArrowDown>3/}');
+
+            const option = page.getByRole('treeitem', { name: 'Option 2', exact: true });
+            const { list } = getList();
+            const selectAll = page
+                .getByText('All options')
+                .element()
+                .closest('[data-select-all-sticky]') as HTMLElement;
+
+            await expect
+                .poll(() => {
+                    const { top, bottom } = option.element().getBoundingClientRect();
+                    return (
+                        top >= selectAll.getBoundingClientRect().bottom && bottom <= list.getBoundingClientRect().bottom
+                    );
+                })
+                .toBe(true);
+            await option.click();
+
+            expect(onClick).not.toHaveBeenCalled();
+            expect(onChange).toHaveBeenCalledExactlyOnceWith(['2'], expect.objectContaining(choices[2]));
+        });
+
+        it('keeps options reachable when a sticky select-all row would cover the list', async () => {
+            const onChange = vi.fn();
+            await render(
+                <div style={{ position: 'absolute', bottom: 70, left: 16, width: 240 }}>
+                    <Select
+                        multiselect
+                        items={choices.slice(0, 6)}
+                        selectAllOptions={{ label: 'All options', sticky: true }}
+                        onChange={onChange}
+                    />
+                </div>,
+            );
+
+            await page.getByRole('combobox').click();
+
+            const { list, firstOption } = getList();
+            const selectAll = page.getByText('All options').element();
+            await expect
+                .poll(() => list.clientHeight)
+                .toBeGreaterThanOrEqual(firstOption.clientHeight + selectAll.clientHeight);
+
+            await page.getByRole('treeitem', { name: 'Option 5' }).click();
+
+            expect(onChange).toHaveBeenCalledExactlyOnceWith(['5'], expect.objectContaining(choices[5]));
+            window.scrollTo(0, 0);
+        });
+
+        it('scrolls a nested list within the available space', async () => {
+            await render(
+                <div style={{ position: 'absolute', bottom: 180, left: 16, width: 240 }}>
+                    <Select items={[{ value: 'parent', label: 'Parent', items: choices }]} />
+                </div>,
+            );
+
+            await page.getByRole('combobox').click();
+            await page.getByRole('treeitem', { name: 'Parent' }).click();
+
+            await expectScrollableList();
+        });
+
+        it('resizes both lists independently when a Select in beforeList is open', async ({ onTestFinished }) => {
+            const { innerWidth, innerHeight } = window;
+            onTestFinished(() => page.viewport(innerWidth, innerHeight));
+            const innerChoices = choices.map(({ value }) => ({ value, label: `Inner ${value}` }));
+            await render(
+                <Select
+                    items={choices}
+                    beforeList={<Select items={innerChoices} />}
+                    afterList={<div style={{ height: 60 }}>Footer</div>}
+                />,
+            );
+
+            await page.getByRole('combobox').click();
+            await page.getByRole('combobox').last().click();
+
+            const { list } = getList();
+            const { list: innerList } = getList('Inner 0');
+            const footer = page.getByText('Footer').element();
+            const initialHeight = list.clientHeight;
+
+            await page.viewport(innerWidth, 550);
+
+            await expect.poll(() => footer.getBoundingClientRect().bottom).toBeLessThan(window.innerHeight);
+            expect(list.clientHeight).toBeLessThan(initialHeight);
+            expect(innerList.clientHeight).toBeGreaterThan(list.clientHeight);
+            expect(innerList.getBoundingClientRect().bottom).toBeLessThan(window.innerHeight);
+        });
+
+        describe.each([
+            ['flat', false],
+            ['tree', true],
+        ] as const)('virtual %s list', (_kind, treeView) => {
+            it('preserves manual scroll after keyboard navigation when more options load', async () => {
+                const screen = await render(<Select items={choices.slice(0, 15)} virtual treeView={treeView} />);
+                await page.getByRole('combobox').click();
+                await userEvent.keyboard('{ArrowDown}');
+
+                const { list } = getList();
+                list.scrollTop = list.scrollHeight;
+                await expect.element(page.getByRole('treeitem', { name: 'Option 14' })).toBeVisible();
+                const { scrollTop, scrollHeight } = list;
+
+                await screen.rerender(<Select items={choices} virtual treeView={treeView} />);
+
+                await expect.poll(() => list.scrollHeight).toBeGreaterThan(scrollHeight);
+                expect(list.scrollTop).toBe(scrollTop);
+            });
+
+            it.each(['100%', 'auto'])('fits the available height when a CSS variable resolves to %s', async (limit) => {
+                await render(
+                    <div style={{ '--list-limit': limit } as React.CSSProperties}>
+                        <Select items={choices} virtual treeView={treeView} listMaxHeight="var(--list-limit)" />
+                    </div>,
+                );
+
+                await page.getByRole('combobox').click();
+
+                await expectScrollableList();
+            });
+
+            it('shows the focused option before committing a keyboard selection in a short list', async () => {
+                const onChange = vi.fn();
+                await render(
+                    <div style={{ position: 'absolute', bottom: 100, left: 16, width: 240 }}>
+                        <Select items={choices.slice(0, 6)} virtual treeView={treeView} onChange={onChange} />
+                    </div>,
+                );
+                const trigger = page.getByRole('combobox');
+                await trigger.click();
+                const { list } = getList();
+
+                await userEvent.keyboard(treeView ? '{ArrowDown>6/}' : '{ArrowDown}{End}');
+
+                const last = page.getByRole('treeitem', { name: 'Option 5' });
+                await expect.element(last).toBeVisible();
+                await expect
+                    .poll(() => last.element().getBoundingClientRect().bottom)
+                    .toBeLessThanOrEqual(list.getBoundingClientRect().bottom);
+                if (!treeView) {
+                    await expect.element(trigger).toHaveAttribute('aria-activedescendant', last.element().id);
+                }
+
+                await userEvent.keyboard('{Enter}');
+
+                expect(onChange).toHaveBeenCalledExactlyOnceWith('5', expect.objectContaining(choices[5]));
+            });
+
+            it.each([
+                ['50vh', window.innerHeight / 2],
+                [160, 160],
+                [undefined, 320],
+            ] as const)('applies listMaxHeight=%s', async (listMaxHeight, expectedHeight) => {
+                await render(<Select items={choices} virtual treeView={treeView} listMaxHeight={listMaxHeight} />);
+
+                await page.getByRole('combobox').click();
+
+                const { list } = getList();
+
+                await expect.poll(() => list.clientHeight).toBe(expectedHeight);
+            });
+        });
+
+        it('limits tree height in rem for a numeric listMaxHeight', async () => {
+            await render(<Select items={choices} treeView listMaxHeight={10} />);
+
+            await page.getByRole('combobox').click();
+
+            const { list } = getList();
+            const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+
+            await expect.poll(() => list.clientHeight).toBe(10 * rem);
+        });
+
+        it.each(['auto', '100%'])('respects the available height with listMaxHeight=%s', async (listMaxHeight) => {
+            await render(<Select items={choices} listMaxHeight={listMaxHeight} />);
+
+            await page.getByRole('combobox').click();
+
+            await expectScrollableList();
+        });
+
+        it('scrolls above the field when flip finds room for the list and afterList there', async () => {
+            await render(
+                <div style={{ position: 'absolute', bottom: 8, left: 16, width: 240 }}>
+                    <Select items={choices} flip afterList={<div style={{ height: 70 }}>Footer</div>} />
+                </div>,
+            );
+            const trigger = page.getByRole('combobox');
+
+            await trigger.click();
+
+            const footer = page.getByText('Footer').element();
+            await expect
+                .poll(() => footer.getBoundingClientRect().bottom)
+                .toBeLessThan(trigger.element().getBoundingClientRect().top);
+            await expectScrollableList();
+        });
+
+        it('keeps options reachable with flip when afterList leaves too little room on either side', async ({
+            onTestFinished,
+        }) => {
+            const { innerWidth, innerHeight } = window;
+            onTestFinished(() => page.viewport(innerWidth, innerHeight));
+            await page.viewport(400, 200);
+            const onChange = vi.fn();
+            await render(
+                <div style={{ position: 'absolute', top: 70, left: 16, width: 240 }}>
+                    <Select items={choices} flip afterList={<div style={{ height: 70 }} />} onChange={onChange} />
+                </div>,
+            );
+
+            await page.getByRole('combobox').click();
+
+            const { list, firstOption } = getList();
+
+            await expect.poll(() => list.clientHeight).toBeGreaterThanOrEqual(firstOption.clientHeight);
+            await page.getByRole('treeitem', { name: 'Option 5' }).click();
+
+            expect(onChange).toHaveBeenCalledExactlyOnceWith('5', expect.objectContaining(choices[5]));
+        });
+
+        it('recalculates the height after closing an overflowing list and reopening with more space', async () => {
+            const screen = await render(
+                <div style={{ position: 'absolute', bottom: 8, left: 16, width: 240 }}>
+                    <Select items={choices} />
+                </div>,
+            );
+            const trigger = page.getByRole('combobox');
+
+            await trigger.click();
+
+            const firstList = page.getByRole('tree').element();
+
+            await expect.poll(() => firstList.clientHeight).toBeGreaterThan(48);
+            await trigger.click();
+            await screen.rerender(
+                <div style={{ position: 'absolute', top: 16, left: 16, width: 240 }}>
+                    <Select items={choices} />
+                </div>,
+            );
+            window.scrollTo(0, 0);
+            await trigger.click();
+
+            const list = page.getByRole('tree').element();
+
+            await expect.poll(() => list.getBoundingClientRect().bottom).toBeLessThan(window.innerHeight);
+            expect(list.clientHeight).toBeGreaterThan(48);
         });
     });
 
