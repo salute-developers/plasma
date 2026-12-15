@@ -1,4 +1,5 @@
 import { badgeTokens } from '@salutejs/plasma-new-hope/styled-components';
+import { bodyS, bodyXS, bodyXXS } from '@sddsjs/plasma_web';
 
 export const sizeL = `
     ${badgeTokens.borderRadius}: 0.5rem;
@@ -6,12 +7,12 @@ export const sizeL = `
     ${badgeTokens.padding}: 0 0.6875rem;
     ${badgeTokens.paddingIconOnly}: 0 0.375rem;
 
-    ${badgeTokens.fontFamily}: var(--plasma-typo-body-s-font-family);
-    ${badgeTokens.fontSize}: var(--plasma-typo-body-s-font-size);
-    ${badgeTokens.fontStyle}: var(--plasma-typo-body-s-font-style);
-    ${badgeTokens.fontWeight}: var(--plasma-typo-body-s-font-weight);
-    ${badgeTokens.letterSpacing}: var(--plasma-typo-body-s-letter-spacing);
-    ${badgeTokens.lineHeight}: var(--plasma-typo-body-s-line-height);
+    ${badgeTokens.fontFamily}: ${bodyS.fontFamily};
+    ${badgeTokens.fontSize}: ${bodyS.fontSize};
+    ${badgeTokens.fontStyle}: ${bodyS.fontStyle};
+    ${badgeTokens.fontWeight}: ${bodyS.fontWeight};
+    ${badgeTokens.letterSpacing}: ${bodyS.letterSpacing};
+    ${badgeTokens.lineHeight}: ${bodyS.lineHeight};
 
     ${badgeTokens.leftContentMarginLeft}: -0.0625rem;
     ${badgeTokens.leftContentMarginRight}: 0.25rem;
@@ -26,12 +27,12 @@ export const sizeM = `
     ${badgeTokens.padding}: 0 0.5625rem;
     ${badgeTokens.paddingIconOnly}: 0 0.375rem;
 
-    ${badgeTokens.fontFamily}: var(--plasma-typo-body-xs-font-family);
-    ${badgeTokens.fontSize}: var(--plasma-typo-body-xs-font-size);
-    ${badgeTokens.fontStyle}: var(--plasma-typo-body-xs-font-style);
-    ${badgeTokens.fontWeight}: var(--plasma-typo-body-xs-font-weight);
-    ${badgeTokens.letterSpacing}: var(--plasma-typo-body-xs-letter-spacing);
-    ${badgeTokens.lineHeight}: var(--plasma-typo-body-xs-line-height);
+    ${badgeTokens.fontFamily}: ${bodyXS.fontFamily};
+    ${badgeTokens.fontSize}: ${bodyXS.fontSize};
+    ${badgeTokens.fontStyle}: ${bodyXS.fontStyle};
+    ${badgeTokens.fontWeight}: ${bodyXS.fontWeight};
+    ${badgeTokens.letterSpacing}: ${bodyXS.letterSpacing};
+    ${badgeTokens.lineHeight}: ${bodyXS.lineHeight};
 
     ${badgeTokens.leftContentMarginLeft}: -0.0625rem;
     ${badgeTokens.leftContentMarginRight}: 0.1875rem;
@@ -46,12 +47,12 @@ export const sizeS = `
     ${badgeTokens.padding}: 0 0.4375rem;
     ${badgeTokens.paddingIconOnly}: 0 0.25rem;
 
-    ${badgeTokens.fontFamily}: var(--plasma-typo-body-xxs-font-family);
-    ${badgeTokens.fontSize}: var(--plasma-typo-body-xxs-font-size);
-    ${badgeTokens.fontStyle}: var(--plasma-typo-body-xxs-font-style);
-    ${badgeTokens.fontWeight}: var(--plasma-typo-body-xxs-font-weight);
-    ${badgeTokens.letterSpacing}: var(--plasma-typo-body-xxs-letter-spacing);
-    ${badgeTokens.lineHeight}: var(--plasma-typo-body-xxs-line-height);
+    ${badgeTokens.fontFamily}: ${bodyXXS.fontFamily};
+    ${badgeTokens.fontSize}: ${bodyXXS.fontSize};
+    ${badgeTokens.fontStyle}: ${bodyXXS.fontStyle};
+    ${badgeTokens.fontWeight}: ${bodyXXS.fontWeight};
+    ${badgeTokens.letterSpacing}: ${bodyXXS.letterSpacing};
+    ${badgeTokens.lineHeight}: ${bodyXXS.lineHeight};
 
     ${badgeTokens.leftContentMarginLeft}: -0.0625rem;
     ${badgeTokens.leftContentMarginRight}: 0.125rem;
@@ -66,12 +67,12 @@ export const sizeXS = `
     ${badgeTokens.padding}: 0 0.25rem;
     ${badgeTokens.paddingIconOnly}: 0 0.188rem;
 
-    ${badgeTokens.fontFamily}: var(--plasma-typo-body-xxs-font-family);
-    ${badgeTokens.fontSize}: var(--plasma-typo-body-xxs-font-size);
-    ${badgeTokens.fontStyle}: var(--plasma-typo-body-xxs-font-style);
-    ${badgeTokens.fontWeight}: var(--plasma-typo-body-xxs-font-weight);
-    ${badgeTokens.letterSpacing}: var(--plasma-typo-body-xxs-letter-spacing);
-    ${badgeTokens.lineHeight}: var(--plasma-typo-body-xxs-line-height);
+    ${badgeTokens.fontFamily}: ${bodyXXS.fontFamily};
+    ${badgeTokens.fontSize}: ${bodyXXS.fontSize};
+    ${badgeTokens.fontStyle}: ${bodyXXS.fontStyle};
+    ${badgeTokens.fontWeight}: ${bodyXXS.fontWeight};
+    ${badgeTokens.letterSpacing}: ${bodyXXS.letterSpacing};
+    ${badgeTokens.lineHeight}: ${bodyXXS.lineHeight};
 
     ${badgeTokens.leftContentMarginLeft}: -0.0625rem;
     ${badgeTokens.leftContentMarginRight}: 0.125rem;
