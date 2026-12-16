@@ -38,5 +38,20 @@
         }
     ],
     "palettePath": ".sdds/tenants/palette.json",
-    "platforms": ["react"]
+    "platforms": ["react"],
+    "breakpoints": [
+        {
+            "name": "screenS",
+            "to": 959
+        },
+        {
+            "name": "screenM",
+            "from": 960,
+            "to": 1280
+        },
+        {
+            "name": "screenL",
+            "from": 1281
+        }
+    ]
 }

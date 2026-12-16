@@ -1,5 +1,6 @@
 .root {
     display: flex;
+    min-width: min-content;
     max-width: var(--plasma-popover-available-width);
     border-radius: var(--plasma-popover-border-radius);
     outline: none;
@@ -23,7 +24,7 @@
 
 .content {
     height: 100%;
-    overflow: auto;
+    overflow-wrap: anywhere;
 }
 
 .closeButton {
