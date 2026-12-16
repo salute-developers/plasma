@@ -67,15 +67,21 @@ export type NavigationDrawerProps = {
      * - drawer: открывается поверх контента. Контент справа доступен для взаимодействия, нет затемнения.
      * - overlay: открывается поверх контента. Контент справа не доступен для взаимодействия, есть затемнение.
      * @default static
+     * @deprecated NavigationDrawer предназначен для постоянно развёрнутого меню.
+     * Для сворачивания и режимов `drawer` / `overlay` используйте `NavigationRail`.
      */
     mode?: 'static' | 'drawer' | 'overlay';
     /**
      * Флаг для открытия/закрытия NavigationDrawer. Если не указан, то NavigationDrawer открыт.
      * @default true
+     * @deprecated NavigationDrawer предназначен для постоянно развёрнутого меню.
+     * Для управления открытием/закрытием используйте `NavigationRail`.
      */
     opened?: boolean;
     /**
      * Callback, срабатывающий при закрытии меню. Только при mode="overlay".
+     * @deprecated NavigationDrawer предназначен для постоянно развёрнутого меню.
+     * Для overlay-закрытия используйте `NavigationRail`.
      */
     onHide?: () => void;
     /**
@@ -94,6 +100,14 @@ export type NavigationDrawerProps = {
      * Вид компонента.
      */
     view?: string;
+    /**
+     * Расположение иконки раскрытия секции.
+     * - start: слева от заголовка
+     * - end: у правого края заголовка
+     * Если не задан, зависит от withContentLeft: при true иконка слева от текста,
+     * иначе сразу после текста (без прижатия к правому краю).
+     */
+    sectionIconPlacement?: 'start' | 'end';
     /**
      * Контент внутри NavigationDrawer.
      */

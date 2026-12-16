@@ -65,6 +65,8 @@ export * from './components/Rating';
 export * from './components/RatingInput';
 export * from './components/Tree';
 export * from './components/Note';
+export * from './components/NavigationRail';
+export * from './components/NavigationDrawer';
 export * from './components/LinkButton';
 export * from './components/NumberFormat';
 export * from './components/Table';

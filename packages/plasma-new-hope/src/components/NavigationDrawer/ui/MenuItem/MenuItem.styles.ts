@@ -43,6 +43,9 @@ export const StyledIndicator = styled(Indicator)`
 
 export const IconWrapper = styled.div`
     position: relative;
+    display: var(${tokens.iconContainerDisplay}, block);
+    align-items: var(${tokens.iconAlignItems}, flex-start);
+    justify-content: var(${tokens.iconJustifyContent}, flex-start);
     width: var(${tokens.iconContainerSize});
     height: var(${tokens.iconContainerSize});
 `;
