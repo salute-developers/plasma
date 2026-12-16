@@ -1,4 +1,26 @@
 {
+  "0.56.0": {
+    "date": "2026-12-16",
+    "core": [
+      {
+        "component": "СreateConditionalComponent",
+        "children": [
+          {
+            "text": "исправлена ошибка в типизации createConditionalComponent\n\nустранена индексная сигнатура в ComponentProps,\n\nвосстановлены типы callback и совместимость со styled-components\n\nсохранены полиморфный as, ref и дискриминация по свойству appearance"
+          }
+        ]
+      },
+      {
+        "component": "Popover (Beta)",
+        "children": [
+          {
+            "text": "исправлено поведение для вложенных выпадающих списков, из-за `overflow: auto` обрезался вложенный контент\n\nдобавлен semantic DOM"
+          }
+        ]
+      }
+    ],
+    "lib": []
+  },
   "0.55.0": {
     "date": "2026-12-14",
     "core": [
