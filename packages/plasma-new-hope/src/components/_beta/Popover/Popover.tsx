@@ -22,6 +22,7 @@ import {
 
 import addFocusMixin from '../mixins/addFocus.module.css';
 import { Slot } from '../utils/Slot';
+import { useOverlayLayer } from '../Overlay/useOverlayLayer';
 
 import { Resizable } from './Resizable';
 import { ARROW_PADDING, matchPlacements, getFloatingPortalProps, useTailStyle } from './utils';
@@ -65,6 +66,10 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
     const [innerOpened, setInnerOpened] = useState(defaultOpened);
 
     const opened = outerOpened ?? innerOpened;
+
+    const overlay = useOverlayLayer({ type: 'popover', active: opened });
+    const portalProps =
+        overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
 
     const arrowRef = useRef<HTMLDivElement | null>(null);
     const [availableWidth, setAvailableWidth] = useState<number>();
@@ -148,8 +153,8 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
                 {target}
             </Slot>
 
-            {opened && (
-                <FloatingPortal {...getFloatingPortalProps(portal)}>
+            {opened && overlay.ready && (
+                <FloatingPortal {...portalProps}>
                     <FloatingFocusManager context={context}>
                         <div
                             ref={refs.setFloating}
@@ -160,6 +165,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
                                 visibility: isPositioned ? 'visible' : 'hidden',
                             }}
                             {...getFloatingProps()}
+                            data-overlay-mode={overlay.mode}
                         >
                             <Resizable
                                 placement={matchPlacements(placement)}
