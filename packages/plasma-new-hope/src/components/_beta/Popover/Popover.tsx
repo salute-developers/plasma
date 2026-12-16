@@ -67,10 +67,6 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
 
     const opened = outerOpened ?? innerOpened;
 
-    const overlay = useOverlayLayer({ type: 'popover', active: opened });
-    const portalProps =
-        overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
-
     const arrowRef = useRef<HTMLDivElement | null>(null);
     const [availableWidth, setAvailableWidth] = useState<number>();
 
@@ -81,6 +77,16 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
             onToggle(nextOpened);
         }
     };
+
+    const overlay = useOverlayLayer({
+        type: 'popover',
+        group: 'popover',
+        active: opened,
+        onCloseRequest: () => handleToggle(false),
+    });
+
+    const portalProps =
+        overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
 
     const { refs, floatingStyles, context, middlewareData, placement: calculatedPlacement, isPositioned } = useFloating(
         {

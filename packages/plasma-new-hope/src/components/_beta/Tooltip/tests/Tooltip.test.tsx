@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { Tooltip } from 'src/examples/components/_beta/Tooltip/Tooltip';
+import { Popover } from 'src/examples/components/_beta/Popover/Popover';
+import { OverlayProvider } from 'src/components/_beta/Overlay';
 
 describe('Tooltip', () => {
     it('associates the displayed hint with its keyboard-focused target', async () => {
@@ -21,5 +23,61 @@ describe('Tooltip', () => {
         await userEvent.keyboard('{Escape}');
 
         await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    // Наведение удерживает первую подсказку, а фокус открывает вторую без клика снаружи.
+    const renderHoverAndFocus = () => (
+        <>
+            <Tooltip trigger="focus" target={<button type="button">Focus</button>}>
+                Focus hint
+            </Tooltip>
+            <Tooltip trigger="hover" target={<button type="button">Hover</button>}>
+                Hover hint
+            </Tooltip>
+        </>
+    );
+
+    it('keeps several tooltips open outside OverlayProvider', async () => {
+        await render(renderHoverAndFocus());
+
+        await userEvent.hover(page.getByRole('button', { name: 'Hover' }));
+        await expect.element(page.getByText('Hover hint')).toBeVisible();
+
+        await userEvent.tab();
+
+        await expect.element(page.getByText('Focus hint')).toBeVisible();
+        await expect.element(page.getByText('Hover hint')).toBeVisible();
+    });
+
+    it('replaces an open tooltip inside OverlayProvider', async () => {
+        await render(<OverlayProvider>{renderHoverAndFocus()}</OverlayProvider>);
+
+        await userEvent.hover(page.getByRole('button', { name: 'Hover' }));
+        await expect.element(page.getByText('Hover hint')).toBeVisible();
+
+        await userEvent.tab();
+
+        await expect.element(page.getByText('Focus hint')).toBeVisible();
+        await expect.element(page.getByText('Hover hint')).not.toBeInTheDocument();
+    });
+
+    it('does not close a popover when a tooltip opens inside OverlayProvider', async () => {
+        await render(
+            <OverlayProvider>
+                <Tooltip trigger="hover" target={<button type="button">Hover</button>}>
+                    Hover hint
+                </Tooltip>
+                <Popover defaultOpened outsideClick={false} target={<button type="button">Menu</button>}>
+                    Menu content
+                </Popover>
+            </OverlayProvider>,
+        );
+
+        await expect.element(page.getByText('Menu content')).toBeVisible();
+
+        await userEvent.hover(page.getByText('Hover', { exact: true }));
+
+        await expect.element(page.getByText('Hover hint')).toBeVisible();
+        await expect.element(page.getByText('Menu content')).toBeVisible();
     });
 });
