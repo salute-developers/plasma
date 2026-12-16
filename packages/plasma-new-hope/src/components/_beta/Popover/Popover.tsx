@@ -81,10 +81,11 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
     const overlay = useOverlayLayer({
         type: 'popover',
         group: 'popover',
-        active: opened,
+        opened,
         onCloseRequest: () => handleToggle(false),
     });
 
+    // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider.
     const portalProps =
         overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
 
@@ -167,7 +168,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
                             className={cls(styles.root, _configClassName, classes.popoverPositioner)}
                             style={{
                                 ...floatingStyles,
-                                zIndex,
+                                zIndex: overlay.mode === 'managed' ? undefined : zIndex,
                                 visibility: isPositioned ? 'visible' : 'hidden',
                             }}
                             {...getFloatingProps()}

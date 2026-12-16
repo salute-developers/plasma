@@ -7,6 +7,7 @@ import { Button } from '../../Button/Button';
 import { ButtonGroup } from '../../ButtonGroup/ButtonGroup';
 import { ViewContainer } from '../../ViewContainer/ViewContainer';
 import { OverlayProvider } from '../../../../components/_beta';
+import { Tooltip } from '../Tooltip/Tooltip';
 
 import { Popover } from './Popover';
 
@@ -192,6 +193,38 @@ export const Replace: StoryObj<StoryProps> = {
         outsideClick: false,
     },
     render: (args) => <StoryReplace {...args} />,
+};
+
+const StackColumn = ({ title, args }: { title: string; args: StoryProps }) => (
+    <div style={{ position: 'relative', width: '20rem', height: '16rem' }}>
+        <h3>{title}</h3>
+        <Popover {...args} target={<Button>Popover zIndex 5000</Button>}>
+            <div style={{ width: '15rem', height: '7rem', padding: '1rem' }}>Popover</div>
+        </Popover>
+        <div style={{ position: 'absolute', left: '14rem', top: '7rem' }}>
+            <Tooltip trigger="hover" placement="left" zIndex={1} target={<Button size="s">Hover</Button>}>
+                Tooltip zIndex 1, opened later
+            </Tooltip>
+        </div>
+    </div>
+);
+
+const StoryStack = (args: StoryProps) => (
+    <div style={{ display: 'flex', gap: '6rem', padding: '2rem' }}>
+        <StackColumn title="Standalone" args={args} />
+        <OverlayProvider>
+            <StackColumn title="Managed" args={args} />
+        </OverlayProvider>
+    </div>
+);
+
+export const Stack: StoryObj<StoryProps> = {
+    args: {
+        defaultOpened: true,
+        outsideClick: false,
+        zIndex: 5000,
+    },
+    render: (args) => <StoryStack {...args} />,
 };
 
 const StoryResizable = (args: StoryProps) => {

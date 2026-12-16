@@ -57,6 +57,7 @@ export type BasicTooltipProps = {
     delayClose?: number;
     /**
      * CSS-свойство z-index всплывающего окна.
+     * Внутри OverlayProvider не применяется: порядок задаётся положением в общем контейнере.
      * @default 1000
      */
     zIndex?: number;
@@ -65,6 +66,7 @@ export type BasicTooltipProps = {
      * Принимает id контейнера или ref.
      * Если контейнер с заданным id не найден на странице,
      * то он будет автоматически создан перед </body>.
+     * Внутри OverlayProvider не применяется: используется хост провайдера.
      * @default Без использования portal всплывающее окно рендерится перед </body>.
      */
     portal?: string | React.RefObject<HTMLElement | null>;
