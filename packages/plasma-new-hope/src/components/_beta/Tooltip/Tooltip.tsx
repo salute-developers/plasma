@@ -19,6 +19,7 @@ import {
 } from '@floating-ui/react';
 
 import { useCloseOnScroll } from '../../../hooks/useCloseOnScroll';
+import { useOverlayLayer } from '../Overlay/useOverlayLayer';
 import { ARROW_PADDING, getFloatingPortalProps, useTailStyle } from '../Popover/utils';
 import { Slot } from '../utils/Slot';
 
@@ -49,6 +50,10 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
     } = props;
 
     const [opened, setOpened] = useState(false);
+
+    const overlay = useOverlayLayer({ type: 'tooltip', active: opened });
+    const portalProps =
+        overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
 
     const arrowRef = useRef<HTMLDivElement | null>(null);
 
@@ -133,13 +138,14 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
                 {target}
             </Slot>
 
-            {opened && (
-                <FloatingPortal {...getFloatingPortalProps(portal)}>
+            {opened && overlay.ready && (
+                <FloatingPortal {...portalProps}>
                     <div
                         ref={refs.setFloating}
                         className={styles.root}
                         style={{ ...floatingStyles, zIndex, visibility: isPositioned ? 'visible' : 'hidden' }}
                         {...getFloatingProps()}
+                        data-overlay-mode={overlay.mode}
                     >
                         <div
                             ref={ref}
