@@ -19,7 +19,7 @@ import {
 } from '@floating-ui/react';
 
 import { useCloseOnScroll } from '../../../hooks/useCloseOnScroll';
-import { useOverlayLayer } from '../Overlay/useOverlayLayer';
+import { OverlayLayerProvider, useOverlayLayer } from '../Overlay/useOverlayLayer';
 import { ARROW_PADDING, getFloatingPortalProps, useTailStyle } from '../Popover/utils';
 import { Slot } from '../utils/Slot';
 
@@ -107,6 +107,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
     const focus = useFocus(context, { enabled: trigger === 'focus' });
     const dismiss = useDismiss(context, {
         enabled: true,
+        escapeKey: overlay.mode !== 'managed',
         outsidePress: true,
     });
     const role = useRole(context, { role: 'tooltip' });
@@ -147,38 +148,40 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
 
             {opened && overlay.ready && (
                 <FloatingPortal {...portalProps}>
-                    <div
-                        ref={refs.setFloating}
-                        className={styles.root}
-                        style={{
-                            ...floatingStyles,
-                            zIndex: overlay.mode === 'managed' ? undefined : zIndex,
-                            visibility: isPositioned ? 'visible' : 'hidden',
-                        }}
-                        {...getFloatingProps()}
-                        data-overlay-mode={overlay.mode}
-                    >
+                    <OverlayLayerProvider id={overlay.layerId}>
                         <div
-                            ref={ref}
-                            {...rest}
-                            className={cls(styles.wrapper, _configClassName, rest.className, classes.tooltipRoot)}
-                            data-tooltip-open={opened}
+                            ref={refs.setFloating}
+                            className={styles.root}
+                            style={{
+                                ...floatingStyles,
+                                zIndex: overlay.mode === 'managed' ? undefined : zIndex,
+                                visibility: isPositioned ? 'visible' : 'hidden',
+                            }}
+                            {...getFloatingProps()}
+                            data-overlay-mode={overlay.mode}
                         >
-                            {iconSlot && <div className={styles.iconWrapper}>{iconSlot}</div>}
+                            <div
+                                ref={ref}
+                                {...rest}
+                                className={cls(styles.wrapper, _configClassName, rest.className, classes.tooltipRoot)}
+                                data-tooltip-open={opened}
+                            >
+                                {iconSlot && <div className={styles.iconWrapper}>{iconSlot}</div>}
 
-                            {children}
+                                {children}
 
-                            {hasTail && (
-                                <div
-                                    ref={arrowRef}
-                                    className={styles.tail}
-                                    data-side={side}
-                                    style={tailStyle}
-                                    aria-hidden="true"
-                                />
-                            )}
+                                {hasTail && (
+                                    <div
+                                        ref={arrowRef}
+                                        className={styles.tail}
+                                        data-side={side}
+                                        style={tailStyle}
+                                        aria-hidden="true"
+                                    />
+                                )}
+                            </div>
                         </div>
-                    </div>
+                    </OverlayLayerProvider>
                 </FloatingPortal>
             )}
         </>

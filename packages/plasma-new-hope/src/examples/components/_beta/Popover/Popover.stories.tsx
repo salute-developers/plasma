@@ -218,6 +218,53 @@ const StoryStack = (args: StoryProps) => (
     </div>
 );
 
+const StoryEscape = (args: StoryProps) => (
+    <div style={{ display: 'flex', gap: '6rem', padding: '2rem' }}>
+        <StackColumn title="Standalone: каждый слой слушает Escape сам" args={args} />
+        <OverlayProvider>
+            <StackColumn title="Managed: Escape закрывает верхний слой" args={args} />
+        </OverlayProvider>
+    </div>
+);
+
+export const Escape: StoryObj<StoryProps> = {
+    args: {
+        defaultOpened: true,
+        outsideClick: false,
+    },
+    render: (args) => <StoryEscape {...args} />,
+};
+
+const NestedColumn = ({ title, args }: { title: string; args: StoryProps }) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
+        <h3>{title}</h3>
+        <Popover {...args} target={<Button>Menu</Button>}>
+            <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                Menu content
+                <Popover {...args} target={<Button size="s">Submenu</Button>}>
+                    <div style={{ padding: '1rem' }}>Submenu content</div>
+                </Popover>
+            </div>
+        </Popover>
+    </div>
+);
+
+const StoryNested = (args: StoryProps) => (
+    <div style={{ display: 'flex', gap: '6rem', padding: '2rem' }}>
+        <NestedColumn title="Standalone" args={args} />
+        <OverlayProvider>
+            <NestedColumn title="Managed: вложенный Popover не закрывает родителя" args={args} />
+        </OverlayProvider>
+    </div>
+);
+
+export const Nested: StoryObj<StoryProps> = {
+    args: {
+        outsideClick: false,
+    },
+    render: (args) => <StoryNested {...args} />,
+};
+
 export const Stack: StoryObj<StoryProps> = {
     args: {
         defaultOpened: true,

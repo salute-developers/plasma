@@ -7,15 +7,21 @@ export type OverlayLayer = {
     type: string;
     onCloseRequest: () => void;
     /**
-     * Группа замещения. Если задана, открытие слоя закрывает остальные слои этой группы.
+     * Группа замещения. Если задана, открытие слоя закрывает остальные слои этой группы,
+     * кроме предков нового слоя (вложенная цепочка сохраняется).
      * Слои без группы, например Modal, не участвуют в замене.
      */
     group?: string;
+    /**
+     * Владелец в цепочке слоёв. Задаётся, если слой открыт внутри другого overlay
+     * (например Popover внутри Popover).
+     */
+    ownerId?: string;
 };
 
 /**
  * Координирует открытые overlay-слои внутри одного OverlayProvider (Managed-режим).
- * Внутренний механизм: публичная точка подключения — OverlayProvider (ADR 0000).
+ * Внутренний механизм: публичная точка подключения — OverlayProvider.
  *
  * Зачем нужен:
  * - единая точка учёта активных слоёв Popover, Tooltip, Modal и т.п.;
@@ -24,18 +30,20 @@ export type OverlayLayer = {
  *
  * Что делает сейчас:
  * - регистрирует и снимает слои;
- * - при `register` с `group` просит закрыть остальные слои этой группы через `onCloseRequest`;
- * - отдаёт список активных слоёв через `getLayers`.
+ * - при `register` с `group` просит закрыть остальные слои этой группы через `onCloseRequest`,
+ *   не закрывая предков нового слоя и закрывая потомков замещаемых;
+ * - при снятии владельца просит закрыть его потомков;
+ * - отдаёт список активных слоёв через `getLayers`;
+ * - необработанный Escape закрывает только последний открытый слой.
  *
  * Порядок наложения в Managed задаётся DOM в общем хосте провайдера.
  *
- * Планируется по ADR:
- * - расширенный реестр: ownerId, режим, назначение, фаза (`opening` / `open` / `closing`),
+ * Планируется:
+ * - расширенный реестр: режим, назначение, фаза (`opening` / `open` / `closing`),
  *   DOM-границы, цели фокуса и прокрутки, поддерживаемые способы закрытия;
  * - жизненный цикл с удержанием слоя в стеке до конца exit-анимации;
- * - маршрутизация Escape и клика снаружи одному слою активной цепочки;
+ * - выбор получателя Escape по активной цепочке владельцев, маршрутизация клика снаружи;
  * - запрос закрытия с причиной и возможность принять / отклонить / отложить;
- * - порядок и пересечения по контексту владения (не независимые z-index);
  * - учёт scroll lock по области (счётчик держателей);
  * - координация модального контекста: доступная область, изоляция фона.
  */
@@ -43,21 +51,98 @@ export class OverlayManager {
     private layers = new Map<string, OverlayLayer>();
 
     register(layer: OverlayLayer) {
-        // Закрываем остальные слои этой группы
+        // Закрытие слоя по группе
         if (layer.group) {
+            const idsToClose = new Set<string>();
+
+            // Получаем все слои, которые находятся в группе и не являются текущим слоем или предком текущего слоя
             this.layers.forEach((current) => {
-                if (current.id !== layer.id && current.group === layer.group) {
-                    current.onCloseRequest();
+                if (current.id === layer.id || current.group !== layer.group) {
+                    return;
                 }
+
+                // Вложенная цепочка: открытие дочернего не закрывает предка
+                if (this.isAncestor(current.id, layer)) {
+                    return;
+                }
+
+                idsToClose.add(current.id);
+
+                // Получаем всех потомков слоя и добавляем их в список для закрытия
+                this.getDescendants(current.id).forEach((descendant) => {
+                    idsToClose.add(descendant.id);
+                });
+            });
+
+            idsToClose.forEach((id) => {
+                this.layers.get(id)?.onCloseRequest();
             });
         }
 
         this.layers.set(layer.id, layer);
+
+        // Если это первый слой, подписываемся на Escape
+        if (this.layers.size === 1) {
+            document.addEventListener('keydown', this.handleKeyDown);
+        }
     }
 
     unregister(id: string) {
+        const layer = this.layers.get(id);
+
+        if (!layer) {
+            return;
+        }
+
+        // Закрываем всех потомков слоя
+        this.getDescendants(id).forEach((descendant) => {
+            descendant.onCloseRequest();
+        });
+
         this.layers.delete(id);
+
+        // Если это последний слой, отписываемся от Escape
+        if (this.layers.size === 0) {
+            document.removeEventListener('keydown', this.handleKeyDown);
+        }
     }
+
+    // Получаем всех потомков слоя
+    private getDescendants(ownerId: string): OverlayLayer[] {
+        return Array.from(this.layers.values()).filter((layer) => this.isAncestor(ownerId, layer));
+    }
+
+    // Проверяем, является ли слой предком другого слоя
+    private isAncestor(ancestorId: string, layer: OverlayLayer): boolean {
+        let currentId = layer.ownerId;
+
+        while (currentId) {
+            if (currentId === ancestorId) {
+                return true;
+            }
+
+            currentId = this.layers.get(currentId)?.ownerId;
+        }
+
+        return false;
+    }
+
+    private handleKeyDown = (event: KeyboardEvent) => {
+        // Обработанный содержимым Escape и ввод через IME не закрывают слой
+        if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) {
+            return;
+        }
+
+        const top = Array.from(this.layers.values()).pop();
+
+        if (!top) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+        top.onCloseRequest();
+    };
 
     getLayers(): OverlayLayer[] {
         return Array.from(this.layers.values());

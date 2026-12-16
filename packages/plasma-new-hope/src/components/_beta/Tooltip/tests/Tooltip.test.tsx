@@ -120,4 +120,30 @@ describe('Tooltip', () => {
         await expect.element(page.getByText('Hover hint')).toBeVisible();
         await expect.element(page.getByText('Menu content')).toBeVisible();
     });
+
+    it('closes only the top layer on Escape inside OverlayProvider', async () => {
+        await render(
+            <OverlayProvider>
+                <Popover defaultOpened outsideClick={false} target={<button type="button">Menu</button>}>
+                    Menu content
+                </Popover>
+                <Tooltip trigger="hover" target={<button type="button">Hover</button>}>
+                    Hover hint
+                </Tooltip>
+            </OverlayProvider>,
+        );
+
+        await expect.element(page.getByText('Menu content')).toBeVisible();
+        await userEvent.hover(page.getByText('Hover', { exact: true }));
+        await expect.element(page.getByText('Hover hint')).toBeVisible();
+
+        await userEvent.keyboard('{Escape}');
+
+        await expect.element(page.getByText('Hover hint')).not.toBeInTheDocument();
+        await expect.element(page.getByText('Menu content')).toBeVisible();
+
+        await userEvent.keyboard('{Escape}');
+
+        await expect.element(page.getByText('Menu content')).not.toBeInTheDocument();
+    });
 });

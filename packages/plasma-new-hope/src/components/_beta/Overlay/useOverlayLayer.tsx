@@ -1,10 +1,13 @@
-import { useEffect, useRef } from 'react';
+import React, { createContext, useContext, useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 
 import { safeUseId } from '../../../utils/react';
 
 import { useOverlayContext } from './OverlayProvider';
 
 export type OverlayMode = 'standalone' | 'managed';
+
+const OverlayLayerIdContext = createContext<string | null>(null);
 
 type UseOverlayLayerParams = {
     type: string;
@@ -16,8 +19,19 @@ type UseOverlayLayerParams = {
     group?: string;
 };
 
+type OverlayLayerProviderProps = {
+    id: string;
+    children?: ReactNode;
+};
+
+/** Передаёт id слоя потомкам, чтобы вложенный overlay получил ownerId. */
+export const OverlayLayerProvider = ({ id, children }: OverlayLayerProviderProps) => (
+    <OverlayLayerIdContext.Provider value={id}>{children}</OverlayLayerIdContext.Provider>
+);
+
 export const useOverlayLayer = ({ type, opened, group, onCloseRequest }: UseOverlayLayerParams) => {
     const context = useOverlayContext();
+    const ownerId = useContext(OverlayLayerIdContext) ?? undefined;
     const id = safeUseId();
     const manager = context?.manager;
 
@@ -33,6 +47,7 @@ export const useOverlayLayer = ({ type, opened, group, onCloseRequest }: UseOver
             id,
             type,
             group,
+            ownerId,
             onCloseRequest: () => onCloseRequestRef.current(),
         });
 
@@ -43,6 +58,7 @@ export const useOverlayLayer = ({ type, opened, group, onCloseRequest }: UseOver
 
     return {
         mode,
+        layerId: id,
         host: context?.host ?? null,
         ready: !context || Boolean(context.host),
     };
