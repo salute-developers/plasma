@@ -22,7 +22,7 @@ import {
 
 import addFocusMixin from '../mixins/addFocus.module.css';
 import { Slot } from '../utils/Slot';
-import { useOverlayLayer } from '../Overlay/useOverlayLayer';
+import { OverlayLayerProvider, useOverlayLayer } from '../Overlay/useOverlayLayer';
 
 import { Resizable } from './Resizable';
 import { ARROW_PADDING, matchPlacements, getFloatingPortalProps, useTailStyle } from './utils';
@@ -135,6 +135,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
     const focus = useFocus(context, { enabled: trigger === 'focus' });
     const dismiss = useDismiss(context, {
         enabled: true,
+        escapeKey: overlay.mode !== 'managed',
         outsidePress: outsideClick,
     });
     const role = useRole(context);
@@ -162,61 +163,63 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
 
             {opened && overlay.ready && (
                 <FloatingPortal {...portalProps}>
-                    <FloatingFocusManager context={context}>
-                        <div
-                            ref={refs.setFloating}
-                            className={cls(styles.root, _configClassName, classes.popoverPositioner)}
-                            style={{
-                                ...floatingStyles,
-                                zIndex: overlay.mode === 'managed' ? undefined : zIndex,
-                                visibility: isPositioned ? 'visible' : 'hidden',
-                            }}
-                            {...getFloatingProps()}
-                            data-overlay-mode={overlay.mode}
-                        >
-                            <Resizable
-                                placement={matchPlacements(placement)}
-                                resizable={resizable}
-                                availableWidth={availableWidth}
-                                onResizeStart={onResizeStart}
-                                onResizeEnd={onResizeEnd}
+                    <OverlayLayerProvider id={overlay.layerId}>
+                        <FloatingFocusManager context={context}>
+                            <div
+                                ref={refs.setFloating}
+                                className={cls(styles.root, _configClassName, classes.popoverPositioner)}
+                                style={{
+                                    ...floatingStyles,
+                                    zIndex: overlay.mode === 'managed' ? undefined : zIndex,
+                                    visibility: isPositioned ? 'visible' : 'hidden',
+                                }}
+                                {...getFloatingProps()}
+                                data-overlay-mode={overlay.mode}
                             >
-                                <div
-                                    ref={ref}
-                                    {...rest}
-                                    className={cls(styles.wrapper, rest.className, classes.popoverRoot)}
-                                    data-popover-open={opened}
+                                <Resizable
+                                    placement={matchPlacements(placement)}
+                                    resizable={resizable}
+                                    availableWidth={availableWidth}
+                                    onResizeStart={onResizeStart}
+                                    onResizeEnd={onResizeEnd}
                                 >
-                                    {hasTail && (
-                                        <div
-                                            ref={arrowRef}
-                                            className={cls(styles.tail, classes.popoverTail)}
-                                            data-side={side}
-                                            style={tailStyle}
-                                            aria-hidden="true"
-                                        />
-                                    )}
+                                    <div
+                                        ref={ref}
+                                        {...rest}
+                                        className={cls(styles.wrapper, rest.className, classes.popoverRoot)}
+                                        data-popover-open={opened}
+                                    >
+                                        {hasTail && (
+                                            <div
+                                                ref={arrowRef}
+                                                className={cls(styles.tail, classes.popoverTail)}
+                                                data-side={side}
+                                                style={tailStyle}
+                                                aria-hidden="true"
+                                            />
+                                        )}
 
-                                    <div className={cls(styles.content, classes.popoverContent)}>{children}</div>
+                                        <div className={cls(styles.content, classes.popoverContent)}>{children}</div>
 
-                                    {appearance === 'closeInner' && (
-                                        <button
-                                            type="button"
-                                            aria-label="Закрыть"
-                                            className={cls(
-                                                styles.closeButton,
-                                                classes.popoverCloseIconButton,
-                                                addFocusMixin.focus,
-                                            )}
-                                            onClick={() => handleToggle(false)}
-                                        >
-                                            <CloseIcon />
-                                        </button>
-                                    )}
-                                </div>
-                            </Resizable>
-                        </div>
-                    </FloatingFocusManager>
+                                        {appearance === 'closeInner' && (
+                                            <button
+                                                type="button"
+                                                aria-label="Закрыть"
+                                                className={cls(
+                                                    styles.closeButton,
+                                                    classes.popoverCloseIconButton,
+                                                    addFocusMixin.focus,
+                                                )}
+                                                onClick={() => handleToggle(false)}
+                                            >
+                                                <CloseIcon />
+                                            </button>
+                                        )}
+                                    </div>
+                                </Resizable>
+                            </div>
+                        </FloatingFocusManager>
+                    </OverlayLayerProvider>
                 </FloatingPortal>
             )}
         </>

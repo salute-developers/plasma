@@ -1,8 +1,24 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { OverlayManager } from '../OverlayManager';
 
+const pressKey = (key: string) => {
+    const event = Object.assign(new Event('keydown', { cancelable: true }), { key, isComposing: false });
+
+    document.dispatchEvent(event);
+
+    return event;
+};
+
 describe('OverlayManager', () => {
+    beforeEach(() => {
+        vi.stubGlobal('document', new EventTarget());
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
     it('registers, replaces and unregisters layers', () => {
         const manager = new OverlayManager();
         const onCloseRequest = vi.fn();
@@ -31,6 +47,73 @@ describe('OverlayManager', () => {
         expect(closeTooltip).not.toHaveBeenCalled();
     });
 
+    it('keeps an owner open when a nested layer of the same group registers', () => {
+        const manager = new OverlayManager();
+        const closeParent = vi.fn();
+        const closeChild = vi.fn();
+
+        manager.register({ id: 'parent', type: 'popover', group: 'popover', onCloseRequest: closeParent });
+        manager.register({
+            id: 'child',
+            type: 'popover',
+            group: 'popover',
+            ownerId: 'parent',
+            onCloseRequest: closeChild,
+        });
+
+        expect(closeParent).not.toHaveBeenCalled();
+        expect(manager.getLayers().map(({ id }) => id)).toEqual(['parent', 'child']);
+    });
+
+    it('closes a replaced peer together with its descendants', () => {
+        const manager = new OverlayManager();
+        const closeParent = vi.fn();
+        const closeChild = vi.fn();
+        const closeOther = vi.fn();
+
+        manager.register({ id: 'parent', type: 'popover', group: 'popover', onCloseRequest: closeParent });
+        manager.register({
+            id: 'child',
+            type: 'popover',
+            group: 'popover',
+            ownerId: 'parent',
+            onCloseRequest: closeChild,
+        });
+        manager.register({ id: 'other', type: 'popover', group: 'popover', onCloseRequest: closeOther });
+
+        expect(closeParent).toHaveBeenCalledTimes(1);
+        expect(closeChild).toHaveBeenCalledTimes(1);
+        expect(closeOther).not.toHaveBeenCalled();
+    });
+
+    it('requests closing of descendants when the owner unregisters', () => {
+        const manager = new OverlayManager();
+        const closeChild = vi.fn();
+        const closeGrandchild = vi.fn();
+
+        manager.register({ id: 'parent', type: 'popover', group: 'popover', onCloseRequest: vi.fn() });
+        manager.register({
+            id: 'child',
+            type: 'popover',
+            group: 'popover',
+            ownerId: 'parent',
+            onCloseRequest: closeChild,
+        });
+        manager.register({
+            id: 'grandchild',
+            type: 'popover',
+            group: 'popover',
+            ownerId: 'child',
+            onCloseRequest: closeGrandchild,
+        });
+
+        manager.unregister('parent');
+
+        expect(closeChild).toHaveBeenCalledTimes(1);
+        expect(closeGrandchild).toHaveBeenCalledTimes(1);
+        expect(manager.getLayers().map(({ id }) => id)).toEqual(['child', 'grandchild']);
+    });
+
     it('does not replace layers without a group', () => {
         const manager = new OverlayManager();
         const closeParent = vi.fn();
@@ -40,5 +123,49 @@ describe('OverlayManager', () => {
 
         expect(closeParent).not.toHaveBeenCalled();
         expect(manager.getLayers().map(({ id }) => id)).toEqual(['parent', 'child']);
+    });
+
+    it('closes only the last opened layer on Escape', () => {
+        const manager = new OverlayManager();
+        const closePopover = vi.fn();
+        const closeTooltip = vi.fn();
+
+        manager.register({ id: 'popover', type: 'popover', group: 'popover', onCloseRequest: closePopover });
+        manager.register({ id: 'tooltip', type: 'tooltip', group: 'tooltip', onCloseRequest: closeTooltip });
+
+        const event = pressKey('Escape');
+
+        expect(closeTooltip).toHaveBeenCalledTimes(1);
+        expect(closePopover).not.toHaveBeenCalled();
+        expect(event.defaultPrevented).toBe(true);
+
+        pressKey('Enter');
+
+        expect(closeTooltip).toHaveBeenCalledTimes(1);
+    });
+
+    it('ignores Escape already handled by layer content', () => {
+        document.addEventListener('keydown', (event) => event.preventDefault());
+
+        const manager = new OverlayManager();
+        const onCloseRequest = vi.fn();
+
+        manager.register({ id: 'menu', type: 'popover', onCloseRequest });
+        pressKey('Escape');
+
+        expect(onCloseRequest).not.toHaveBeenCalled();
+    });
+
+    it('stops listening after the last layer is unregistered', () => {
+        const manager = new OverlayManager();
+        const onCloseRequest = vi.fn();
+
+        manager.register({ id: 'popover', type: 'popover', onCloseRequest });
+        manager.unregister('popover');
+
+        const event = pressKey('Escape');
+
+        expect(onCloseRequest).not.toHaveBeenCalled();
+        expect(event.defaultPrevented).toBe(false);
     });
 });

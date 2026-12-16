@@ -94,4 +94,27 @@ describe('Popover', () => {
         await expect.element(page.getByText('First content')).not.toBeInTheDocument();
         expect(onToggle.mock.calls.map(([opened]) => opened)).toEqual([true, false]);
     });
+
+    it('keeps a nested popover chain open inside OverlayProvider', async () => {
+        await render(
+            <OverlayProvider>
+                <Popover outsideClick={false} target={<button type="button">Menu</button>}>
+                    <div>
+                        Parent menu body
+                        <Popover outsideClick={false} target={<button type="button">Submenu</button>}>
+                            Child menu body
+                        </Popover>
+                    </div>
+                </Popover>
+            </OverlayProvider>,
+        );
+
+        await page.getByRole('button', { name: 'Menu' }).click();
+        await expect.element(page.getByText('Parent menu body')).toBeVisible();
+
+        await page.getByRole('button', { name: 'Submenu' }).click();
+
+        await expect.element(page.getByText('Child menu body')).toBeVisible();
+        await expect.element(page.getByText('Parent menu body')).toBeVisible();
+    });
 });
