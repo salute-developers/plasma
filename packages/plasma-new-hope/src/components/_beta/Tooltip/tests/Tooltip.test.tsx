@@ -61,6 +61,46 @@ describe('Tooltip', () => {
         await expect.element(page.getByText('Hover hint')).not.toBeInTheDocument();
     });
 
+    it('keeps its zIndex prop outside OverlayProvider', async () => {
+        await render(
+            <Tooltip trigger="click" zIndex={1234} target={<button type="button">Help</button>}>
+                Shortcut details
+            </Tooltip>,
+        );
+
+        await page.getByRole('button', { name: 'Help' }).click();
+
+        const root = page.getByText('Shortcut details').element().closest<HTMLElement>('[data-overlay-mode]');
+
+        expect(root?.style.zIndex).toBe('1234');
+    });
+
+    it('stacks a later layer above an earlier one by DOM order inside OverlayProvider', async () => {
+        await render(
+            <OverlayProvider>
+                <Popover defaultOpened zIndex={5000} outsideClick={false} target={<button type="button">Menu</button>}>
+                    Menu content
+                </Popover>
+                <Tooltip trigger="hover" zIndex={1} target={<button type="button">Hover</button>}>
+                    Hover hint
+                </Tooltip>
+            </OverlayProvider>,
+        );
+
+        await expect.element(page.getByText('Menu content')).toBeVisible();
+        await userEvent.hover(page.getByText('Hover', { exact: true }));
+        await expect.element(page.getByText('Hover hint')).toBeVisible();
+
+        const popoverRoot = page.getByText('Menu content').element().closest<HTMLElement>('[data-overlay-mode]');
+        const tooltipRoot = page.getByText('Hover hint').element().closest<HTMLElement>('[data-overlay-mode]');
+
+        expect(popoverRoot?.style.zIndex).toBe('');
+        expect(tooltipRoot?.style.zIndex).toBe('');
+        const roots = Array.from(document.querySelectorAll('[data-overlay-mode]'));
+
+        expect(roots.indexOf(tooltipRoot!)).toBeGreaterThan(roots.indexOf(popoverRoot!));
+    });
+
     it('does not close a popover when a tooltip opens inside OverlayProvider', async () => {
         await render(
             <OverlayProvider>
