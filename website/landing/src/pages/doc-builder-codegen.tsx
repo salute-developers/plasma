@@ -37,14 +37,31 @@ dsbuilder status`}</DocsCodeBlock>
             </Steps>
 
             <h2 id="react">React</h2>
-            <p>Генератору для React нужен Node.js 22 или новее. Установите его один раз:</p>
-            <DocsCodeBlock>{`dsbuilder toolchain install web`}</DocsCodeBlock>
-            <p>Сгенерируйте тему и компоненты:</p>
-            <DocsCodeBlock>{`dsbuilder ds generate --platform react --output ./web`}</DocsCodeBlock>
             <p>
-                Без <code>--output</code> результат появится в каталоге <code>output</code> рядом с <code>.sdds</code>.
-                Чтобы собрать npm-пакет, выполните в нём <code>npm install</code> и <code>npm pack</code>.
+                Установите Node.js 22 или новее вместе с npm. Проверьте, что команды <code>node --version</code> и{' '}
+                <code>npm --version</code> доступны в терминале. Затем установите web-генератор DS Builder.
             </p>
+            <DocsCodeBlock>{`dsbuilder toolchain install web`}</DocsCodeBlock>
+
+            <h3>Исходники темы и компонентов</h3>
+            <p>
+                Чтобы использовать исходники в своём проекте, укажите каталог результата через <code>--output</code>.
+                По умолчанию генератор пишет в <code>output</code> рядом с <code>.sdds</code>.
+            </p>
+            <DocsCodeBlock>{`dsbuilder ds generate --platform react --output ./web`}</DocsCodeBlock>
+
+            <h3>npm-пакет</h3>
+            <p>
+                Чтобы получить npm-пакет, передайте генератору флаг <code>--package</code> и имя пакета через{' '}
+                <code>--name</code>. Он создаст в каталоге <code>web</code> исходники, <code>package.json</code> и
+                конфигурацию сборки.
+            </p>
+            <DocsCodeBlock>{`dsbuilder ds generate --platform react --output ./web -- --package --name base
+cd web
+npm install
+npm run build
+npm pack`}</DocsCodeBlock>
+            <p>Архив пакета с расширением <code>.tgz</code> появится в этом же каталоге.</p>
 
             <h2 id="android">Android</h2>
             <p>
