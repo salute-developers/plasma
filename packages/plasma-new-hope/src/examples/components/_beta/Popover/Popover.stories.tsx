@@ -6,6 +6,7 @@ import { Cell, CellTextbox, CellTextboxTitle, CellTextboxSubtitle } from '../../
 import { Button } from '../../Button/Button';
 import { ButtonGroup } from '../../ButtonGroup/ButtonGroup';
 import { ViewContainer } from '../../ViewContainer/ViewContainer';
+import { OverlayProvider } from '../../../../components/_beta';
 
 import { Popover } from './Popover';
 
@@ -162,6 +163,35 @@ const StoryDefault = (args: StoryProps) => {
 
 export const Default: StoryObj<StoryProps> = {
     render: (args) => <StoryDefault {...args} />,
+};
+
+const ReplacePair = ({ title, args }: { title: string; args: StoryProps }) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
+        <h3>{title}</h3>
+        <div style={{ display: 'flex', gap: '1rem' }}>
+            {['First', 'Second'].map((name) => (
+                <Popover key={name} {...args} target={<Button>{name}</Button>}>
+                    <div style={{ padding: '1rem' }}>{name} popover</div>
+                </Popover>
+            ))}
+        </div>
+    </div>
+);
+
+const StoryReplace = (args: StoryProps) => (
+    <div style={{ display: 'flex', gap: '10rem', padding: '2rem' }}>
+        <ReplacePair title="Standalone" args={args} />
+        <OverlayProvider>
+            <ReplacePair title="Managed" args={args} />
+        </OverlayProvider>
+    </div>
+);
+
+export const Replace: StoryObj<StoryProps> = {
+    args: {
+        outsideClick: false,
+    },
+    render: (args) => <StoryReplace {...args} />,
 };
 
 const StoryResizable = (args: StoryProps) => {
