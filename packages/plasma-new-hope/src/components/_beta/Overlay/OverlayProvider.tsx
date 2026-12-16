@@ -5,7 +5,7 @@ import { safeUseId } from '../../../utils/react';
 
 import { OverlayManager } from './OverlayManager';
 
-export const OVERLAY_HOST_ID = 'plasma-overlay-host';
+export const OVERLAY_HOST_ID = 'overlay-host';
 
 type OverlayContextValue = {
     manager: OverlayManager;
@@ -39,7 +39,7 @@ export const OverlayProvider = ({ children }: OverlayProviderProps) => {
             element.remove();
             setHost(null);
         };
-    }, [hostId]);
+    }, []);
 
     return <OverlayContext.Provider value={{ manager, host }}>{children}</OverlayContext.Provider>;
 };

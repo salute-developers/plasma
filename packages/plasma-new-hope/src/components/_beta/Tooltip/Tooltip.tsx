@@ -60,10 +60,11 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
     const overlay = useOverlayLayer({
         type: 'tooltip',
         group: 'tooltip',
-        active: opened,
+        opened,
         onCloseRequest: () => handleToggle(false),
     });
 
+    // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider.
     const portalProps =
         overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
 
@@ -149,7 +150,11 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
                     <div
                         ref={refs.setFloating}
                         className={styles.root}
-                        style={{ ...floatingStyles, zIndex, visibility: isPositioned ? 'visible' : 'hidden' }}
+                        style={{
+                            ...floatingStyles,
+                            zIndex: overlay.mode === 'managed' ? undefined : zIndex,
+                            visibility: isPositioned ? 'visible' : 'hidden',
+                        }}
                         {...getFloatingProps()}
                         data-overlay-mode={overlay.mode}
                     >

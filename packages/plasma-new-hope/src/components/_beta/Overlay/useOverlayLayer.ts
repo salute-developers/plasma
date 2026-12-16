@@ -8,7 +8,7 @@ export type OverlayMode = 'standalone' | 'managed';
 
 type UseOverlayLayerParams = {
     type: string;
-    active: boolean;
+    opened: boolean;
     onCloseRequest: () => void;
     /**
      * Группа замещения. Без неё слой не закрывает другие и сам не закрывается при их открытии.
@@ -16,7 +16,7 @@ type UseOverlayLayerParams = {
     group?: string;
 };
 
-export const useOverlayLayer = ({ type, active, group, onCloseRequest }: UseOverlayLayerParams) => {
+export const useOverlayLayer = ({ type, opened, group, onCloseRequest }: UseOverlayLayerParams) => {
     const context = useOverlayContext();
     const id = safeUseId();
     const manager = context?.manager;
@@ -25,7 +25,7 @@ export const useOverlayLayer = ({ type, active, group, onCloseRequest }: UseOver
     onCloseRequestRef.current = onCloseRequest;
 
     useEffect(() => {
-        if (!manager || !active) {
+        if (!manager || !opened) {
             return;
         }
 
@@ -37,7 +37,7 @@ export const useOverlayLayer = ({ type, active, group, onCloseRequest }: UseOver
         });
 
         return () => manager.unregister(id);
-    }, [manager, active, id, type, group]);
+    }, [opened]);
 
     const mode: OverlayMode = context ? 'managed' : 'standalone';
 
