@@ -3,6 +3,18 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { Popover } from 'src/examples/components/_beta/Popover/Popover';
+import { OverlayProvider } from 'src/components/_beta/Overlay';
+
+const renderPair = () => (
+    <>
+        <Popover outsideClick={false} target={<button type="button">First</button>}>
+            First content
+        </Popover>
+        <Popover outsideClick={false} target={<button type="button">Second</button>}>
+            Second content
+        </Popover>
+    </>
+);
 
 describe('Popover', () => {
     it('opens on target click and dismisses on Escape', async () => {
@@ -47,5 +59,39 @@ describe('Popover', () => {
 
         await expect.element(page.getByText('Preferences')).not.toBeInTheDocument();
         expect(onToggle).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps several popovers open outside OverlayProvider', async () => {
+        await render(renderPair());
+
+        await page.getByRole('button', { name: 'First' }).click();
+        await page.getByText('Second', { exact: true }).click();
+
+        await expect.element(page.getByText('First content')).toBeVisible();
+        await expect.element(page.getByText('Second content')).toBeVisible();
+    });
+
+    it('replaces an open popover with a newly opened one inside OverlayProvider', async () => {
+        const onToggle = vi.fn();
+
+        await render(
+            <OverlayProvider>
+                <Popover outsideClick={false} target={<button type="button">First</button>} onToggle={onToggle}>
+                    First content
+                </Popover>
+                <Popover outsideClick={false} target={<button type="button">Second</button>}>
+                    Second content
+                </Popover>
+            </OverlayProvider>,
+        );
+
+        await page.getByRole('button', { name: 'First' }).click();
+        await expect.element(page.getByText('First content')).toBeVisible();
+
+        await page.getByText('Second', { exact: true }).click();
+
+        await expect.element(page.getByText('Second content')).toBeVisible();
+        await expect.element(page.getByText('First content')).not.toBeInTheDocument();
+        expect(onToggle.mock.calls.map(([opened]) => opened)).toEqual([true, false]);
     });
 });

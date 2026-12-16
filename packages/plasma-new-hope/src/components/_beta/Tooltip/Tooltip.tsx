@@ -51,15 +51,21 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
 
     const [opened, setOpened] = useState(false);
 
-    const overlay = useOverlayLayer({ type: 'tooltip', active: opened });
-    const portalProps =
-        overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
-
     const arrowRef = useRef<HTMLDivElement | null>(null);
 
     const handleToggle = (nextOpened: boolean) => {
         setOpened(nextOpened);
     };
+
+    const overlay = useOverlayLayer({
+        type: 'tooltip',
+        group: 'tooltip',
+        active: opened,
+        onCloseRequest: () => handleToggle(false),
+    });
+
+    const portalProps =
+        overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
 
     const { refs, floatingStyles, context, middlewareData, placement: calculatedPlacement, isPositioned } = useFloating(
         {
