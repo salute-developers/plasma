@@ -5,7 +5,7 @@ import type { SelectProps } from 'src/components/Select';
 
 import { classes, tokens, constants } from '../../../../Select.tokens';
 import { checkboxConfig, checkboxTokens } from '../../../../../Checkbox';
-import { cellConfig, cellTokens } from '../../../../../Cell';
+import { cellConfig, cellTokens, cellClasses } from '../../../../../Cell';
 import { indicatorConfig, indicatorTokens } from '../../../../../Indicator';
 import { IconDisclosureRightCentered, IconDone } from '../../../../../_Icon';
 
@@ -116,7 +116,10 @@ export const StyledText = styled.div<{ color?: string }>`
     flex: 1;
     min-width: 0;
 
-    & * {
+    /* Сжимаем только корень разметки renderItem и содержимое Cell, чтобы длинный текст не выходил за пункт.
+       Остальные вложенные элементы renderItem сохраняют min-width: auto и не сжимаются. */
+    & > *,
+    & .${cellClasses.cellRoot} * {
         min-width: 0;
     }
 `;
