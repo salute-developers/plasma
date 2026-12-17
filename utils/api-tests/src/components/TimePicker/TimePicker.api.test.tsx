@@ -39,6 +39,20 @@ describe('Basics', () => {
 });
 
 describe('Examples', () => {
+    it('ComponentProps inference', () => {
+        // INFO: Кейс из issue #3479: forwardRef-обёртка с пропсами из ComponentProps<typeof TimePicker>
+        // присваивается к typeof TimePicker. Тип возврата компонента зависит от версии @types/react
+        // (ReactElement | null или ReactNode): если ядро записывает его вручную,
+        // присваивание обёртки ломается на версиях, отличных от базовой.
+        () => {
+            const Wrapper: typeof TimePicker = React.forwardRef<HTMLInputElement, Props>((props, ref) => (
+                <TimePicker {...props} ref={ref} />
+            ));
+
+            return <Wrapper value="00:00" />;
+        };
+    });
+
     it('Basic', () => {
         () => {
             void (<TimePicker value="00:00" label="Лейбл" titleCaption="Подпись к полю" />);
