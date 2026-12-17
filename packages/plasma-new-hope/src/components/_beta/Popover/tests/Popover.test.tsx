@@ -95,6 +95,58 @@ describe('Popover', () => {
         expect(onToggle.mock.calls.map(([opened]) => opened)).toEqual([true, false]);
     });
 
+    it('rejects Escape close via onCloseRequest inside OverlayProvider', async () => {
+        const onCloseRequest = vi.fn(() => false);
+        const onToggle = vi.fn();
+
+        await render(
+            <OverlayProvider>
+                <Popover
+                    target={<button type="button">Options</button>}
+                    onCloseRequest={onCloseRequest}
+                    onToggle={onToggle}
+                >
+                    Preferences
+                </Popover>
+            </OverlayProvider>,
+        );
+
+        await page.getByRole('button', { name: 'Options' }).click();
+        await expect.element(page.getByText('Preferences')).toBeVisible();
+
+        await userEvent.keyboard('{Escape}');
+
+        await expect.element(page.getByText('Preferences')).toBeVisible();
+        expect(onCloseRequest).toHaveBeenCalledExactlyOnceWith('escape');
+        expect(onToggle.mock.calls.map(([opened]) => opened)).toEqual([true]);
+    });
+
+    it('accepts Escape close inside OverlayProvider when onCloseRequest allows it', async () => {
+        const onCloseRequest = vi.fn(() => true);
+        const onToggle = vi.fn();
+
+        await render(
+            <OverlayProvider>
+                <Popover
+                    target={<button type="button">Options</button>}
+                    onCloseRequest={onCloseRequest}
+                    onToggle={onToggle}
+                >
+                    Preferences
+                </Popover>
+            </OverlayProvider>,
+        );
+
+        await page.getByRole('button', { name: 'Options' }).click();
+        await expect.element(page.getByText('Preferences')).toBeVisible();
+
+        await userEvent.keyboard('{Escape}');
+
+        await expect.element(page.getByText('Preferences')).not.toBeInTheDocument();
+        expect(onCloseRequest).toHaveBeenCalledExactlyOnceWith('escape');
+        expect(onToggle.mock.calls.map(([opened]) => opened)).toEqual([true, false]);
+    });
+
     it('keeps a nested popover chain open inside OverlayProvider', async () => {
         await render(
             <OverlayProvider>

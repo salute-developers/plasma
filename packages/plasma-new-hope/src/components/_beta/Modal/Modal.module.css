@@ -1,0 +1,18 @@
+.overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--plasma-modal-overlay-background, rgba(0, 0, 0, 0.4));
+}
+
+.root {
+    box-sizing: border-box;
+    max-width: calc(100% - 2rem);
+    max-height: calc(100% - 2rem);
+    overflow: auto;
+    padding: var(--plasma-modal-padding, 1.5rem);
+    border-radius: var(--plasma-modal-border-radius, 1rem);
+    background: var(--plasma-modal-background, #fff);
+    color: var(--plasma-modal-color, inherit);
+    outline: none;
+}

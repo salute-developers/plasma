@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { safeUseId } from '../../../utils/react';
 
 import { useOverlayContext } from './OverlayProvider';
+import type { OverlayCloseReason } from './OverlayManager';
 
 export type OverlayMode = 'standalone' | 'managed';
 
@@ -12,7 +13,7 @@ const OverlayLayerIdContext = createContext<string | null>(null);
 type UseOverlayLayerParams = {
     type: string;
     opened: boolean;
-    onCloseRequest: () => void;
+    onCloseRequest: (reason: OverlayCloseReason) => void;
     /**
      * Группа замещения. Без неё слой не закрывает другие и сам не закрывается при их открытии.
      */
@@ -48,7 +49,7 @@ export const useOverlayLayer = ({ type, opened, group, onCloseRequest }: UseOver
             type,
             group,
             ownerId,
-            onCloseRequest: () => onCloseRequestRef.current(),
+            onCloseRequest: (reason) => onCloseRequestRef.current(reason),
         });
 
         return () => manager.unregister(id);
@@ -60,6 +61,5 @@ export const useOverlayLayer = ({ type, opened, group, onCloseRequest }: UseOver
         mode,
         layerId: id,
         host: context?.host ?? null,
-        ready: !context || Boolean(context.host),
     };
 };

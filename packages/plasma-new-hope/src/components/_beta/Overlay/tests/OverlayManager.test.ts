@@ -44,6 +44,7 @@ describe('OverlayManager', () => {
         manager.register({ id: 'second', type: 'popover', group: 'popover', onCloseRequest: vi.fn() });
 
         expect(closeFirst).toHaveBeenCalledTimes(1);
+        expect(closeFirst).toHaveBeenCalledWith('replace');
         expect(closeTooltip).not.toHaveBeenCalled();
     });
 
@@ -82,7 +83,9 @@ describe('OverlayManager', () => {
         manager.register({ id: 'other', type: 'popover', group: 'popover', onCloseRequest: closeOther });
 
         expect(closeParent).toHaveBeenCalledTimes(1);
+        expect(closeParent).toHaveBeenCalledWith('replace');
         expect(closeChild).toHaveBeenCalledTimes(1);
+        expect(closeChild).toHaveBeenCalledWith('replace');
         expect(closeOther).not.toHaveBeenCalled();
     });
 
@@ -110,7 +113,9 @@ describe('OverlayManager', () => {
         manager.unregister('parent');
 
         expect(closeChild).toHaveBeenCalledTimes(1);
+        expect(closeChild).toHaveBeenCalledWith('owner-unmount');
         expect(closeGrandchild).toHaveBeenCalledTimes(1);
+        expect(closeGrandchild).toHaveBeenCalledWith('owner-unmount');
         expect(manager.getLayers().map(({ id }) => id)).toEqual(['child', 'grandchild']);
     });
 
@@ -136,6 +141,7 @@ describe('OverlayManager', () => {
         const event = pressKey('Escape');
 
         expect(closeTooltip).toHaveBeenCalledTimes(1);
+        expect(closeTooltip).toHaveBeenCalledWith('escape');
         expect(closePopover).not.toHaveBeenCalled();
         expect(event.defaultPrevented).toBe(true);
 

@@ -1,11 +1,23 @@
 /**
+ * Причина запроса закрытия слоя в Managed-режиме.
+ */
+export type OverlayCloseReason = 'escape' | 'outside' | 'action' | 'replace' | 'owner-unmount';
+
+/**
+ * Обработчик запроса закрытия на стороне продукта.
+ * Вернуть `false`, чтобы не закрывать слой (для escape / outside / action).
+ * Менеджер возврат не читает: закрытие — побочный эффект колбэка слоя.
+ */
+export type OverlayCloseRequestHandler = (reason: OverlayCloseReason) => boolean | void;
+
+/**
  * Описание открытого слоя в области одного OverlayProvider.
  * Сам менеджер не рендерит UI и не управляет порталом — только координация.
  */
 export type OverlayLayer = {
     id: string;
     type: string;
-    onCloseRequest: () => void;
+    onCloseRequest: (reason: OverlayCloseReason) => void;
     /**
      * Группа замещения. Если задана, открытие слоя закрывает остальные слои этой группы,
      * кроме предков нового слоя (вложенная цепочка сохраняется).
@@ -30,11 +42,13 @@ export type OverlayLayer = {
  *
  * Что делает сейчас:
  * - регистрирует и снимает слои;
- * - при `register` с `group` просит закрыть остальные слои этой группы через `onCloseRequest`,
+ * - при `register` с `group` просит закрыть остальные слои этой группы через `onCloseRequest('replace')`,
  *   не закрывая предков нового слоя и закрывая потомков замещаемых;
- * - при снятии владельца просит закрыть его потомков;
+ * - при снятии владельца просит закрыть его потомков с причиной `owner-unmount`;
  * - отдаёт список активных слоёв через `getLayers`;
- * - необработанный Escape закрывает только последний открытый слой.
+ * - необработанный Escape запрашивает закрытие только последнего открытого слоя с причиной `escape`;
+ * - в запрос закрытия передаёт причину (`OverlayCloseReason`);
+ * - закрытие выполняет колбэк слоя; один получатель на Escape, к предку запрос не уходит.
  *
  * Порядок наложения в Managed задаётся DOM в общем хосте провайдера.
  *
@@ -43,7 +57,7 @@ export type OverlayLayer = {
  *   DOM-границы, цели фокуса и прокрутки, поддерживаемые способы закрытия;
  * - жизненный цикл с удержанием слоя в стеке до конца exit-анимации;
  * - выбор получателя Escape по активной цепочке владельцев, маршрутизация клика снаружи;
- * - запрос закрытия с причиной и возможность принять / отклонить / отложить;
+ * - возможность отложить запрос закрытия (defer);
  * - учёт scroll lock по области (счётчик держателей);
  * - координация модального контекста: доступная область, изоляция фона.
  */
@@ -75,7 +89,7 @@ export class OverlayManager {
             });
 
             idsToClose.forEach((id) => {
-                this.layers.get(id)?.onCloseRequest();
+                this.layers.get(id)?.onCloseRequest('replace');
             });
         }
 
@@ -96,7 +110,7 @@ export class OverlayManager {
 
         // Закрываем всех потомков слоя
         this.getDescendants(id).forEach((descendant) => {
-            descendant.onCloseRequest();
+            descendant.onCloseRequest('owner-unmount');
         });
 
         this.layers.delete(id);
@@ -141,7 +155,7 @@ export class OverlayManager {
 
         event.preventDefault();
         event.stopPropagation();
-        top.onCloseRequest();
+        top.onCloseRequest('escape');
     };
 
     getLayers(): OverlayLayer[] {
