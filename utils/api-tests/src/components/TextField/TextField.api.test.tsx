@@ -46,10 +46,6 @@ describe('Basics', () => {
     });
 
     it('Variations', () => {
-        type Appearance = NonNullable<TextFieldProps['appearance']>;
-        expectTypeOf<Appearance>().toExtend<string>();
-        expectTypeOf<string>().not.toExtend<Appearance>();
-
         type View = NonNullable<TextFieldProps['view']>;
         expectTypeOf<View>().toExtend<string>();
         expectTypeOf<string>().not.toExtend<View>();

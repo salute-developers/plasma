@@ -98,7 +98,13 @@ npm run test --workspace=@salutejs/sdds-api-tests
 npx lerna run prepare --scope @salutejs/sdds-api-tests --include-dependencies
 ```
 
-В PR и merge group CI выполняет те же две команды (`.github/workflows/ci-api-tests.yml`). Список библиотек Lerna берёт из `devDependencies` пакета `@salutejs/sdds-api-tests`.
+В PR CI выполняет те же две команды (`.github/workflows/ci-api-tests.yml`). Список библиотек Lerna берёт из `devDependencies` пакета `@salutejs/sdds-api-tests`.
+
+Typecheck выполняется на нескольких версиях `@types/react`: на базовой, с которой собираются пакеты, и на дополнительных — алиасах `types-react-<метка>` в `devDependencies` пакета `@salutejs/sdds-api-tests`. Чтобы проверить только часть версий, передайте их метки (`base` — базовая версия):
+
+```sh
+npm run test --workspace=@salutejs/sdds-api-tests -- base 18.3
+```
 
 Устройство тестов, подготовка и примеры описаны в навыке [api-test](./.agents/skills/api-test/SKILL.md).
 

@@ -229,7 +229,13 @@ describe('Basics', () => {
             .toEqualTypeOf<React.KeyboardEventHandler<HTMLInputElement> | undefined>();
         expectTypeOf<ComboboxProps>().toHaveProperty('aria-label').toEqualTypeOf<string | undefined>();
         expectTypeOf<ComboboxProps>().toHaveProperty('role').toEqualTypeOf<AriaRole | undefined>();
-        expectTypeOf<ComboboxProps>().toHaveProperty('autoComplete').toEqualTypeOf<string | undefined>();
+        // INFO: Проверяем, что Combobox пробрасывает autoComplete из HTML-атрибутов input без переопределения.
+        // Ожидаемый тип берём из установленной версии @types/react, а не записываем литерально:
+        // до 18.2.57 это `string | undefined`, начиная с 18.2.57 — `HTMLInputAutoCompleteAttribute | undefined`.
+        // API-тесты проверяются на нескольких версиях @types/react, и литеральный тип верен только для одной из них.
+        expectTypeOf<ComboboxProps>()
+            .toHaveProperty('autoComplete')
+            .toEqualTypeOf<React.InputHTMLAttributes<HTMLInputElement>['autoComplete']>();
     });
 });
 

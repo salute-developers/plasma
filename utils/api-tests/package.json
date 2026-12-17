@@ -10,7 +10,7 @@
     "directory": "utils/api-tests"
   },
   "scripts": {
-    "test": "rm -rf tests && node script.mjs && NODE_OPTIONS=--max-old-space-size=8192 tsc --noEmit -p ./tsconfig.typecheck.json"
+    "test": "rm -rf tests && node script.mjs && node typecheck.mjs"
   },
   "devDependencies": {
     "@salutejs/plasma-b2c": "1.654.0",
@@ -34,7 +34,9 @@
     "@types/styled-components": "5.1.0",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "styled-components": "5.3.11"
+    "styled-components": "5.3.11",
+    "types-react-18.2": "npm:@types/react@18.2.79",
+    "types-react-18.3": "npm:@types/react@18.3.33"
   },
   "publishConfig": {
     "access": "public"
