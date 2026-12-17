@@ -4,23 +4,23 @@ import type { OverlayCloseRequestHandler } from '../Overlay';
 
 export type BasicModalProps = {
     /**
+     * Управление видимостью модального окна.
+     */
+    opened: boolean;
+    /**
      * Содержимое модального окна.
      */
     children?: ReactNode;
-    /**
-     * Управление видимостью модального окна.
-     */
-    opened?: boolean;
-    /**
-     * Открыто ли модальное окно по умолчанию.
-     * @default false
-     */
-    defaultOpened?: boolean;
     /**
      * Закрывать окно по клику на подложку.
      * @default true
      */
     closeOnOverlayClick?: boolean;
+    /**
+     * Блокировать прокрутку страницы, пока окно открыто.
+     * @default true
+     */
+    lockScroll?: boolean;
     /**
      * Событие открытия/закрытия модального окна.
      */

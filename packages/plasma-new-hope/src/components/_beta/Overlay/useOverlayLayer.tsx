@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { safeUseId } from '../../../utils/react';
 
 import { useOverlayContext } from './OverlayProvider';
+import { acquirePageScrollLock, releasePageScrollLock } from './pageScrollLock';
 import type { OverlayCloseReason } from './OverlayManager';
 
 export type OverlayMode = 'standalone' | 'managed';
@@ -18,6 +19,11 @@ type UseOverlayLayerParams = {
      * Группа замещения. Без неё слой не закрывает другие и сам не закрывается при их открытии.
      */
     group?: string;
+    /**
+     * Блокировать прокрутку страницы, пока слой открыт.
+     * @default false
+     */
+    lockScroll?: boolean;
 };
 
 type OverlayLayerProviderProps = {
@@ -30,7 +36,7 @@ export const OverlayLayerProvider = ({ id, children }: OverlayLayerProviderProps
     <OverlayLayerIdContext.Provider value={id}>{children}</OverlayLayerIdContext.Provider>
 );
 
-export const useOverlayLayer = ({ type, opened, group, onCloseRequest }: UseOverlayLayerParams) => {
+export const useOverlayLayer = ({ type, opened, group, lockScroll = false, onCloseRequest }: UseOverlayLayerParams) => {
     const context = useOverlayContext();
     const ownerId = useContext(OverlayLayerIdContext) ?? undefined;
     const id = safeUseId();
@@ -39,6 +45,7 @@ export const useOverlayLayer = ({ type, opened, group, onCloseRequest }: UseOver
     const onCloseRequestRef = useRef(onCloseRequest);
     onCloseRequestRef.current = onCloseRequest;
 
+    // Регистрация слоя
     useEffect(() => {
         if (!manager || !opened) {
             return;
@@ -54,6 +61,23 @@ export const useOverlayLayer = ({ type, opened, group, onCloseRequest }: UseOver
 
         return () => manager.unregister(id);
     }, [opened]);
+
+    // Блокировка прокрутки страницы
+    useEffect(() => {
+        if (!opened || !lockScroll) {
+            return;
+        }
+
+        if (manager) {
+            manager.acquireScrollLock(id);
+
+            return () => manager.releaseScrollLock(id);
+        }
+
+        acquirePageScrollLock();
+
+        return () => releasePageScrollLock();
+    }, [opened, lockScroll]);
 
     const mode: OverlayMode = context ? 'managed' : 'standalone';
 
