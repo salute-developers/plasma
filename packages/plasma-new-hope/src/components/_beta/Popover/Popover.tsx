@@ -54,6 +54,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
         onResizeStart,
         onResizeEnd,
         onToggle,
+        onCloseRequest,
         delayOpen = 0,
         delayClose = 0,
         zIndex = 1000,
@@ -82,12 +83,20 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
         type: 'popover',
         group: 'popover',
         opened,
-        onCloseRequest: () => handleToggle(false),
+        onCloseRequest: (reason) => {
+            if (
+                (reason === 'escape' || reason === 'outside' || reason === 'action') &&
+                onCloseRequest?.(reason) === false
+            ) {
+                return;
+            }
+
+            handleToggle(false);
+        },
     });
 
     // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider.
-    const portalProps =
-        overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
+    const portalProps = overlay.mode === 'managed' ? { root: overlay.host } : getFloatingPortalProps(portal);
 
     const { refs, floatingStyles, context, middlewareData, placement: calculatedPlacement, isPositioned } = useFloating(
         {
@@ -161,7 +170,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
                 {target}
             </Slot>
 
-            {opened && overlay.ready && (
+            {opened && (
                 <FloatingPortal {...portalProps}>
                     <OverlayLayerProvider id={overlay.layerId}>
                         <FloatingFocusManager context={context}>
