@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef } from 'react';
 import cls from 'classnames';
 import {
     useFloating,
@@ -19,9 +19,9 @@ import styles from './Modal.module.css';
 export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
     const {
         children,
-        opened: outerOpened,
-        defaultOpened = false,
+        opened,
         closeOnOverlayClick = true,
+        lockScroll = true,
         onToggle,
         onCloseRequest,
         zIndex = 1000,
@@ -31,21 +31,14 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         ...rest
     } = props;
 
-    const [innerOpened, setInnerOpened] = useState(defaultOpened);
-
-    const opened = outerOpened ?? innerOpened;
-
     const handleToggle = (nextOpened: boolean) => {
-        setInnerOpened(nextOpened);
-
-        if (onToggle) {
-            onToggle(nextOpened);
-        }
+        onToggle?.(nextOpened);
     };
 
     const overlay = useOverlayLayer({
         type: 'modal',
         opened,
+        lockScroll,
         onCloseRequest: (reason) => {
             if (
                 (reason === 'escape' || reason === 'outside' || reason === 'action') &&
