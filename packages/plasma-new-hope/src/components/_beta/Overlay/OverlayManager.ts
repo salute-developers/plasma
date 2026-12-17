@@ -1,3 +1,5 @@
+import { acquirePageScrollLock, releasePageScrollLock } from './pageScrollLock';
+
 /**
  * Причина запроса закрытия слоя в Managed-режиме.
  */
@@ -48,7 +50,8 @@ export type OverlayLayer = {
  * - отдаёт список активных слоёв через `getLayers`;
  * - необработанный Escape запрашивает закрытие только последнего открытого слоя с причиной `escape`;
  * - в запрос закрытия передаёт причину (`OverlayCloseReason`);
- * - закрытие выполняет колбэк слоя; один получатель на Escape, к предку запрос не уходит.
+ * - закрытие выполняет колбэк слоя; один получатель на Escape, к предку запрос не уходит;
+ * - ведёт счётчик держателей блокировки прокрутки страницы: блокировка снимается после последнего.
  *
  * Порядок наложения в Managed задаётся DOM в общем хосте провайдера.
  *
@@ -58,11 +61,13 @@ export type OverlayLayer = {
  * - жизненный цикл с удержанием слоя в стеке до конца exit-анимации;
  * - выбор получателя Escape по активной цепочке владельцев, маршрутизация клика снаружи;
  * - возможность отложить запрос закрытия (defer);
- * - учёт scroll lock по области (счётчик держателей);
+ * - блокировка прокрутки произвольного контейнера, а не только страницы;
  * - координация модального контекста: доступная область, изоляция фона.
  */
 export class OverlayManager {
     private layers = new Map<string, OverlayLayer>();
+
+    private scrollLockHolders = new Set<string>();
 
     register(layer: OverlayLayer) {
         // Закрытие слоя по группе
@@ -157,6 +162,30 @@ export class OverlayManager {
         event.stopPropagation();
         top.onCloseRequest('escape');
     };
+
+    /** Добавляет слой в держатели блокировки прокрутки страницы. Повторный вызов с тем же id игнорируется. */
+    acquireScrollLock(id: string) {
+        if (this.scrollLockHolders.has(id)) {
+            return;
+        }
+
+        this.scrollLockHolders.add(id);
+
+        if (this.scrollLockHolders.size === 1) {
+            acquirePageScrollLock();
+        }
+    }
+
+    /** Убирает слой из держателей; блокировка снимается после последнего. */
+    releaseScrollLock(id: string) {
+        if (!this.scrollLockHolders.delete(id)) {
+            return;
+        }
+
+        if (this.scrollLockHolders.size === 0) {
+            releasePageScrollLock();
+        }
+    }
 
     getLayers(): OverlayLayer[] {
         return Array.from(this.layers.values());

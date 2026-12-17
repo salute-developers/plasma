@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { OverlayManager } from '../OverlayManager';
+import { acquirePageScrollLock, releasePageScrollLock } from '../pageScrollLock';
+
+vi.mock('../pageScrollLock', () => ({
+    acquirePageScrollLock: vi.fn(),
+    releasePageScrollLock: vi.fn(),
+}));
 
 const pressKey = (key: string) => {
     const event = Object.assign(new Event('keydown', { cancelable: true }), { key, isComposing: false });
@@ -17,6 +23,26 @@ describe('OverlayManager', () => {
 
     afterEach(() => {
         vi.unstubAllGlobals();
+        vi.clearAllMocks();
+    });
+
+    it('locks page scroll once for several holders and releases after the last', () => {
+        const manager = new OverlayManager();
+
+        manager.acquireScrollLock('first');
+        manager.acquireScrollLock('second');
+        manager.acquireScrollLock('second');
+
+        expect(acquirePageScrollLock).toHaveBeenCalledTimes(1);
+
+        manager.releaseScrollLock('first');
+
+        expect(releasePageScrollLock).not.toHaveBeenCalled();
+
+        manager.releaseScrollLock('second');
+        manager.releaseScrollLock('second');
+
+        expect(releasePageScrollLock).toHaveBeenCalledTimes(1);
     });
 
     it('registers, replaces and unregisters layers', () => {
