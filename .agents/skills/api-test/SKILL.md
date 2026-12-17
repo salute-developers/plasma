@@ -251,7 +251,9 @@ describe('Examples', () => {
 npm run test --workspace=@salutejs/sdds-api-tests
 ```
 
-Это выполнит `rm -rf tests && node script.mjs && NODE_OPTIONS=--max-old-space-size=8192 tsc --noEmit -p ./tsconfig.typecheck.json` — сгенерирует тесты для всех библиотек и запустит typecheck. В PR ту же команду выполняет CI (`.github/workflows/ci-api-tests.yml`), поэтому ошибка в любой библиотеке блокирует PR.
+Это выполнит `rm -rf tests && node script.mjs && node typecheck.mjs` — сгенерирует тесты для всех библиотек и запустит typecheck на каждой версии `@types/react`: базовой (`@types/react` из `devDependencies`, с ней собираются пакеты) и на алиасах `types-react-<метка>`. Для дополнительных версий `typecheck.mjs` создаёт в `tests/` tsconfig, где `paths` направляет все импорты `react`, включая декларации пакетов, на нужную версию, и проверяет, что загружена ровно одна копия типов React. Чтобы проверить часть версий, передай метки: `npm run test --workspace=@salutejs/sdds-api-tests -- base 18.3`. В PR полную команду выполняет CI (`.github/workflows/ci-api-tests.yml`), поэтому ошибка в любой библиотеке или версии блокирует PR.
+
+Ожидания теста должны выполняться на всех версиях `@types/react`. Если тип зависит от версии (например, тип возврата компонента: `ReactElement | null` или `ReactNode`), не записывай его литерально — сравнивай с типом из `react` или проверяй совместимость (`typeof X` присваивается от `forwardRef`-обёртки), а не точное совпадение.
 
 Если есть ошибки типов, определи, вызваны ли они ошибкой реализации или неверным ожиданием теста. Исправляй исходный файл в `src/`, а не сгенерированную копию в `tests/`, и перезапускай полную команду.
 
