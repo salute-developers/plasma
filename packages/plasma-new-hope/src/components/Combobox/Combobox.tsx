@@ -340,17 +340,22 @@ export const comboboxRoot = (Root: RootProps<HTMLInputElement, Omit<ComboboxProp
             setTextValue(hasCustomTarget ? '' : getTextValue(multiple, value, valueToItemMap, renderValue));
         }, [value, hasCustomTarget]);
 
-        // Эффект для раскрытия дерева при поиске.
-        useLayoutEffect(() => {
-            if (treeView) {
-                // Если поле ввода стало пустым или если пользователь выбирает элемент,
-                // то скрываем все узлы дерева и выходим из эффекта.
-                if (textValue === '' || (!hasCustomTarget && textValue === currentLabel)) {
-                    dispatchTreePath({ type: 'reset' });
-                    return;
-                }
+        // Поиск активен, если поле не пустое и в нём не подпись выбранного элемента.
+        const isSearching = textValue !== '' && (hasCustomTarget || textValue !== currentLabel);
 
-                // Иначе раскрываем все узлы, когда пользователь начинает вводить текст в поле ввода.
+        // Эффект для сворачивания дерева, когда поиск закончился: поле очищено или выбран элемент.
+        // Не зависит от items: новая ссылка на items при перерендере родителя
+        // не должна сворачивать ветки, которые пользователь раскрыл сам.
+        useLayoutEffect(() => {
+            if (treeView && !isSearching) {
+                dispatchTreePath({ type: 'reset' });
+            }
+        }, [textValue, currentLabel, hasCustomTarget]);
+
+        // Эффект для раскрытия дерева при поиске.
+        // Зависит от filteredItems, чтобы раскрывать найденные узлы и при смене items во время поиска.
+        useLayoutEffect(() => {
+            if (treeView && isSearching) {
                 dispatchTreePath({
                     type: 'expand_by_key',
                     value: { filteredItems, filterCb: filter || defaultFilter, textValue },
