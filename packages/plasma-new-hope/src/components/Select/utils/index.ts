@@ -4,6 +4,7 @@ export { updateAncestors } from './updateAncestors';
 export { updateSingleAncestors } from './updateSingleAncestors';
 export { sizeToIconSize } from './sizeToIconSize';
 export { getCorrectHeight } from './getCorrectHeight';
+export { getListMaxHeight } from './getListMaxHeight';
 export { getButtonLabel } from './getButtonLabel';
 export { getPlacement } from './getPlacement';
 export { getItemId } from './getItemId';

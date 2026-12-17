@@ -2,7 +2,8 @@ import React, { useRef, CSSProperties } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { getHeightAsNumber } from 'src/utils';
 
-import { tokens } from '../../Select.tokens';
+import { tokens, classes } from '../../Select.tokens';
+import { getListMaxHeight } from '../../utils';
 import { VirtualScrollContainer } from '../../Select.styles';
 import type { ItemOption } from '../../Select.types';
 import { Item } from '../Inner/ui';
@@ -27,9 +28,10 @@ export const VirtualList: React.FC<Props> = ({ items, listMaxHeight, onScroll })
     return (
         <VirtualScrollContainer
             ref={parentRef}
+            className={classes.scrollContainer}
             style={{
                 height: 'auto',
-                maxHeight: getHeightAsNumber(listMaxHeight),
+                maxHeight: getListMaxHeight(`${getHeightAsNumber(listMaxHeight)}px`),
                 overflowY: 'auto',
             }}
             onScroll={onScroll}

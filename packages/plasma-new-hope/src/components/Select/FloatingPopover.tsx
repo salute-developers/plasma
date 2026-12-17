@@ -13,9 +13,12 @@ import { safeUseId } from 'src/utils';
 
 import { getPlacement } from './utils';
 import type { FloatingPopoverProps } from './Select.types';
+import { classes, privateTokens } from './Select.tokens';
 
 // TODO: #2003
 const LIST_PADDING = 2;
+const VERTICAL_BOUNDARY_PADDING = { top: 4, bottom: 4 };
+const HEIGHT_ROUNDING_OFFSET = 1;
 
 const FloatingPopover = forwardRef<HTMLDivElement, FloatingPopoverProps>(
     (
@@ -46,16 +49,35 @@ const FloatingPopover = forwardRef<HTMLDivElement, FloatingPopoverProps>(
                 }),
                 outsideShift &&
                     shift({
+                        padding: VERTICAL_BOUNDARY_PADDING,
                         limiter: limitShift(),
                     }),
                 outsideFlip && flip(),
                 size({
-                    apply({ rects, elements }) {
+                    padding: VERTICAL_BOUNDARY_PADDING,
+                    apply({ rects, elements, availableHeight }) {
                         Object.assign(elements.floating.style, {
                             width:
                                 listWidth ||
                                 `${isInner ? rects.reference.width + LIST_PADDING * 2 : rects.reference.width}px`,
                         });
+
+                        const scrollContainer = elements.floating.querySelector<HTMLElement>(
+                            `.${classes.scrollContainer}`,
+                        );
+
+                        if (scrollContainer) {
+                            // Оставляем место для padding, beforeList и afterList; скроллится только список.
+                            const nonScrollableHeight = elements.floating.offsetHeight - scrollContainer.offsetHeight;
+                            // clientHeight и координаты Floating UI округляются независимо друг от друга.
+                            // Запас в 1px не даёт popup создать дробный overflow у scroll-контейнера.
+                            const maxHeight = Math.max(
+                                0,
+                                Math.floor(availableHeight - nonScrollableHeight) - HEIGHT_ROUNDING_OFFSET,
+                            );
+
+                            scrollContainer.style.setProperty(privateTokens.availableHeight, `${maxHeight}px`);
+                        }
                     },
                 }),
             ],

@@ -5,6 +5,7 @@ import { isEmpty, safeUseId } from 'src/utils';
 import { Ul, ListWrapper } from '../../Select.styles';
 import { FloatingPopover } from '../../FloatingPopover';
 import type { ItemOption } from '../../Select.types';
+import { classes } from '../../Select.tokens';
 
 import { Item } from './ui/Item/Item';
 import { InnerProps } from './Inner.type';
@@ -60,7 +61,13 @@ export const Inner: FC<InnerProps> = ({
                 flip={flip}
             >
                 <ListWrapper listWidth={listWidth} ref={listWrapperRef}>
-                    <Ul role="group" id={listId} virtual={false} listMaxHeight={item?.listMaxHeight}>
+                    <Ul
+                        className={classes.scrollContainer}
+                        role="group"
+                        id={listId}
+                        virtual={false}
+                        listMaxHeight={item?.listMaxHeight}
+                    >
                         {item.items?.map((innerItem: ItemOption, innerIndex: number) => (
                             <Inner
                                 key={`${innerIndex}/${currentLevel}`}
