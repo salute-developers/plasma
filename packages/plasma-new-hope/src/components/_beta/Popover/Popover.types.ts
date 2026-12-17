@@ -1,5 +1,7 @@
 import type { HTMLAttributes, ReactNode, ReactElement } from 'react';
 
+import type { OverlayCloseRequestHandler } from '../Overlay';
+
 import type { ResizableProps } from './Resizable.types';
 
 export type Placement =
@@ -100,6 +102,12 @@ export type BasicPopoverProps = {
      * Событие сворачивания/разворачивания всплывающего окна.
      */
     onToggle?: (isOpen: boolean) => void;
+    /**
+     * Managed: запрос закрытия с причиной.
+     * Вернуть `false`, чтобы отклонить (только `escape` / `outside` / `action`).
+     * В Standalone не влияет — там закрытие через локальный dismiss.
+     */
+    onCloseRequest?: OverlayCloseRequestHandler;
     /**
      * CSS-свойство z-index всплывающего окна.
      * Внутри OverlayProvider не применяется: порядок задаётся положением в общем контейнере.

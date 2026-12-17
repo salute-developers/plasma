@@ -65,8 +65,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
     });
 
     // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider.
-    const portalProps =
-        overlay.mode === 'managed' ? { root: overlay.host ?? undefined } : getFloatingPortalProps(portal);
+    const portalProps = overlay.mode === 'managed' ? { root: overlay.host } : getFloatingPortalProps(portal);
 
     const { refs, floatingStyles, context, middlewareData, placement: calculatedPlacement, isPositioned } = useFloating(
         {
@@ -146,7 +145,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
                 {target}
             </Slot>
 
-            {opened && overlay.ready && (
+            {opened && (
                 <FloatingPortal {...portalProps}>
                     <OverlayLayerProvider id={overlay.layerId}>
                         <div
