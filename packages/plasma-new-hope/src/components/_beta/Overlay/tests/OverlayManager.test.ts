@@ -201,6 +201,69 @@ describe('OverlayManager', () => {
         expect(manager.getLayers().map(({ id }) => id)).toEqual(['child', 'grandchild']);
     });
 
+    it('closes background non-modal layers when a modal opens', () => {
+        const manager = new OverlayManager();
+        const closePopover = vi.fn();
+        const closeTooltip = vi.fn();
+        const closeNested = vi.fn();
+
+        manager.register({ id: 'popover', type: 'popover', group: 'popover', onCloseRequest: closePopover });
+        manager.register({
+            id: 'nested',
+            type: 'popover',
+            group: 'popover',
+            ownerId: 'popover',
+            onCloseRequest: closeNested,
+        });
+        manager.register({ id: 'tooltip', type: 'tooltip', group: 'tooltip', onCloseRequest: closeTooltip });
+        manager.register({ id: 'modal', type: 'modal', modal: true, onCloseRequest: vi.fn() });
+
+        expect(closePopover).toHaveBeenCalledWith('replace');
+        expect(closeNested).toHaveBeenCalledWith('replace');
+        expect(closeTooltip).toHaveBeenCalledWith('replace');
+    });
+
+    it('keeps a modal ancestor and closes only its background layers', () => {
+        const manager = new OverlayManager();
+        const closeParent = vi.fn();
+        const closePopover = vi.fn();
+
+        manager.register({ id: 'parent', type: 'modal', modal: true, onCloseRequest: closeParent });
+        manager.register({
+            id: 'popover',
+            type: 'popover',
+            group: 'popover',
+            ownerId: 'parent',
+            onCloseRequest: closePopover,
+        });
+        manager.register({
+            id: 'child',
+            type: 'modal',
+            modal: true,
+            ownerId: 'parent',
+            onCloseRequest: vi.fn(),
+        });
+
+        expect(closeParent).not.toHaveBeenCalled();
+        expect(closePopover).toHaveBeenCalledWith('replace');
+    });
+
+    it('does not close a popover that owns the opening modal', () => {
+        const manager = new OverlayManager();
+        const closePopover = vi.fn();
+
+        manager.register({ id: 'popover', type: 'popover', group: 'popover', onCloseRequest: closePopover });
+        manager.register({
+            id: 'modal',
+            type: 'modal',
+            modal: true,
+            ownerId: 'popover',
+            onCloseRequest: vi.fn(),
+        });
+
+        expect(closePopover).not.toHaveBeenCalled();
+    });
+
     it('does not replace layers without a group', () => {
         const manager = new OverlayManager();
         const closeParent = vi.fn();
