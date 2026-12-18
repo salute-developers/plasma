@@ -21,11 +21,16 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         children,
         opened,
         closeOnOverlayClick = true,
+        closeOnEsc = true,
         lockScroll = true,
         onToggle,
         onCloseRequest,
         zIndex = 1000,
         portal,
+        initialFocusRef,
+        'aria-label': ariaLabel,
+        'aria-labelledby': ariaLabelledBy,
+        'aria-describedby': ariaDescribedBy,
         // @ts-ignore
         _configClassName,
         ...rest
@@ -41,6 +46,10 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         lockScroll,
         modal: true,
         onCloseRequest: (reason) => {
+            if (reason === 'escape' && !closeOnEsc) {
+                return;
+            }
+
             if (
                 (reason === 'escape' || reason === 'outside' || reason === 'action') &&
                 onCloseRequest?.(reason) === false
@@ -72,7 +81,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
     });
 
     const dismiss = useDismiss(context, {
-        escapeKey: overlay.mode !== 'managed',
+        escapeKey: closeOnEsc && overlay.mode !== 'managed',
         // Клик по подложке обрабатывается явно, чтобы передать причину `outside`
         outsidePress: false,
     });
@@ -107,11 +116,15 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                     onClick={handleOverlayClick}
                     data-overlay-mode={overlay.mode}
                 >
-                    <FloatingFocusManager context={context}>
+                    <FloatingFocusManager context={context} initialFocus={initialFocusRef ?? 0}>
                         <div
                             ref={refs.setFloating}
+                            tabIndex={-1}
                             aria-modal="true"
                             {...getFloatingProps()}
+                            aria-label={ariaLabel}
+                            aria-labelledby={ariaLabelledBy}
+                            aria-describedby={ariaDescribedBy}
                             className={cls(styles.root, _configClassName)}
                         >
                             <div ref={ref} {...rest}>

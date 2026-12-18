@@ -56,6 +56,8 @@ export type OverlayLayer = {
  * - регистрирует и снимает слои;
  * - при `register` с `group` просит закрыть остальные слои этой группы через `onCloseRequest('replace')`,
  *   не закрывая предков нового слоя и закрывая потомков замещаемых;
+ * - при открытии модального слоя просит закрыть временные немодальные слои фона
+ *   (Popover, Tooltip) и их потомков; предков модалки не закрывает;
  * - при снятии владельца просит закрыть его потомков с причиной `owner-unmount`;
  * - отдаёт список активных слоёв через `getLayers`;
  * - необработанный Escape запрашивает закрытие только последнего открытого слоя с причиной `escape`;
@@ -103,6 +105,27 @@ export class OverlayManager {
                 idsToClose.add(current.id);
 
                 // Получаем всех потомков слоя и добавляем их в список для закрытия
+                this.getDescendants(current.id).forEach((descendant) => {
+                    idsToClose.add(descendant.id);
+                });
+            });
+
+            idsToClose.forEach((id) => {
+                this.layers.get(id)?.onCloseRequest('replace');
+            });
+        }
+
+        // Временные слои фона закрываются при открытии модалки.
+        // Предков не трогаем: их снятие закрыло бы саму модалку как потомка.
+        if (layer.modal) {
+            const idsToClose = new Set<string>();
+
+            this.layers.forEach((current) => {
+                if (current.id === layer.id || current.modal || this.isAncestor(current.id, layer)) {
+                    return;
+                }
+
+                idsToClose.add(current.id);
                 this.getDescendants(current.id).forEach((descendant) => {
                     idsToClose.add(descendant.id);
                 });
