@@ -46,10 +46,6 @@ describe('Basics', () => {
     });
 
     it('Variations', () => {
-        type Appearance = NonNullable<TextFieldProps['appearance']>;
-        expectTypeOf<Appearance>().toExtend<string>();
-        expectTypeOf<string>().not.toExtend<Appearance>();
-
         type View = NonNullable<TextFieldProps['view']>;
         expectTypeOf<View>().toExtend<string>();
         expectTypeOf<string>().not.toExtend<View>();
@@ -188,12 +184,6 @@ describe('Complex', () => {
             hintSize: 's',
         });
         expectTypeOf<TextFieldProps>({
-            label: 'Clear',
-            appearance: 'clear',
-            clear: true,
-            hasDivider: true,
-        });
-        expectTypeOf<TextFieldProps>({
             textBefore: '$',
             textAfter: 'USD',
             placeholder: '0.00',
@@ -203,12 +193,24 @@ describe('Complex', () => {
 
 describe('Examples', () => {
     it('ComponentProps inference', () => {
+        // INFO: Кейс из issue #3479. Потребители выводят пропсы через ComponentProps<typeof TextField>,
+        // оборачивают компонент в forwardRef и присваивают результат к typeof TextField.
+        // Тип возврата компонента зависит от версии @types/react (ReactElement | null или ReactNode):
+        // если ядро записывает его вручную, присваивание обёртки ломается на версиях, отличных от базовой.
+        // Колбэк проверяется через not.toBeAny: в tsconfig API-тестов noImplicitAny выключен,
+        // поэтому потерянный тип параметра иначе не дал бы ошибки.
         () => {
             const Wrapper = React.forwardRef<HTMLInputElement, TextFieldProps>((props, ref) => (
                 <TextField {...props} ref={ref} />
             ));
+            const TypedWrapper: typeof TextField = Wrapper;
 
-            return <Wrapper onChange={(event) => event.currentTarget.value} />;
+            return (
+                <>
+                    <Wrapper onChange={(event) => expectTypeOf(event).not.toBeAny()} />
+                    <TypedWrapper />
+                </>
+            );
         };
     });
 
@@ -257,12 +259,6 @@ describe('Examples', () => {
                     placeholder="Введите значение"
                 />
             );
-        };
-    });
-
-    it('Clear appearance', () => {
-        () => {
-            return <TextField label="Clear" appearance="clear" clear hasDivider placeholder="Введите значение" />;
         };
     });
 

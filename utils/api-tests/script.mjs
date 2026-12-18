@@ -1,6 +1,8 @@
 /* Скрипт для подготовки файлов с тестами под разные библиотеки.
  * basicLib - библиотека для исходных файлов. Компоненты для тестов должны браться только из нее.
  * libs - массив с библиотеками, в которых будет проверяться API.
+ * includeComponents / excludeComponents - начало пути внутри src/components:
+ * имя компонента или отдельный файл теста (например, 'TextField/TextField.appearance').
  * Происходит это заменой импорта с basicLib на нужную в данный момент библиотеку.
  * Далее скрипт генерирует файлы на основе этих мета-данных и уже после этого запускается тестирование.
  * Файлы из sharedDir копируются в tests/shared без вариантов для отдельных библиотек. */
@@ -50,11 +52,25 @@ const config = {
         },
         {
             name: '@salutejs/sdds-platform-ai',
-            excludeComponents: ['RatingInput', 'CodeArea', 'BottomSheet', 'Editable'],
+            excludeComponents: [
+                'RatingInput',
+                'CodeArea',
+                'BottomSheet',
+                'Editable',
+                'TextField/TextField.appearance',
+                'Select/Select.appearance',
+            ],
         },
         {
             name: '@salutejs/sdds-scan',
-            excludeComponents: ['CodeArea', 'Sheet', 'BottomSheet', 'Editable'],
+            excludeComponents: [
+                'CodeArea',
+                'Sheet',
+                'BottomSheet',
+                'Editable',
+                'TextField/TextField.appearance',
+                'Select/Select.appearance',
+            ],
         },
         {
             name: '@salutejs/sdds-serv',
