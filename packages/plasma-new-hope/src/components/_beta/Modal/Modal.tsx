@@ -39,6 +39,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         type: 'modal',
         opened,
         lockScroll,
+        modal: true,
         onCloseRequest: (reason) => {
             if (
                 (reason === 'escape' || reason === 'outside' || reason === 'action') &&
@@ -51,8 +52,19 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         },
     });
 
-    // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider.
-    const portalProps = overlay.mode === 'managed' ? { root: overlay.host } : getFloatingPortalProps(portal);
+    const getPortalProps = () => {
+        // Вложенная модалка рендерится в портал владельца
+        if (overlay.ownerId) {
+            return {};
+        }
+
+        // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider
+        if (overlay.mode === 'managed') {
+            return { root: overlay.host };
+        }
+
+        return getFloatingPortalProps(portal);
+    };
 
     const { refs, context } = useFloating({
         open: opened,
@@ -85,9 +97,11 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
     }
 
     return (
-        <FloatingPortal {...portalProps}>
+        <FloatingPortal {...getPortalProps()}>
             <OverlayLayerProvider id={overlay.layerId}>
                 <FloatingOverlay
+                    // Зона модалки — узел портала: вложенные порталы потомков лежат рядом с подложкой
+                    ref={(node) => overlay.setRoot(node?.parentElement ?? null)}
                     className={styles.overlay}
                     style={{ zIndex: overlay.mode === 'managed' ? undefined : zIndex }}
                     onClick={handleOverlayClick}

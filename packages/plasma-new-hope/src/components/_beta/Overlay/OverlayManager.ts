@@ -1,3 +1,5 @@
+import { acquireModalIsolation } from './modalIsolation';
+import type { ModalIsolation } from './modalIsolation';
 import { acquirePageScrollLock, releasePageScrollLock } from './pageScrollLock';
 
 /**
@@ -31,6 +33,14 @@ export type OverlayLayer = {
      * (например Popover внутри Popover).
      */
     ownerId?: string;
+    /**
+     * Модальный слой: пока он верхний среди модальных, всё вне его зоны недоступно (`inert`).
+     */
+    modal?: boolean;
+    /**
+     * DOM-корень слоя. Для модального слоя это узел его портала: всё вне него получает `inert`.
+     */
+    root?: HTMLElement | null;
 };
 
 /**
@@ -51,7 +61,10 @@ export type OverlayLayer = {
  * - необработанный Escape запрашивает закрытие только последнего открытого слоя с причиной `escape`;
  * - в запрос закрытия передаёт причину (`OverlayCloseReason`);
  * - закрытие выполняет колбэк слоя; один получатель на Escape, к предку запрос не уходит;
- * - ведёт счётчик держателей блокировки прокрутки страницы: блокировка снимается после последнего.
+ * - ведёт счётчик держателей блокировки прокрутки страницы: блокировка снимается после последнего;
+ * - изолирует фон верхнего модального слоя: ветки `body` вне узла его портала получают `inert`,
+ *   включая предыдущие модалки. Немодальные потомки остаются доступны, потому что их порталы
+ *   вкладываются в портал владельца.
  *
  * Порядок наложения в Managed задаётся DOM в общем хосте провайдера.
  *
@@ -62,12 +75,14 @@ export type OverlayLayer = {
  * - выбор получателя Escape по активной цепочке владельцев, маршрутизация клика снаружи;
  * - возможность отложить запрос закрытия (defer);
  * - блокировка прокрутки произвольного контейнера, а не только страницы;
- * - координация модального контекста: доступная область, изоляция фона.
+ * - удержание изоляции фона на время exit-анимации модального слоя.
  */
 export class OverlayManager {
     private layers = new Map<string, OverlayLayer>();
 
     private scrollLockHolders = new Set<string>();
+
+    private isolation: ModalIsolation | null = null;
 
     register(layer: OverlayLayer) {
         // Закрытие слоя по группе
@@ -104,6 +119,20 @@ export class OverlayManager {
         if (this.layers.size === 1) {
             document.addEventListener('keydown', this.handleKeyDown);
         }
+
+        this.syncIsolation();
+    }
+
+    /** Обновляет DOM-корень зарегистрированного слоя. */
+    setLayerRoot(id: string, root: HTMLElement | null) {
+        const layer = this.layers.get(id);
+
+        if (!layer || layer.root === root) {
+            return;
+        }
+
+        layer.root = root;
+        this.syncIsolation();
     }
 
     unregister(id: string) {
@@ -124,6 +153,35 @@ export class OverlayManager {
         if (this.layers.size === 0) {
             document.removeEventListener('keydown', this.handleKeyDown);
         }
+
+        this.syncIsolation();
+    }
+
+    private getTopModal(): OverlayLayer | undefined {
+        return Array.from(this.layers.values())
+            .filter((layer) => layer.modal)
+            .pop();
+    }
+
+    private getAllowedElements(): Element[] {
+        const root = this.getTopModal()?.root;
+
+        return root ? [root] : [];
+    }
+
+    private syncIsolation() {
+        if (!this.getTopModal()) {
+            this.isolation?.release();
+            this.isolation = null;
+            return;
+        }
+
+        if (!this.isolation) {
+            this.isolation = acquireModalIsolation(() => this.getAllowedElements());
+            return;
+        }
+
+        this.isolation.update();
     }
 
     // Получаем всех потомков слоя

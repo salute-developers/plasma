@@ -1,12 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { OverlayManager } from '../OverlayManager';
+import { acquireModalIsolation } from '../modalIsolation';
 import { acquirePageScrollLock, releasePageScrollLock } from '../pageScrollLock';
 
 vi.mock('../pageScrollLock', () => ({
     acquirePageScrollLock: vi.fn(),
     releasePageScrollLock: vi.fn(),
 }));
+
+const isolation = { update: vi.fn(), release: vi.fn() };
+
+vi.mock('../modalIsolation', () => ({
+    acquireModalIsolation: vi.fn(() => isolation),
+}));
+
+const createRoot = (name: string) => (({ name } as unknown) as HTMLElement);
 
 const pressKey = (key: string) => {
     const event = Object.assign(new Event('keydown', { cancelable: true }), { key, isComposing: false });
@@ -43,6 +52,53 @@ describe('OverlayManager', () => {
         manager.releaseScrollLock('second');
 
         expect(releasePageScrollLock).toHaveBeenCalledTimes(1);
+    });
+
+    it('isolates background outside the top modal', () => {
+        const manager = new OverlayManager();
+        const onCloseRequest = vi.fn();
+        const parentRoot = createRoot('parent');
+        const childRoot = createRoot('child');
+
+        manager.register({ id: 'tooltip', type: 'tooltip', onCloseRequest });
+
+        expect(acquireModalIsolation).not.toHaveBeenCalled();
+
+        manager.register({ id: 'parent', type: 'modal', modal: true, onCloseRequest });
+
+        expect(acquireModalIsolation).toHaveBeenCalledTimes(1);
+
+        const getAllowedElements = vi.mocked(acquireModalIsolation).mock.calls[0][0];
+
+        // Корень ещё не смонтирован: изолировать нечего
+        expect(getAllowedElements()).toEqual([]);
+
+        manager.setLayerRoot('parent', parentRoot);
+
+        expect(getAllowedElements()).toEqual([parentRoot]);
+        expect(isolation.update).toHaveBeenCalled();
+
+        manager.register({
+            id: 'child',
+            type: 'modal',
+            modal: true,
+            ownerId: 'parent',
+            onCloseRequest,
+            root: childRoot,
+        });
+
+        expect(getAllowedElements()).toEqual([childRoot]);
+
+        manager.unregister('child');
+
+        expect(getAllowedElements()).toEqual([parentRoot]);
+        expect(isolation.update).toHaveBeenCalled();
+        expect(isolation.release).not.toHaveBeenCalled();
+
+        manager.unregister('parent');
+
+        expect(isolation.release).toHaveBeenCalledTimes(1);
+        expect(acquireModalIsolation).toHaveBeenCalledTimes(1);
     });
 
     it('registers, replaces and unregisters layers', () => {
