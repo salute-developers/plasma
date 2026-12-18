@@ -18,6 +18,7 @@ import {
     FloatingPortal,
     autoUpdate,
     limitShift,
+    useMergeRefs,
 } from '@floating-ui/react';
 
 import addFocusMixin from '../mixins/addFocus.module.css';
@@ -79,36 +80,6 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
         }
     };
 
-    const overlay = useOverlayLayer({
-        type: 'popover',
-        group: 'popover',
-        opened,
-        onCloseRequest: (reason) => {
-            if (
-                (reason === 'escape' || reason === 'outside' || reason === 'action') &&
-                onCloseRequest?.(reason) === false
-            ) {
-                return;
-            }
-
-            handleToggle(false);
-        },
-    });
-
-    const getPortalProps = () => {
-        // Вложенный слой рендерится в портал владельца
-        if (overlay.ownerId) {
-            return {};
-        }
-
-        // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider
-        if (overlay.mode === 'managed') {
-            return { root: overlay.host };
-        }
-
-        return getFloatingPortalProps(portal);
-    };
-
     const { refs, floatingStyles, context, middlewareData, placement: calculatedPlacement, isPositioned } = useFloating(
         {
             whileElementsMounted: autoUpdate,
@@ -149,14 +120,49 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
         },
     );
 
+    const overlay = useOverlayLayer({
+        type: 'popover',
+        group: 'popover',
+        opened,
+        closeOnOutside: outsideClick,
+        onCloseRequest: (reason) => {
+            if (
+                (reason === 'escape' || reason === 'outside' || reason === 'action') &&
+                onCloseRequest?.(reason) === false
+            ) {
+                return;
+            }
+
+            handleToggle(false);
+        },
+    });
+    const referenceRef = useMergeRefs([refs.setReference, overlay.setReference]);
+    const floatingRef = useMergeRefs([refs.setFloating, overlay.setRoot]);
+    const isManaged = overlay.mode === 'managed';
+
+    const getPortalProps = () => {
+        // Вложенный слой рендерится в портал владельца
+        if (overlay.ownerId) {
+            return {};
+        }
+
+        // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider
+        if (isManaged) {
+            return { root: overlay.host };
+        }
+
+        return getFloatingPortalProps(portal);
+    };
+
     const click = useClick(context, {
         enabled: trigger === 'click' || matchMedia('(hover: none)').matches,
     });
     const focus = useFocus(context, { enabled: trigger === 'focus' });
+    // В Managed Escape и клик снаружи маршрутизирует менеджер
     const dismiss = useDismiss(context, {
         enabled: true,
-        escapeKey: overlay.mode !== 'managed',
-        outsidePress: outsideClick,
+        escapeKey: !isManaged,
+        outsidePress: !isManaged && outsideClick,
     });
     const role = useRole(context);
     const hover = useHover(context, {
@@ -177,20 +183,20 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
 
     return (
         <>
-            <Slot ref={refs.setReference} {...getReferenceProps({ className: classes.popoverTarget })}>
+            <Slot ref={referenceRef} {...getReferenceProps({ className: classes.popoverTarget })}>
                 {target}
             </Slot>
 
             {opened && (
                 <FloatingPortal {...getPortalProps()}>
                     <OverlayLayerProvider id={overlay.layerId}>
-                        <FloatingFocusManager context={context}>
+                        <FloatingFocusManager context={context} modal={false}>
                             <div
-                                ref={refs.setFloating}
+                                ref={floatingRef}
                                 className={cls(styles.root, _configClassName, classes.popoverPositioner)}
                                 style={{
                                     ...floatingStyles,
-                                    zIndex: overlay.mode === 'managed' ? undefined : zIndex,
+                                    zIndex: isManaged ? undefined : zIndex,
                                     visibility: isPositioned ? 'visible' : 'hidden',
                                 }}
                                 {...getFloatingProps()}

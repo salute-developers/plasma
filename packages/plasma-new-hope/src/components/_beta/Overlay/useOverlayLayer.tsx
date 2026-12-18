@@ -31,6 +31,11 @@ type UseOverlayLayerParams = {
      * @default false
      */
     modal?: boolean;
+    /**
+     * Закрывать слой по клику снаружи в Managed.
+     * @default true
+     */
+    closeOnOutside?: boolean;
 };
 
 type OverlayLayerProviderProps = {
@@ -49,6 +54,7 @@ export const useOverlayLayer = ({
     group,
     lockScroll = false,
     modal = false,
+    closeOnOutside = true,
     onCloseRequest,
 }: UseOverlayLayerParams) => {
     const context = useOverlayContext();
@@ -59,10 +65,11 @@ export const useOverlayLayer = ({
     const onCloseRequestRef = useRef(onCloseRequest);
     onCloseRequestRef.current = onCloseRequest;
 
-    const rootRef = useRef<HTMLElement | null>(null);
+    const rootRef = useRef<Element | null>(null);
+    const referenceRef = useRef<Element | null>(null);
     const isolationRef = useRef<ModalIsolation | null>(null);
 
-    const setRoot = useCallback((root: HTMLElement | null) => {
+    const setRoot = useCallback((root: Element | null) => {
         rootRef.current = root;
 
         if (manager) {
@@ -71,6 +78,10 @@ export const useOverlayLayer = ({
         }
 
         isolationRef.current?.update();
+    }, []);
+
+    const setReference = useCallback((reference: Element | null) => {
+        referenceRef.current = reference;
     }, []);
 
     // Регистрация слоя
@@ -86,6 +97,8 @@ export const useOverlayLayer = ({
             ownerId,
             modal,
             root: rootRef.current,
+            reference: referenceRef.current,
+            closeOnOutside,
             onCloseRequest: (reason) => onCloseRequestRef.current(reason),
         });
 
@@ -130,8 +143,12 @@ export const useOverlayLayer = ({
         mode,
         layerId: id,
         ownerId,
-        /** Ref-колбэк для DOM-корня слоя. Модальный слой передаёт узел своего портала. */
+        /** Ref-колбэк для DOM-зоны слоя. Модальный слой передаёт узел своего портала, остальные — окно. */
         setRoot,
+        /** Ref-колбэк для источника слоя (target). */
+        setReference,
+        /** Managed: открыт ли над слоем слой, который сначала закроется кликом снаружи. */
+        hasOutsideLayerAbove: () => manager?.hasOutsideLayerAbove(id) ?? false,
         // null, пока хост OverlayProvider не смонтирован — FloatingPortal ждёт root === null
         host: context?.host ?? null,
     };

@@ -121,6 +121,55 @@ describe('Tooltip', () => {
         await expect.element(page.getByText('Menu content')).toBeVisible();
     });
 
+    it('closes a click tooltip first and then a popover on outside press inside OverlayProvider', async () => {
+        await render(
+            <OverlayProvider>
+                <button type="button">Page</button>
+                <Popover target={<button type="button">Menu</button>}>
+                    Menu content
+                    <Tooltip trigger="click" target={<button type="button">Help</button>}>
+                        Click hint
+                    </Tooltip>
+                </Popover>
+            </OverlayProvider>,
+        );
+
+        await page.getByRole('button', { name: 'Menu' }).click();
+        await page.getByRole('button', { name: 'Help' }).click();
+        await expect.element(page.getByText('Click hint')).toBeVisible();
+        await expect.element(page.getByText('Menu content')).toBeVisible();
+
+        await page.getByText('Page', { exact: true }).click();
+
+        await expect.element(page.getByText('Click hint')).not.toBeInTheDocument();
+        await expect.element(page.getByText('Menu content')).toBeVisible();
+
+        await page.getByText('Page', { exact: true }).click();
+
+        await expect.element(page.getByText('Menu content')).not.toBeInTheDocument();
+    });
+
+    it('skips a hover tooltip when routing outside press inside OverlayProvider', async () => {
+        await render(
+            <OverlayProvider>
+                <button type="button">Page</button>
+                <Popover defaultOpened target={<button type="button">Menu</button>}>
+                    Menu content
+                </Popover>
+                <Tooltip trigger="hover" target={<button type="button">Hover</button>}>
+                    Hover hint
+                </Tooltip>
+            </OverlayProvider>,
+        );
+
+        await userEvent.hover(page.getByText('Hover', { exact: true }));
+        await expect.element(page.getByText('Hover hint')).toBeVisible();
+
+        await page.getByText('Page', { exact: true }).click();
+
+        await expect.element(page.getByText('Menu content')).not.toBeInTheDocument();
+    });
+
     it('closes only the top layer on Escape inside OverlayProvider', async () => {
         await render(
             <OverlayProvider>

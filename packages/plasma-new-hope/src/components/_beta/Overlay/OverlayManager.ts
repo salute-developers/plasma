@@ -38,9 +38,19 @@ export type OverlayLayer = {
      */
     modal?: boolean;
     /**
-     * DOM-корень слоя. Для модального слоя это узел его портала: всё вне него получает `inert`.
+     * DOM-зона слоя: клик внутри неё не считается кликом снаружи.
+     * Для модального слоя это узел его портала: всё вне него получает `inert`.
      */
-    root?: HTMLElement | null;
+    root?: Element | null;
+    /**
+     * Источник слоя (target): клик по нему не считается кликом снаружи.
+     */
+    reference?: Element | null;
+    /**
+     * Закрывать ли слой по клику снаружи.
+     * @default true
+     */
+    closeOnOutside?: boolean;
 };
 
 /**
@@ -61,6 +71,8 @@ export type OverlayLayer = {
  * - при снятии владельца просит закрыть его потомков с причиной `owner-unmount`;
  * - отдаёт список активных слоёв через `getLayers`;
  * - необработанный Escape запрашивает закрытие только последнего открытого слоя с причиной `escape`;
+ * - клик снаружи запрашивает закрытие только верхнего слоя с `closeOnOutside` с причиной `outside`.
+ *   Окно, источник и потомки слоя, в том числе в других порталах, считаются «внутри»;
  * - в запрос закрытия передаёт причину (`OverlayCloseReason`);
  * - закрытие выполняет колбэк слоя; один получатель на Escape, к предку запрос не уходит;
  * - ведёт счётчик держателей блокировки прокрутки страницы: блокировка снимается после последнего;
@@ -74,7 +86,7 @@ export type OverlayLayer = {
  * - расширенный реестр: режим, назначение, фаза (`opening` / `open` / `closing`),
  *   DOM-границы, цели фокуса и прокрутки, поддерживаемые способы закрытия;
  * - жизненный цикл с удержанием слоя в стеке до конца exit-анимации;
- * - выбор получателя Escape по активной цепочке владельцев, маршрутизация клика снаружи;
+ * - выбор получателя Escape по активной цепочке владельцев;
  * - возможность отложить запрос закрытия (defer);
  * - блокировка прокрутки произвольного контейнера, а не только страницы;
  * - удержание изоляции фона на время exit-анимации модального слоя.
@@ -138,16 +150,17 @@ export class OverlayManager {
 
         this.layers.set(layer.id, layer);
 
-        // Если это первый слой, подписываемся на Escape
+        // Если это первый слой, подписываемся на Escape и клик снаружи
         if (this.layers.size === 1) {
             document.addEventListener('keydown', this.handleKeyDown);
+            document.addEventListener('click', this.handleClick);
         }
 
         this.syncIsolation();
     }
 
     /** Обновляет DOM-корень зарегистрированного слоя. */
-    setLayerRoot(id: string, root: HTMLElement | null) {
+    setLayerRoot(id: string, root: Element | null) {
         const layer = this.layers.get(id);
 
         if (!layer || layer.root === root) {
@@ -172,9 +185,10 @@ export class OverlayManager {
 
         this.layers.delete(id);
 
-        // Если это последний слой, отписываемся от Escape
+        // Если это последний слой, отписываемся от Escape и клика снаружи
         if (this.layers.size === 0) {
             document.removeEventListener('keydown', this.handleKeyDown);
+            document.removeEventListener('click', this.handleClick);
         }
 
         this.syncIsolation();
@@ -242,6 +256,40 @@ export class OverlayManager {
         event.preventDefault();
         event.stopPropagation();
         top.onCloseRequest('escape');
+    };
+
+    /** Есть ли над слоем открытый слой, который закрывается кликом снаружи. */
+    hasOutsideLayerAbove(id: string): boolean {
+        const layers = this.getLayers();
+        const index = layers.findIndex((layer) => layer.id === id);
+
+        return index !== -1 && layers.slice(index + 1).some((layer) => layer.closeOnOutside !== false);
+    }
+
+    // Последний открытый слой, который закрывается кликом снаружи
+    private getTopOutsideLayer(): OverlayLayer | undefined {
+        return this.getLayers()
+            .reverse()
+            .find((layer) => layer.closeOnOutside !== false);
+    }
+
+    // Клик внутри окна или источника слоя либо любого его потомка
+    private isInsideLayer(layer: OverlayLayer, target: Node): boolean {
+        return [layer, ...this.getDescendants(layer.id)].some(({ root, reference }) =>
+            Boolean(root?.contains(target) || reference?.contains(target)),
+        );
+    }
+
+    // Клик снаружи запрашивает закрытие слоя
+    private handleClick = (event: MouseEvent) => {
+        const target = event.target as Node | null;
+        const top = this.getTopOutsideLayer();
+
+        if (!target || !top || this.isInsideLayer(top, target)) {
+            return;
+        }
+
+        top.onCloseRequest('outside');
     };
 
     /** Добавляет слой в держатели блокировки прокрутки страницы. Повторный вызов с тем же id игнорируется. */

@@ -16,6 +16,7 @@ import {
     FloatingPortal,
     autoUpdate,
     limitShift,
+    useMergeRefs,
 } from '@floating-ui/react';
 
 import { useCloseOnScroll } from '../../../hooks/useCloseOnScroll';
@@ -57,27 +58,6 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
         setOpened(nextOpened);
     };
 
-    const overlay = useOverlayLayer({
-        type: 'tooltip',
-        group: 'tooltip',
-        opened,
-        onCloseRequest: () => handleToggle(false),
-    });
-
-    const getPortalProps = () => {
-        // Вложенный слой рендерится в портал владельца
-        if (overlay.ownerId) {
-            return {};
-        }
-
-        // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider
-        if (overlay.mode === 'managed') {
-            return { root: overlay.host };
-        }
-
-        return getFloatingPortalProps(portal);
-    };
-
     const { refs, floatingStyles, context, middlewareData, placement: calculatedPlacement, isPositioned } = useFloating(
         {
             whileElementsMounted: autoUpdate,
@@ -110,15 +90,42 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
         },
     );
 
+    const overlay = useOverlayLayer({
+        type: 'tooltip',
+        group: 'tooltip',
+        opened,
+        closeOnOutside: trigger === 'click',
+        onCloseRequest: () => handleToggle(false),
+    });
+
+    const referenceRef = useMergeRefs([refs.setReference, overlay.setReference]);
+    const floatingRef = useMergeRefs([refs.setFloating, overlay.setRoot]);
+    const isManaged = overlay.mode === 'managed';
+
+    const getPortalProps = () => {
+        // Вложенный слой рендерится в портал владельца
+        if (overlay.ownerId) {
+            return {};
+        }
+
+        // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider
+        if (isManaged) {
+            return { root: overlay.host };
+        }
+
+        return getFloatingPortalProps(portal);
+    };
+
     const click = useClick(context, {
         enabled: trigger === 'click' || trigger === 'hover',
         ignoreMouse: trigger === 'hover',
     });
     const focus = useFocus(context, { enabled: trigger === 'focus' });
+    // В Managed Escape и клик снаружи маршрутизирует менеджер
     const dismiss = useDismiss(context, {
         enabled: true,
-        escapeKey: overlay.mode !== 'managed',
-        outsidePress: true,
+        escapeKey: !isManaged,
+        outsidePress: !isManaged,
     });
     const role = useRole(context, { role: 'tooltip' });
     const hover = useHover(context, {
@@ -152,7 +159,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
 
     return (
         <>
-            <Slot ref={refs.setReference} {...referenceProps} aria-describedby={describedBy}>
+            <Slot ref={referenceRef} {...referenceProps} aria-describedby={describedBy}>
                 {target}
             </Slot>
 
@@ -160,11 +167,11 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
                 <FloatingPortal {...getPortalProps()}>
                     <OverlayLayerProvider id={overlay.layerId}>
                         <div
-                            ref={refs.setFloating}
+                            ref={floatingRef}
                             className={styles.root}
                             style={{
                                 ...floatingStyles,
-                                zIndex: overlay.mode === 'managed' ? undefined : zIndex,
+                                zIndex: isManaged ? undefined : zIndex,
                                 visibility: isPositioned ? 'visible' : 'hidden',
                             }}
                             {...getFloatingProps()}
