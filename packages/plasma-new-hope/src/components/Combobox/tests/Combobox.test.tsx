@@ -326,7 +326,6 @@ describe('Combobox', () => {
             );
 
             await input().click();
-            // Раскрываем «Регионы», уходим на «Прочее» и возвращаемся обратно.
             await userEvent.keyboard('{ArrowDown}{ArrowRight}{ArrowDown}{ArrowUp}{Enter}');
 
             expect(onChange).toHaveBeenCalledExactlyOnceWith('regions', expect.objectContaining({ value: 'regions' }));
@@ -528,7 +527,6 @@ describe('Combobox', () => {
             );
             await expect.element(item('Европа')).not.toBeInTheDocument();
 
-            // Уходим с «Регионы» на «Прочее» и возвращаемся обратно.
             await userEvent.keyboard('{ArrowDown}{ArrowUp}{Enter}');
 
             expect(onChange).toHaveBeenCalledExactlyOnceWith('regions', expect.objectContaining({ value: 'regions' }));
