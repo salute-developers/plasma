@@ -13,6 +13,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     (
         {
             rootProps,
+            renderInput,
             id,
             className,
             disabled,
@@ -95,6 +96,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                 >
                     <Control
                         {...rest}
+                        renderInput={renderInput}
+                        label={label}
                         ref={mergedInputRef}
                         id={inputId}
                         className={className}
