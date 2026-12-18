@@ -16,9 +16,11 @@ import {
     FloatingPortal,
     autoUpdate,
     limitShift,
+    useMergeRefs,
 } from '@floating-ui/react';
 
 import { useCloseOnScroll } from '../../../hooks/useCloseOnScroll';
+import { OverlayLayerProvider, useOverlayLayer } from '../Overlay/useOverlayLayer';
 import { ARROW_PADDING, getFloatingPortalProps, useTailStyle } from '../Popover/utils';
 import { Slot } from '../utils/Slot';
 
@@ -88,14 +90,42 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
         },
     );
 
+    const overlay = useOverlayLayer({
+        type: 'tooltip',
+        group: 'tooltip',
+        opened,
+        closeOnOutside: trigger === 'click',
+        onCloseRequest: () => handleToggle(false),
+    });
+
+    const referenceRef = useMergeRefs([refs.setReference, overlay.setReference]);
+    const floatingRef = useMergeRefs([refs.setFloating, overlay.setRoot]);
+    const isManaged = overlay.mode === 'managed';
+
+    const getPortalProps = () => {
+        // Вложенный слой рендерится в портал владельца
+        if (overlay.ownerId) {
+            return {};
+        }
+
+        // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider
+        if (isManaged) {
+            return { root: overlay.host };
+        }
+
+        return getFloatingPortalProps(portal);
+    };
+
     const click = useClick(context, {
         enabled: trigger === 'click' || trigger === 'hover',
         ignoreMouse: trigger === 'hover',
     });
     const focus = useFocus(context, { enabled: trigger === 'focus' });
+    // В Managed Escape и клик снаружи маршрутизирует менеджер
     const dismiss = useDismiss(context, {
         enabled: true,
-        outsidePress: true,
+        escapeKey: !isManaged,
+        outsidePress: !isManaged,
     });
     const role = useRole(context, { role: 'tooltip' });
     const hover = useHover(context, {
@@ -129,39 +159,46 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
 
     return (
         <>
-            <Slot ref={refs.setReference} {...referenceProps} aria-describedby={describedBy}>
+            <Slot ref={referenceRef} {...referenceProps} aria-describedby={describedBy}>
                 {target}
             </Slot>
 
             {opened && (
-                <FloatingPortal {...getFloatingPortalProps(portal)}>
-                    <div
-                        ref={refs.setFloating}
-                        className={styles.root}
-                        style={{ ...floatingStyles, zIndex, visibility: isPositioned ? 'visible' : 'hidden' }}
-                        {...getFloatingProps()}
-                    >
+                <FloatingPortal {...getPortalProps()}>
+                    <OverlayLayerProvider id={overlay.layerId}>
                         <div
-                            ref={ref}
-                            {...rest}
-                            className={cls(styles.wrapper, _configClassName, rest.className, classes.tooltipRoot)}
-                            data-tooltip-open={opened}
+                            ref={floatingRef}
+                            className={styles.root}
+                            style={{
+                                ...floatingStyles,
+                                zIndex: isManaged ? undefined : zIndex,
+                                visibility: isPositioned ? 'visible' : 'hidden',
+                            }}
+                            {...getFloatingProps()}
+                            data-overlay-mode={overlay.mode}
                         >
-                            {iconSlot && <div className={styles.iconWrapper}>{iconSlot}</div>}
+                            <div
+                                ref={ref}
+                                {...rest}
+                                className={cls(styles.wrapper, _configClassName, rest.className, classes.tooltipRoot)}
+                                data-tooltip-open={opened}
+                            >
+                                {iconSlot && <div className={styles.iconWrapper}>{iconSlot}</div>}
 
-                            {children}
+                                {children}
 
-                            {hasTail && (
-                                <div
-                                    ref={arrowRef}
-                                    className={styles.tail}
-                                    data-side={side}
-                                    style={tailStyle}
-                                    aria-hidden="true"
-                                />
-                            )}
+                                {hasTail && (
+                                    <div
+                                        ref={arrowRef}
+                                        className={styles.tail}
+                                        data-side={side}
+                                        style={tailStyle}
+                                        aria-hidden="true"
+                                    />
+                                )}
+                            </div>
                         </div>
-                    </div>
+                    </OverlayLayerProvider>
                 </FloatingPortal>
             )}
         </>

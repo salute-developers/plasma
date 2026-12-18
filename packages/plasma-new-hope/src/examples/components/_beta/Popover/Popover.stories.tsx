@@ -6,6 +6,8 @@ import { Cell, CellTextbox, CellTextboxTitle, CellTextboxSubtitle } from '../../
 import { Button } from '../../Button/Button';
 import { ButtonGroup } from '../../ButtonGroup/ButtonGroup';
 import { ViewContainer } from '../../ViewContainer/ViewContainer';
+import { OverlayProvider } from '../../../../components/_beta';
+import { Tooltip } from '../Tooltip/Tooltip';
 
 import { Popover } from './Popover';
 
@@ -162,6 +164,117 @@ const StoryDefault = (args: StoryProps) => {
 
 export const Default: StoryObj<StoryProps> = {
     render: (args) => <StoryDefault {...args} />,
+};
+
+const ReplacePair = ({ title, args }: { title: string; args: StoryProps }) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
+        <h3>{title}</h3>
+        <div style={{ display: 'flex', gap: '1rem' }}>
+            {['First', 'Second'].map((name) => (
+                <Popover key={name} {...args} target={<Button>{name}</Button>}>
+                    <div style={{ padding: '1rem' }}>{name} popover</div>
+                </Popover>
+            ))}
+        </div>
+    </div>
+);
+
+const StoryReplace = (args: StoryProps) => (
+    <div style={{ display: 'flex', gap: '10rem', padding: '2rem' }}>
+        <ReplacePair title="Standalone" args={args} />
+        <OverlayProvider>
+            <ReplacePair title="Managed" args={args} />
+        </OverlayProvider>
+    </div>
+);
+
+export const Replace: StoryObj<StoryProps> = {
+    args: {
+        outsideClick: false,
+    },
+    render: (args) => <StoryReplace {...args} />,
+};
+
+const StackColumn = ({ title, args }: { title: string; args: StoryProps }) => (
+    <div style={{ position: 'relative', width: '20rem', height: '16rem' }}>
+        <h3>{title}</h3>
+        <Popover {...args} target={<Button>Popover zIndex 5000</Button>}>
+            <div style={{ width: '15rem', height: '7rem', padding: '1rem' }}>Popover</div>
+        </Popover>
+        <div style={{ position: 'absolute', left: '14rem', top: '7rem' }}>
+            <Tooltip trigger="hover" placement="left" zIndex={1} target={<Button size="s">Hover</Button>}>
+                Tooltip zIndex 1, opened later
+            </Tooltip>
+        </div>
+    </div>
+);
+
+const StoryStack = (args: StoryProps) => (
+    <div style={{ display: 'flex', gap: '6rem', padding: '2rem' }}>
+        <StackColumn title="Standalone" args={args} />
+        <OverlayProvider>
+            <StackColumn title="Managed" args={args} />
+        </OverlayProvider>
+    </div>
+);
+
+const StoryEscape = (args: StoryProps) => (
+    <div style={{ display: 'flex', gap: '6rem', padding: '2rem' }}>
+        <StackColumn title="Standalone: каждый слой слушает Escape сам" args={args} />
+        <OverlayProvider>
+            <StackColumn title="Managed: Escape закрывает верхний слой" args={args} />
+        </OverlayProvider>
+    </div>
+);
+
+export const Escape: StoryObj<StoryProps> = {
+    args: {
+        defaultOpened: true,
+        outsideClick: false,
+    },
+    render: (args) => <StoryEscape {...args} />,
+};
+
+const NestedColumn = ({ title, args }: { title: string; args: StoryProps }) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
+        <h3>{title}</h3>
+        <Popover {...args} target={<Button>Menu</Button>}>
+            <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                Menu content
+                <Popover {...args} target={<Button size="s">Submenu</Button>}>
+                    <div style={{ padding: '1rem' }}>Submenu content</div>
+                </Popover>
+            </div>
+        </Popover>
+    </div>
+);
+
+const StoryNested = (args: StoryProps) => (
+    <div style={{ display: 'flex', gap: '6rem', padding: '2rem' }}>
+        <NestedColumn title="Standalone" args={args} />
+        <OverlayProvider>
+            <NestedColumn
+                title="Managed: вложенный Popover не закрывает родителя, клик снаружи закрывает по одному слою"
+                args={args}
+            />
+        </OverlayProvider>
+    </div>
+);
+
+export const Nested: StoryObj<StoryProps> = {
+    args: {
+        outsideClick: false,
+    },
+    render: (args) => <StoryNested {...args} />,
+};
+
+export const Stack: StoryObj<StoryProps> = {
+    args: {
+        defaultOpened: true,
+        outsideClick: false,
+        zIndex: 5000,
+    },
+    render: (args) => <StoryStack {...args} />,
 };
 
 const StoryResizable = (args: StoryProps) => {
