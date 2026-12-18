@@ -15,7 +15,7 @@ vi.mock('../modalIsolation', () => ({
     acquireModalIsolation: vi.fn(() => isolation),
 }));
 
-const createRoot = (name: string) => (({ name } as unknown) as HTMLElement);
+const createRoot = (name: string) => (({ name } as unknown) as Element);
 
 const pressKey = (key: string) => {
     const event = Object.assign(new Event('keydown', { cancelable: true }), { key, isComposing: false });
@@ -305,6 +305,122 @@ describe('OverlayManager', () => {
         pressKey('Escape');
 
         expect(onCloseRequest).not.toHaveBeenCalled();
+    });
+
+    describe('outside press', () => {
+        const createNode = (...children: object[]) => {
+            const node: { contains: (target: unknown) => boolean } = {
+                contains: (target) => target === node || children.includes(target as object),
+            };
+
+            return node as Element;
+        };
+
+        const press = (target: object) => {
+            const event = new Event('click');
+            Object.defineProperty(event, 'target', { value: target });
+            document.dispatchEvent(event);
+        };
+
+        const page = createNode();
+
+        it('closes only the top layer of a nested chain per press', () => {
+            const manager = new OverlayManager();
+            const closeParent = vi.fn();
+            const closeChild = vi.fn();
+            const parentRoot = createNode();
+            const childRoot = createNode();
+
+            manager.register({
+                id: 'parent',
+                type: 'popover',
+                onCloseRequest: closeParent,
+                root: parentRoot,
+            });
+            manager.register({
+                id: 'child',
+                type: 'popover',
+                ownerId: 'parent',
+                onCloseRequest: closeChild,
+                root: childRoot,
+            });
+
+            press(childRoot);
+
+            expect(closeChild).not.toHaveBeenCalled();
+
+            press(parentRoot);
+
+            expect(closeChild).toHaveBeenCalledWith('outside');
+            expect(closeParent).not.toHaveBeenCalled();
+
+            manager.unregister('child');
+            press(page);
+
+            expect(closeParent).toHaveBeenCalledWith('outside');
+        });
+
+        it('treats a press inside a descendant or the reference as inside', () => {
+            const manager = new OverlayManager();
+            const closeParent = vi.fn();
+            const reference = createNode();
+            const childRoot = createNode();
+
+            manager.register({
+                id: 'parent',
+                type: 'popover',
+                onCloseRequest: closeParent,
+                root: createNode(),
+                reference,
+            });
+            manager.register({
+                id: 'child',
+                type: 'tooltip',
+                ownerId: 'parent',
+                closeOnOutside: false,
+                onCloseRequest: vi.fn(),
+                root: childRoot,
+            });
+
+            press(reference);
+            press(childRoot);
+
+            expect(closeParent).not.toHaveBeenCalled();
+        });
+
+        it('skips layers without outside close', () => {
+            const manager = new OverlayManager();
+            const closePopover = vi.fn();
+            const closeTooltip = vi.fn();
+
+            manager.register({ id: 'popover', type: 'popover', onCloseRequest: closePopover });
+            manager.register({ id: 'tooltip', type: 'tooltip', closeOnOutside: false, onCloseRequest: closeTooltip });
+
+            expect(manager.hasOutsideLayerAbove('popover')).toBe(false);
+
+            press(page);
+
+            expect(closePopover).toHaveBeenCalledWith('outside');
+            expect(closeTooltip).not.toHaveBeenCalled();
+        });
+
+        it('reports an outside-closable layer above a modal', () => {
+            const manager = new OverlayManager();
+
+            manager.register({
+                id: 'modal',
+                type: 'modal',
+                modal: true,
+                closeOnOutside: false,
+                onCloseRequest: vi.fn(),
+            });
+
+            expect(manager.hasOutsideLayerAbove('modal')).toBe(false);
+
+            manager.register({ id: 'popover', type: 'popover', ownerId: 'modal', onCloseRequest: vi.fn() });
+
+            expect(manager.hasOutsideLayerAbove('modal')).toBe(true);
+        });
     });
 
     it('stops listening after the last layer is unregistered', () => {

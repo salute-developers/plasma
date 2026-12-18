@@ -169,4 +169,42 @@ describe('Popover', () => {
         await expect.element(page.getByText('Child menu body')).toBeVisible();
         await expect.element(page.getByText('Parent menu body')).toBeVisible();
     });
+
+    it('closes the nested chain one layer per outside press inside OverlayProvider', async () => {
+        await render(
+            <OverlayProvider>
+                <button type="button">Page</button>
+                <Popover target={<button type="button">Menu</button>}>
+                    <div>
+                        Parent menu body
+                        <Popover target={<button type="button">Submenu</button>}>Child menu body</Popover>
+                    </div>
+                </Popover>
+            </OverlayProvider>,
+        );
+
+        await page.getByRole('button', { name: 'Menu' }).click();
+        await page.getByRole('button', { name: 'Submenu' }).click();
+        await expect.element(page.getByText('Child menu body')).toBeVisible();
+
+        await page.getByText('Child menu body').click();
+        await expect.element(page.getByText('Child menu body')).toBeVisible();
+
+        await page.getByText('Parent menu body').click();
+
+        await expect.element(page.getByText('Child menu body')).not.toBeInTheDocument();
+        await expect.element(page.getByText('Parent menu body')).toBeVisible();
+
+        await page.getByRole('button', { name: 'Submenu' }).click();
+        await expect.element(page.getByText('Child menu body')).toBeVisible();
+
+        await page.getByText('Page', { exact: true }).click();
+
+        await expect.element(page.getByText('Child menu body')).not.toBeInTheDocument();
+        await expect.element(page.getByText('Parent menu body')).toBeVisible();
+
+        await page.getByText('Page', { exact: true }).click();
+
+        await expect.element(page.getByText('Parent menu body')).not.toBeInTheDocument();
+    });
 });
