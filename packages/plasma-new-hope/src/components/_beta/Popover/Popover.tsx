@@ -95,8 +95,19 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
         },
     });
 
-    // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider.
-    const portalProps = overlay.mode === 'managed' ? { root: overlay.host } : getFloatingPortalProps(portal);
+    const getPortalProps = () => {
+        // Вложенный слой рендерится в портал владельца
+        if (overlay.ownerId) {
+            return {};
+        }
+
+        // В Managed проп portal игнорируется: окно всегда идёт в хост OverlayProvider
+        if (overlay.mode === 'managed') {
+            return { root: overlay.host };
+        }
+
+        return getFloatingPortalProps(portal);
+    };
 
     const { refs, floatingStyles, context, middlewareData, placement: calculatedPlacement, isPositioned } = useFloating(
         {
@@ -171,7 +182,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
             </Slot>
 
             {opened && (
-                <FloatingPortal {...portalProps}>
+                <FloatingPortal {...getPortalProps()}>
                     <OverlayLayerProvider id={overlay.layerId}>
                         <FloatingFocusManager context={context}>
                             <div
