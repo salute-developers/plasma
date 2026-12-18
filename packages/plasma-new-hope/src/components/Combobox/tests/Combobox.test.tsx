@@ -312,6 +312,26 @@ describe('Combobox', () => {
             await expect.element(input()).toHaveFocus();
         });
 
+        it('selects an expanded tree branch without children after returning to it with ArrowUp', async () => {
+            const onChange = vi.fn();
+            await render(
+                <Combobox
+                    treeView
+                    items={[
+                        { value: 'regions', label: 'Регионы', items: [] },
+                        { value: 'other', label: 'Прочее' },
+                    ]}
+                    onChange={onChange}
+                />,
+            );
+
+            await input().click();
+            // Раскрываем «Регионы», уходим на «Прочее» и возвращаемся обратно.
+            await userEvent.keyboard('{ArrowDown}{ArrowRight}{ArrowDown}{ArrowUp}{Enter}');
+
+            expect(onChange).toHaveBeenCalledExactlyOnceWith('regions', expect.objectContaining({ value: 'regions' }));
+        });
+
         it('dismisses a search with Escape without committing the highlighted result', async () => {
             const onChange = vi.fn();
             const onToggle = vi.fn();
@@ -479,6 +499,39 @@ describe('Combobox', () => {
             await screen.rerender(<Combobox treeView items={createTree()} />);
 
             await expect.element(item('Европа')).toBeVisible();
+        });
+
+        it('keeps a manually expanded branch when its children are loaded later', async () => {
+            const screen = await render(<Combobox multiple treeView items={createTree(items.slice(0, 1))} />);
+
+            await input().click();
+            await item('Регионы').click();
+            await expect.element(item('Северная Америка')).toBeVisible();
+
+            await screen.rerender(<Combobox multiple treeView items={createTree()} />);
+
+            await expect.element(item('Северная Америка')).toBeVisible();
+            await expect.element(item('Европа')).toBeVisible();
+        });
+
+        it('selects a branch that lost its children after returning to it with ArrowUp', async () => {
+            const onChange = vi.fn();
+            const other = { value: 'other', label: 'Прочее' };
+            const screen = await render(<Combobox treeView items={[...createTree(), other]} onChange={onChange} />);
+
+            await input().click();
+            await userEvent.keyboard('{ArrowDown}{ArrowRight}');
+            await expect.element(item('Европа')).toBeVisible();
+
+            await screen.rerender(
+                <Combobox treeView items={[{ value: 'regions', label: 'Регионы' }, other]} onChange={onChange} />,
+            );
+            await expect.element(item('Европа')).not.toBeInTheDocument();
+
+            // Уходим с «Регионы» на «Прочее» и возвращаемся обратно.
+            await userEvent.keyboard('{ArrowDown}{ArrowUp}{Enter}');
+
+            expect(onChange).toHaveBeenCalledExactlyOnceWith('regions', expect.objectContaining({ value: 'regions' }));
         });
 
         it('collapses branches once the search is cleared', async () => {
