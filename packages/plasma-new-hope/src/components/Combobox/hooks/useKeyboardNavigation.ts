@@ -515,8 +515,6 @@ const keyboardNavigationTree = ({
 
                             const isLevelOpened = keyExists(treePath, valueToPathMap.get(item?.value.toString()) || []);
 
-                            // Раскрытый узел без дочерних элементов (стал листом или дети ещё не загружены)
-                            // получает фокус сам: спускаться в нём некуда.
                             if (isLevelOpened && item?.items?.length) {
                                 nextFocus = [...nextFocus, item.items.length - 1];
                             } else {
