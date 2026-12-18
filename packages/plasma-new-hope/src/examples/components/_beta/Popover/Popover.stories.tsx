@@ -253,7 +253,10 @@ const StoryNested = (args: StoryProps) => (
     <div style={{ display: 'flex', gap: '6rem', padding: '2rem' }}>
         <NestedColumn title="Standalone" args={args} />
         <OverlayProvider>
-            <NestedColumn title="Managed: вложенный Popover не закрывает родителя" args={args} />
+            <NestedColumn
+                title="Managed: вложенный Popover не закрывает родителя, клик снаружи закрывает по одному слою"
+                args={args}
+            />
         </OverlayProvider>
     </div>
 );

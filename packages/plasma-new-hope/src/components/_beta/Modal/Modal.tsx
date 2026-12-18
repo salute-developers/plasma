@@ -45,6 +45,8 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         opened,
         lockScroll,
         modal: true,
+        // Подложку модалки обрабатывает сама модалка по click
+        closeOnOutside: false,
         onCloseRequest: (reason) => {
             if (reason === 'escape' && !closeOnEsc) {
                 return;
@@ -91,6 +93,12 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
 
     const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
         if (!closeOnOverlayClick || event.target !== event.currentTarget) {
+            return;
+        }
+
+        // В Managed верхний дочерний слой закрывает менеджер этим же кликом.
+        // React-обработчик срабатывает раньше слушателя менеджера на document, пока слой ещё открыт.
+        if (overlay.hasOutsideLayerAbove()) {
             return;
         }
 
