@@ -1,0 +1,172 @@
+.root {
+    --sdds-core-input-color: var(--sdds-core-tagsinput-color);
+    --sdds-core-input-caret-color: var(--sdds-core-tagsinput-caret-color);
+    --sdds-core-input-background-color: var(--sdds-core-tagsinput-background-color);
+    --sdds-core-input-background-color-hover: var(--sdds-core-tagsinput-background-color-hover);
+    --sdds-core-input-background-color-focus: var(--sdds-core-tagsinput-background-color-focus);
+    --sdds-core-input-background-color-disabled: var(--sdds-core-tagsinput-background-color-disabled);
+    --sdds-core-input-background-color-readonly: var(--sdds-core-tagsinput-background-color-readonly);
+    --sdds-core-input-border-color: var(--sdds-core-tagsinput-border-color);
+    --sdds-core-input-border-color-focus: var(--sdds-core-tagsinput-border-color-focus);
+    --sdds-core-input-border-width: var(--sdds-core-tagsinput-border-width);
+    --sdds-core-input-focus-color: var(--sdds-core-tagsinput-focus-color);
+    --sdds-core-input-border-radius: var(--sdds-core-tagsinput-border-radius);
+    --sdds-core-input-height: var(--sdds-core-tagsinput-height);
+    --sdds-core-input-padding: var(--sdds-core-tagsinput-padding);
+    --sdds-core-input-gap: var(--sdds-core-tagsinput-gap);
+    --sdds-core-input-layout-gap: var(--sdds-core-tagsinput-layout-gap);
+    --sdds-core-input-header-gap: var(--sdds-core-tagsinput-header-gap);
+    --sdds-core-input-header-content-gap: var(--sdds-core-tagsinput-header-content-gap);
+    --sdds-core-input-outer-label-gap: var(--sdds-core-tagsinput-outer-label-gap);
+    --sdds-core-input-title-caption-padding-top: var(--sdds-core-tagsinput-title-caption-padding-top);
+    --sdds-core-input-helper-gap: var(--sdds-core-tagsinput-helper-gap);
+    --sdds-core-input-helpers-gap: var(--sdds-core-tagsinput-helpers-gap);
+    --sdds-core-input-helper-letter-spacing: var(--sdds-core-tagsinput-helper-letter-spacing);
+    --sdds-core-input-content-padding-inline: var(--sdds-core-tagsinput-content-padding-inline);
+    --sdds-core-input-content-slot-padding: var(--sdds-core-tagsinput-content-slot-padding);
+    --sdds-core-input-content-right-padding: var(--sdds-core-tagsinput-content-right-padding);
+    --sdds-core-input-editor-gap: var(--sdds-core-tagsinput-editor-gap);
+    --sdds-core-input-affix-gap: var(--sdds-core-tagsinput-affix-gap);
+    --sdds-core-input-divider-display: var(--sdds-core-tagsinput-divider-display);
+    --sdds-core-input-divider-height: var(--sdds-core-tagsinput-divider-height);
+    --sdds-core-input-divider-color: var(--sdds-core-tagsinput-divider-color);
+    --sdds-core-input-divider-color-hover: var(--sdds-core-tagsinput-divider-color-hover);
+    --sdds-core-input-divider-color-focus: var(--sdds-core-tagsinput-divider-color-focus);
+    --sdds-core-input-min-width: var(--sdds-core-tagsinput-min-width);
+    --sdds-core-input-font-family: var(--sdds-core-tagsinput-font-family);
+    --sdds-core-input-font-size: var(--sdds-core-tagsinput-font-size);
+    --sdds-core-input-font-style: var(--sdds-core-tagsinput-font-style);
+    --sdds-core-input-font-weight: var(--sdds-core-tagsinput-font-weight);
+    --sdds-core-input-letter-spacing: var(--sdds-core-tagsinput-letter-spacing);
+    --sdds-core-input-line-height: var(--sdds-core-tagsinput-line-height);
+    --sdds-core-input-placeholder-color: var(--sdds-core-tagsinput-placeholder-color);
+    --sdds-core-input-content-color: var(--sdds-core-tagsinput-content-color);
+    --sdds-core-input-content-after-color: var(--sdds-core-tagsinput-content-after-color);
+    --sdds-core-input-affix-color: var(--sdds-core-tagsinput-affix-color);
+    --sdds-core-input-label-color: var(--sdds-core-tagsinput-label-color);
+    --sdds-core-input-label-font-family: var(--sdds-core-tagsinput-label-font-family);
+    --sdds-core-input-label-font-style: var(--sdds-core-tagsinput-label-font-style);
+    --sdds-core-input-label-font-weight: var(--sdds-core-tagsinput-label-font-weight);
+    --sdds-core-input-label-font-size: var(--sdds-core-tagsinput-label-font-size);
+    --sdds-core-input-label-line-height: var(--sdds-core-tagsinput-label-line-height);
+    --sdds-core-input-label-letter-spacing: var(--sdds-core-tagsinput-label-letter-spacing);
+    --sdds-core-input-inner-padding-block: var(--sdds-core-tagsinput-inner-padding-block);
+    --sdds-core-input-inner-label-space: var(--sdds-core-tagsinput-label-space);
+    --sdds-core-input-inner-label-color: var(--sdds-core-tagsinput-label-color);
+    --sdds-core-input-inner-label-font-size: var(--sdds-core-tagsinput-label-font-size);
+    --sdds-core-input-inner-label-font-family: var(--sdds-core-tagsinput-label-font-family);
+    --sdds-core-input-inner-label-font-style: var(--sdds-core-tagsinput-label-font-style);
+    --sdds-core-input-inner-label-font-weight: var(--sdds-core-tagsinput-label-font-weight);
+    --sdds-core-input-inner-label-line-height: var(--sdds-core-tagsinput-label-line-height);
+    --sdds-core-input-inner-label-letter-spacing: var(--sdds-core-tagsinput-label-letter-spacing);
+    --sdds-core-input-title-caption-color: var(--sdds-core-tagsinput-title-caption-color);
+    --sdds-core-input-helper-font-size: var(--sdds-core-tagsinput-helper-font-size);
+    --sdds-core-input-helper-font-family: var(--sdds-core-tagsinput-helper-font-family);
+    --sdds-core-input-helper-font-style: var(--sdds-core-tagsinput-helper-font-style);
+    --sdds-core-input-helper-font-weight: var(--sdds-core-tagsinput-helper-font-weight);
+    --sdds-core-input-helper-line-height: var(--sdds-core-tagsinput-helper-line-height);
+    --sdds-core-input-caption-color: var(--sdds-core-tagsinput-caption-color);
+    --sdds-core-input-counter-color: var(--sdds-core-tagsinput-counter-color);
+    --sdds-core-input-indicator-color: var(--sdds-core-tagsinput-indicator-color);
+    --sdds-core-input-indicator-gap: var(--sdds-core-tagsinput-indicator-gap);
+    --sdds-core-input-required-color: var(--sdds-core-tagsinput-required-color);
+    --sdds-core-input-required-size: var(--sdds-core-tagsinput-required-size);
+    --sdds-core-input-required-top: var(--sdds-core-tagsinput-required-top);
+    --sdds-core-input-required-left-inset: var(--sdds-core-tagsinput-required-left-inset);
+    --sdds-core-input-required-left-top: var(--sdds-core-tagsinput-required-left-top);
+    --sdds-core-input-field-required-size: var(--sdds-core-tagsinput-field-required-size);
+    --sdds-core-input-field-required-top: var(--sdds-core-tagsinput-field-required-top);
+    --sdds-core-input-field-required-inset: var(--sdds-core-tagsinput-field-required-inset);
+    --sdds-core-input-field-required-transform: var(--sdds-core-tagsinput-field-required-transform);
+    --sdds-core-input-field-required-hint-offset: var(--sdds-core-tagsinput-field-required-hint-offset);
+    --sdds-core-input-hint-size: var(--sdds-core-tagsinput-hint-size);
+    --sdds-core-input-header-hint-size: var(--sdds-core-tagsinput-hint-size);
+    --sdds-core-input-outer-hint-gap: var(--sdds-core-tagsinput-outer-hint-gap);
+    --sdds-core-input-hint-color: var(--sdds-core-tagsinput-hint-color);
+    --sdds-core-input-disabled-opacity: var(--sdds-core-tagsinput-disabled-opacity);
+    --sdds-core-input-chip-gap: var(--sdds-core-tagsinput-chip-gap);
+    --sdds-core-input-chip-height: var(--sdds-core-tagsinput-chip-height);
+    --sdds-core-input-chip-padding: var(--sdds-core-tagsinput-chip-padding);
+    --sdds-core-input-chip-text-padding-inline: var(--sdds-core-tagsinput-chip-text-padding-inline);
+    --sdds-core-input-chip-border-radius: var(--sdds-core-tagsinput-chip-border-radius);
+    --sdds-core-input-chip-background-color: var(--sdds-core-tagsinput-chip-background-color);
+    --sdds-core-input-chip-background-color-hover: var(--sdds-core-tagsinput-chip-background-color-hover);
+    --sdds-core-input-chip-color: var(--sdds-core-tagsinput-chip-color);
+    --sdds-core-input-chip-font-family: var(--sdds-core-tagsinput-chip-font-family);
+    --sdds-core-input-chip-font-size: var(--sdds-core-tagsinput-chip-font-size);
+    --sdds-core-input-chip-font-style: var(--sdds-core-tagsinput-chip-font-style);
+    --sdds-core-input-chip-font-weight: var(--sdds-core-tagsinput-chip-font-weight);
+    --sdds-core-input-chip-letter-spacing: var(--sdds-core-tagsinput-chip-letter-spacing);
+    --sdds-core-input-chip-line-height: var(--sdds-core-tagsinput-chip-line-height);
+    --sdds-core-input-chip-focus-color: var(--sdds-core-tagsinput-chip-focus-color);
+    --sdds-core-input-chip-focus-outline-width: var(--sdds-core-tagsinput-chip-focus-outline-width);
+    --sdds-core-input-chip-remove-size: var(--sdds-core-tagsinput-chip-remove-size);
+    --sdds-core-input-chip-remove-color: var(--sdds-core-tagsinput-chip-remove-color);
+    --sdds-core-input-chip-remove-color-hover: var(--sdds-core-tagsinput-chip-remove-color-hover);
+}
+
+.root[data-readonly] [data-input-part='content-right'] {
+    opacity: var(--sdds-core-tagsinput-content-after-opacity-readonly, 1);
+}
+
+.root [data-input-part='field'] {
+    align-items: flex-start;
+}
+
+.root [data-input-part='editor'] {
+    min-height: var(--sdds-core-tagsinput-chip-height);
+}
+
+.scrollable {
+    --plasma_private-scrollbar-width: var(--sdds-core-tagsinput-scrollbar-width, 0.25rem);
+    --plasma_private-scrollbar-track-color: var(
+        --sdds-core-tagsinput-scrollbar-track-background-color,
+        var(--surface-transparent-primary)
+    );
+    --plasma_private-scrollbar-thumb-color: var(
+        --sdds-core-tagsinput-scrollbar-thumb-background-color,
+        var(--surface-transparent-tertiary)
+    );
+    --plasma_private-scrollbar-thumb-hover-color: var(
+        --sdds-core-tagsinput-scrollbar-thumb-background-color-hover,
+        var(--sdds-core-tagsinput-scrollbar-thumb-background-color, var(--surface-transparent-tertiary-hover))
+    );
+    --plasma_private-scrollbar-thumb-active-color: var(
+        --sdds-core-tagsinput-scrollbar-thumb-background-color-active,
+        var(--sdds-core-tagsinput-scrollbar-thumb-background-color, var(--surface-transparent-tertiary-active))
+    );
+}
+
+.scrollable [data-input-part='viewport'] {
+    box-sizing: border-box;
+    max-height: var(--sdds-core-tagsinput-max-height);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.root [data-input-part='content-left'],
+.root [data-input-part='content-right'] {
+    padding-top: var(--sdds-core-tagsinput-content-padding-top);
+}
+
+.root[data-has-inner-hint] [data-input-part='content-right'] {
+    padding-inline-end: 0;
+}
+
+.root [data-input-part='field'] > [data-input-part='hint-target'] {
+    margin-top: var(--sdds-core-tagsinput-content-padding-top);
+    margin-inline-end: var(--sdds-core-tagsinput-content-slot-padding);
+}
+
+.root [data-input-part='body'] > [data-input-part='hint-target'] {
+    top: calc((var(--sdds-core-tagsinput-height) - var(--sdds-core-tagsinput-hint-size)) / 2);
+    transform: none;
+}
+
+.root[data-hint-size='s'] {
+    --sdds-core-tagsinput-hint-size: 1rem;
+}
+
+.root[data-hint-size='m'] {
+    --sdds-core-tagsinput-hint-size: 1.5rem;
+}
