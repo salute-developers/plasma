@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  # New commit on branch cancels running workflows of the same branch
-  group: ${{ github.workflow }}-${{ github.head_ref }}
+  # New commit in a pull request cancels running workflows of the same pull request
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
