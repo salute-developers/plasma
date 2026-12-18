@@ -4,6 +4,8 @@ import { Controller, useForm } from 'react-hook-form';
 // @ts-ignore
 import { IconLocation, IconPlasma } from 'override/_Icon';
 
+import type { CellProps } from '../Cell/Cell.types';
+
 import type { SelectProps } from './Select.types';
 
 const componentExists = hasComponent('Select');
@@ -2662,6 +2664,69 @@ describeFn('Select', () => {
             return readOffset('Кастомный').then((custom) => {
                 expect(custom.margin, 'renderItem margin').to.equal(plain.margin);
                 expect(custom.gap, 'renderItem gap').to.be.closeTo(plain.margin, 1);
+            });
+        });
+    });
+
+    // renderItem получает ограниченную ширину пункта списка. Сжиматься должен только длинный текст:
+    // элементы фиксированного размера в разметке renderItem сохраняют свою ширину, а Cell не выходит за пункт.
+    [false, true].forEach((treeView) => {
+        it(`renderItem keeps fixed-size elements and fits Cell into the item (treeView=${treeView})`, () => {
+            cy.viewport(700, 400);
+
+            const Cell = getComponent<CellProps>('Cell');
+            const longLabel = 'Очень длинное название пункта, которое не помещается в ширину списка';
+            const fixedSize = { display: 'block', width: '24px', height: '24px' };
+
+            mount(
+                <div style={{ display: 'flex', gap: '30px' }}>
+                    <div style={{ width: '260px' }}>
+                        <Select
+                            id="markup"
+                            items={[{ value: 'markup', label: longLabel }]}
+                            treeView={treeView}
+                            label="Label"
+                            renderItem={(item) => (
+                                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                    <span data-testid="markup-fixed" style={{ display: 'inline-flex' }}>
+                                        <span style={fixedSize} />
+                                    </span>
+                                    <span style={{ whiteSpace: 'nowrap' }}>{item.label}</span>
+                                </div>
+                            )}
+                        />
+                    </div>
+                    <div style={{ width: '260px' }}>
+                        <Select
+                            id="cell"
+                            items={[{ value: 'cell', label: longLabel }]}
+                            treeView={treeView}
+                            label="Label"
+                            renderItem={(item) => (
+                                <Cell
+                                    title={item.label}
+                                    contentLeft={<span style={fixedSize} />}
+                                    contentRight={<span data-testid="cell-right" style={fixedSize} />}
+                                />
+                            )}
+                        />
+                    </div>
+                </div>,
+            );
+
+            cy.get('#markup').click();
+            cy.get('[data-testid="markup-fixed"]').should(($el) => {
+                expect($el[0].getBoundingClientRect().width, 'fixed-size element width').to.equal(24);
+            });
+
+            cy.get('#markup').click();
+            cy.get('#cell').click();
+            cy.get('[data-testid="cell-right"]').should(($right) => {
+                const item = $right[0].closest('[role="treeitem"]') as HTMLElement;
+
+                expect($right[0].getBoundingClientRect().right, 'Cell contentRight right edge').to.be.at.most(
+                    item.getBoundingClientRect().right,
+                );
             });
         });
     });

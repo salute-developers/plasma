@@ -1,46 +1,44 @@
-const __importDefault =
-    (this && this.__importDefault) ||
-    function(mod) {
-        return mod && mod.__esModule ? mod : { default: mod };
-    };
-Object.defineProperty(exports, '__esModule', { value: true });
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
 exports.getTestConfig = exports.getTestPackage = exports.TestTheme = exports.isTestPackageSupported = void 0;
 // Default runtime for consumers outside the repository's Cypress webpack configuration.
 // The repository replaces this module with the selected vertical at build time.
-const react_1 = __importDefault(require('react'));
-const styled_components_1 = require('styled-components');
-const plasma_giga_1 = require('@sddsjs/plasma-giga');
-const plasma_homeds_1 = require('@sddsjs/plasma_homeds');
-const sdds_themes_1 = require('@salutejs/sdds-themes');
-const sdds_scan_1 = require('@sddsjs/sdds_scan');
-const sdds_serv_1 = require('@sddsjs/sdds_serv');
-const sdds_platform_ai_1 = require('@sddsjs/sdds_platform_ai');
-const sdds_cs_1 = require('@sddsjs/sdds_cs');
-const sdds_os_1 = require('@sddsjs/sdds_os');
-const sdds_finai_1 = require('@sddsjs/sdds_finai');
-const plasma_web_1 = require('@sddsjs/plasma_web');
-const sdds_netology_1 = require('@sddsjs/sdds_netology');
-const themes_1 = require('@salutejs/plasma-tokens-b2c/themes');
-const plasma_typo_1 = require('@salutejs/plasma-typo');
-
-const ThemeGIGA = (0, styled_components_1.createGlobalStyle)(plasma_giga_1.plasma_giga_default__light);
-const ThemeCS = (0, styled_components_1.createGlobalStyle)(sdds_cs_1.sdds_cs_default__light);
-const ThemeINSOL = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_insol__light);
-const ThemeINSOLNext = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_insol_next__light);
-const ThemeNETOLOGY = (0, styled_components_1.createGlobalStyle)(sdds_netology_1.sdds_netology_default__light);
-const ThemeBIZCOM = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_bizcom__light);
-const ThemeSERV = (0, styled_components_1.createGlobalStyle)(sdds_serv_1.sdds_serv_default__light);
-const ThemeSCAN = (0, styled_components_1.createGlobalStyle)(sdds_scan_1.sdds_scan_default__light);
-const ThemeOS = (0, styled_components_1.createGlobalStyle)(sdds_os_1.sdds_os_default__light);
-const ThemePLATFORMAI = (0, styled_components_1.createGlobalStyle)(sdds_platform_ai_1.sdds_platform_ai_default__light);
-const ThemeFINAI = (0, styled_components_1.createGlobalStyle)(sdds_finai_1.sdds_finai_default__light);
-const ThemeDFA = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_dfa__light);
-const ThemeWEB = (0, styled_components_1.createGlobalStyle)(plasma_web_1.plasma_web_default__light);
-const ThemeHOMEDS = (0, styled_components_1.createGlobalStyle)(plasma_homeds_1.plasma_homeds_default__light);
-const StandardTypoStyle = (0, styled_components_1.createGlobalStyle)(plasma_typo_1.standard);
-const CompatibleTypoStyle = (0, styled_components_1.createGlobalStyle)(plasma_typo_1.compatible);
-const ColorB2CStyle = (0, styled_components_1.createGlobalStyle)(themes_1.dark);
-const themes = {
+var react_1 = __importDefault(require("react"));
+var styled_components_1 = require("styled-components");
+var plasma_giga_1 = require("@sddsjs/plasma-giga");
+var plasma_homeds_1 = require("@sddsjs/plasma_homeds");
+var sdds_themes_1 = require("@salutejs/sdds-themes");
+var sdds_scan_1 = require("@sddsjs/sdds_scan");
+var sdds_serv_1 = require("@sddsjs/sdds_serv");
+var sdds_platform_ai_1 = require("@sddsjs/sdds_platform_ai");
+var sdds_cs_1 = require("@sddsjs/sdds_cs");
+var sdds_os_1 = require("@sddsjs/sdds_os");
+var sdds_finai_1 = require("@sddsjs/sdds_finai");
+var plasma_web_1 = require("@sddsjs/plasma_web");
+var sdds_netology_1 = require("@sddsjs/sdds_netology");
+var themes_1 = require("@salutejs/plasma-tokens-b2c/themes");
+var plasma_typo_1 = require("@salutejs/plasma-typo");
+var ThemeGIGA = (0, styled_components_1.createGlobalStyle)(plasma_giga_1.plasma_giga_default__light);
+var ThemeCS = (0, styled_components_1.createGlobalStyle)(sdds_cs_1.sdds_cs_default__light);
+var ThemeINSOL = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_insol__light);
+var ThemeINSOLNext = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_insol_next__light);
+var ThemeNETOLOGY = (0, styled_components_1.createGlobalStyle)(sdds_netology_1.sdds_netology_default__light);
+var ThemeBIZCOM = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_bizcom__light);
+var ThemeSERV = (0, styled_components_1.createGlobalStyle)(sdds_serv_1.sdds_serv_default__light);
+var ThemeSCAN = (0, styled_components_1.createGlobalStyle)(sdds_scan_1.sdds_scan_default__light);
+var ThemeOS = (0, styled_components_1.createGlobalStyle)(sdds_os_1.sdds_os_default__light);
+var ThemePLATFORMAI = (0, styled_components_1.createGlobalStyle)(sdds_platform_ai_1.sdds_platform_ai_default__light);
+var ThemeFINAI = (0, styled_components_1.createGlobalStyle)(sdds_finai_1.sdds_finai_default__light);
+var ThemeDFA = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_dfa__light);
+var ThemeWEB = (0, styled_components_1.createGlobalStyle)(plasma_web_1.plasma_web_default__light);
+var ThemeHOMEDS = (0, styled_components_1.createGlobalStyle)(plasma_homeds_1.plasma_homeds_default__light);
+var StandardTypoStyle = (0, styled_components_1.createGlobalStyle)(plasma_typo_1.standard);
+var CompatibleTypoStyle = (0, styled_components_1.createGlobalStyle)(plasma_typo_1.compatible);
+var ColorB2CStyle = (0, styled_components_1.createGlobalStyle)(themes_1.dark);
+var themes = {
     'plasma-giga': react_1.default.createElement(ThemeGIGA, null),
     'sdds-cs': react_1.default.createElement(ThemeCS, null),
     'sdds-insol': react_1.default.createElement(ThemeINSOL, null),
@@ -56,25 +54,22 @@ const themes = {
     'sdds-dfa': react_1.default.createElement(ThemeDFA, null),
     'plasma-homeds': react_1.default.createElement(ThemeHOMEDS, null),
 };
-const isTestPackageSupported = function(packageName) {
+var isTestPackageSupported = function (packageName) {
     return packageName === 'plasma-b2c' || Object.prototype.hasOwnProperty.call(themes, packageName);
 };
 exports.isTestPackageSupported = isTestPackageSupported;
-const TestTheme = function(_a) {
-    const { packageName } = _a;
+var TestTheme = function (_a) {
+    var packageName = _a.packageName;
     if (packageName === 'plasma-b2c') {
-        return react_1.default.createElement(
-            react_1.default.Fragment,
-            null,
+        return (react_1.default.createElement(react_1.default.Fragment, null,
             react_1.default.createElement(StandardTypoStyle, null),
             react_1.default.createElement(CompatibleTypoStyle, null),
-            react_1.default.createElement(ColorB2CStyle, null),
-        );
+            react_1.default.createElement(ColorB2CStyle, null)));
     }
     return themes[packageName] || null;
 };
 exports.TestTheme = TestTheme;
-const getTestPackage = function(packageName) {
+var getTestPackage = function (packageName) {
     /* eslint-disable @typescript-eslint/no-var-requires, global-require */
     switch (packageName) {
         case 'plasma-web':
@@ -108,16 +103,17 @@ const getTestPackage = function(packageName) {
         case 'plasma-homeds':
             return require('../../../packages/plasma-homeds/dist/styled-components/cjs/index.js');
         default:
-            throw new Error('Library '.concat(packageName, ' is not required in CypressHelpers:getComponent'));
+            throw new Error("Library ".concat(packageName, " is not required in CypressHelpers:getComponent"));
     }
     /* eslint-enable @typescript-eslint/no-var-requires, global-require */
 };
 exports.getTestPackage = getTestPackage;
-const getTestConfig = function(component) {
+var getTestConfig = function (component) {
     try {
         // eslint-disable-next-line @typescript-eslint/no-var-requires, global-require, import/no-dynamic-require
-        return require('src/examples/components/'.concat(component, '/').concat(component, '.config.ts')).config;
-    } catch (_a) {
+        return require("src/examples/components/".concat(component, "/").concat(component, ".config.ts")).config;
+    }
+    catch (_a) {
         return null;
     }
 };

@@ -515,8 +515,8 @@ const keyboardNavigationTree = ({
 
                             const isLevelOpened = keyExists(treePath, valueToPathMap.get(item?.value.toString()) || []);
 
-                            if (isLevelOpened) {
-                                nextFocus = [...nextFocus, (item?.items?.length || 0) - 1];
+                            if (isLevelOpened && item?.items?.length) {
+                                nextFocus = [...nextFocus, item.items.length - 1];
                             } else {
                                 break;
                             }
