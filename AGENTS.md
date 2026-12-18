@@ -28,6 +28,7 @@
 -   MCP smoke-тесты находятся в `utils/mcp-tests/`. Это один общий black-box runner для вертикалей: он получает versioned manifest, запускает опубликованный `@salutejs/sdds-mcp` через `npx`, сравнивает `tools/list` с `manifest.tools` и вызывает каждый разрешённый tool.
 -   Unit-тесты ядра — Vitest в `packages/plasma-new-hope`: `*.test.ts` (логика, Node) и `*.test.tsx` (поведение компонентов, Chromium), лежат в `<Компонент>/tests/`. Запуск: `npm run unit-tests:run` или `npm run unit-tests:run -- DatePicker`.
 -   При изменении поведения или внешнего вида компонента добавляй или обновляй соответствующие тесты. Поведение (колбэки, события, фокус, ARIA) проверяется unit-тестами на компонентах из `src/examples/components`, внешний вид — снимками Cypress; не дублируй проверки между ними. Подробнее — раздел «Unit тесты» в `CONTRIBUTING.md`. Проверяй визуальные изменения перед обновлением эталонных снимков.
+-   Перед push изменений в `packages/*/src` запусти самопроверку `npm run check`: сканер находит в diff места по трём вопросам навыка `review-consumer-contract`, затем идут unit-тесты ядра. Флаги `--types` и `--visual` добавляют API-тесты и Cypress изменённых компонентов.
 -   В результате работы укажи выполненные проверки и причины, если какую-либо нужную проверку выполнить не удалось.
 
 ## Навыки
@@ -37,6 +38,7 @@
 Перед соответствующей задачей прочитай нужный навык:
 
 -   [api-test](.agents/skills/api-test/SKILL.md) — создание API type-check тестов компонента.
+-   [review-consumer-contract](.agents/skills/review-consumer-contract/SKILL.md) — проверка изменений в `packages/*/src` автором перед push и ревьюером: три вопроса по diff (зависимости эффектов, обёртки разметки пользователя, публичные типы), каждое «да» закрывается тестом; попутная правка — отдельный коммит.
 -   [create-core-component](.agents/skills/create-core-component/SKILL.md) — создание компонента с нуля в ядре и его подключение к пакетам вертикалей.
 -   [add-ai-kit](.agents/skills/add-ai-kit/SKILL.md) — подключение AI-kit к пакету вертикали: исходники, точка входа `/ai`, сборка, Storybook, документация.
 -   [migrate-test](.agents/skills/migrate-test/SKILL.md) — перенос Cypress-тестов на паттерн `plasma-new-hope`.

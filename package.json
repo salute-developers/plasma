@@ -29,6 +29,7 @@
     "cy:open": "cypress open --component --browser chromium",
     "cy:report:coverage": "nyc report --reporter=cobertura --reporter=html",
     "unit-tests:run": "npm run test --workspace=@salutejs/plasma-new-hope --",
+    "check": "node scripts/contract/check.mjs",
     "extract-docgen-info": "lerna run extract-docgen-info",
     "lint:scripts": "eslint ./scripts ./auto-plugins/src --ext .js,.ts --quiet",
     "lint:packages": "./scripts/lint-packages.js",
