@@ -211,6 +211,19 @@ PACKAGE_NAME=plasma-web COMPONENTS=Button npm run cy:open
 
 `cy:open` запускает локальный Chromium, без Docker. Переменные и правила выбора тестов описаны в `cypress.config.ts`.
 
+## Самопроверка перед push
+
+Перед push изменений в `packages/*/src` запустите самопроверку. Сканер находит в diff места, где правка может сломать то, что передаёт пользователь (данные, разметку в слотах, типы), затем идут unit-тесты ядра:
+
+```sh
+git fetch origin dev
+npm run check                # сканер и unit-тесты ядра
+npm run check -- --types     # плюс API-тесты типов
+npm run check -- --visual    # плюс Cypress изменённых компонентов на plasma-b2c, нужен Docker
+```
+
+В конце команда печатает, какого теста не хватает. Вопросы, критерии и примеры тестов описаны в навыке [review-consumer-contract](.agents/skills/review-consumer-contract/SKILL.md).
+
 ## Git hooks
 
 После установки зависимостей с `--ignore-scripts` установите hooks отдельно:
