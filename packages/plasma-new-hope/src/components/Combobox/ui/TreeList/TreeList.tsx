@@ -1,12 +1,17 @@
-import React from 'react';
+import React, { useContext, useEffect, useMemo, useRef } from 'react';
 import { isEmpty } from 'src/utils';
 
 import { StyledEmptyState } from '../../Combobox.styles';
 import { classes } from '../../Combobox.tokens';
+import { Context } from '../../Combobox.context';
+import { flattenVisibleTree, getTreeRowKey } from '../../utils';
+import type { FlatTreeRow } from '../../utils';
 import { VirtualList } from '../VirtualList/VirtualList';
+import type { VirtualListApi } from '../VirtualList/VirtualList';
 
 import { Props } from './TreeList.types';
 import { Item } from './ui/Item/Item';
+import { ItemRow } from './ui/Item/ItemRow';
 import { ListWrapper, ScrollContainer } from './TreeList.styles';
 
 export const TreeList: React.FC<Props> = ({
@@ -55,6 +60,8 @@ export const TreeList: React.FC<Props> = ({
     );
 };
 
+const getRowKey = ({ key }: FlatTreeRow) => key;
+
 const VirtualTreeList: React.FC<Props> = ({
     items = [],
     listMaxHeight,
@@ -63,6 +70,25 @@ const VirtualTreeList: React.FC<Props> = ({
     afterList,
     emptyStateDescription,
 }) => {
+    const { treePath, focusedPath } = useContext(Context);
+
+    const virtualListRef = useRef<VirtualListApi>(null);
+
+    // Виртуализируется плоский список видимых строк, а не только верхний уровень:
+    // иначе раскрытый узел целиком попадает в одну виртуальную строку и монтирует всех потомков.
+    const { rows, indexByKey } = useMemo(() => flattenVisibleTree(items, treePath), [items, treePath]);
+
+    const focusedIndex = indexByKey.get(getTreeRowKey(focusedPath)) ?? -1;
+
+    // Строка в фокусе может быть не смонтирована, поэтому прокручиваем через виртуализатор.
+    // Срабатывает только при перемещении фокуса: раскрытие узла выше меняет индекс строки,
+    // но список при этом сдвигаться не должен.
+    useEffect(() => {
+        if (focusedIndex !== -1) {
+            virtualListRef.current?.scrollToIndex(focusedIndex);
+        }
+    }, [focusedPath]);
+
     return (
         <ListWrapper>
             {beforeList}
@@ -74,11 +100,25 @@ const VirtualTreeList: React.FC<Props> = ({
                 />
             ) : (
                 <VirtualList
-                    items={items}
+                    items={rows}
                     listMaxHeight={listMaxHeight}
                     onScroll={onScroll}
                     rowGap="0"
-                    renderItem={(item, index) => <Item item={item} pathToItem={[index]} />}
+                    apiRef={virtualListRef}
+                    getItemKey={getRowKey}
+                    renderItem={({ item, depth, isOpened, setSize, posInSet }, index) => (
+                        // Вложенности в DOM нет, поэтому положение строки в дереве описывается атрибутами.
+                        <ItemRow
+                            item={item}
+                            depth={depth}
+                            isOpened={isOpened}
+                            isFocused={index === focusedIndex}
+                            aria-level={depth + 1}
+                            aria-setsize={setSize}
+                            aria-posinset={posInSet}
+                            aria-expanded={item.items ? isOpened : undefined}
+                        />
+                    )}
                 />
             )}
 
