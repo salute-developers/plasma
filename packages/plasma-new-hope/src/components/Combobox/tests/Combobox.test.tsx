@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
@@ -542,6 +542,61 @@ describe('Combobox', () => {
 
             await expect.element(item('Регионы')).toBeVisible();
             await expect.element(item('Северная Америка')).not.toBeInTheDocument();
+        });
+    });
+
+    describe('treeView with renderTarget', () => {
+        const tree = [{ value: 'regions', label: 'Регионы', items }];
+
+        it('keeps manually expanded branches after selecting a leaf', async () => {
+            const onChange = vi.fn();
+            await render(
+                <Combobox
+                    treeView
+                    closeAfterSelect={false}
+                    items={tree}
+                    renderTarget={(value: { label: string } | null) => (
+                        <button type="button">{value?.label ?? 'Выбрать'}</button>
+                    )}
+                    onChange={onChange}
+                />,
+            );
+
+            await page.getByRole('button', { name: 'Выбрать' }).click();
+            await item('Регионы').click();
+            await item('Европа').click();
+
+            expect(onChange).toHaveBeenCalledExactlyOnceWith('europe', expect.objectContaining({ value: 'europe' }));
+            await expect.element(page.getByRole('button', { name: 'Европа' })).toBeVisible();
+            await expect.element(item('Северная Америка')).toBeVisible();
+        });
+
+        it('keeps manually expanded branches when renderTarget appears after the first selection', async () => {
+            const renderTarget = (selected: { label: string }[]) => (
+                <button type="button">{selected.map(({ label }) => label).join(', ')}</button>
+            );
+            const Example = () => {
+                const [value, setValue] = useState<string[]>([]);
+
+                return (
+                    <Combobox
+                        multiple
+                        treeView
+                        items={tree}
+                        value={value}
+                        onChange={setValue}
+                        renderTarget={value.length ? renderTarget : undefined}
+                    />
+                );
+            };
+            await render(<Example />);
+
+            await input().click();
+            await item('Регионы').click();
+            await item('Европа').click();
+
+            await expect.element(page.getByRole('button', { name: 'Европа' })).toBeVisible();
+            await expect.element(item('Северная Америка')).toBeVisible();
         });
     });
 

@@ -340,8 +340,9 @@ export const comboboxRoot = (Root: RootProps<HTMLInputElement, Omit<ComboboxProp
             setTextValue(hasCustomTarget ? '' : getTextValue(multiple, value, valueToItemMap, renderValue));
         }, [value, hasCustomTarget]);
 
-        // Поиск активен, если поле не пустое и в нём не подпись выбранного элемента.
-        const isSearching = textValue !== '' && (hasCustomTarget || textValue !== currentLabel);
+        // Текст поля, когда поиска нет: подпись выбранного элемента, а с кастомным renderTarget — пустая строка.
+        const idleTextValue = hasCustomTarget ? '' : currentLabel;
+        const isSearching = textValue !== '' && textValue !== idleTextValue;
 
         // Эффект для сворачивания дерева, когда поиск закончился: поле очищено или выбран элемент.
         // Не зависит от items: новая ссылка на items при перерендере родителя
@@ -350,7 +351,7 @@ export const comboboxRoot = (Root: RootProps<HTMLInputElement, Omit<ComboboxProp
             if (treeView && !isSearching) {
                 dispatchTreePath({ type: 'reset' });
             }
-        }, [textValue, currentLabel, hasCustomTarget]);
+        }, [textValue, idleTextValue]);
 
         // Эффект для раскрытия дерева при поиске.
         // Зависит от filteredItems, чтобы раскрывать найденные узлы и при смене items во время поиска.
