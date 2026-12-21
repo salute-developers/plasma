@@ -58,6 +58,7 @@ export const tourRoot = (Root: RootProps<HTMLDivElement, RootTourProps>) =>
 
             const active = isCurrentControlled ? (current as number) : innerCurrent;
             const isOpen = isOpenControlled ? (open as boolean) : innerOpen;
+            const resolvedZIndex = zIndex === '' ? 9000 : zIndex;
 
             const isFirstHighlight = !hasHighlightedRef.current && highlightRect !== null;
             if (isFirstHighlight) {
@@ -260,7 +261,7 @@ export const tourRoot = (Root: RootProps<HTMLDivElement, RootTourProps>) =>
                 <Root ref={outerRef} view={view} size={size} {...rest}>
                     {isOpen && Boolean(targetElement) && (
                         <>
-                            <MaskContainer className={classes.mask} zIndex={zIndex}>
+                            <MaskContainer className={classes.mask} zIndex={resolvedZIndex}>
                                 {withOverlay ? <Mask /> : null}
                                 {highlightNode}
                             </MaskContainer>
@@ -272,7 +273,7 @@ export const tourRoot = (Root: RootProps<HTMLDivElement, RootTourProps>) =>
                                 tabIndex={-1}
                                 style={{
                                     ...floatingStyles,
-                                    zIndex: Number(zIndex),
+                                    zIndex: Number(resolvedZIndex),
                                 }}
                                 data-placement={calculatedPlacement}
                             >

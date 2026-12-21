@@ -3,8 +3,15 @@ import { CSSProperties } from 'react';
 
 import { privateTokens, tokens } from './Tour.tokens';
 
+const defaultMaskColor = `var(${tokens.overlayColor})`;
+const maskShadow = `0 0 0 9999px var(${privateTokens.maskColor})`;
+
+/*
+ NOTE: Без позиционирования z-index не применяется, и оверлей оказывается под элементами с z-index > 0
+*/
 export const MaskContainer = styled.div<{ zIndex: CSSProperties['zIndex'] }>`
-    z-index: ${({ zIndex }) => zIndex || 9000};
+    position: fixed;
+    z-index: ${({ zIndex }) => zIndex};
 `;
 
 export const Mask = styled.div`
@@ -19,12 +26,11 @@ export const Highlight = styled.div<{
     disableTransition?: boolean;
     withOverlay?: boolean;
 }>`
-    ${privateTokens.maskColor}: ${({ overlayColor }) => overlayColor || `var(${tokens.overlayColor})`};
-
+    ${privateTokens.maskColor}: ${({ overlayColor }) => overlayColor || defaultMaskColor};
     position: fixed;
     background: transparent;
     border-radius: ${({ borderRadius }) => borderRadius ?? 0};
-    box-shadow: ${({ withOverlay }) => (withOverlay ? `0 0 0 9999px var(${privateTokens.maskColor})` : 'none')};
+    box-shadow: ${({ withOverlay }) => (withOverlay ? maskShadow : 'none')};
     pointer-events: none;
 
     /* stylelint-disable */
