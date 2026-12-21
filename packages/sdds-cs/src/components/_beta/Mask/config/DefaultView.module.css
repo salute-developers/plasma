@@ -1,0 +1,55 @@
+.default,
+.error {
+    --sdds-core-mask-input-color: var(--text-primary);
+    --sdds-core-mask-input-caret-color: var(--text-accent);
+    --sdds-core-mask-input-placeholder-color: var(--text-secondary);
+    --sdds-core-mask-input-content-color: var(--text-secondary);
+    --sdds-core-mask-input-content-after-color: var(--text-accent);
+    --sdds-core-mask-input-affix-color: var(--text-secondary);
+    --sdds-core-mask-input-label-color: var(--text-primary);
+    --sdds-core-mask-input-title-caption-color: var(--text-secondary);
+    --sdds-core-mask-input-indicator-color: var(--text-tertiary);
+    --sdds-core-mask-input-required-color: var(--surface-negative);
+    --sdds-core-mask-input-hint-color: var(--text-secondary);
+    --sdds-core-mask-input-background-color: var(--surface-solid-card);
+    --sdds-core-mask-input-background-color-hover: var(--surface-solid-card);
+    --sdds-core-mask-input-background-color-focus: var(--surface-solid-card-active);
+    --sdds-core-mask-input-background-color-disabled: var(--surface-solid-primary);
+    --sdds-core-mask-input-background-color-readonly: transparent;
+    --sdds-core-mask-input-content-after-opacity-readonly: 0.4;
+    --sdds-core-mask-input-disabled-opacity: 1;
+}
+
+.default {
+    --sdds-core-mask-input-border-color: var(--outline-solid-primary);
+    --sdds-core-mask-input-border-color-focus: var(--outline-accent);
+    --sdds-core-mask-input-focus-color: var(--text-accent);
+    --sdds-core-mask-input-caption-color: var(--text-secondary);
+    --sdds-core-mask-input-counter-color: var(--text-secondary);
+}
+
+.error {
+    --sdds-core-mask-input-border-color: var(--text-negative);
+    --sdds-core-mask-input-border-color-focus: var(--text-negative);
+    --sdds-core-mask-input-focus-color: var(--text-negative);
+    --sdds-core-mask-input-caption-color: var(--text-negative);
+    --sdds-core-mask-input-counter-color: var(--text-negative);
+}
+
+.default[data-disabled],
+.error[data-disabled] {
+    --sdds-core-mask-input-color: var(--text-secondary);
+    --sdds-core-mask-input-background-color: var(--surface-solid-primary);
+    --sdds-core-mask-input-background-color-focus: var(--surface-solid-primary);
+    --sdds-core-mask-input-border-color: var(--surface-solid-primary);
+}
+
+.default[data-readonly],
+.error[data-readonly] {
+    --sdds-core-mask-input-border-width: 0;
+    --sdds-core-mask-input-border-color: transparent;
+    --sdds-core-mask-input-label-color: var(--text-secondary);
+    --sdds-core-mask-input-title-caption-color: var(--text-secondary);
+    --sdds-core-mask-input-caption-color: var(--text-secondary);
+    --sdds-core-mask-input-counter-color: var(--text-secondary);
+}
