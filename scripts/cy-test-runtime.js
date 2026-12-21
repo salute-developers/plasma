@@ -19,7 +19,7 @@ const packages = {
     'sdds-insol': theme('@salutejs/sdds-themes', 'sdds_insol__light'),
     'sdds-insol-next': theme('@salutejs/sdds-themes', 'sdds_insol_next__light'),
     'sdds-netology': theme('@sddsjs/sdds_netology', 'sdds_netology_default__light', 'theme/themes'),
-    'sdds-bizcom': theme('@salutejs/sdds-themes', 'sdds_bizcom__light'),
+    'sdds-bizcom': theme('@sddsjs/sdds_bizcom', 'sdds_bizcom_default__light', 'theme/themes'),
     'sdds-serv': theme('@sddsjs/sdds_serv', 'sdds_serv_default__light', 'theme/themes'),
     'sdds-scan': theme('@sddsjs/sdds_scan', 'sdds_scan_default__light', 'theme/themes'),
     'sdds-os': theme('@sddsjs/sdds_os', 'sdds_os_default__light', 'theme/themes'),

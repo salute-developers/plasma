@@ -3,7 +3,7 @@ import { registerPackageVersions } from '@salutejs/plasma-sb-utils/managerVersio
 
 import theme from './theme';
 import { version as libVersion } from '../package.json';
-import { version as themeVersion } from '../../themes/sdds-themes/package.json';
+import { version as themeVersion } from '@sddsjs/sdds_bizcom/package.json';
 
 addons.setConfig({
     theme,
@@ -11,5 +11,5 @@ addons.setConfig({
 
 registerPackageVersions([
     { name: 'sdds-bizcom', version: libVersion },
-    { name: 'sdds-themes', version: themeVersion },
+    { name: '@sddsjs/sdds_bizcom', version: themeVersion },
 ]);

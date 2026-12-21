@@ -1,5 +1,5 @@
 import { css, cellTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyL, bodyM, bodyS, bodyXS, textPrimary, textSecondary } from '@salutejs/sdds-themes/tokens/sdds_bizcom';
+import { bodyL, bodyM, bodyS, bodyXS, textPrimary, textSecondary } from '@sddsjs/sdds_bizcom';
 
 export const config = {
     variations: {

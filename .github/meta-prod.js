@@ -33,12 +33,7 @@ module.exports = {
         scope: [...commonScope, 'plasma-themes'],
     },
     'plasma-web': {
-        scope: [
-            ...commonScope,
-            'plasma-themes',
-            'plasma-docs-ui',
-            'plasma-web-docs',
-        ],
+        scope: [...commonScope, 'plasma-themes', 'plasma-docs-ui', 'plasma-web-docs'],
     },
     'sdds-serv': {
         scope: [...commonScope, 'plasma-docs-ui', 'sdds-serv-docs'],
@@ -65,7 +60,7 @@ module.exports = {
         scope: [...commonScope, 'plasma-docs-ui', 'sdds-scan-docs'],
     },
     'sdds-bizcom': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-bizcom-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'sdds-bizcom-docs'],
     },
     'sdds-platform-ai': {
         scope: [...commonScope, 'sdds-platform-ai-docs', 'plasma-docs-ui'],

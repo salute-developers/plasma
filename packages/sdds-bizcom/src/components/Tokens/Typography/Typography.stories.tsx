@@ -1,13 +1,13 @@
 import React, { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import {
-    sdds_bizcom__dark,
-    sdds_bizcom__light,
-    sdds_procom__light,
-    sdds_procom__dark,
-    sdds_bcp__light,
-    sdds_bcp__dark,
-} from '@salutejs/sdds-themes';
+    sdds_bizcom_default__dark,
+    sdds_bizcom_default__light,
+    sdds_procom_default__light,
+    sdds_procom_default__dark,
+    sdds_bcp_default__light,
+    sdds_bcp_default__dark,
+} from '@sddsjs/sdds_bizcom';
 import {
     InSpacingDecorator,
     getGroupedTypographyTokens,
@@ -57,12 +57,12 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, TypographyStructure> = {
-    'sdds-bizcom:light': getGroupedTypographyTokens(sdds_bizcom__light[0]),
-    'sdds-bizcom:dark': getGroupedTypographyTokens(sdds_bizcom__dark[0]),
-    'sdds-procom:light': getGroupedTypographyTokens(sdds_procom__light[0]),
-    'sdds-procom:dark': getGroupedTypographyTokens(sdds_procom__dark[0]),
-    'sdds-bcp:light': getGroupedTypographyTokens(sdds_bcp__light[0]),
-    'sdds-bcp:dark': getGroupedTypographyTokens(sdds_bcp__dark[0]),
+    'sdds-bizcom:light': getGroupedTypographyTokens(sdds_bizcom_default__light[0]),
+    'sdds-bizcom:dark': getGroupedTypographyTokens(sdds_bizcom_default__dark[0]),
+    'sdds-procom:light': getGroupedTypographyTokens(sdds_procom_default__light[0]),
+    'sdds-procom:dark': getGroupedTypographyTokens(sdds_procom_default__dark[0]),
+    'sdds-bcp:light': getGroupedTypographyTokens(sdds_bcp_default__light[0]),
+    'sdds-bcp:dark': getGroupedTypographyTokens(sdds_bcp_default__dark[0]),
 };
 
 type FontWeightControllerProps = {

@@ -1,5 +1,5 @@
 import { css, markdownTokens as tokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyL, bodyM, bodyS, bodyXS, textAccent, textPrimary } from '@salutejs/sdds-themes/tokens/sdds_bizcom';
+import { bodyL, bodyM, bodyS, bodyXS, textAccent, textPrimary } from '@sddsjs/sdds_bizcom';
 
 export const config = {
     defaults: {
