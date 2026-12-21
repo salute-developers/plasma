@@ -103,6 +103,11 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
     const isManaged = overlay.mode === 'managed';
 
     const getPortalProps = () => {
+        // Владелец-диалог принимает портал внутрь своего дерева
+        if (overlay.ownerPortalRoot !== undefined) {
+            return { root: overlay.ownerPortalRoot };
+        }
+
         // Вложенный слой рендерится в портал владельца
         if (overlay.ownerId) {
             return {};

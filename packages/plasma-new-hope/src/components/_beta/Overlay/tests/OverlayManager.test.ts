@@ -396,6 +396,20 @@ describe('OverlayManager', () => {
         expect(onCloseRequest).not.toHaveBeenCalled();
     });
 
+    it('ignores Escape during IME composition', () => {
+        const manager = new OverlayManager();
+        const onCloseRequest = vi.fn();
+
+        manager.register({ id: 'menu', type: 'popover', onCloseRequest });
+
+        const event = Object.assign(new Event('keydown', { cancelable: true }), { key: 'Escape', isComposing: true });
+
+        document.dispatchEvent(event);
+
+        expect(onCloseRequest).not.toHaveBeenCalled();
+        expect(event.defaultPrevented).toBe(false);
+    });
+
     describe('outside press', () => {
         const createNode = (...children: object[]) => {
             const node: { contains: (target: unknown) => boolean } = {

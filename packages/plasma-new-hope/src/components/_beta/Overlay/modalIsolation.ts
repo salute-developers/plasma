@@ -9,7 +9,7 @@ type IsolationEntry = {
     cleanup: (() => void) | null;
 };
 
-const LIVE_REGION_SELECTOR = '[aria-live],[role="status"],output';
+const LIVE_REGION_SELECTOR = '[aria-live],[role="status"],[role="alert"],output';
 
 // Активна только последняя изоляция: предыдущие модалки тоже остаются за её пределами
 const stack: IsolationEntry[] = [];

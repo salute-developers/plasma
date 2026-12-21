@@ -35,7 +35,7 @@ const ToastDemo = ({ title, args }: { title: string; args: StoryProps }) => {
             <h3>{title}</h3>
             <Button onClick={() => setOpened(true)}>Show toast</Button>
             <Toast {...args} opened={opened} onClose={() => setOpened(false)}>
-                Changes saved
+                При наведении или фокусе таймер останавливается
             </Toast>
         </div>
     );
@@ -62,7 +62,7 @@ const ToastWithModalDemo = (args: StoryProps) => {
             <Button onClick={() => setToastOpened(true)}>Show toast</Button>
             <Button onClick={() => setModalOpened(true)}>Open modal</Button>
             <Toast {...args} opened={toastOpened} onClose={() => setToastOpened(false)}>
-                Changes saved
+                При наведении или фокусе таймер останавливается
             </Toast>
             <Modal opened={modalOpened} onToggle={setModalOpened} aria-label="Modal with toast">
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: '20rem' }}>

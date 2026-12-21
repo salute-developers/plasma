@@ -21,10 +21,11 @@ describe('modalIsolation', () => {
         const popover = append(host);
         const childModal = append(host);
         const live = append(document.body, { 'aria-live': 'polite' });
+        const alert = append(document.body, { role: 'alert' });
 
-        created.push(app, host, live);
+        created.push(app, host, live, alert);
 
-        return { app, host, parentModal, popover, childModal, live };
+        return { app, host, parentModal, popover, childModal, live, alert };
     };
 
     afterEach(() => {
@@ -32,7 +33,7 @@ describe('modalIsolation', () => {
     });
 
     it('marks branches outside the allowed zone as inert, keeping ancestors and live regions', () => {
-        const { app, host, parentModal, popover, childModal, live } = setup();
+        const { app, host, parentModal, popover, childModal, live, alert } = setup();
 
         const isolation = acquireModalIsolation(() => [parentModal, popover]);
 
@@ -42,6 +43,7 @@ describe('modalIsolation', () => {
         expect(parentModal.inert).toBe(false);
         expect(popover.inert).toBe(false);
         expect(live.inert).toBe(false);
+        expect(alert.inert).toBe(false);
 
         isolation.release();
 
