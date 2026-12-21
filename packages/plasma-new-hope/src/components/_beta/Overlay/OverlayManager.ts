@@ -51,6 +51,16 @@ export type OverlayLayer = {
      * @default true
      */
     closeOnOutside?: boolean;
+    /**
+     * Получает ли слой необработанный Escape. Слой без Escape не перехватывает его у слоёв ниже.
+     * @default true
+     */
+    closeOnEscape?: boolean;
+    /**
+     * Закрывать ли немодальный слой при открытии модального.
+     * @default true
+     */
+    closeOnModal?: boolean;
 };
 
 /**
@@ -67,10 +77,11 @@ export type OverlayLayer = {
  * - при `register` с `group` просит закрыть остальные слои этой группы через `onCloseRequest('replace')`,
  *   не закрывая предков нового слоя и закрывая потомков замещаемых;
  * - при открытии модального слоя просит закрыть временные немодальные слои фона
- *   (Popover, Tooltip) и их потомков; предков модалки не закрывает;
+ *   (Popover, Tooltip) и их потомков; предков модалки и слои с `closeOnModal: false` не закрывает;
  * - при снятии владельца просит закрыть его потомков с причиной `owner-unmount`;
  * - отдаёт список активных слоёв через `getLayers`;
- * - необработанный Escape запрашивает закрытие только последнего открытого слоя с причиной `escape`;
+ * - необработанный Escape запрашивает закрытие одного слоя с `closeOnEscape` и причиной `escape`:
+ *   при открытой модалке — верхнего слоя её цепочки, иначе последнего открытого слоя;
  * - клик снаружи запрашивает закрытие только верхнего слоя с `closeOnOutside` с причиной `outside`.
  *   Окно, источник и потомки слоя, в том числе в других порталах, считаются «внутри»;
  * - в запрос закрытия передаёт причину (`OverlayCloseReason`);
@@ -86,7 +97,6 @@ export type OverlayLayer = {
  * - расширенный реестр: режим, назначение, фаза (`opening` / `open` / `closing`),
  *   DOM-границы, цели фокуса и прокрутки, поддерживаемые способы закрытия;
  * - жизненный цикл с удержанием слоя в стеке до конца exit-анимации;
- * - выбор получателя Escape по активной цепочке владельцев;
  * - возможность отложить запрос закрытия (defer);
  * - блокировка прокрутки произвольного контейнера, а не только страницы;
  * - удержание изоляции фона на время exit-анимации модального слоя.
@@ -133,7 +143,12 @@ export class OverlayManager {
             const idsToClose = new Set<string>();
 
             this.layers.forEach((current) => {
-                if (current.id === layer.id || current.modal || this.isAncestor(current.id, layer)) {
+                if (
+                    current.id === layer.id ||
+                    current.modal ||
+                    current.closeOnModal === false ||
+                    this.isAncestor(current.id, layer)
+                ) {
                     return;
                 }
 
@@ -247,7 +262,7 @@ export class OverlayManager {
             return;
         }
 
-        const top = Array.from(this.layers.values()).pop();
+        const top = this.getEscapeLayer();
 
         if (!top) {
             return;
@@ -257,6 +272,28 @@ export class OverlayManager {
         event.stopPropagation();
         top.onCloseRequest('escape');
     };
+
+    /**
+     * Получатель Escape: верхний слой с `closeOnEscape`.
+     * При открытой модалке это она сама или её потомок; фоновый слой, открытый позже, событие не получает.
+     */
+    private getEscapeLayer(): OverlayLayer | undefined {
+        const topModal = this.getTopModal();
+
+        return this.getLayers()
+            .reverse()
+            .find((layer) => {
+                if (layer.closeOnEscape === false) {
+                    return false;
+                }
+
+                if (!topModal) {
+                    return true;
+                }
+
+                return layer.id === topModal.id || this.isAncestor(topModal.id, layer);
+            });
+    }
 
     /** Есть ли над слоем открытый слой, который закрывается кликом снаружи. */
     hasOutsideLayerAbove(id: string): boolean {
