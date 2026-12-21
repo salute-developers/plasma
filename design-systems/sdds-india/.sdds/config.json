@@ -1,0 +1,22 @@
+{
+    "projectId": "a27a8d08-133a-477d-b36d-2f2ebca599fd",
+    "designSystemId": "aa2e0148-edbd-4fef-8e0b-ddf55ab9a763",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [
+        {
+            "id": "b39ff74a-1237-4595-983a-bdeb8787e277",
+            "designSystemId": "aa2e0148-edbd-4fef-8e0b-ddf55ab9a763",
+            "name": "sdds_india_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_india_default",
+            "alias": null,
+            "createdAt": "2026-12-18T09:33:12.629658Z",
+            "updatedAt": "2026-12-18T09:40:51.428169Z"
+        }
+    ],
+    "palettePath": ".sdds/tenants/palette.json",
+    "platforms": ["react"]
+}
