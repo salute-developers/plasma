@@ -29,7 +29,7 @@ import {
     textPositive,
     textPrimary,
     textWarning,
-} from '@salutejs/sdds-themes/tokens/sdds_insol_next';
+} from '@sddsjs/sdds_insol_next';
 
 import { pilled, sizeL, sizeM, sizeS, sizeXS } from './Badge.config.common';
 

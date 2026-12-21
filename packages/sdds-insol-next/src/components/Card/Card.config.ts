@@ -1,5 +1,5 @@
 import { css, cardTokens as tokens } from '@salutejs/plasma-new-hope/styled-components';
-import { surfaceSolidCard } from '@salutejs/sdds-themes/tokens/sdds_insol_next';
+import { surfaceSolidCard } from '@sddsjs/sdds_insol_next';
 
 export const config = {
     defaults: {

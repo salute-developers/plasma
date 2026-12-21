@@ -25,7 +25,7 @@ import {
     textPrimaryHover,
     textSecondary,
     textTertiary,
-} from '@salutejs/sdds-themes/tokens/sdds_insol_next';
+} from '@sddsjs/sdds_insol_next';
 
 export const config = {
     defaults: {

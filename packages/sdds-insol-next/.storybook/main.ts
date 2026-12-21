@@ -33,11 +33,6 @@ const config: StorybookConfig = {
                 dedupe: ['react', 'react-dom', 'styled-components'],
                 alias: {
                     '@salutejs/plasma-sb-utils': path.resolve('../../utils/plasma-sb-utils/src'),
-                    // Токены sdds-themes собраны и в CJS (tokens/*), и в ESM (es/tokens/*), но у
-                    // пакета нет exports-мапы, поэтому глубокий подпуть по умолчанию резолвится в
-                    // CJS. Vite (нативный ESM) отдаёт CJS как есть -> "does not provide an export
-                    // named 'bodyS'" / "exports is not defined". Перенаправляем подпуть на ESM-сборку.
-                    '@salutejs/sdds-themes/tokens': path.resolve(__dirname, '../../themes/sdds-themes/es/tokens'),
                 },
             },
             build: {

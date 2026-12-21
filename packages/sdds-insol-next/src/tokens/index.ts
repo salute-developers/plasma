@@ -33,6 +33,6 @@ export {
     textSBold,
     textXS,
     textXSBold,
-} from '@salutejs/sdds-themes/tokens';
+} from '@sddsjs/sdds_insol_next';
 
-export * from '@salutejs/sdds-themes/tokens/sdds_insol_next';
+export * from '@sddsjs/sdds_insol_next';
