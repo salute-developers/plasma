@@ -119,4 +119,18 @@ describe('Toast', () => {
         await expect.element(page.getByText('Dialog body')).not.toBeInTheDocument();
         await expect.element(page.getByText('Changes saved')).toBeInTheDocument();
     });
+
+    it('stays open without duration and closes by its button', async () => {
+        await render(<ToastDemo />);
+
+        const show = page.getByRole('button', { name: 'Show' });
+
+        await show.click();
+        await expect.element(page.getByRole('status')).toHaveTextContent('Changes saved');
+        await expect.element(show).toHaveFocus();
+
+        await page.getByRole('button', { name: 'Закрыть' }).click();
+
+        await expect.element(page.getByRole('status')).not.toBeInTheDocument();
+    });
 });

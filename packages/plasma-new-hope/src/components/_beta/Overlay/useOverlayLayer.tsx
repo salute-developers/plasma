@@ -11,7 +11,17 @@ import type { OverlayCloseReason } from './OverlayManager';
 
 export type OverlayMode = 'standalone' | 'managed';
 
-const OverlayLayerIdContext = createContext<string | null>(null);
+type OverlayLayerOwner = {
+    id: string;
+    /**
+     * DOM-корень, куда потомок должен порталиться.
+     * `undefined` — владелец корень не задаёт, вложенный портал идёт в портал родителя.
+     * `null` — корень ещё не смонтирован, FloatingPortal ждёт узел.
+     */
+    portalRoot?: HTMLElement | null;
+};
+
+const OverlayLayerOwnerContext = createContext<OverlayLayerOwner | null>(null);
 
 type UseOverlayLayerParams = {
     type: string;
@@ -50,12 +60,13 @@ type UseOverlayLayerParams = {
 
 type OverlayLayerProviderProps = {
     id: string;
+    portalRoot?: HTMLElement | null;
     children?: ReactNode;
 };
 
-/** Передаёт id слоя потомкам, чтобы вложенный overlay получил ownerId. */
-export const OverlayLayerProvider = ({ id, children }: OverlayLayerProviderProps) => (
-    <OverlayLayerIdContext.Provider value={id}>{children}</OverlayLayerIdContext.Provider>
+/** Передаёт id слоя потомкам, чтобы вложенный overlay получил ownerId. Modal дополнительно отдаёт корень диалога. */
+export const OverlayLayerProvider = ({ id, portalRoot, children }: OverlayLayerProviderProps) => (
+    <OverlayLayerOwnerContext.Provider value={{ id, portalRoot }}>{children}</OverlayLayerOwnerContext.Provider>
 );
 
 export const useOverlayLayer = ({
@@ -70,7 +81,9 @@ export const useOverlayLayer = ({
     onCloseRequest,
 }: UseOverlayLayerParams) => {
     const context = useOverlayContext();
-    const ownerId = useContext(OverlayLayerIdContext) ?? undefined;
+    const owner = useContext(OverlayLayerOwnerContext);
+    const ownerId = owner?.id;
+    const ownerPortalRoot = owner?.portalRoot;
     const id = safeUseId();
     const manager = context?.manager;
 
@@ -157,6 +170,8 @@ export const useOverlayLayer = ({
         mode,
         layerId: id,
         ownerId,
+        /** Корень диалога владельца. `undefined`, если владелец портал потомка не задаёт. */
+        ownerPortalRoot,
         /** Ref-колбэк для DOM-зоны слоя. Модальный слой передаёт узел своего портала, остальные — окно. */
         setRoot,
         /** Ref-колбэк для источника слоя (target). */

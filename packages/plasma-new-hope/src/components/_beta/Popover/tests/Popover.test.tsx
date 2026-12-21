@@ -207,4 +207,76 @@ describe('Popover', () => {
 
         await expect.element(page.getByText('Parent menu body')).not.toBeInTheDocument();
     });
+
+    it.each([
+        { mode: 'standalone', wrap: (node: React.ReactNode) => node },
+        {
+            mode: 'managed',
+            wrap: (node: React.ReactNode) => <OverlayProvider>{node}</OverlayProvider>,
+        },
+    ])('returns focus to the target after Escape in $mode mode', async ({ wrap }) => {
+        await render(
+            wrap(
+                <Popover target={<button type="button">Options</button>} trigger="click">
+                    <button type="button">Action</button>
+                </Popover>,
+            ),
+        );
+
+        const target = page.getByRole('button', { name: 'Options' });
+
+        await target.click();
+        await expect.element(page.getByRole('button', { name: 'Action' })).toBeVisible();
+
+        await userEvent.keyboard('{Escape}');
+
+        await expect.element(page.getByRole('button', { name: 'Action' })).not.toBeInTheDocument();
+        await expect.element(target).toHaveFocus();
+    });
+
+    it('does not steal focus when an outside press moves it to another control', async () => {
+        await render(
+            <OverlayProvider>
+                <Popover target={<button type="button">Options</button>}>
+                    <button type="button">Action</button>
+                </Popover>
+                <button type="button">Next</button>
+            </OverlayProvider>,
+        );
+
+        await page.getByRole('button', { name: 'Options' }).click();
+        await expect.element(page.getByRole('button', { name: 'Action' })).toBeVisible();
+
+        await page.getByRole('button', { name: 'Next' }).click();
+
+        await expect.element(page.getByRole('button', { name: 'Action' })).not.toBeInTheDocument();
+        await expect.element(page.getByRole('button', { name: 'Next' })).toHaveFocus();
+    });
+
+    it('rejects outside close via onCloseRequest inside OverlayProvider', async () => {
+        const onCloseRequest = vi.fn(() => false);
+        const onToggle = vi.fn();
+
+        await render(
+            <OverlayProvider>
+                <button type="button">Page</button>
+                <Popover
+                    target={<button type="button">Options</button>}
+                    onCloseRequest={onCloseRequest}
+                    onToggle={onToggle}
+                >
+                    Preferences
+                </Popover>
+            </OverlayProvider>,
+        );
+
+        await page.getByRole('button', { name: 'Options' }).click();
+        await expect.element(page.getByText('Preferences')).toBeVisible();
+
+        await page.getByText('Page', { exact: true }).click();
+
+        await expect.element(page.getByText('Preferences')).toBeVisible();
+        expect(onCloseRequest).toHaveBeenCalledExactlyOnceWith('outside');
+        expect(onToggle.mock.calls.map(([opened]) => opened)).toEqual([true]);
+    });
 });

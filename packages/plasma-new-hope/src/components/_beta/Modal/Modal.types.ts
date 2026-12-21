@@ -18,6 +18,8 @@ export type BasicModalProps = {
     closeOnOverlayClick?: boolean;
     /**
      * Закрывать окно по Escape.
+     * При `false` окно остаётся открытым. Внутри OverlayProvider модалка всё равно
+     * забирает Escape и не отдаёт его родителю или фону.
      * @default true
      */
     closeOnEsc?: boolean;
@@ -31,6 +33,11 @@ export type BasicModalProps = {
      * По умолчанию — первый доступный элемент окна, а если его нет — само окно.
      */
     initialFocusRef?: RefObject<HTMLElement | null>;
+    /**
+     * Элемент, который получает фокус после закрытия модального окна.
+     * По умолчанию — элемент, который был активен перед открытием.
+     */
+    focusAfterRef?: RefObject<HTMLElement | null>;
     /**
      * Доступное имя диалога. Попадает на элемент с `role="dialog"`.
      * Если есть видимый заголовок, лучше `aria-labelledby`.
@@ -52,7 +59,8 @@ export type BasicModalProps = {
      * Запрос закрытия с причиной.
      * Вернуть `false`, чтобы отклонить (только `escape` / `outside` / `action`).
      * Escape учитывается только внутри OverlayProvider; клик по подложке — в обоих режимах.
-     * При `closeOnEsc={false}` запрос `escape` не приходит, окно остаётся открытым.
+     * При `closeOnEsc={false}` окно не закрывается, и этот колбэк не получает `escape`.
+     * Внутри OverlayProvider модалка всё равно забирает Escape и не отдаёт его ниже.
      */
     onCloseRequest?: OverlayCloseRequestHandler;
     /**

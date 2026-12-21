@@ -195,4 +195,38 @@ describe('Tooltip', () => {
 
         await expect.element(page.getByText('Menu content')).not.toBeInTheDocument();
     });
+
+    it('does not take focus when shown from the keyboard target', async () => {
+        await render(
+            <>
+                <Tooltip target={<button type="button">Help</button>} trigger="focus">
+                    Shortcut details
+                </Tooltip>
+                <button type="button">After</button>
+            </>,
+        );
+
+        await userEvent.tab();
+
+        await expect.element(page.getByRole('button', { name: 'Help' })).toHaveFocus();
+        await expect.element(page.getByRole('tooltip')).toBeVisible();
+    });
+
+    it('keeps a hover tooltip open on outside press', async () => {
+        await render(
+            <OverlayProvider>
+                <button type="button">Page</button>
+                <Tooltip trigger="hover" target={<button type="button">Hover</button>}>
+                    Hover hint
+                </Tooltip>
+            </OverlayProvider>,
+        );
+
+        await userEvent.hover(page.getByRole('button', { name: 'Hover' }));
+        await expect.element(page.getByText('Hover hint')).toBeVisible();
+
+        await page.getByText('Page', { exact: true }).click();
+
+        await expect.element(page.getByText('Hover hint')).toBeVisible();
+    });
 });
