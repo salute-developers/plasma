@@ -33,10 +33,10 @@ import { Button } from '@salutejs/sdds-insol-next';
 
 ```tsx
 import type { AppProps } from "next/app";
-import { sdds_insol_next__light } from '@salutejs/sdds-themes';
+import { sdds_insol_next_default__light } from '@sddsjs/sdds_insol_next';
 import { createGlobalStyle } from "styled-components";
 
-const PlasmaTheme = createGlobalStyle(sdds_insol_next__light);
+const PlasmaTheme = createGlobalStyle(sdds_insol_next_default__light);
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -53,7 +53,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
 ```tsx
 import type { AppProps } from "next/app";
-import '@salutejs/sdds-themes/css/sdds_insol_next__light.css';
+import '@sddsjs/sdds_insol_next/css/sdds_insol_next_default__light.css';
 
 export default function App({ Component, pageProps }: AppProps) {
   return <Component {...pageProps} />;

@@ -63,9 +63,8 @@ module.exports = {
         themes: 'sdds-themes',
     },
     'sdds-insol-next': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
-        required: ['plasma-sb-utils', 'plasma-new-hope', 'sdds-themes'],
-        themes: 'sdds-themes',
+        scope: [...commonScope, 'plasma-new-hope'],
+        required: ['plasma-sb-utils', 'plasma-new-hope'],
     },
     'sdds-netology': {
         scope: [...commonScope, 'plasma-new-hope'],

@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "@salutejs/plasma-new-hope": "0.398.0",
-    "@salutejs/sdds-themes": "0.89.0",
+    "@sddsjs/sdds_insol_next": "0.1.0",
     "classnames": "2.5.1"
   },
   "devDependencies": {

@@ -31,7 +31,7 @@ import WepAppExample from './_examples/_init_web_app.mdx';
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/sdds-insol-next @salutejs/sdds-themes
+$ npm install --save @salutejs/sdds-insol-next @sddsjs/sdds_insol_next
 ```
 
 Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
@@ -130,21 +130,14 @@ export const dsplL = ({
 } as unknown) as CSSObject;
 ```
 
-Есть два пути импорта токенов:
-
-:::tip
-Путь `@salutejs/sdds-themes/tokens/sdds_insol_next` следует использовать, когда нужны токены, которые есть только в этой теме.
-:::
-
--   базовый набор — из `@salutejs/sdds-themes/tokens`
--   уникальные токены темы — из `@salutejs/sdds-themes/tokens/sdds_insol_next`
+Дизайн-токены доступны из `@sddsjs/sdds_insol_next`.
 
 Пример использования:
 
 ```jsx
 import React from 'react';
 import styled from 'styled-components';
-import { textAccent, backgroundPrimary, textL } from '@salutejs/sdds-themes/tokens';
+import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_insol_next';
 
 const AppStyled = styled.div`
     padding: 2rem;

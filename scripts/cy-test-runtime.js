@@ -17,7 +17,7 @@ const packages = {
     'plasma-homeds': theme('@sddsjs/plasma_homeds', 'plasma_homeds_default__light', 'theme/themes'),
     'sdds-cs': { ...theme('@sddsjs/sdds_cs', 'sdds_cs_default__light', 'theme/themes'), engine: 'emotion' },
     'sdds-insol': theme('@salutejs/sdds-themes', 'sdds_insol__light'),
-    'sdds-insol-next': theme('@salutejs/sdds-themes', 'sdds_insol_next__light'),
+    'sdds-insol-next': theme('@sddsjs/sdds_insol_next', 'sdds_insol_next_default__light', 'theme/themes'),
     'sdds-netology': theme('@sddsjs/sdds_netology', 'sdds_netology_default__light', 'theme/themes'),
     'sdds-bizcom': theme('@sddsjs/sdds_bizcom', 'sdds_bizcom_default__light', 'theme/themes'),
     'sdds-serv': theme('@sddsjs/sdds_serv', 'sdds_serv_default__light', 'theme/themes'),

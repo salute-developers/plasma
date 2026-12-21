@@ -1,6 +1,6 @@
 import React from 'react';
 import * as Icons from '@salutejs/plasma-icons';
-import * as Tokens from '@salutejs/sdds-themes/tokens';
+import * as Tokens from '@sddsjs/sdds_insol_next';
 import * as Beta from '@salutejs/sdds-insol-next/beta';
 import * as Package from '@salutejs/sdds-insol-next/styled-components';
 import { Filler } from '@salutejs/plasma-docs-ui';
