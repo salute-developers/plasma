@@ -1,0 +1,299 @@
+---
+id: mask
+title: Mask
+description: 'Поле ввода с маской для форматированного текста.'
+---
+
+import { PropsTable, Badge } from '@site/src/components';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Mask
+
+<Badge title="beta" description="Данный компонент входит в группу beta-компонентов" />
+
+:::caution Импорт beta-компонентов
+Импорт осуществляется из директории `@salutejs/sdds-cs/beta`.<br />
+Например:<br />
+`import * as Beta from '@salutejs/sdds-cs/beta';`<br />
+`import { Mask } from '@salutejs/sdds-cs/beta';`
+:::
+
+## Описание
+
+`Mask` — поле ввода, которое форматирует текст по заданному шаблону и управляет положением каретки при вводе, удалении и вставке.
+
+Компонент построен на базе beta TextField и поддерживает его свойства: `label`, `caption`, `titleCaption`, `counter`, `textBefore`, `textAfter`, `contentBefore`, `contentAfter`, `disabled`, `readOnly` и другие.
+
+## Быстрый старт
+
+```tsx live
+import * as Beta from '@salutejs/sdds-cs/beta';
+
+export function App() {
+    return (
+        <div style={{ width: '20rem', maxWidth: '100%' }}>
+            <Beta.Mask
+                label={{ value: 'Дата' }}
+                caption="Введите дату в формате ДД/ММ/ГГГГ"
+                placeholder="ДД/ММ/ГГГГ"
+                mask={{ pattern: '00/00/0000', guide: '_', visibility: 'focus' }}
+                size="s"
+            />
+        </div>
+    );
+}
+```
+
+Свойство `label` принимает объект. Шаблон можно передать строкой в `mask` или объектом с дополнительными настройками `pattern`, `guide`, `visibility` и `showPrefix`.
+
+## Свойство `mask`
+
+Свойство `mask` принимает строку шаблона или один из двух вариантов объекта настроек:
+
+```ts
+mask?: string | MaskPatternOptions | MaskFormatterOptions;
+```
+
+### Настройки шаблона
+
+`MaskPatternOptions` поддерживает следующие свойства:
+
+| Свойство      | Тип                              | Описание                                                                                                   |
+| ------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `pattern`     | `string`                         | Шаблон значения. Обязательное свойство                                                                     |
+| `guide`       | `string`                         | Один символ или строка видимой длины шаблона для незаполненных позиций. По умолчанию `_`                   |
+| `visibility`  | `'focus' \| 'always' \| 'never'` | Когда отображается направляющая. По умолчанию `focus`                                                      |
+| `showPrefix`  | `boolean`                        | Показывать постоянный префикс до первой позиции ввода в пустом поле. По умолчанию `false`                  |
+| `definitions` | `Record<string, RegExp>`         | Дополнительные обозначения шаблона или переопределение стандартных. Ключ должен состоять из одного символа |
+
+Например, можно добавить обозначение `N` для латинской заглавной буквы:
+
+```tsx live
+import * as Beta from '@salutejs/sdds-cs/beta';
+
+export function App() {
+    return (
+        <div style={{ width: '20rem', maxWidth: '100%' }}>
+            <Beta.Mask
+                label={{ value: 'Код документа' }}
+                mask={{
+                    pattern: 'NN-0000',
+                    definitions: { N: /[A-Z]/ },
+                    guide: '_',
+                    visibility: 'always',
+                }}
+            />
+        </div>
+    );
+}
+```
+
+### Пользовательский форматтер
+
+Для собственной логики форматирования передайте `MaskFormatterOptions` с функцией `format`. Свойства `pattern`, `guide`, `definitions` и `showPrefix` в этом режиме недоступны; `visibility` можно использовать по-прежнему.
+
+Функция `format` получает текущее значение, выделение и вставляемый текст, а возвращает новое значение и положение каретки:
+
+```ts
+type MaskFormatInput = {
+    value: string;
+    selection: { start: number; end: number };
+    input?: string;
+};
+
+type MaskFormatResult = {
+    value: string;
+    selection: { start: number; end: number };
+    maskedValue?: string;
+};
+```
+
+`input` равен пустой строке при удалении и `undefined` при внешнем обновлении значения. Необязательный `maskedValue` позволяет задать полное отображаемое представление отдельно от передаваемого наружу `value`.
+
+Пример пользовательского форматтера, который переводит код в верхний регистр:
+
+```tsx live
+import * as Beta from '@salutejs/sdds-cs/beta';
+
+export function App() {
+    const uppercaseFormat = ({ value, selection, input }) => {
+        const nextValue =
+            input === undefined ? value : value.slice(0, selection.start) + input + value.slice(selection.end);
+        const caret = input === undefined ? selection.start : selection.start + input.length;
+        const formattedValue = nextValue.toUpperCase();
+
+        return {
+            value: formattedValue,
+            selection: { start: caret, end: caret },
+        };
+    };
+
+    return (
+        <div style={{ width: '20rem', maxWidth: '100%' }}>
+            <Beta.Mask
+                label={{ value: 'Код документа' }}
+                caption="Буквы автоматически переводятся в верхний регистр"
+                placeholder="Введите код"
+                mask={{ format: uppercaseFormat, visibility: 'never' }}
+            />
+        </div>
+    );
+}
+```
+
+## Примеры
+
+<Tabs>
+    <TabItem value="patterns" label="Шаблоны" default>
+        Шаблон задаётся свойством `mask`. Символы, не входящие в список обозначений, становятся постоянной частью значения.
+
+        | Обозначение | Описание |
+        |-------------|----------|
+        | `0` | Любая цифра от 0 до 9 |
+        | `a` | Латинская буква A–Z или a–z |
+        | `я` | Кириллическая буква А–Я, а–я, Ё или ё |
+        | `*` | Любой символ |
+        | `\` | Экранирование следующего символа, например `\a` означает постоянную букву «a» |
+
+        ```tsx live
+        import * as Beta from '@salutejs/sdds-cs/beta';
+
+        export function App() {
+            return (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '20rem', maxWidth: '100%' }}>
+                    <Beta.Mask
+                        label={{ value: 'Телефон' }}
+                        mask={{ pattern: '+7 (000) 000-00-00', guide: '_', visibility: 'always', showPrefix: true }}
+                    />
+                    <Beta.Mask
+                        label={{ value: 'Дата' }}
+                        mask={{ pattern: '00/00/0000', guide: 'DD/MM/YYYY', visibility: 'always' }}
+                    />
+                    <Beta.Mask
+                        label={{ value: 'Время' }}
+                        mask={{ pattern: '00:00', guide: '_', visibility: 'focus' }}
+                        placeholder="ЧЧ:ММ"
+                    />
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+    <TabItem value="guide" label="Guide и visibility">
+        `guide` задаёт направляющую для незаполненных позиций. Можно передать один повторяющийся символ или строку, длина которой совпадает с видимой длиной шаблона. По умолчанию используется `_`.
+
+        `visibility` определяет, когда показывается направляющая:
+        - `focus` — только при фокусе, значение по умолчанию;
+        - `always` — всегда;
+        - `never` — не показывать.
+
+        `showPrefix` дополнительно показывает постоянную часть шаблона перед первой позицией ввода, даже когда поле пустое.
+
+        ```tsx live
+        import * as Beta from '@salutejs/sdds-cs/beta';
+
+        export function App() {
+            return (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '20rem', maxWidth: '100%' }}>
+                    <Beta.Mask
+                        label={{ value: 'При фокусе' }}
+                        mask={{ pattern: '00-00', guide: '_', visibility: 'focus' }}
+                    />
+                    <Beta.Mask
+                        label={{ value: 'Всегда' }}
+                        mask={{ pattern: '00-00', guide: '0', visibility: 'always' }}
+                    />
+                    <Beta.Mask
+                        label={{ value: 'Без направляющей' }}
+                        mask={{ pattern: '00-00', visibility: 'never' }}
+                        placeholder="00-00"
+                    />
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+    <TabItem value="appearance" label="Appearance и размеры">
+        `DefaultLabelOuter` поддерживает размеры `m` и `s`. `ClearLabelOuter` поддерживает размер `s` и отображается с нижней линией вместо заливки поля.
+
+        ```tsx live
+        import * as Beta from '@salutejs/sdds-cs/beta';
+
+        export function App() {
+            return (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '20rem', maxWidth: '100%' }}>
+                    <Beta.Mask
+                        appearance="DefaultLabelOuter"
+                        size="m"
+                        label={{ value: 'Default M' }}
+                        mask="00/00/0000"
+                    />
+                    <Beta.Mask
+                        appearance="DefaultLabelOuter"
+                        size="s"
+                        label={{ value: 'Default S' }}
+                        mask="00/00/0000"
+                    />
+                    <Beta.Mask
+                        appearance="ClearLabelOuter"
+                        label={{ value: 'Clear S' }}
+                        mask="00/00/0000"
+                    />
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+    <TabItem value="controlled" label="Управляемое значение">
+        Для управляемого режима передайте `value` и `onValueChange`. Колбэк получает:
+        - `value` — форматированное значение без незаполненного окончания маски;
+        - `maskedValue` — полную строку, включая разделители и незаполненную часть направляющей.
+
+        ```tsx live
+        import { useState } from 'react';
+        import * as Beta from '@salutejs/sdds-cs/beta';
+
+        export function App() {
+            const [value, setValue] = useState('');
+
+            return (
+                <div style={{ width: '20rem', maxWidth: '100%' }}>
+                    <Beta.Mask
+                        label={{ value: 'Телефон' }}
+                        value={value}
+                        onValueChange={(next) => setValue(next.value)}
+                        mask={{ pattern: '+7 (000) 000-00-00', guide: '_', visibility: 'always' }}
+                        caption={`Текущее значение: ${value || 'пусто'}`}
+                    />
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+    <TabItem value="validation" label="Validation state">
+        Свойство `validationState` принимает значения `default` и `error`. Текст ошибки можно передать через `caption`.
+
+        ```tsx live
+        import * as Beta from '@salutejs/sdds-cs/beta';
+
+        export function App() {
+            return (
+                <div style={{ width: '20rem', maxWidth: '100%' }}>
+                    <Beta.Mask
+                        label={{ value: 'Дата' }}
+                        validationState="error"
+                        caption="Проверьте введённое значение"
+                        mask={{ pattern: '00/00/0000', guide: '_', visibility: 'always' }}
+                    />
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+
+</Tabs>
+
+## API
+
+<PropsTable name="MaskBeta" />
