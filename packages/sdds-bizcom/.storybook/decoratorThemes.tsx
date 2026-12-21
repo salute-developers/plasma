@@ -2,13 +2,13 @@ import React from 'react';
 import type { Decorator } from '@storybook/react-vite';
 import { createGlobalStyle } from 'styled-components';
 import {
-    sdds_bizcom__light,
-    sdds_bizcom__dark,
-    sdds_procom__light,
-    sdds_procom__dark,
-    sdds_bcp__light,
-    sdds_bcp__dark,
-} from '@salutejs/sdds-themes';
+    sdds_bizcom_default__light,
+    sdds_bizcom_default__dark,
+    sdds_procom_default__light,
+    sdds_procom_default__dark,
+    sdds_bcp_default__light,
+    sdds_bcp_default__dark,
+} from '@sddsjs/sdds_bizcom';
 
 import { ViewContainer } from '../src/components/ViewContainer/ViewContainer';
 
@@ -44,12 +44,12 @@ export const ON_DARK_MODE = 'onDark';
 export const ON_LIGHT_MODE = 'onLight';
 
 const themes = {
-    [SDDS_BIZCOM_LIGHT_THEME]: createGlobalStyle(sdds_bizcom__light),
-    [SDDS_BIZCOM_DARK_THEME]: createGlobalStyle(sdds_bizcom__dark),
-    [SDDS_PROCOM_LIGHT_THEME]: createGlobalStyle(sdds_procom__light),
-    [SDDS_PROCOM_DARK_THEME]: createGlobalStyle(sdds_procom__dark),
-    [SDDS_BCP_LIGHT_THEME]: createGlobalStyle(sdds_bcp__light),
-    [SDDS_BCP_DARK_THEME]: createGlobalStyle(sdds_bcp__dark),
+    [SDDS_BIZCOM_LIGHT_THEME]: createGlobalStyle(sdds_bizcom_default__light),
+    [SDDS_BIZCOM_DARK_THEME]: createGlobalStyle(sdds_bizcom_default__dark),
+    [SDDS_PROCOM_LIGHT_THEME]: createGlobalStyle(sdds_procom_default__light),
+    [SDDS_PROCOM_DARK_THEME]: createGlobalStyle(sdds_procom_default__dark),
+    [SDDS_BCP_LIGHT_THEME]: createGlobalStyle(sdds_bcp_default__light),
+    [SDDS_BCP_DARK_THEME]: createGlobalStyle(sdds_bcp_default__dark),
 };
 
 type ViewType = {

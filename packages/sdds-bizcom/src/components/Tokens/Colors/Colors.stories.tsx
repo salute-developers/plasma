@@ -1,13 +1,13 @@
 import React, { FC } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import {
-    sdds_bizcom__dark,
-    sdds_bizcom__light,
-    sdds_procom__light,
-    sdds_procom__dark,
-    sdds_bcp__light,
-    sdds_bcp__dark,
-} from '@salutejs/sdds-themes/es/themes';
+    sdds_bizcom_default__dark,
+    sdds_bizcom_default__light,
+    sdds_procom_default__light,
+    sdds_procom_default__dark,
+    sdds_bcp_default__light,
+    sdds_bcp_default__dark,
+} from '@sddsjs/sdds_bizcom';
 import { InSpacingDecorator, getGroupedTokens, upperFirstLetter } from '@salutejs/plasma-sb-utils';
 import type { GroupedTokens, TokenData } from '@salutejs/plasma-sb-utils';
 import { cx } from '@salutejs/plasma-new-hope/styled-components';
@@ -50,12 +50,12 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, GroupedTokens> = {
-    'sdds-bizcom:light': getGroupedTokens(sdds_bizcom__light[0]),
-    'sdds-bizcom:dark': getGroupedTokens(sdds_bizcom__dark[0]),
-    'sdds-procom:light': getGroupedTokens(sdds_procom__light[0]),
-    'sdds-procom:dark': getGroupedTokens(sdds_procom__dark[0]),
-    'sdds-bcp:light': getGroupedTokens(sdds_bcp__light[0]),
-    'sdds-bcp:dark': getGroupedTokens(sdds_bcp__dark[0]),
+    'sdds-bizcom:light': getGroupedTokens(sdds_bizcom_default__light[0]),
+    'sdds-bizcom:dark': getGroupedTokens(sdds_bizcom_default__dark[0]),
+    'sdds-procom:light': getGroupedTokens(sdds_procom_default__light[0]),
+    'sdds-procom:dark': getGroupedTokens(sdds_procom_default__dark[0]),
+    'sdds-bcp:light': getGroupedTokens(sdds_bcp_default__light[0]),
+    'sdds-bcp:dark': getGroupedTokens(sdds_bcp_default__dark[0]),
 };
 
 const ColorTokenData: FC<ColorTokenDataProps> = ({
