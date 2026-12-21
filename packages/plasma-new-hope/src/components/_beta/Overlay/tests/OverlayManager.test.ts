@@ -295,6 +295,95 @@ describe('OverlayManager', () => {
         expect(closeTooltip).toHaveBeenCalledTimes(1);
     });
 
+    it('gives Escape to the modal chain when a background layer opens later', () => {
+        const manager = new OverlayManager();
+        const closeModal = vi.fn();
+        const closeInner = vi.fn();
+        const closeBackground = vi.fn();
+
+        manager.register({ id: 'modal', type: 'modal', modal: true, onCloseRequest: closeModal });
+        manager.register({
+            id: 'inner',
+            type: 'popover',
+            ownerId: 'modal',
+            onCloseRequest: closeInner,
+        });
+        manager.register({
+            id: 'background',
+            type: 'popover',
+            closeOnModal: false,
+            onCloseRequest: closeBackground,
+        });
+
+        pressKey('Escape');
+
+        expect(closeInner).toHaveBeenCalledTimes(1);
+        expect(closeInner).toHaveBeenCalledWith('escape');
+        expect(closeModal).not.toHaveBeenCalled();
+        expect(closeBackground).not.toHaveBeenCalled();
+
+        manager.unregister('inner');
+        pressKey('Escape');
+
+        expect(closeModal).toHaveBeenCalledTimes(1);
+        expect(closeModal).toHaveBeenCalledWith('escape');
+        expect(closeBackground).not.toHaveBeenCalled();
+    });
+
+    it('does not pass Escape from a modal to a later background layer', () => {
+        const manager = new OverlayManager();
+        const closeModal = vi.fn();
+        const closeBackground = vi.fn();
+
+        manager.register({ id: 'modal', type: 'modal', modal: true, onCloseRequest: closeModal });
+        manager.register({
+            id: 'background',
+            type: 'tooltip',
+            closeOnModal: false,
+            onCloseRequest: closeBackground,
+        });
+
+        const event = pressKey('Escape');
+
+        expect(closeModal).toHaveBeenCalledWith('escape');
+        expect(closeBackground).not.toHaveBeenCalled();
+        expect(event.defaultPrevented).toBe(true);
+    });
+
+    it('passes Escape over layers without closeOnEscape', () => {
+        const manager = new OverlayManager();
+        const closePopover = vi.fn();
+        const closeToast = vi.fn();
+
+        manager.register({ id: 'popover', type: 'popover', onCloseRequest: closePopover });
+        manager.register({ id: 'toast', type: 'toast', closeOnEscape: false, onCloseRequest: closeToast });
+
+        pressKey('Escape');
+
+        expect(closePopover).toHaveBeenCalledWith('escape');
+        expect(closeToast).not.toHaveBeenCalled();
+
+        manager.unregister('popover');
+
+        const event = pressKey('Escape');
+
+        expect(closeToast).not.toHaveBeenCalled();
+        expect(event.defaultPrevented).toBe(false);
+    });
+
+    it('keeps layers with closeOnModal open when a modal opens', () => {
+        const manager = new OverlayManager();
+        const closePopover = vi.fn();
+        const closeToast = vi.fn();
+
+        manager.register({ id: 'popover', type: 'popover', group: 'popover', onCloseRequest: closePopover });
+        manager.register({ id: 'toast', type: 'toast', closeOnModal: false, onCloseRequest: closeToast });
+        manager.register({ id: 'modal', type: 'modal', modal: true, onCloseRequest: vi.fn() });
+
+        expect(closePopover).toHaveBeenCalledWith('replace');
+        expect(closeToast).not.toHaveBeenCalled();
+    });
+
     it('ignores Escape already handled by layer content', () => {
         document.addEventListener('keydown', (event) => event.preventDefault());
 

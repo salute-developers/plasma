@@ -36,6 +36,16 @@ type UseOverlayLayerParams = {
      * @default true
      */
     closeOnOutside?: boolean;
+    /**
+     * Получать необработанный Escape в Managed.
+     * @default true
+     */
+    closeOnEscape?: boolean;
+    /**
+     * Закрывать немодальный слой при открытии модального в Managed.
+     * @default true
+     */
+    closeOnModal?: boolean;
 };
 
 type OverlayLayerProviderProps = {
@@ -55,6 +65,8 @@ export const useOverlayLayer = ({
     lockScroll = false,
     modal = false,
     closeOnOutside = true,
+    closeOnEscape = true,
+    closeOnModal = true,
     onCloseRequest,
 }: UseOverlayLayerParams) => {
     const context = useOverlayContext();
@@ -99,6 +111,8 @@ export const useOverlayLayer = ({
             root: rootRef.current,
             reference: referenceRef.current,
             closeOnOutside,
+            closeOnEscape,
+            closeOnModal,
             onCloseRequest: (reason) => onCloseRequestRef.current(reason),
         });
 

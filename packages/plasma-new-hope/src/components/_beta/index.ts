@@ -7,4 +7,6 @@ export * from './Input';
 export * from './TextField';
 export * from './Mask';
 export * from './Modal';
+export * from './Notification';
+export * from './Toast';
 export * from './Overlay';
