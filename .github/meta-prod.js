@@ -33,15 +33,13 @@ module.exports = {
         scope: [...commonScope, 'plasma-themes'],
     },
     'plasma-web': {
-        scope: [
-            ...commonScope,
-            'plasma-themes',
-            'plasma-docs-ui',
-            'plasma-web-docs',
-        ],
+        scope: [...commonScope, 'plasma-themes', 'plasma-docs-ui', 'plasma-web-docs'],
     },
     'sdds-serv': {
         scope: [...commonScope, 'plasma-docs-ui', 'sdds-serv-docs'],
+    },
+    'sdds-india': {
+        scope: [...commonScope],
     },
     'sdds-dfa': {
         scope: [...commonScope, 'plasma-docs-ui', 'sdds-dfa-docs'],
