@@ -3303,7 +3303,7 @@ export const spacing6x = 'var(--spacing-6x, 12px)';
 /** spacing 8x */
 export const spacing8x = 'var(--spacing-8x, 16px)';
 
-/** typography s body-l-bold */
+/** typography extra-s body-l-bold */
 export const bodyLBold = {
     fontFamily: 'var(--plasma-typo-body-l-bold-font-family)',
     fontSize: 'var(--plasma-typo-body-l-bold-font-size)',
@@ -3313,7 +3313,7 @@ export const bodyLBold = {
     lineHeight: 'var(--plasma-typo-body-l-bold-line-height)',
 };
 
-/** typography s body-l-medium */
+/** typography extra-s body-l-medium */
 export const bodyLMedium = {
     fontFamily: 'var(--plasma-typo-body-l-medium-font-family)',
     fontSize: 'var(--plasma-typo-body-l-medium-font-size)',
@@ -3323,7 +3323,7 @@ export const bodyLMedium = {
     lineHeight: 'var(--plasma-typo-body-l-medium-line-height)',
 };
 
-/** typography s body-l */
+/** typography extra-s body-l */
 export const bodyL = {
     fontFamily: 'var(--plasma-typo-body-l-font-family)',
     fontSize: 'var(--plasma-typo-body-l-font-size)',
@@ -3333,7 +3333,7 @@ export const bodyL = {
     lineHeight: 'var(--plasma-typo-body-l-line-height)',
 };
 
-/** typography s body-m-bold */
+/** typography extra-s body-m-bold */
 export const bodyMBold = {
     fontFamily: 'var(--plasma-typo-body-m-bold-font-family)',
     fontSize: 'var(--plasma-typo-body-m-bold-font-size)',
@@ -3343,7 +3343,7 @@ export const bodyMBold = {
     lineHeight: 'var(--plasma-typo-body-m-bold-line-height)',
 };
 
-/** typography s body-m-medium */
+/** typography extra-s body-m-medium */
 export const bodyMMedium = {
     fontFamily: 'var(--plasma-typo-body-m-medium-font-family)',
     fontSize: 'var(--plasma-typo-body-m-medium-font-size)',
@@ -3353,7 +3353,7 @@ export const bodyMMedium = {
     lineHeight: 'var(--plasma-typo-body-m-medium-line-height)',
 };
 
-/** typography s body-m */
+/** typography extra-s body-m */
 export const bodyM = {
     fontFamily: 'var(--plasma-typo-body-m-font-family)',
     fontSize: 'var(--plasma-typo-body-m-font-size)',
@@ -3363,7 +3363,7 @@ export const bodyM = {
     lineHeight: 'var(--plasma-typo-body-m-line-height)',
 };
 
-/** typography s body-s-bold */
+/** typography extra-s body-s-bold */
 export const bodySBold = {
     fontFamily: 'var(--plasma-typo-body-s-bold-font-family)',
     fontSize: 'var(--plasma-typo-body-s-bold-font-size)',
@@ -3373,7 +3373,7 @@ export const bodySBold = {
     lineHeight: 'var(--plasma-typo-body-s-bold-line-height)',
 };
 
-/** typography s body-s-medium */
+/** typography extra-s body-s-medium */
 export const bodySMedium = {
     fontFamily: 'var(--plasma-typo-body-s-medium-font-family)',
     fontSize: 'var(--plasma-typo-body-s-medium-font-size)',
@@ -3383,7 +3383,7 @@ export const bodySMedium = {
     lineHeight: 'var(--plasma-typo-body-s-medium-line-height)',
 };
 
-/** typography s body-s */
+/** typography extra-s body-s */
 export const bodyS = {
     fontFamily: 'var(--plasma-typo-body-s-font-family)',
     fontSize: 'var(--plasma-typo-body-s-font-size)',
@@ -3393,7 +3393,7 @@ export const bodyS = {
     lineHeight: 'var(--plasma-typo-body-s-line-height)',
 };
 
-/** typography s body-xs-bold */
+/** typography extra-s body-xs-bold */
 export const bodyXSBold = {
     fontFamily: 'var(--plasma-typo-body-xs-bold-font-family)',
     fontSize: 'var(--plasma-typo-body-xs-bold-font-size)',
@@ -3403,7 +3403,7 @@ export const bodyXSBold = {
     lineHeight: 'var(--plasma-typo-body-xs-bold-line-height)',
 };
 
-/** typography s body-xs-medium */
+/** typography extra-s body-xs-medium */
 export const bodyXSMedium = {
     fontFamily: 'var(--plasma-typo-body-xs-medium-font-family)',
     fontSize: 'var(--plasma-typo-body-xs-medium-font-size)',
@@ -3413,7 +3413,7 @@ export const bodyXSMedium = {
     lineHeight: 'var(--plasma-typo-body-xs-medium-line-height)',
 };
 
-/** typography s body-xs */
+/** typography extra-s body-xs */
 export const bodyXS = {
     fontFamily: 'var(--plasma-typo-body-xs-font-family)',
     fontSize: 'var(--plasma-typo-body-xs-font-size)',
@@ -3423,7 +3423,7 @@ export const bodyXS = {
     lineHeight: 'var(--plasma-typo-body-xs-line-height)',
 };
 
-/** typography s body-xxs-bold */
+/** typography extra-s body-xxs-bold */
 export const bodyXXSBold = {
     fontFamily: 'var(--plasma-typo-body-xxs-bold-font-family)',
     fontSize: 'var(--plasma-typo-body-xxs-bold-font-size)',
@@ -3433,7 +3433,7 @@ export const bodyXXSBold = {
     lineHeight: 'var(--plasma-typo-body-xxs-bold-line-height)',
 };
 
-/** typography s body-xxs-medium */
+/** typography extra-s body-xxs-medium */
 export const bodyXXSMedium = {
     fontFamily: 'var(--plasma-typo-body-xxs-medium-font-family)',
     fontSize: 'var(--plasma-typo-body-xxs-medium-font-size)',
@@ -3443,7 +3443,7 @@ export const bodyXXSMedium = {
     lineHeight: 'var(--plasma-typo-body-xxs-medium-line-height)',
 };
 
-/** typography s body-xxs */
+/** typography extra-s body-xxs */
 export const bodyXXS = {
     fontFamily: 'var(--plasma-typo-body-xxs-font-family)',
     fontSize: 'var(--plasma-typo-body-xxs-font-size)',
@@ -3453,7 +3453,7 @@ export const bodyXXS = {
     lineHeight: 'var(--plasma-typo-body-xxs-line-height)',
 };
 
-/** typography s display-l-bold */
+/** typography extra-s display-l-bold */
 export const dsplLBold = {
     fontFamily: 'var(--plasma-typo-dspl-l-bold-font-family)',
     fontSize: 'var(--plasma-typo-dspl-l-bold-font-size)',
@@ -3463,7 +3463,7 @@ export const dsplLBold = {
     lineHeight: 'var(--plasma-typo-dspl-l-bold-line-height)',
 };
 
-/** typography s display-l-medium */
+/** typography extra-s display-l-medium */
 export const dsplLMedium = {
     fontFamily: 'var(--plasma-typo-dspl-l-medium-font-family)',
     fontSize: 'var(--plasma-typo-dspl-l-medium-font-size)',
@@ -3473,7 +3473,7 @@ export const dsplLMedium = {
     lineHeight: 'var(--plasma-typo-dspl-l-medium-line-height)',
 };
 
-/** typography s display-l */
+/** typography extra-s display-l */
 export const dsplL = {
     fontFamily: 'var(--plasma-typo-dspl-l-font-family)',
     fontSize: 'var(--plasma-typo-dspl-l-font-size)',
@@ -3483,7 +3483,7 @@ export const dsplL = {
     lineHeight: 'var(--plasma-typo-dspl-l-line-height)',
 };
 
-/** typography s display-m-bold */
+/** typography extra-s display-m-bold */
 export const dsplMBold = {
     fontFamily: 'var(--plasma-typo-dspl-m-bold-font-family)',
     fontSize: 'var(--plasma-typo-dspl-m-bold-font-size)',
@@ -3493,7 +3493,7 @@ export const dsplMBold = {
     lineHeight: 'var(--plasma-typo-dspl-m-bold-line-height)',
 };
 
-/** typography s display-m-medium */
+/** typography extra-s display-m-medium */
 export const dsplMMedium = {
     fontFamily: 'var(--plasma-typo-dspl-m-medium-font-family)',
     fontSize: 'var(--plasma-typo-dspl-m-medium-font-size)',
@@ -3503,7 +3503,7 @@ export const dsplMMedium = {
     lineHeight: 'var(--plasma-typo-dspl-m-medium-line-height)',
 };
 
-/** typography s display-m */
+/** typography extra-s display-m */
 export const dsplM = {
     fontFamily: 'var(--plasma-typo-dspl-m-font-family)',
     fontSize: 'var(--plasma-typo-dspl-m-font-size)',
@@ -3513,7 +3513,7 @@ export const dsplM = {
     lineHeight: 'var(--plasma-typo-dspl-m-line-height)',
 };
 
-/** typography s display-s-bold */
+/** typography extra-s display-s-bold */
 export const dsplSBold = {
     fontFamily: 'var(--plasma-typo-dspl-s-bold-font-family)',
     fontSize: 'var(--plasma-typo-dspl-s-bold-font-size)',
@@ -3523,7 +3523,7 @@ export const dsplSBold = {
     lineHeight: 'var(--plasma-typo-dspl-s-bold-line-height)',
 };
 
-/** typography s display-s-medium */
+/** typography extra-s display-s-medium */
 export const dsplSMedium = {
     fontFamily: 'var(--plasma-typo-dspl-s-medium-font-family)',
     fontSize: 'var(--plasma-typo-dspl-s-medium-font-size)',
@@ -3533,7 +3533,7 @@ export const dsplSMedium = {
     lineHeight: 'var(--plasma-typo-dspl-s-medium-line-height)',
 };
 
-/** typography s display-s */
+/** typography extra-s display-s */
 export const dsplS = {
     fontFamily: 'var(--plasma-typo-dspl-s-font-family)',
     fontSize: 'var(--plasma-typo-dspl-s-font-size)',
@@ -3543,7 +3543,7 @@ export const dsplS = {
     lineHeight: 'var(--plasma-typo-dspl-s-line-height)',
 };
 
-/** typography s header-h1-bold */
+/** typography extra-s header-h1-bold */
 export const h1Bold = {
     fontFamily: 'var(--plasma-typo-h1-bold-font-family)',
     fontSize: 'var(--plasma-typo-h1-bold-font-size)',
@@ -3553,7 +3553,7 @@ export const h1Bold = {
     lineHeight: 'var(--plasma-typo-h1-bold-line-height)',
 };
 
-/** typography s header-h1-medium */
+/** typography extra-s header-h1-medium */
 export const h1Medium = {
     fontFamily: 'var(--plasma-typo-h1-medium-font-family)',
     fontSize: 'var(--plasma-typo-h1-medium-font-size)',
@@ -3563,7 +3563,7 @@ export const h1Medium = {
     lineHeight: 'var(--plasma-typo-h1-medium-line-height)',
 };
 
-/** typography s header-h1 */
+/** typography extra-s header-h1 */
 export const h1 = {
     fontFamily: 'var(--plasma-typo-h1-font-family)',
     fontSize: 'var(--plasma-typo-h1-font-size)',
@@ -3573,7 +3573,7 @@ export const h1 = {
     lineHeight: 'var(--plasma-typo-h1-line-height)',
 };
 
-/** typography s header-h2-bold */
+/** typography extra-s header-h2-bold */
 export const h2Bold = {
     fontFamily: 'var(--plasma-typo-h2-bold-font-family)',
     fontSize: 'var(--plasma-typo-h2-bold-font-size)',
@@ -3583,7 +3583,7 @@ export const h2Bold = {
     lineHeight: 'var(--plasma-typo-h2-bold-line-height)',
 };
 
-/** typography s header-h2-medium */
+/** typography extra-s header-h2-medium */
 export const h2Medium = {
     fontFamily: 'var(--plasma-typo-h2-medium-font-family)',
     fontSize: 'var(--plasma-typo-h2-medium-font-size)',
@@ -3593,7 +3593,7 @@ export const h2Medium = {
     lineHeight: 'var(--plasma-typo-h2-medium-line-height)',
 };
 
-/** typography s header-h2 */
+/** typography extra-s header-h2 */
 export const h2 = {
     fontFamily: 'var(--plasma-typo-h2-font-family)',
     fontSize: 'var(--plasma-typo-h2-font-size)',
@@ -3603,7 +3603,7 @@ export const h2 = {
     lineHeight: 'var(--plasma-typo-h2-line-height)',
 };
 
-/** typography s header-h3-bold */
+/** typography extra-s header-h3-bold */
 export const h3Bold = {
     fontFamily: 'var(--plasma-typo-h3-bold-font-family)',
     fontSize: 'var(--plasma-typo-h3-bold-font-size)',
@@ -3613,7 +3613,7 @@ export const h3Bold = {
     lineHeight: 'var(--plasma-typo-h3-bold-line-height)',
 };
 
-/** typography s header-h3-medium */
+/** typography extra-s header-h3-medium */
 export const h3Medium = {
     fontFamily: 'var(--plasma-typo-h3-medium-font-family)',
     fontSize: 'var(--plasma-typo-h3-medium-font-size)',
@@ -3623,7 +3623,7 @@ export const h3Medium = {
     lineHeight: 'var(--plasma-typo-h3-medium-line-height)',
 };
 
-/** typography s header-h3 */
+/** typography extra-s header-h3 */
 export const h3 = {
     fontFamily: 'var(--plasma-typo-h3-font-family)',
     fontSize: 'var(--plasma-typo-h3-font-size)',
@@ -3633,7 +3633,7 @@ export const h3 = {
     lineHeight: 'var(--plasma-typo-h3-line-height)',
 };
 
-/** typography s header-h4-bold */
+/** typography extra-s header-h4-bold */
 export const h4Bold = {
     fontFamily: 'var(--plasma-typo-h4-bold-font-family)',
     fontSize: 'var(--plasma-typo-h4-bold-font-size)',
@@ -3643,7 +3643,7 @@ export const h4Bold = {
     lineHeight: 'var(--plasma-typo-h4-bold-line-height)',
 };
 
-/** typography s header-h4-medium */
+/** typography extra-s header-h4-medium */
 export const h4Medium = {
     fontFamily: 'var(--plasma-typo-h4-medium-font-family)',
     fontSize: 'var(--plasma-typo-h4-medium-font-size)',
@@ -3653,7 +3653,7 @@ export const h4Medium = {
     lineHeight: 'var(--plasma-typo-h4-medium-line-height)',
 };
 
-/** typography s header-h4 */
+/** typography extra-s header-h4 */
 export const h4 = {
     fontFamily: 'var(--plasma-typo-h4-font-family)',
     fontSize: 'var(--plasma-typo-h4-font-size)',
@@ -3663,7 +3663,7 @@ export const h4 = {
     lineHeight: 'var(--plasma-typo-h4-line-height)',
 };
 
-/** typography s header-h5-bold */
+/** typography extra-s header-h5-bold */
 export const h5Bold = {
     fontFamily: 'var(--plasma-typo-h5-bold-font-family)',
     fontSize: 'var(--plasma-typo-h5-bold-font-size)',
@@ -3673,7 +3673,7 @@ export const h5Bold = {
     lineHeight: 'var(--plasma-typo-h5-bold-line-height)',
 };
 
-/** typography s header-h5-medium */
+/** typography extra-s header-h5-medium */
 export const h5Medium = {
     fontFamily: 'var(--plasma-typo-h5-medium-font-family)',
     fontSize: 'var(--plasma-typo-h5-medium-font-size)',
@@ -3683,7 +3683,7 @@ export const h5Medium = {
     lineHeight: 'var(--plasma-typo-h5-medium-line-height)',
 };
 
-/** typography s header-h5 */
+/** typography extra-s header-h5 */
 export const h5 = {
     fontFamily: 'var(--plasma-typo-h5-font-family)',
     fontSize: 'var(--plasma-typo-h5-font-size)',
@@ -3693,7 +3693,7 @@ export const h5 = {
     lineHeight: 'var(--plasma-typo-h5-line-height)',
 };
 
-/** typography s header-h6-bold */
+/** typography extra-s header-h6-bold */
 export const h6Bold = {
     fontFamily: 'var(--plasma-typo-h6-bold-font-family)',
     fontSize: 'var(--plasma-typo-h6-bold-font-size)',
@@ -3703,7 +3703,7 @@ export const h6Bold = {
     lineHeight: 'var(--plasma-typo-h6-bold-line-height)',
 };
 
-/** typography s header-h6-medium */
+/** typography extra-s header-h6-medium */
 export const h6Medium = {
     fontFamily: 'var(--plasma-typo-h6-medium-font-family)',
     fontSize: 'var(--plasma-typo-h6-medium-font-size)',
@@ -3713,7 +3713,7 @@ export const h6Medium = {
     lineHeight: 'var(--plasma-typo-h6-medium-line-height)',
 };
 
-/** typography s header-h6 */
+/** typography extra-s header-h6 */
 export const h6 = {
     fontFamily: 'var(--plasma-typo-h6-font-family)',
     fontSize: 'var(--plasma-typo-h6-font-size)',
@@ -3723,7 +3723,7 @@ export const h6 = {
     lineHeight: 'var(--plasma-typo-h6-line-height)',
 };
 
-/** typography s text-l-bold */
+/** typography extra-s text-l-bold */
 export const textLBold = {
     fontFamily: 'var(--plasma-typo-text-l-bold-font-family)',
     fontSize: 'var(--plasma-typo-text-l-bold-font-size)',
@@ -3733,7 +3733,7 @@ export const textLBold = {
     lineHeight: 'var(--plasma-typo-text-l-bold-line-height)',
 };
 
-/** typography s text-l-medium */
+/** typography extra-s text-l-medium */
 export const textLMedium = {
     fontFamily: 'var(--plasma-typo-text-l-medium-font-family)',
     fontSize: 'var(--plasma-typo-text-l-medium-font-size)',
@@ -3743,7 +3743,7 @@ export const textLMedium = {
     lineHeight: 'var(--plasma-typo-text-l-medium-line-height)',
 };
 
-/** typography s text-l */
+/** typography extra-s text-l */
 export const textL = {
     fontFamily: 'var(--plasma-typo-text-l-font-family)',
     fontSize: 'var(--plasma-typo-text-l-font-size)',
@@ -3753,7 +3753,7 @@ export const textL = {
     lineHeight: 'var(--plasma-typo-text-l-line-height)',
 };
 
-/** typography s text-m-bold */
+/** typography extra-s text-m-bold */
 export const textMBold = {
     fontFamily: 'var(--plasma-typo-text-m-bold-font-family)',
     fontSize: 'var(--plasma-typo-text-m-bold-font-size)',
@@ -3763,7 +3763,7 @@ export const textMBold = {
     lineHeight: 'var(--plasma-typo-text-m-bold-line-height)',
 };
 
-/** typography s text-m-medium */
+/** typography extra-s text-m-medium */
 export const textMMedium = {
     fontFamily: 'var(--plasma-typo-text-m-medium-font-family)',
     fontSize: 'var(--plasma-typo-text-m-medium-font-size)',
@@ -3773,7 +3773,7 @@ export const textMMedium = {
     lineHeight: 'var(--plasma-typo-text-m-medium-line-height)',
 };
 
-/** typography s text-m */
+/** typography extra-s text-m */
 export const textM = {
     fontFamily: 'var(--plasma-typo-text-m-font-family)',
     fontSize: 'var(--plasma-typo-text-m-font-size)',
@@ -3783,7 +3783,7 @@ export const textM = {
     lineHeight: 'var(--plasma-typo-text-m-line-height)',
 };
 
-/** typography s text-s-bold */
+/** typography extra-s text-s-bold */
 export const textSBold = {
     fontFamily: 'var(--plasma-typo-text-s-bold-font-family)',
     fontSize: 'var(--plasma-typo-text-s-bold-font-size)',
@@ -3793,7 +3793,7 @@ export const textSBold = {
     lineHeight: 'var(--plasma-typo-text-s-bold-line-height)',
 };
 
-/** typography s text-s-medium */
+/** typography extra-s text-s-medium */
 export const textSMedium = {
     fontFamily: 'var(--plasma-typo-text-s-medium-font-family)',
     fontSize: 'var(--plasma-typo-text-s-medium-font-size)',
@@ -3803,7 +3803,7 @@ export const textSMedium = {
     lineHeight: 'var(--plasma-typo-text-s-medium-line-height)',
 };
 
-/** typography s text-s */
+/** typography extra-s text-s */
 export const textS = {
     fontFamily: 'var(--plasma-typo-text-s-font-family)',
     fontSize: 'var(--plasma-typo-text-s-font-size)',
@@ -3813,7 +3813,7 @@ export const textS = {
     lineHeight: 'var(--plasma-typo-text-s-line-height)',
 };
 
-/** typography s text-slim-bold */
+/** typography extra-s text-slim-bold */
 export const textSlimBold = {
     fontFamily: 'var(--plasma-typo-text-slim-bold-font-family)',
     fontSize: 'var(--plasma-typo-text-slim-bold-font-size)',
@@ -3823,7 +3823,7 @@ export const textSlimBold = {
     lineHeight: 'var(--plasma-typo-text-slim-bold-line-height)',
 };
 
-/** typography s text-slim-medium */
+/** typography extra-s text-slim-medium */
 export const textSlimMedium = {
     fontFamily: 'var(--plasma-typo-text-slim-medium-font-family)',
     fontSize: 'var(--plasma-typo-text-slim-medium-font-size)',
@@ -3833,7 +3833,7 @@ export const textSlimMedium = {
     lineHeight: 'var(--plasma-typo-text-slim-medium-line-height)',
 };
 
-/** typography s text-slim */
+/** typography extra-s text-slim */
 export const textSlim = {
     fontFamily: 'var(--plasma-typo-text-slim-font-family)',
     fontSize: 'var(--plasma-typo-text-slim-font-size)',
@@ -3843,7 +3843,7 @@ export const textSlim = {
     lineHeight: 'var(--plasma-typo-text-slim-line-height)',
 };
 
-/** typography s text-xs-bold */
+/** typography extra-s text-xs-bold */
 export const textXSBold = {
     fontFamily: 'var(--plasma-typo-text-xs-bold-font-family)',
     fontSize: 'var(--plasma-typo-text-xs-bold-font-size)',
@@ -3853,7 +3853,7 @@ export const textXSBold = {
     lineHeight: 'var(--plasma-typo-text-xs-bold-line-height)',
 };
 
-/** typography s text-xs-medium */
+/** typography extra-s text-xs-medium */
 export const textXSMedium = {
     fontFamily: 'var(--plasma-typo-text-xs-medium-font-family)',
     fontSize: 'var(--plasma-typo-text-xs-medium-font-size)',
@@ -3863,7 +3863,7 @@ export const textXSMedium = {
     lineHeight: 'var(--plasma-typo-text-xs-medium-line-height)',
 };
 
-/** typography s text-xs */
+/** typography extra-s text-xs */
 export const textXS = {
     fontFamily: 'var(--plasma-typo-text-xs-font-family)',
     fontSize: 'var(--plasma-typo-text-xs-font-size)',

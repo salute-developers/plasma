@@ -18,5 +18,25 @@
         }
     ],
     "palettePath": ".sdds/tenants/palette.json",
-    "platforms": []
+    "platforms": [],
+    "breakpoints": [
+        {
+            "name": "screenExtraS",
+            "to": 767
+        },
+        {
+            "name": "screenS",
+            "from": 768,
+            "to": 1023
+        },
+        {
+            "name": "screenM",
+            "from": 1024,
+            "to": 1199
+        },
+        {
+            "name": "screenL",
+            "from": 1200
+        }
+    ]
 }
