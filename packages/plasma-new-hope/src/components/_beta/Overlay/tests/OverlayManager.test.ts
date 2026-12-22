@@ -371,6 +371,35 @@ describe('OverlayManager', () => {
         expect(event.defaultPrevented).toBe(false);
     });
 
+    it('routes Escape by an updated closeOnEscape flag', () => {
+        const manager = new OverlayManager();
+        const closePopover = vi.fn();
+        const closeToast = vi.fn();
+
+        manager.register({ id: 'popover', type: 'popover', onCloseRequest: closePopover });
+        manager.register({ id: 'toast', type: 'toast', closeOnEscape: false, onCloseRequest: closeToast });
+
+        pressKey('Escape');
+
+        expect(closePopover).toHaveBeenCalledWith('escape');
+        expect(closeToast).not.toHaveBeenCalled();
+
+        closePopover.mockClear();
+        manager.updateLayer('toast', { closeOnEscape: true });
+        pressKey('Escape');
+
+        expect(closeToast).toHaveBeenCalledWith('escape');
+        expect(closePopover).not.toHaveBeenCalled();
+
+        closeToast.mockClear();
+        manager.updateLayer('toast', { closeOnEscape: false });
+        pressKey('Escape');
+
+        expect(closePopover).toHaveBeenCalledWith('escape');
+        expect(closeToast).not.toHaveBeenCalled();
+        expect(manager.getLayers().map((layer) => layer.id)).toEqual(['popover', 'toast']);
+    });
+
     it('keeps layers with closeOnModal open when a modal opens', () => {
         const manager = new OverlayManager();
         const closePopover = vi.fn();
@@ -382,6 +411,23 @@ describe('OverlayManager', () => {
 
         expect(closePopover).toHaveBeenCalledWith('replace');
         expect(closeToast).not.toHaveBeenCalled();
+    });
+
+    it('applies an updated closeOnModal flag when a modal opens', () => {
+        const manager = new OverlayManager();
+        const closeStay = vi.fn();
+        const closeYield = vi.fn();
+
+        manager.register({ id: 'stay', type: 'popover', closeOnModal: false, onCloseRequest: closeStay });
+        manager.register({ id: 'yield', type: 'tooltip', onCloseRequest: closeYield });
+
+        manager.updateLayer('stay', { closeOnModal: true });
+        manager.updateLayer('yield', { closeOnModal: false });
+        manager.register({ id: 'modal', type: 'modal', modal: true, onCloseRequest: vi.fn() });
+
+        expect(closeStay).toHaveBeenCalledWith('replace');
+        expect(closeYield).not.toHaveBeenCalled();
+        expect(manager.getLayers().map((layer) => layer.id)).toEqual(['stay', 'yield', 'modal']);
     });
 
     it('ignores Escape already handled by layer content', () => {
@@ -491,6 +537,64 @@ describe('OverlayManager', () => {
             expect(closeParent).not.toHaveBeenCalled();
         });
 
+        it('treats a press on an updated reference as inside', () => {
+            const manager = new OverlayManager();
+            const close = vi.fn();
+            const previousReference = createNode();
+            const nextReference = createNode();
+
+            manager.register({
+                id: 'popover',
+                type: 'popover',
+                onCloseRequest: close,
+                root: createNode(),
+                reference: previousReference,
+            });
+
+            manager.setLayerReference('popover', nextReference);
+
+            press(previousReference);
+
+            expect(close).toHaveBeenCalledWith('outside');
+
+            close.mockClear();
+            press(nextReference);
+
+            expect(close).not.toHaveBeenCalled();
+        });
+
+        it('applies an outside-close change without closing descendants', () => {
+            const manager = new OverlayManager();
+            const closeParent = vi.fn();
+            const closeChild = vi.fn();
+
+            manager.register({ id: 'parent', type: 'popover', onCloseRequest: closeParent, root: createNode() });
+            manager.register({
+                id: 'child',
+                type: 'popover',
+                ownerId: 'parent',
+                onCloseRequest: closeChild,
+                root: createNode(),
+            });
+
+            manager.updateLayer('parent', { closeOnOutside: false });
+            manager.updateLayer('child', { closeOnOutside: false });
+
+            expect(closeChild).not.toHaveBeenCalled();
+            expect(manager.getLayers().map((layer) => layer.id)).toEqual(['parent', 'child']);
+
+            press(page);
+
+            expect(closeParent).not.toHaveBeenCalled();
+            expect(closeChild).not.toHaveBeenCalled();
+
+            manager.updateLayer('child', { closeOnOutside: true });
+            press(page);
+
+            expect(closeChild).toHaveBeenCalledWith('outside');
+            expect(closeParent).not.toHaveBeenCalled();
+        });
+
         it('skips layers without outside close', () => {
             const manager = new OverlayManager();
             const closePopover = vi.fn();
@@ -523,6 +627,58 @@ describe('OverlayManager', () => {
             manager.register({ id: 'popover', type: 'popover', ownerId: 'modal', onCloseRequest: vi.fn() });
 
             expect(manager.hasOutsideLayerAbove('modal')).toBe(true);
+        });
+
+        it('ignores a later background layer when routing outside press over a modal', () => {
+            const manager = new OverlayManager();
+            const closeModal = vi.fn();
+            const closePopover = vi.fn();
+
+            manager.register({
+                id: 'modal',
+                type: 'modal',
+                modal: true,
+                closeOnOutside: false,
+                onCloseRequest: closeModal,
+            });
+            manager.register({ id: 'popover', type: 'popover', onCloseRequest: closePopover });
+
+            expect(manager.hasOutsideLayerAbove('modal')).toBe(false);
+
+            press(page);
+
+            expect(closePopover).not.toHaveBeenCalled();
+            expect(closeModal).not.toHaveBeenCalled();
+        });
+
+        it('closes an inner popover before a modal even if a background popover opened later', () => {
+            const manager = new OverlayManager();
+            const closeModal = vi.fn();
+            const closeInner = vi.fn();
+            const closeBackground = vi.fn();
+
+            manager.register({
+                id: 'modal',
+                type: 'modal',
+                modal: true,
+                closeOnOutside: false,
+                onCloseRequest: closeModal,
+            });
+            manager.register({
+                id: 'inner',
+                type: 'popover',
+                ownerId: 'modal',
+                onCloseRequest: closeInner,
+            });
+            manager.register({ id: 'background', type: 'popover', onCloseRequest: closeBackground });
+
+            expect(manager.hasOutsideLayerAbove('modal')).toBe(true);
+
+            press(page);
+
+            expect(closeInner).toHaveBeenCalledWith('outside');
+            expect(closeBackground).not.toHaveBeenCalled();
+            expect(closeModal).not.toHaveBeenCalled();
         });
     });
 

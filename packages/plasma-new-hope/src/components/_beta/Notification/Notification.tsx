@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { FloatingPortal } from '@floating-ui/react';
+import { FloatingPortal, useMergeRefs } from '@floating-ui/react';
 
 import { useOverlayLayer } from '../Overlay/useOverlayLayer';
 
@@ -20,6 +20,7 @@ export const Notification = forwardRef<HTMLDivElement, NotificationProps>((props
         closeOnModal: false,
         onCloseRequest: () => onClose?.(),
     });
+    const rootRef = useMergeRefs([ref, overlay.setRoot]);
 
     if (!opened) {
         return null;
@@ -27,7 +28,7 @@ export const Notification = forwardRef<HTMLDivElement, NotificationProps>((props
 
     return (
         <FloatingPortal root={overlay.mode === 'managed' ? overlay.host : undefined}>
-            <div ref={ref} role={role} data-overlay-mode={overlay.mode} {...rest}>
+            <div ref={rootRef} role={role} data-overlay-mode={overlay.mode} {...rest}>
                 {children}
                 <button type="button" onClick={onClose}>
                     {closeLabel}

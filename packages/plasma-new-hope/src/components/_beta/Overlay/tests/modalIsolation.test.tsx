@@ -51,6 +51,23 @@ describe('modalIsolation', () => {
         expect(childModal.inert).toBe(false);
     });
 
+    it('marks an application root with aria-live off as inert', () => {
+        const { app, host, parentModal } = setup();
+        const assertive = append(document.body, { 'aria-live': 'assertive' });
+
+        created.push(assertive);
+        app.setAttribute('aria-live', 'off');
+
+        const isolation = acquireModalIsolation(() => [parentModal]);
+
+        expect(app.inert).toBe(true);
+        expect(host.inert).toBe(false);
+        expect(parentModal.inert).toBe(false);
+        expect(assertive.inert).toBe(false);
+
+        isolation.release();
+    });
+
     it('applies only the latest isolation and restores the previous one on release', () => {
         const { app, parentModal, childModal } = setup();
 

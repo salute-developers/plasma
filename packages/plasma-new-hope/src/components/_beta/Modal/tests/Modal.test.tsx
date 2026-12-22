@@ -58,6 +58,12 @@ const expectNotInert = (text: string) => {
     expect(node.closest('[inert]')).toBeNull();
 };
 
+const expectNotAriaHidden = (text: string) => {
+    const node = page.getByText(text).element();
+
+    expect(node.closest('[aria-hidden="true"]')).toBeNull();
+};
+
 describe('Modal', () => {
     describe('stacking and inner layers', () => {
         it('closes an inner popover first on overlay click inside OverlayProvider', async () => {
@@ -74,6 +80,36 @@ describe('Modal', () => {
 
             await expect.element(page.getByText('Menu content')).not.toBeInTheDocument();
             await expect.element(page.getByText('Dialog body')).toBeVisible();
+
+            await clickOverlay();
+
+            await expect.element(page.getByText('Dialog body')).not.toBeInTheDocument();
+        });
+
+        it('closes on overlay click when a later background popover is open inside OverlayProvider', async () => {
+            const Demo = () => {
+                const [modalOpened, setModalOpened] = useState(true);
+
+                return (
+                    <>
+                        <Modal opened={modalOpened} onToggle={setModalOpened} aria-label="Dialog">
+                            Dialog body
+                        </Modal>
+                        <Popover defaultOpened target={<button type="button">Later</button>}>
+                            Later menu
+                        </Popover>
+                    </>
+                );
+            };
+
+            await render(
+                <OverlayProvider>
+                    <Demo />
+                </OverlayProvider>,
+            );
+
+            await expect.element(page.getByText('Dialog body')).toBeVisible();
+            await expect.element(page.getByText('Later menu')).toBeVisible();
 
             await clickOverlay();
 
@@ -201,9 +237,11 @@ describe('Modal', () => {
         });
 
         it('closes an inner tooltip on Escape before the modal inside OverlayProvider', async () => {
+            const onToggle = vi.fn();
+
             await render(
                 <OverlayProvider>
-                    <Modal opened onToggle={() => undefined} aria-label="Dialog">
+                    <Modal opened onToggle={onToggle} aria-label="Dialog">
                         Dialog body
                         <Tooltip trigger="click" target={<button type="button">Help</button>}>
                             Hint text
@@ -219,6 +257,7 @@ describe('Modal', () => {
 
             await expect.element(page.getByText('Hint text')).not.toBeInTheDocument();
             await expect.element(page.getByText('Dialog body')).toBeVisible();
+            expect(onToggle).not.toHaveBeenCalled();
         });
 
         it('closes background popover and tooltip when a modal opens inside OverlayProvider', async () => {
@@ -395,27 +434,34 @@ describe('Modal', () => {
             expectNotInert('Dialog body');
         });
 
-        it('keeps toast and notification outside inert while a modal is open', async () => {
-            await render(
-                <OverlayProvider>
-                    <button type="button">Background</button>
-                    <Toast opened onClose={() => undefined}>
-                        Saved
-                    </Toast>
-                    <Notification opened role="alert" onClose={() => undefined}>
-                        Connection lost
-                    </Notification>
-                    <Modal opened onToggle={() => undefined} aria-label="Dialog">
-                        Dialog body
-                    </Modal>
-                </OverlayProvider>,
-            );
+        it.each(modes)(
+            'keeps toast and notification outside inert and aria-hidden while a modal is open in $mode mode',
+            async ({ wrap }) => {
+                await render(
+                    wrap(
+                        <>
+                            <button type="button">Background</button>
+                            <Toast opened onClose={() => undefined}>
+                                Saved
+                            </Toast>
+                            <Notification opened role="alert" onClose={() => undefined}>
+                                Connection lost
+                            </Notification>
+                            <Modal opened onToggle={() => undefined} aria-label="Dialog">
+                                Dialog body
+                            </Modal>
+                        </>,
+                    ),
+                );
 
-            await expect.element(page.getByText('Dialog body')).toBeVisible();
-            expectInert('Background');
-            expectNotInert('Saved');
-            expectNotInert('Connection lost');
-        });
+                await expect.element(page.getByText('Dialog body')).toBeVisible();
+                expectInert('Background');
+                expectNotInert('Saved');
+                expectNotInert('Connection lost');
+                expectNotAriaHidden('Saved');
+                expectNotAriaHidden('Connection lost');
+            },
+        );
     });
 
     describe('lockScroll', () => {
@@ -582,8 +628,10 @@ describe('Modal', () => {
         );
 
         it('does not close when the dialog content is clicked', async () => {
+            const onToggle = vi.fn();
+
             await render(
-                <Modal opened onToggle={() => undefined} aria-label="Dialog">
+                <Modal opened onToggle={onToggle} aria-label="Dialog">
                     Dialog body
                 </Modal>,
             );
@@ -591,6 +639,7 @@ describe('Modal', () => {
             await page.getByText('Dialog body').click();
 
             await expect.element(page.getByText('Dialog body')).toBeVisible();
+            expect(onToggle).not.toHaveBeenCalled();
         });
 
         it.each(modes)('keeps the dialog open on Escape when closeOnEsc is false in $mode mode', async ({ wrap }) => {
@@ -619,11 +668,14 @@ describe('Modal', () => {
         });
 
         it('does not close the parent modal when the nested modal ignores Escape', async () => {
+            const onParentToggle = vi.fn();
+            const onChildToggle = vi.fn();
+
             await render(
                 <OverlayProvider>
-                    <Modal opened onToggle={() => undefined} aria-label="Parent">
+                    <Modal opened onToggle={onParentToggle} aria-label="Parent">
                         Parent body
-                        <Modal opened closeOnEsc={false} onToggle={() => undefined} aria-label="Child">
+                        <Modal opened closeOnEsc={false} onToggle={onChildToggle} aria-label="Child">
                             Child body
                         </Modal>
                     </Modal>
@@ -634,6 +686,8 @@ describe('Modal', () => {
 
             await expect.element(page.getByText('Child body')).toBeVisible();
             await expect.element(page.getByText('Parent body')).toBeVisible();
+            expect(onParentToggle).not.toHaveBeenCalled();
+            expect(onChildToggle).not.toHaveBeenCalled();
         });
 
         it('rejects Escape close via onCloseRequest inside OverlayProvider', async () => {
@@ -657,12 +711,14 @@ describe('Modal', () => {
 
         it('does not close the parent when the nested modal rejects Escape', async () => {
             const onCloseRequest = vi.fn(() => false);
+            const onParentToggle = vi.fn();
+            const onChildToggle = vi.fn();
 
             await render(
                 <OverlayProvider>
-                    <Modal opened onToggle={() => undefined} aria-label="Parent">
+                    <Modal opened onToggle={onParentToggle} aria-label="Parent">
                         Parent body
-                        <Modal opened onToggle={() => undefined} onCloseRequest={onCloseRequest} aria-label="Child">
+                        <Modal opened onToggle={onChildToggle} onCloseRequest={onCloseRequest} aria-label="Child">
                             Child body
                         </Modal>
                     </Modal>
@@ -674,6 +730,8 @@ describe('Modal', () => {
             await expect.element(page.getByText('Child body')).toBeVisible();
             await expect.element(page.getByText('Parent body')).toBeVisible();
             expect(onCloseRequest).toHaveBeenCalledExactlyOnceWith('escape');
+            expect(onParentToggle).not.toHaveBeenCalled();
+            expect(onChildToggle).not.toHaveBeenCalled();
         });
 
         it.each(modes)('rejects overlay close via onCloseRequest in $mode mode', async ({ wrap }) => {
@@ -1093,6 +1151,35 @@ describe('Modal', () => {
             await expect
                 .poll(() => page.getByRole('dialog', { name: 'Dialog' }).element().contains(document.activeElement))
                 .toBe(true);
+        });
+
+        it('moves focus to the next visible control when the focused control is removed', async () => {
+            const Demo = () => {
+                const [showRemoved, setShowRemoved] = useState(true);
+
+                React.useEffect(() => {
+                    const timer = window.setTimeout(() => setShowRemoved(false), 300);
+
+                    return () => window.clearTimeout(timer);
+                }, []);
+
+                return (
+                    <Modal opened onToggle={() => undefined} aria-label="Dialog">
+                        <button type="button" hidden>
+                            Hidden
+                        </button>
+                        {showRemoved && <button type="button">Remove me</button>}
+                        <button type="button">Stay</button>
+                    </Modal>
+                );
+            };
+
+            await render(<Demo />);
+
+            await page.getByRole('button', { name: 'Remove me' }).click();
+            await expect.element(page.getByRole('button', { name: 'Remove me' })).toHaveFocus();
+            await expect.element(page.getByRole('button', { name: 'Remove me' })).not.toBeInTheDocument();
+            await expect.element(page.getByRole('button', { name: 'Stay' })).toHaveFocus();
         });
 
         it('uses aria-labelledby as the accessible name of the dialog', async () => {

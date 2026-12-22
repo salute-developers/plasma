@@ -40,19 +40,29 @@ describe('Notification', () => {
     });
 
     it('does not take focus when shown', async () => {
-        await render(
-            <>
-                <button type="button">Page</button>
-                <Notification opened role="alert" onClose={() => undefined}>
-                    Connection lost
-                </Notification>
-            </>,
-        );
+        const Demo = () => {
+            const [opened, setOpened] = useState(false);
 
-        await page.getByRole('button', { name: 'Page' }).click();
+            return (
+                <>
+                    <button type="button" onClick={() => setOpened(true)}>
+                        Page
+                    </button>
+                    <Notification opened={opened} role="alert" onClose={() => setOpened(false)}>
+                        Connection lost
+                    </Notification>
+                </>
+            );
+        };
+
+        await render(<Demo />);
+
+        const pageButton = page.getByRole('button', { name: 'Page' });
+
+        await pageButton.click();
 
         await expect.element(page.getByRole('alert')).toHaveTextContent('Connection lost');
-        await expect.element(page.getByRole('button', { name: 'Page' })).toHaveFocus();
+        await expect.element(pageButton).toHaveFocus();
     });
 
     it('stays open when a modal opens and leaves Escape to the modal inside OverlayProvider', async () => {
@@ -83,11 +93,52 @@ describe('Notification', () => {
         await page.getByRole('button', { name: 'Open modal' }).click();
 
         await expect.element(page.getByText('Dialog body')).toBeVisible();
-        await expect.element(page.getByText('Connection lost')).toBeInTheDocument();
+        await expect.element(page.getByRole('alert')).toHaveTextContent('Connection lost');
+        expect(page.getByText('Connection lost').element().closest('[aria-hidden="true"]')).toBeNull();
 
         await userEvent.keyboard('{Escape}');
 
         await expect.element(page.getByText('Dialog body')).not.toBeInTheDocument();
         await expect.element(page.getByRole('alert')).toHaveTextContent('Connection lost');
+    });
+
+    it('stays available and closable when opened after a modal inside OverlayProvider', async () => {
+        const Demo = () => {
+            const [opened, setOpened] = useState(false);
+
+            return (
+                <>
+                    <Modal opened onToggle={() => undefined} aria-label="Dialog">
+                        Dialog body
+                        <button type="button" onClick={() => setOpened(true)}>
+                            Show notice
+                        </button>
+                    </Modal>
+                    <Notification opened={opened} role="alert" onClose={() => setOpened(false)}>
+                        Connection lost
+                    </Notification>
+                </>
+            );
+        };
+
+        await render(
+            <OverlayProvider>
+                <Demo />
+            </OverlayProvider>,
+        );
+
+        await page.getByRole('button', { name: 'Show notice' }).click();
+
+        await expect.element(page.getByRole('alert')).toHaveTextContent('Connection lost');
+        expect(page.getByText('Connection lost').element().closest('[inert]')).toBeNull();
+
+        const close = page.getByRole('button', { name: 'Закрыть' });
+
+        (close.element() as HTMLElement).focus();
+        await expect.element(close).toHaveFocus();
+        await userEvent.keyboard('{Enter}');
+
+        await expect.element(page.getByRole('alert')).not.toBeInTheDocument();
+        await expect.element(page.getByText('Dialog body')).toBeVisible();
     });
 });

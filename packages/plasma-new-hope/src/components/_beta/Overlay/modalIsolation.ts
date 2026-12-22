@@ -9,7 +9,12 @@ type IsolationEntry = {
     cleanup: (() => void) | null;
 };
 
-const LIVE_REGION_SELECTOR = '[aria-live],[role="status"],[role="alert"],output';
+/** Живые области, которые остаются доступны при открытой модалке. */
+export const LIVE_REGION_SELECTOR =
+    '[aria-live="polite"],[aria-live="assertive"],[role="status"],[role="alert"],output';
+
+export const getLiveRegionElements = () =>
+    typeof document === 'undefined' ? [] : Array.from(document.querySelectorAll(LIVE_REGION_SELECTOR));
 
 // Активна только последняя изоляция: предыдущие модалки тоже остаются за её пределами
 const stack: IsolationEntry[] = [];
@@ -22,7 +27,7 @@ const markOutside = (allowedElements: Element[]) => {
         return null;
     }
 
-    const avoid = allowed.concat(Array.from(body.querySelectorAll(LIVE_REGION_SELECTOR)));
+    const avoid = allowed.concat(getLiveRegionElements());
     const stop = new Set<Element>(avoid);
     const keep = new Set<Element>();
     const marked: Element[] = [];
