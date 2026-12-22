@@ -23,9 +23,12 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>((props, ref) => {
 
     useEffect(() => {
         remainingRef.current = duration ?? 0;
+    }, [opened, duration]);
+
+    useEffect(() => {
         setHovering(false);
         setFocused(false);
-    }, [opened, duration]);
+    }, [opened]);
 
     useEffect(() => {
         if (!opened || duration === undefined || paused) {

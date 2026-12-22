@@ -108,7 +108,12 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
             return { root: overlay.ownerPortalRoot };
         }
 
-        // Вложенный слой рендерится в портал владельца
+        // В Standalone явный portal важнее наследования от владельца
+        if (!isManaged && portal) {
+            return getFloatingPortalProps(portal);
+        }
+
+        // Вложенный слой без своего portal рендерится в портал владельца
         if (overlay.ownerId) {
             return {};
         }

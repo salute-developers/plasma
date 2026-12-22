@@ -229,4 +229,29 @@ describe('Tooltip', () => {
 
         await expect.element(page.getByText('Hover hint')).toBeVisible();
     });
+
+    it('places a nested standalone tooltip into its own portal', async () => {
+        await render(
+            <>
+                <div id="parent-portal" />
+                <div id="tip-portal" />
+                <Popover
+                    defaultOpened
+                    portal="parent-portal"
+                    outsideClick={false}
+                    target={<button type="button">Menu</button>}
+                >
+                    <Tooltip portal="tip-portal" trigger="click" target={<button type="button">Help</button>}>
+                        Nested hint
+                    </Tooltip>
+                </Popover>
+            </>,
+        );
+
+        await page.getByRole('button', { name: 'Help' }).click();
+        await expect.element(page.getByText('Nested hint')).toBeVisible();
+
+        expect(document.getElementById('tip-portal')?.textContent).toContain('Nested hint');
+        expect(document.getElementById('parent-portal')?.textContent).not.toContain('Nested hint');
+    });
 });

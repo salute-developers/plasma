@@ -31,8 +31,8 @@ export type OverlayProviderProps = {
 };
 
 /**
- * Каждый экземпляр создаёт свою область координации: отдельный менеджер и хост в `body`.
- * Независимые провайдеры не образуют общий стек и не переиспользуют чужой хост.
+ * Создаёт область координации: менеджер и хост в `body`.
+ * На странице должен быть один глобальный `OverlayProvider`. Параллельные провайдеры не используйте.
  */
 export const OverlayProvider = ({ children, zIndex = DEFAULT_OVERLAY_HOST_Z_INDEX }: OverlayProviderProps) => {
     const [manager] = useState(() => new OverlayManager());
@@ -43,7 +43,7 @@ export const OverlayProvider = ({ children, zIndex = DEFAULT_OVERLAY_HOST_Z_INDE
         <OverlayContext.Provider value={{ manager, host }}>
             {children}
             {typeof document !== 'undefined' &&
-                createPortal(<div id={hostId} ref={setHost} style={{ zIndex }} />, document.body)}
+                createPortal(<div id={hostId} ref={setHost} style={{ position: 'relative', zIndex }} />, document.body)}
         </OverlayContext.Provider>
     );
 };

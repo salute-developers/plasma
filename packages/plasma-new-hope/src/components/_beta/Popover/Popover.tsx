@@ -126,10 +126,9 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
         opened,
         closeOnOutside: outsideClick,
         onCloseRequest: (reason) => {
-            if (
-                (reason === 'escape' || reason === 'outside' || reason === 'action') &&
-                onCloseRequest?.(reason) === false
-            ) {
+            const rejected = onCloseRequest?.(reason) === false;
+
+            if ((reason === 'escape' || reason === 'outside' || reason === 'action') && rejected) {
                 return;
             }
 
@@ -146,7 +145,12 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
             return { root: overlay.ownerPortalRoot };
         }
 
-        // Вложенный слой рендерится в портал владельца
+        // В Standalone явный portal важнее наследования от владельца
+        if (!isManaged && portal) {
+            return getFloatingPortalProps(portal);
+        }
+
+        // Вложенный слой без своего portal рендерится в портал владельца
         if (overlay.ownerId) {
             return {};
         }

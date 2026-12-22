@@ -82,8 +82,9 @@ export type OverlayLayer = {
  * - отдаёт список активных слоёв через `getLayers`;
  * - необработанный Escape запрашивает закрытие одного слоя с `closeOnEscape` и причиной `escape`:
  *   при открытой модалке — верхнего слоя её цепочки, иначе последнего открытого слоя;
- * - клик снаружи запрашивает закрытие только верхнего слоя с `closeOnOutside` с причиной `outside`.
- *   Окно, источник и потомки слоя, в том числе в других порталах, считаются «внутри»;
+ * - клик снаружи запрашивает закрытие только верхнего слоя с `closeOnOutside` с причиной `outside`:
+ *   при открытой модалке — только среди её цепочки. Окно, источник и потомки слоя,
+ *   в том числе в других порталах, считаются «внутри»;
  * - в запрос закрытия передаёт причину (`OverlayCloseReason`);
  * - закрытие выполняет колбэк слоя; один получатель на Escape, к предку запрос не уходит;
  * - ведёт счётчик держателей блокировки прокрутки страницы: блокировка снимается после последнего;
@@ -173,6 +174,17 @@ export class OverlayManager {
         this.syncIsolation();
     }
 
+    /** Обновляет правила закрытия уже открытого слоя, не снимая его и не закрывая потомков. */
+    updateLayer(id: string, patch: Pick<OverlayLayer, 'closeOnOutside' | 'closeOnEscape' | 'closeOnModal'>) {
+        const layer = this.layers.get(id);
+
+        if (!layer) {
+            return;
+        }
+
+        Object.assign(layer, patch);
+    }
+
     /** Обновляет DOM-корень зарегистрированного слоя. */
     setLayerRoot(id: string, root: Element | null) {
         const layer = this.layers.get(id);
@@ -183,6 +195,17 @@ export class OverlayManager {
 
         layer.root = root;
         this.syncIsolation();
+    }
+
+    /** Обновляет источник уже зарегистрированного слоя. */
+    setLayerReference(id: string, reference: Element | null) {
+        const layer = this.layers.get(id);
+
+        if (!layer || layer.reference === reference) {
+            return;
+        }
+
+        layer.reference = reference;
     }
 
     unregister(id: string) {
@@ -299,14 +322,28 @@ export class OverlayManager {
         const layers = this.getLayers();
         const index = layers.findIndex((layer) => layer.id === id);
 
-        return index !== -1 && layers.slice(index + 1).some((layer) => layer.closeOnOutside !== false);
+        return (
+            index !== -1 &&
+            layers.slice(index + 1).some((layer) => layer.closeOnOutside !== false && this.isInActiveModalChain(layer))
+        );
     }
 
     // Последний открытый слой, который закрывается кликом снаружи
     private getTopOutsideLayer(): OverlayLayer | undefined {
         return this.getLayers()
             .reverse()
-            .find((layer) => layer.closeOnOutside !== false);
+            .find((layer) => layer.closeOnOutside !== false && this.isInActiveModalChain(layer));
+    }
+
+    /** При открытой модалке клик снаружи относится только к ней и её потомкам. */
+    private isInActiveModalChain(layer: OverlayLayer): boolean {
+        const topModal = this.getTopModal();
+
+        if (!topModal) {
+            return true;
+        }
+
+        return layer.id === topModal.id || this.isAncestor(topModal.id, layer);
     }
 
     // Клик внутри окна или источника слоя либо любого его потомка

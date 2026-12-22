@@ -11,7 +11,7 @@ import { Toast } from '../Toast/Toast';
 import { Tooltip } from '../Tooltip/Tooltip';
 
 const meta: Meta = {
-    title: '_Beta/Overlay/Features',
+    title: '_Beta/Overlay/Common',
     parameters: {
         docs: {
             description: {
@@ -297,20 +297,31 @@ export const Modes: StoryObj = {
     ),
 };
 
-const StackColumn = ({ title }: { title: string }) => (
+const StackColumn = ({ title, managed = false }: { title: string; managed?: boolean }) => (
     <Column title={title}>
         <div style={{ position: 'relative', width: '22rem', height: '14rem' }}>
-            <Popover defaultOpened outsideClick={false} zIndex={5000} target={<Button>Popover, zIndex 5000</Button>}>
-                <div style={{ width: '14rem', padding: '0.75rem' }}>Popover открыт первым и имеет больший zIndex</div>
+            <Popover
+                defaultOpened
+                outsideClick={false}
+                zIndex={5000}
+                target={<Button>{managed ? 'Popover, открыт первым' : 'Popover, zIndex 5000'}</Button>}
+            >
+                <div style={{ width: '14rem', padding: '0.75rem' }}>
+                    {managed
+                        ? 'Popover открыт первым. В Managed его zIndex не применяется'
+                        : 'Popover открыт первым и имеет больший zIndex'}
+                </div>
             </Popover>
             <div style={{ position: 'absolute', left: '12rem', top: '6.5rem' }}>
                 <Tooltip
                     trigger="hover"
                     placement="left"
                     zIndex={1}
-                    target={<Button size="s">Tooltip, zIndex 1</Button>}
+                    target={<Button size="s">{managed ? 'Tooltip, открыт позже' : 'Tooltip, zIndex 1'}</Button>}
                 >
-                    Tooltip открыт позже и имеет меньший zIndex
+                    {managed
+                        ? 'Tooltip открыт позже. В Managed его zIndex не применяется'
+                        : 'Tooltip открыт позже и имеет меньший zIndex'}
                 </Tooltip>
             </div>
         </div>
@@ -332,7 +343,7 @@ export const Stack: StoryObj = {
             <div style={columnsStyle}>
                 <StackColumn title="Standalone: выше слой с большим zIndex" />
                 <OverlayProvider>
-                    <StackColumn title="Managed: выше слой, открытый позже" />
+                    <StackColumn managed title="Managed: выше слой, открытый позже" />
                 </OverlayProvider>
             </div>
         </Scenario>
@@ -391,9 +402,7 @@ const NestedColumn = ({ title }: { title: string }) => (
                 <PopoverBody title="Родительский Popover">
                     Вложенный слой не закрывает предка.
                     <Popover outsideClick={false} target={<Button size="s">Подменю</Button>}>
-                        <PopoverBody title="Вложенный Popover">
-                            Escape и клик снаружи сначала относятся к этому слою.
-                        </PopoverBody>
+                        <PopoverBody title="Вложенный Popover">Escape сначала закрывает этот слой.</PopoverBody>
                     </Popover>
                 </PopoverBody>
             </Popover>

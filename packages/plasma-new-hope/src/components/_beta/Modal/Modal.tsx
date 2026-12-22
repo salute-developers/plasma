@@ -11,6 +11,7 @@ import {
 } from '@floating-ui/react';
 
 import { OverlayLayerProvider, useOverlayLayer } from '../Overlay/useOverlayLayer';
+import { getLiveRegionElements } from '../Overlay/modalIsolation';
 import { getFloatingPortalProps } from '../Popover/utils';
 
 import type { ModalProps } from './Modal.types';
@@ -53,10 +54,9 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                 return;
             }
 
-            if (
-                (reason === 'escape' || reason === 'outside' || reason === 'action') &&
-                onCloseRequest?.(reason) === false
-            ) {
+            const rejected = onCloseRequest?.(reason) === false;
+
+            if ((reason === 'escape' || reason === 'outside' || reason === 'action') && rejected) {
                 return;
             }
 
@@ -180,11 +180,19 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                     return;
                 }
 
-                const nextFocusable = dialogRoot.querySelector<HTMLElement>(
+                const candidates = dialogRoot.querySelectorAll<HTMLElement>(
                     'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
                 );
 
-                (nextFocusable ?? dialogRoot).focus();
+                for (const candidate of candidates) {
+                    candidate.focus();
+
+                    if (document.activeElement === candidate) {
+                        return;
+                    }
+                }
+
+                dialogRoot.focus();
             });
         };
 
@@ -199,6 +207,9 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         refs.setFloating(node);
         setDialogRoot(node);
     };
+
+    // Floating UI прячет фон через aria-hidden; живые области оставляем в доступной зоне
+    const getInsideElements = () => getLiveRegionElements();
 
     const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
         if (!closeOnOverlayClick || event.target !== event.currentTarget) {
@@ -238,6 +249,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                         initialFocus={initialFocusRef ?? 0}
                         returnFocus={focusAfterRef ?? true}
                         restoreFocus
+                        getInsideElements={getInsideElements}
                     >
                         <div
                             ref={setDialogNode}

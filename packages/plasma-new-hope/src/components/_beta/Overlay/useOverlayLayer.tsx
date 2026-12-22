@@ -88,7 +88,10 @@ export const useOverlayLayer = ({
     const manager = context?.manager;
 
     const onCloseRequestRef = useRef(onCloseRequest);
-    onCloseRequestRef.current = onCloseRequest;
+
+    useEffect(() => {
+        onCloseRequestRef.current = onCloseRequest;
+    }, [onCloseRequest]);
 
     const rootRef = useRef<Element | null>(null);
     const referenceRef = useRef<Element | null>(null);
@@ -107,6 +110,10 @@ export const useOverlayLayer = ({
 
     const setReference = useCallback((reference: Element | null) => {
         referenceRef.current = reference;
+
+        if (manager) {
+            manager.setLayerReference(id, reference);
+        }
     }, []);
 
     // Регистрация слоя
@@ -131,6 +138,15 @@ export const useOverlayLayer = ({
 
         return () => manager.unregister(id);
     }, [opened]);
+
+    // Пока слой открыт, актуальные правила закрытия обновляются на месте
+    useEffect(() => {
+        if (!manager || !opened) {
+            return;
+        }
+
+        manager.updateLayer(id, { closeOnOutside, closeOnEscape, closeOnModal });
+    }, [opened, closeOnOutside, closeOnEscape, closeOnModal]);
 
     // Изоляция фона в Standalone; в Managed ей управляет менеджер
     useEffect(() => {
