@@ -305,8 +305,24 @@ export const useCarousel = ({
             scrollElement.style.scrollSnapType = initialScrollSnapType;
         };
 
+        const windowListenerOptions = { capture: true };
+
+        const detachWindowListeners = () => {
+            window.removeEventListener('pointermove', onPointerMove, windowListenerOptions);
+            window.removeEventListener('pointerup', stopPointerInteraction, windowListenerOptions);
+            window.removeEventListener('pointercancel', stopPointerInteraction, windowListenerOptions);
+        };
+
+        const attachWindowListeners = () => {
+            detachWindowListeners();
+            window.addEventListener('pointermove', onPointerMove, windowListenerOptions);
+            window.addEventListener('pointerup', stopPointerInteraction, windowListenerOptions);
+            window.addEventListener('pointercancel', stopPointerInteraction, windowListenerOptions);
+        };
+
         // Сбрасывает служебное состояние drag/swipe.
         const resetInteraction = () => {
+            detachWindowListeners();
             activePointerId = null;
             axisLocked = false;
             isInteracting.current = false;
@@ -380,6 +396,7 @@ export const useCarousel = ({
                         scrollElement.releasePointerCapture(event.pointerId);
                     }
 
+                    detachWindowListeners();
                     activePointerId = null;
 
                     return;
@@ -408,6 +425,7 @@ export const useCarousel = ({
             }
 
             if (!axisLocked) {
+                detachWindowListeners();
                 activePointerId = null;
 
                 return;
@@ -422,31 +440,30 @@ export const useCarousel = ({
                 return;
             }
 
+            // Второй primary-указатель не должен перехватывать уже начатый жест.
+            if (activePointerId !== null) {
+                return;
+            }
+
             activePointerId = event.pointerId;
             startX = event.clientX;
             startY = event.clientY;
             axisLocked = false;
 
-            // Мышь захватываем сразу, чтобы pointerup за пределами карусели сбросил жест.
-            // Тач не захватываем: иначе вертикальный скролл страницы блокируется.
-            if (event.pointerType === 'mouse') {
-                scrollElement.setPointerCapture(event.pointerId);
-            }
+            // Capture ставим только после горизонтального порога: иначе click уходит на контейнер,
+            // и вложенная кнопка не получает onClick. Слушатели на window держат жест, если указатель
+            // ушёл за край карусели до capture. Тач на старте не захватываем: иначе блокируется
+            // вертикальный скролл страницы.
+            attachWindowListeners();
         };
 
         if (swipeEnabled) {
             scrollElement.addEventListener('pointerdown', onPointerDown);
-            scrollElement.addEventListener('pointermove', onPointerMove);
-            scrollElement.addEventListener('pointerup', stopPointerInteraction);
-            scrollElement.addEventListener('pointercancel', stopPointerInteraction);
         }
 
         return () => {
             resetInteraction();
             scrollElement.removeEventListener('pointerdown', onPointerDown);
-            scrollElement.removeEventListener('pointermove', onPointerMove);
-            scrollElement.removeEventListener('pointerup', stopPointerInteraction);
-            scrollElement.removeEventListener('pointercancel', stopPointerInteraction);
         };
     }, [onChangeIndex, scrollAlign, swipeEnabled]);
 
