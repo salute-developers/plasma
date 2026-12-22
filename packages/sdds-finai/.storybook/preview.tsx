@@ -7,7 +7,7 @@ import { withTheme, DEFAULT_MODE, ON_DARK_MODE, ON_LIGHT_MODE } from './decorato
 import { SDDS_FINAI_LIGHT_THEME, SDDS_FINAI_DARK_THEME, DEFAULT_TENANT } from './themes';
 import { withToast } from './decoratorToast';
 
-// Workaround: to make VoiceOver read russian text properly
+// Workaround: to make VoiceOver read Russian text properly
 if (typeof document !== 'undefined') {
     document.documentElement.setAttribute('lang', 'ru');
 }

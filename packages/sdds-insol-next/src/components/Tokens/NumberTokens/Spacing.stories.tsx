@@ -1,7 +1,7 @@
 import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import { sdds_insol_next_default__dark, sdds_insol_next_default__light } from '@sddsjs/sdds_insol_next';
-import { InSpacingDecorator, getGroupedCornerRadiusTokens } from '@salutejs/plasma-sb-utils';
+import { InSpacingDecorator, getGroupedSpacingTokens } from '@salutejs/plasma-sb-utils';
 import type { GroupedNumberTokens } from '@salutejs/plasma-sb-utils';
 
 import { ToastProvider, useToast } from '../../Toast/Toast';
@@ -17,15 +17,15 @@ import {
 } from './NumberTokens.styles';
 
 const meta: Meta = {
-    title: 'Tokens/Corner Radius',
+    title: 'Tokens/Spacing',
     decorators: [InSpacingDecorator],
 };
 
 export default meta;
 
 const themes: Record<string, GroupedNumberTokens> = {
-    'sdds-insol:light': getGroupedCornerRadiusTokens(sdds_insol_next_default__light[0]),
-    'sdds-insol:dark': getGroupedCornerRadiusTokens(sdds_insol_next_default__dark[0]),
+    'sdds-insol:light': getGroupedSpacingTokens(sdds_insol_next_default__light[0]),
+    'sdds-insol:dark': getGroupedSpacingTokens(sdds_insol_next_default__dark[0]),
 };
 
 const StoryDemo = ({ context }) => {
@@ -64,7 +64,7 @@ const StoryDemo = ({ context }) => {
 
     return (
         <TokensWrapper>
-            <TokensTitle>CornerRadius</TokensTitle>
+            <TokensTitle>Spacing</TokensTitle>
             <TokensDataWrapper>
                 <TokenDataHeader>
                     <TokenInfo>Token/</TokenInfo>

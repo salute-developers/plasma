@@ -1,8 +1,7 @@
 import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import styled from 'styled-components';
-
-import { InSpacingDecorator } from '../../helpers';
+import { InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 
 import { addScrollbar } from './Scrollbar';
 

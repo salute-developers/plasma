@@ -2,7 +2,8 @@ import { addons } from 'storybook/manager-api';
 import { registerPackageVersions } from '@salutejs/plasma-sb-utils/managerVersions';
 
 import theme from './theme';
-import { version as libVersion, dependencies } from '../package.json';
+import { version as libVersion } from '../package.json';
+import { version as themeVersion } from '@sddsjs/sdds_india/package.json';
 
 addons.setConfig({
     theme,
@@ -10,5 +11,5 @@ addons.setConfig({
 
 registerPackageVersions([
     { name: 'sdds-india', version: libVersion },
-    { name: '@sddsjs/sdds_india', version: dependencies['@sddsjs/sdds_india'] },
+    { name: '@sddsjs/sdds_india', version: themeVersion },
 ]);
