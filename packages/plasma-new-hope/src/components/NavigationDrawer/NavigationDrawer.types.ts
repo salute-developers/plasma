@@ -98,14 +98,6 @@ export type NavigationDrawerProps = {
      */
     view?: string;
     /**
-     * Расположение иконки раскрытия секции.
-     * - start: слева от заголовка
-     * - end: у правого края заголовка
-     * Если не задан, зависит от withContentLeft: при true иконка слева от текста,
-     * иначе сразу после текста (без прижатия к правому краю).
-     */
-    sectionIconPlacement?: 'start' | 'end';
-    /**
      * Контент внутри NavigationDrawer.
      */
     children?: ReactNode;

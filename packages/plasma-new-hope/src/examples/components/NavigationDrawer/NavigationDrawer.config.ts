@@ -13,7 +13,6 @@ export const config = {
                 ${navigationDrawerTokens.color}: var(--text-primary);
                 ${navigationDrawerTokens.sidebarBoxShadow}: var(--shadow-down-soft-s);
                 ${navigationDrawerTokens.sidebarPadding}: 1.25rem 0.75rem 0.75rem 0.75rem;
-                ${navigationDrawerTokens.sidebarGap}: 0.625rem;
                 ${navigationDrawerTokens.sidebarWidth}: 250px;
                 ${navigationDrawerTokens.sidebarBackground}: var(--surface-solid-card);
                 ${navigationDrawerTokens.scrollbarColor}: var(--surface-transparent-tertiary);

@@ -18,20 +18,43 @@ const Wrapper = styled.div``;
 export const navigationRailRoot = (
     Root: RootProps<
         HTMLDivElement,
-        Omit<NavigationRailProps, 'opened' | 'header' | 'sections' | 'footer' | 'mode' | 'onHide'>
+        Omit<
+            NavigationRailProps,
+            'opened' | 'header' | 'sections' | 'footer' | 'mode' | 'onHide' | 'expandOnClick' | 'onOpen'
+        >
     >,
 ) => {
     return forwardRef<HTMLDivElement, NavigationRailProps>((props, ref) => {
-        const { opened = true, header, sections, footer, mode = 'static', onHide, children, ...rest } = props;
+        const {
+            opened = true,
+            header,
+            sections,
+            footer,
+            mode = 'static',
+            onHide,
+            expandOnClick = false,
+            onOpen,
+            children,
+            ...rest
+        } = props;
 
         const isOverlay = mode === 'overlay' || mode === 'drawer';
         const isOverlayContentBlocked = mode === 'overlay' && opened;
+        const canExpandOnClick = expandOnClick && !opened;
         const { sidebarRef, contentRef } = useOverlayContentLock(isOverlayContentBlocked);
 
         useEscKeyDown({
             opened: isOverlayContentBlocked,
             onClose: () => onHide?.(),
         });
+
+        const handleSidebarClick = () => {
+            if (!canExpandOnClick) {
+                return;
+            }
+
+            onOpen?.();
+        };
 
         return (
             <Root ref={ref} {...rest}>
@@ -42,7 +65,9 @@ export const navigationRailRoot = (
                         classes.navigationRailSidebar,
                         isOverlay && classes.navigationRailSidebarOverlay,
                         !opened && classes.navigationRailSidebarClosed,
+                        canExpandOnClick && classes.navigationRailSidebarExpandable,
                     )}
+                    onClick={handleSidebarClick}
                 >
                     {header}
 

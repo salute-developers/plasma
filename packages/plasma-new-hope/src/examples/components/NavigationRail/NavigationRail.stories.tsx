@@ -30,6 +30,7 @@ const ContentLeft = styled.div`
     background-color: #99999950;
     width: 100%;
     height: 100%;
+    border-radius: 0.375rem;
 `;
 
 const sections = [
@@ -46,12 +47,6 @@ const sections = [
                 onClick: action('Item 1 clicked'),
             },
             { label: 'Item 2', icon: <IconBlankOutline />, onClick: action('Item 2 clicked') },
-            {
-                label: 'Link to Google',
-                icon: <IconBlankOutline />,
-                href: 'https://google.com',
-                target: '_blank',
-            },
             {
                 label: 'Item 4',
                 icon: <IconBlankOutline />,
@@ -112,6 +107,7 @@ const NavigationRailDemo = ({ opened = true, onOpenedChange, ...props }: Navigat
                 footer={<SlotContainer>Footer</SlotContainer>}
                 sections={sections}
                 onHide={() => onOpenedChange(false)}
+                onOpen={() => onOpenedChange(true)}
             >
                 <span>Main content container (can be hidden in drawer and overlay mode)</span>
                 <Button onClick={() => onOpenedChange(!opened)}>Toggle</Button>
@@ -127,6 +123,7 @@ const NavigationRailWithContentLeft = ({ opened = true, onOpenedChange, ...props
                 {...props}
                 opened={opened}
                 onHide={() => onOpenedChange(false)}
+                onOpen={() => onOpenedChange(true)}
                 sections={[
                     {
                         label: 'Section 1',
@@ -205,10 +202,17 @@ const meta: Meta<typeof NavigationRail> = {
             },
             description: 'Открыт / свёрнут до иконок.',
         },
+        expandOnClick: {
+            control: {
+                type: 'boolean',
+            },
+            description: 'Раскрывать свёрнутое меню по клику в любом месте сайдбара.',
+        },
     },
     args: {
         size: 's',
         opened: true,
+        expandOnClick: false,
     },
 };
 

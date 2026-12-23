@@ -15,7 +15,6 @@ export const classes = {
     navigationDrawerSectionHeader: 'navigation-drawer-section-header',
     navigationDrawerSectionIcon: 'navigation-drawer-section-icon',
     navigationDrawerSectionLabel: 'navigation-drawer-section-label',
-    navigationDrawerSectionIconPlacementEnd: 'navigation-drawer-section-icon-placement-end',
 
     navigationDrawerContentOverlay: 'navigation-drawer-content-overlay',
     navigationDrawerArrowInverse: 'navigation-drawer-arrow-inverse',
@@ -25,7 +24,6 @@ export const tokens = {
     // Sidebar
     color: '--plasma-navigation-drawer-color',
     sidebarPadding: '--plasma-navigation-drawer-sidebar-padding',
-    sidebarGap: '--plasma-navigation-drawer-sidebar-gap',
     sidebarWidth: '--plasma-navigation-drawer-sidebar-width',
     sidebarWidthClosed: '--plasma-navigation-drawer-sidebar-width-closed',
     sidebarBoxShadow: '--plasma-navigation-drawer-sidebar-box-shadow',
@@ -46,6 +44,9 @@ export const tokens = {
     sectionClosedJustifyContent: '--plasma-navigation-drawer-section-closed-justify-content',
     sectionBorderRadius: '--plasma-navigation-drawer-section-border-radius',
     sectionIconSize: '--plasma-navigation-drawer-section-icon-size',
+    sectionIconOrder: '--plasma-navigation-drawer-section-icon-order',
+    sectionIconMarginLeft: '--plasma-navigation-drawer-section-icon-margin-left',
+    sectionLabelFlex: '--plasma-navigation-drawer-section-label-flex',
 
     // Menu Item
     menuItemGap: '--plasma-navigation-drawer-menu-item-gap',

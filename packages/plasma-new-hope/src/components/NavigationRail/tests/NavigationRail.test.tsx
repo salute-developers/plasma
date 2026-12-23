@@ -29,7 +29,11 @@ describe('NavigationRail', () => {
         await expect
             .element(page.getByRole('link', { name: 'Docs' }))
             .toHaveAttribute('href', 'https://example.com/docs');
-        await expect.element(page.getByText('Archive')).not.toHaveAttribute('href');
+
+        const archiveAnchor = page.getByText('Archive').element().closest('a');
+
+        expect(archiveAnchor).toBeInstanceOf(HTMLAnchorElement);
+        expect(archiveAnchor?.hasAttribute('href')).toBe(false);
     });
 
     it('skips overlay content in Tab order and keeps the next page control reachable', async () => {
@@ -150,6 +154,150 @@ describe('NavigationRail', () => {
         await page.getByRole('button', { name: 'Page action' }).click();
 
         expect(onContentClick).toHaveBeenCalledTimes(1);
+    });
+
+    it('requests opening when the collapsed sidebar empty area is clicked', async () => {
+        const onOpen = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationRail
+                    opened={false}
+                    expandOnClick
+                    onOpen={onOpen}
+                    sections={[
+                        {
+                            label: 'Main',
+                            items: [{ label: 'Docs', href: 'https://example.com/docs' }],
+                        },
+                    ]}
+                >
+                    <button type="button">Page action</button>
+                </NavigationRail>
+            </div>,
+        );
+
+        const sidebar = document.querySelector<HTMLElement>(`.${classes.navigationRailSidebar}`)!;
+
+        await userEvent.click(sidebar, { position: { x: 4, y: 4 } });
+
+        expect(onOpen).toHaveBeenCalledTimes(1);
+    });
+
+    it('requests opening when a collapsed menu item is clicked', async () => {
+        const onOpen = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationRail
+                    opened={false}
+                    expandOnClick
+                    onOpen={onOpen}
+                    sections={[{ items: [{ label: 'Docs', href: '#' }] }]}
+                >
+                    <button type="button">Page action</button>
+                </NavigationRail>
+            </div>,
+        );
+
+        await userEvent.click(document.querySelector<HTMLElement>(`.${classes.navigationRailMenuItem}`)!);
+
+        expect(onOpen).toHaveBeenCalledTimes(1);
+    });
+
+    it('requests opening when a collapsed callback menu item is clicked', async () => {
+        const onOpen = vi.fn();
+        const onItemClick = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationRail
+                    opened={false}
+                    expandOnClick
+                    onOpen={onOpen}
+                    sections={[{ items: [{ label: 'Docs', onClick: onItemClick }] }]}
+                >
+                    <button type="button">Page action</button>
+                </NavigationRail>
+            </div>,
+        );
+
+        await userEvent.click(document.querySelector<HTMLElement>(`.${classes.navigationRailMenuItem}`)!);
+
+        expect(onItemClick).toHaveBeenCalledTimes(1);
+        expect(onOpen).toHaveBeenCalledTimes(1);
+    });
+
+    it('requests opening when a header button is clicked', async () => {
+        const onOpen = vi.fn();
+        const onHeaderClick = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationRail
+                    opened={false}
+                    expandOnClick
+                    onOpen={onOpen}
+                    header={
+                        <button type="button" onClick={onHeaderClick}>
+                            Menu action
+                        </button>
+                    }
+                    sections={[{ items: [{ label: 'Docs', href: 'https://example.com/docs' }] }]}
+                >
+                    <button type="button">Page action</button>
+                </NavigationRail>
+            </div>,
+        );
+
+        await page.getByRole('button', { name: 'Menu action' }).click();
+
+        expect(onHeaderClick).toHaveBeenCalledTimes(1);
+        expect(onOpen).toHaveBeenCalledTimes(1);
+    });
+
+    it('requests opening when a collapsed section header is clicked', async () => {
+        const onOpen = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationRail
+                    opened={false}
+                    expandOnClick
+                    onOpen={onOpen}
+                    sections={[
+                        {
+                            label: 'Main',
+                            items: [{ label: 'Docs', href: 'https://example.com/docs' }],
+                        },
+                    ]}
+                >
+                    <button type="button">Page action</button>
+                </NavigationRail>
+            </div>,
+        );
+
+        const header = document.querySelector<HTMLElement>(`.${classes.navigationRailSectionHeader}`)!;
+
+        await userEvent.click(header);
+
+        expect(onOpen).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not request opening from the collapsed sidebar when expandOnClick is off', async () => {
+        const onOpen = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationRail
+                    opened={false}
+                    onOpen={onOpen}
+                    sections={[{ items: [{ label: 'Docs', href: 'https://example.com/docs' }] }]}
+                >
+                    <button type="button">Page action</button>
+                </NavigationRail>
+            </div>,
+        );
+
+        const sidebar = document.querySelector<HTMLElement>(`.${classes.navigationRailSidebar}`)!;
+
+        await userEvent.click(sidebar, { position: { x: 4, y: 4 } });
+
+        expect(onOpen).not.toHaveBeenCalled();
     });
 
     it('keeps the overlay sidebar and backdrop aligned in an offset container', async () => {

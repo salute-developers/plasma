@@ -34,6 +34,8 @@ import { PropsTable, Description } from '@site/src/components';
   - `overlay` — поверх контента с затемнением, контент недоступен
 - `opened` — открыт / свёрнут; по умолчанию открыт
 - `onHide` — callback закрытия; только при `mode="overlay"`
+- `expandOnClick` — раскрывать свёрнутое меню по клику в любом месте сайдбара; по умолчанию `false`
+- `onOpen` — callback раскрытия; вызывается при клике по сайдбару, если `expandOnClick` и меню свёрнуто
 - `header` / `footer` — слоты в начале и конце меню
 - `size` / `view` — размер и вид
 - `sections` — список секций меню

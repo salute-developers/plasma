@@ -415,8 +415,33 @@ describe('plasma-web: NavigationDrawer', () => {
         });
     });
 
-    describe('sectionIconPlacement', () => {
-        it('does not pin icon to the end without explicit placement', () => {
+    describe('section header', () => {
+        it('places the disclosure icon at the start of the header when withContentLeft is true', () => {
+            mount(
+                <Container>
+                    <NavigationDrawer sections={sectionsWithIcons}>
+                        <div>Main content</div>
+                    </NavigationDrawer>
+                </Container>,
+            );
+
+            cy.get('.navigation-drawer-section-header')
+                .first()
+                .then(($header) => {
+                    const icon = $header[0].querySelector('.navigation-drawer-section-icon');
+                    const label = $header[0].querySelector('.navigation-drawer-section-label');
+
+                    expect(icon).to.exist;
+                    expect(label).to.exist;
+
+                    const iconBox = icon!.getBoundingClientRect();
+                    const labelBox = label!.getBoundingClientRect();
+
+                    expect(iconBox.right).to.be.lessThan(labelBox.left);
+                });
+        });
+
+        it('places the disclosure icon at the end of the header when withContentLeft is false', () => {
             mount(
                 <Container>
                     <NavigationDrawer sections={sectionsBasic} withContentLeft={false}>
@@ -425,32 +450,20 @@ describe('plasma-web: NavigationDrawer', () => {
                 </Container>,
             );
 
-            cy.get('.navigation-drawer-section-icon-placement-end').should('not.exist');
-        });
+            cy.get('.navigation-drawer-section-header')
+                .first()
+                .then(($header) => {
+                    const icon = $header[0].querySelector('.navigation-drawer-section-icon');
+                    const label = $header[0].querySelector('.navigation-drawer-section-label');
 
-        it('marks section header when placement is end', () => {
-            mount(
-                <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} sectionIconPlacement="end">
-                        <div>Main content</div>
-                    </NavigationDrawer>
-                </Container>,
-            );
+                    expect(icon).to.exist;
+                    expect(label).to.exist;
 
-            cy.get('.navigation-drawer-section-icon-placement-end').should('exist');
-            cy.matchImageSnapshot();
-        });
+                    const iconBox = icon!.getBoundingClientRect();
+                    const labelBox = label!.getBoundingClientRect();
 
-        it('keeps start placement without end class', () => {
-            mount(
-                <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} sectionIconPlacement="start">
-                        <div>Main content</div>
-                    </NavigationDrawer>
-                </Container>,
-            );
-
-            cy.get('.navigation-drawer-section-icon-placement-end').should('not.exist');
+                    expect(iconBox.left).to.be.greaterThan(labelBox.right);
+                });
         });
     });
 });

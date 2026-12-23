@@ -18,10 +18,7 @@ const Wrapper = styled.div``;
 export const navigationDrawerRoot = (
     Root: RootProps<
         HTMLDivElement,
-        Omit<
-            NavigationDrawerProps,
-            'opened' | 'header' | 'sections' | 'footer' | 'withContentLeft' | 'mode' | 'onHide' | 'sectionIconPlacement'
-        >
+        Omit<NavigationDrawerProps, 'opened' | 'header' | 'sections' | 'footer' | 'withContentLeft' | 'mode' | 'onHide'>
     >,
 ) => {
     return forwardRef<HTMLDivElement, NavigationDrawerProps>((props, ref) => {
@@ -33,7 +30,6 @@ export const navigationDrawerRoot = (
             withContentLeft = true,
             mode = 'static',
             onHide,
-            sectionIconPlacement,
             children,
             ...rest
         } = props;
@@ -69,7 +65,6 @@ export const navigationDrawerRoot = (
                             withContentLeft={withContentLeft}
                             isOpen={isOpen}
                             hasDivider={hasDivider}
-                            sectionIconPlacement={sectionIconPlacement}
                         />
                     ))}
 
