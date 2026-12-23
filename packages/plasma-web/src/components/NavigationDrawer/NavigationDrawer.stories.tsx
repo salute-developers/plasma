@@ -31,7 +31,7 @@ const ContentLeft = styled.div`
 
 const sections = [
     {
-        items: [{ label: 'Item 0', icon: <IconBlankOutline />, action: action('Item 0 clicked') }],
+        items: [{ label: 'Item 0', icon: <IconBlankOutline />, onClick: action('Item 0 clicked') }],
     },
     {
         label: 'Section 1',
