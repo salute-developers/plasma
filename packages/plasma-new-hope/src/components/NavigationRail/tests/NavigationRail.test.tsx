@@ -5,6 +5,7 @@ import { page, userEvent } from 'vitest/browser';
 import { NavigationRail } from 'src/examples/components/NavigationRail/NavigationRail';
 
 import { Overlay } from '../NavigationRail.styles';
+import { classes } from '../NavigationRail.tokens';
 
 const linkSections = [{ items: [{ label: 'Docs', href: 'https://example.com/docs' }] }];
 
@@ -91,6 +92,36 @@ describe('NavigationRail', () => {
         await expect.element(page.getByRole('link', { name: 'Docs' })).toHaveFocus();
     });
 
+    it('requests hiding when Escape is pressed while the overlay is open', async () => {
+        const onHide = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationRail opened mode="overlay" onHide={onHide} sections={linkSections}>
+                    <button type="button">Page action</button>
+                </NavigationRail>
+            </div>,
+        );
+
+        await userEvent.keyboard('{Escape}');
+
+        expect(onHide).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not request hiding on Escape in drawer mode', async () => {
+        const onHide = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationRail opened mode="drawer" onHide={onHide} sections={linkSections}>
+                    <button type="button">Page action</button>
+                </NavigationRail>
+            </div>,
+        );
+
+        await userEvent.keyboard('{Escape}');
+
+        expect(onHide).not.toHaveBeenCalled();
+    });
+
     it('lets content receive interaction again after the overlay closes', async () => {
         const onContentClick = vi.fn();
         const NavigationRailOverlay = () => {
@@ -119,5 +150,26 @@ describe('NavigationRail', () => {
         await page.getByRole('button', { name: 'Page action' }).click();
 
         expect(onContentClick).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the overlay sidebar and backdrop aligned in an offset container', async () => {
+        await render(
+            <div style={{ marginLeft: 200, width: 700, height: 400 }}>
+                <NavigationRail opened mode="overlay" sections={linkSections}>
+                    <button type="button">Page action</button>
+                </NavigationRail>
+            </div>,
+        );
+
+        const sidebar = document.querySelector<HTMLElement>(`.${classes.navigationRailSidebarOverlay}`)!;
+        const overlay = document.querySelector<HTMLElement>(String(Overlay))!;
+        const root = sidebar.parentElement!;
+        const sidebarBox = sidebar.getBoundingClientRect();
+        const overlayBox = overlay.getBoundingClientRect();
+        const rootBox = root.getBoundingClientRect();
+
+        expect(sidebarBox.left).toBeCloseTo(rootBox.left);
+        expect(overlayBox.left).toBeCloseTo(sidebarBox.right);
+        expect(overlayBox.right).toBeCloseTo(rootBox.right);
     });
 });

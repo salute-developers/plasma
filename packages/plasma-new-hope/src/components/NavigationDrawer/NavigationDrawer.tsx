@@ -1,9 +1,10 @@
 import React, { forwardRef } from 'react';
 import cls from 'classnames';
 import styled from 'styled-components';
-import { useOverlayContentLock } from 'src/hooks/useOverlayContentLock';
 
 import { RootProps } from '../../engines';
+import { useEscKeyDown } from '../../hooks';
+import { useOverlayContentLock } from '../../hooks/useOverlayContentLock';
 
 import { NavigationDrawerProps } from './NavigationDrawer.types';
 import { base as viewCSS } from './variations/_view/base';
@@ -41,6 +42,11 @@ export const navigationDrawerRoot = (
         const isOverlay = mode === 'overlay' || mode === 'drawer';
         const isOverlayContentBlocked = mode === 'overlay' && opened;
         const { sidebarRef, contentRef } = useOverlayContentLock(isOverlayContentBlocked);
+
+        useEscKeyDown({
+            opened: isOverlayContentBlocked,
+            onClose: () => onHide?.(),
+        });
 
         return (
             <Root ref={ref} {...rest}>
