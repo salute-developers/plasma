@@ -3,37 +3,37 @@
 import React from 'react';
 import type { FC } from 'react';
 import { createGlobalStyle } from 'styled-components';
-import { plasma_web__light, plasma_homeds__light, plasma_b2c__light } from '@salutejs/plasma-themes';
 import { plasma_giga_default__light } from '@sddsjs/plasma-giga';
-import {
-    sdds_insol__light,
-    sdds_insol_next__light,
-    sdds_bizcom__light,
-    sdds_scan__light,
-    sdds_dfa__light,
-} from '@salutejs/sdds-themes';
+import { plasma_homeds_default__light } from '@sddsjs/plasma_homeds';
+import { sdds_insol__light } from '@salutejs/sdds-themes';
+import { sdds_bizcom_default__light } from '@sddsjs/sdds_bizcom';
+import { sdds_insol_next_default__light } from '@sddsjs/sdds_insol_next';
+import { sdds_dfa_default__light } from '@sddsjs/sdds_dfa';
+import { sdds_scan_default__light } from '@sddsjs/sdds_scan';
 import { sdds_serv_default__light } from '@sddsjs/sdds_serv';
 import { sdds_platform_ai_default__light } from '@sddsjs/sdds_platform_ai';
 import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 import { sdds_os_default__light } from '@sddsjs/sdds_os';
 import { sdds_finai_default__light } from '@sddsjs/sdds_finai';
+import { plasma_web_default__light } from '@sddsjs/plasma_web';
+import { sdds_netology_default__light } from '@sddsjs/sdds_netology';
 import { dark } from '@salutejs/plasma-tokens-b2c/themes';
 import { standard as standardTypo, compatible as compatibleTypo } from '@salutejs/plasma-typo';
 
 const ThemeGIGA = createGlobalStyle(plasma_giga_default__light);
 const ThemeCS = createGlobalStyle(sdds_cs_default__light);
 const ThemeINSOL = createGlobalStyle(sdds_insol__light);
-const ThemeINSOLNext = createGlobalStyle(sdds_insol_next__light);
-const ThemeNETOLOGY = createGlobalStyle(plasma_b2c__light);
-const ThemeBIZCOM = createGlobalStyle(sdds_bizcom__light);
+const ThemeINSOLNext = createGlobalStyle(sdds_insol_next_default__light);
+const ThemeNETOLOGY = createGlobalStyle(sdds_netology_default__light);
+const ThemeBIZCOM = createGlobalStyle(sdds_bizcom_default__light);
 const ThemeSERV = createGlobalStyle(sdds_serv_default__light);
-const ThemeSCAN = createGlobalStyle(sdds_scan__light);
+const ThemeSCAN = createGlobalStyle(sdds_scan_default__light);
 const ThemeOS = createGlobalStyle(sdds_os_default__light);
 const ThemePLATFORMAI = createGlobalStyle(sdds_platform_ai_default__light);
 const ThemeFINAI = createGlobalStyle(sdds_finai_default__light);
-const ThemeDFA = createGlobalStyle(sdds_dfa__light);
-const ThemeHOMEDS = createGlobalStyle(plasma_homeds__light);
-const ThemeWEB = createGlobalStyle(plasma_web__light);
+const ThemeDFA = createGlobalStyle(sdds_dfa_default__light);
+const ThemeWEB = createGlobalStyle(plasma_web_default__light);
+const ThemeHOMEDS = createGlobalStyle(plasma_homeds_default__light);
 const StandardTypoStyle = createGlobalStyle(standardTypo);
 const CompatibleTypoStyle = createGlobalStyle(compatibleTypo);
 const ColorB2CStyle = createGlobalStyle(dark);

@@ -1,10 +1,5 @@
 import { css, drawerTokens } from '@salutejs/plasma-new-hope/styled-components';
-import {
-    overlayBlur,
-    overlaySoft,
-    surfaceSolidCard,
-    surfaceTransparentPrimary,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+import { overlayBlur, overlaySoft, surfaceSolidCard, surfaceTransparentPrimary } from '@sddsjs/sdds_netology';
 
 export const config = {
     defaults: {

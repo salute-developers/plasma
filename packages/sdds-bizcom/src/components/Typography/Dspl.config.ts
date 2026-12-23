@@ -9,7 +9,7 @@ import {
     dsplS,
     dsplSBold,
     dsplSMedium,
-} from '@salutejs/sdds-themes/tokens/sdds_bizcom';
+} from '@sddsjs/sdds_bizcom';
 
 export const configL = {
     defaults: {

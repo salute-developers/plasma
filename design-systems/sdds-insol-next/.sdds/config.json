@@ -1,0 +1,42 @@
+{
+    "projectId": "d04ceb79-c6e0-4fde-844c-71950450e8f3",
+    "designSystemId": "5f08a896-c7f1-44f7-88f7-2d3d56c4cfaa",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [
+        {
+            "id": "72da990e-8465-4608-9394-8c24c52e5306",
+            "designSystemId": "5f08a896-c7f1-44f7-88f7-2d3d56c4cfaa",
+            "name": "sdds_insol_next_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_insol_next_default",
+            "alias": null,
+            "createdAt": "2026-12-21T09:44:05.415344Z",
+            "updatedAt": "2026-12-21T09:44:05.415344Z"
+        }
+    ],
+    "palettePath": ".sdds/tenants/palette.json",
+    "platforms": [],
+    "breakpoints": [
+        {
+            "name": "screenExtraS",
+            "to": 767
+        },
+        {
+            "name": "screenS",
+            "from": 768,
+            "to": 1023
+        },
+        {
+            "name": "screenM",
+            "from": 1024,
+            "to": 1199
+        },
+        {
+            "name": "screenL",
+            "from": 1200
+        }
+    ]
+}

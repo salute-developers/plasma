@@ -198,6 +198,7 @@ describeFn('Attach', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): reports the original file and its name parts when a controlled attachment is cleared
     it('controlled mode: remove attached file', () => {
         const ControlledAttach = () => {
             const [files, setFiles] = useState<File[]>([]);
@@ -239,6 +240,7 @@ describeFn('Attach', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): allows the same file to be selected again after clearing an uncontrolled attachment
     it('re-select same file after clear', () => {
         mount(<Attach flow="horizontal" />);
         cy.get(inputSelector).attachFile(FIXTURE_PATH);

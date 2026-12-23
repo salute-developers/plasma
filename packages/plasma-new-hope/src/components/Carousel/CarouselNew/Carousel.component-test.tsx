@@ -263,6 +263,7 @@ describeFn('Carousel', () => {
         cy.get('[data-carousel-index="3"]').should('not.exist');
     });
 
+    // TODO(unit-tests): reports the adjacent slide index in both directions
     it('prop: onChangeIndex', () => {
         cy.viewport(700, 500);
 

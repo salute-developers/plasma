@@ -299,6 +299,7 @@ describeFn('plasma-new-hope: TextFieldSlider', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): reports the tick value to the slider and shared callbacks
     it('scaleTicks: click fires onChange and onChangeSlider with correct value', () => {
         const onChange = cy.spy().as('onChange');
         const onChangeSlider = cy.spy().as('onChangeSlider');

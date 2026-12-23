@@ -443,6 +443,46 @@ export function App() {
         }
         ```
     </TabItem>
+    <TabItem value="virtualTree" label="Virtual TreeView">
+        В режиме `treeView` свойство `virtual` виртуализирует все раскрытые уровни дерева: в DOM находятся только видимые строки, даже если у одного узла тысячи дочерних элементов.
+        Высота списка задаётся свойством `listMaxHeight`.
+
+        В примере у каждого из двух узлов по 10 000 дочерних элементов. Раскройте узел или начните вводить текст, например `9999`.
+
+       ```tsx live
+        import React from 'react';
+        import { Combobox } from '@salutejs/sdds-finai';
+
+        const createLeaves = (group, count) =>
+            Array.from({ length: count }, (_, i) => ({
+                value: `${group}-${i}`,
+                label: `${group} ${i}`,
+            }));
+
+        const items = [
+            { value: 'clients', label: 'Клиенты', items: createLeaves('Клиент', 10000) },
+            { value: 'contracts', label: 'Договоры', items: createLeaves('Договор', 10000) },
+        ];
+
+        export function App() {
+            return (
+                <div style={{ height: "300px" }}>
+                    <div style={{width: "300px" }}>
+                        <Combobox
+                            items={items}
+                            treeView
+                            virtual
+                            arrowPlacement="left"
+                            listMaxHeight="200px"
+                            placeholder="Выберите значение"
+                            label="Справочник"
+                        />
+                    </div>
+                </div>
+            );
+        }
+        ```
+    </TabItem>
     <TabItem value="infinite" label="Infinite Loading">
         Пример с бесконечной загрузкой элементов в списке.
 
@@ -809,7 +849,11 @@ export function App() {
         Сортируются только элементы первого уровня: порядок вложенных элементов и исходный массив `items` не изменяются.
         Без `sortItems` элементы отображаются в исходном порядке.
 
-        В примере выбранные элементы перемещаются наверх при каждом изменении выбора.
+        Компаратор вызывается при каждом рендере, поэтому момент перестановки зависит от того, по каким данным он сравнивает элементы.
+
+        **Сразу при выборе**
+
+        Компаратор читает текущий `value`: выбранные элементы перемещаются наверх при каждом изменении выбора, в том числе пока список открыт.
 
         ```tsx live
         import React from 'react';
@@ -833,6 +877,92 @@ export function App() {
                         value={value}
                         onChange={setValue}
                         sortItems={(a, b) => Number(value.includes(b.value)) - Number(value.includes(a.value))}
+                    />
+                </div>
+            );
+        }
+        ```
+
+        **После закрытия списка**
+
+        Чтобы элементы не «прыгали» под курсором, сортируйте по снимку `value`, а не по текущему значению.
+        Снимок делается в `onToggle` при открытии списка: пока список открыт, порядок заморожен, а когда закрыт — следует за `value`.
+        Поэтому удаление чипа при закрытом списке тоже меняет порядок.
+
+        ```tsx live
+        import React from 'react';
+        import { Combobox } from '@salutejs/sdds-finai';
+
+        export function App() {
+            const [value, setValue] = React.useState(['banana']);
+            const [opened, setOpened] = React.useState(false);
+            const [snapshot, setSnapshot] = React.useState(value);
+            // Пока список открыт, сортируем по снимку, сделанному при открытии
+            const sortBy = opened ? snapshot : value;
+
+            const items = [
+                { value: 'apple', label: 'Яблоко' },
+                { value: 'banana', label: 'Банан' },
+                { value: 'orange', label: 'Апельсин' },
+                { value: 'pear', label: 'Груша' },
+            ];
+
+            return (
+                <div style={{ display: 'flex', flexDirection: 'column', maxWidth: '350px', height: '300px' }}>
+                    <Combobox
+                        label="Фрукты"
+                        items={items}
+                        multiple
+                        value={value}
+                        onChange={setValue}
+                        onToggle={(isOpen) => {
+                            setOpened(isOpen);
+
+                            if (isOpen) {
+                                setSnapshot(value);
+                            }
+                        }}
+                        sortItems={(a, b) => Number(sortBy.includes(b.value)) - Number(sortBy.includes(a.value))}
+                    />
+                </div>
+            );
+        }
+        ```
+
+        **Только в момент закрытия списка**
+
+        Если порядок должен пересчитываться строго при закрытии, обновляйте снимок в `onToggle(false)` и всегда сортируйте по нему.
+        Изменения `value` при закрытом списке (например, удаление чипа) на порядок не влияют до следующего закрытия.
+
+        ```tsx live
+        import React from 'react';
+        import { Combobox } from '@salutejs/sdds-finai';
+
+        export function App() {
+            const [value, setValue] = React.useState(['banana']);
+            const [sortBy, setSortBy] = React.useState(value);
+
+            const items = [
+                { value: 'apple', label: 'Яблоко' },
+                { value: 'banana', label: 'Банан' },
+                { value: 'orange', label: 'Апельсин' },
+                { value: 'pear', label: 'Груша' },
+            ];
+
+            return (
+                <div style={{ display: 'flex', flexDirection: 'column', maxWidth: '350px', height: '300px' }}>
+                    <Combobox
+                        label="Фрукты"
+                        items={items}
+                        multiple
+                        value={value}
+                        onChange={setValue}
+                        onToggle={(isOpen) => {
+                            if (!isOpen) {
+                                setSortBy(value);
+                            }
+                        }}
+                        sortItems={(a, b) => Number(sortBy.includes(b.value)) - Number(sortBy.includes(a.value))}
                     />
                 </div>
             );

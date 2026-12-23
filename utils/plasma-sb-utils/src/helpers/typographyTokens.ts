@@ -1,3 +1,5 @@
+import { compareTokenNames } from './tokenOrder';
+
 export type Breakpoint = 'small' | 'medium' | 'large';
 type TypographyCategory = 'dspl' | 'body' | 'header' | 'text';
 type TypographySize = 'l' | 'm' | 's' | 'xs' | 'xxs' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
@@ -60,18 +62,40 @@ const rootResult = {
 } as TypographyRootStructure;
 const result = {
     normal: {
-        large: {},
-        medium: {},
         small: {},
+        medium: {},
+        large: {},
     },
     bold: {
-        large: {},
-        medium: {},
         small: {},
+        medium: {},
+        large: {},
     },
 } as TypographyStructure;
 
 const breakpointOrder: Array<Breakpoint> = ['small', 'medium', 'large'];
+const categoryOrder: TypographyCategory[] = ['dspl', 'header', 'body', 'text'];
+const sizeOrder: TypographySize[] = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'l', 'm', 's', 'xs', 'xxs'];
+
+const compareTypographyTokens = (firstName: string, secondName: string) => {
+    const [firstCategory, firstSize] = firstName.split('-');
+    const [secondCategory, secondSize] = secondName.split('-');
+    const firstIsHeader = /h\d/.test(firstCategory);
+    const secondIsHeader = /h\d/.test(secondCategory);
+
+    return (
+        compareTokenNames(
+            firstIsHeader ? 'header' : firstCategory,
+            secondIsHeader ? 'header' : secondCategory,
+            categoryOrder,
+        ) ||
+        compareTokenNames(
+            firstIsHeader ? firstCategory : firstSize,
+            secondIsHeader ? secondCategory : secondSize,
+            sizeOrder,
+        )
+    );
+};
 
 const mediaBlockRegex = /@media\s*([^{]+)\{([\s\S]*?)\}/g;
 
@@ -138,7 +162,9 @@ const getFontRootInfo = (cssRootString: string) => {
 
 const getFontMainInfo = (css: string, breakpoint: Breakpoint) => {
     const regex = /--plasma-typo-([\w-]+):\s*([^;]+);/g;
-    const matches = Array.from(css.matchAll(regex));
+    const matches = Array.from(css.matchAll(regex)).sort(([, first], [, second]) =>
+        compareTypographyTokens(first, second),
+    );
 
     matches.forEach((match) => {
         const [_, part, value] = match;

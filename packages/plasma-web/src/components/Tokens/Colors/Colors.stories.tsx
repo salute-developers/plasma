@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_web__dark, plasma_web__light } from '@salutejs/plasma-themes/es/themes';
+import { plasma_web_default__dark, plasma_web_default__light } from '@sddsjs/plasma_web';
 import { InSpacingDecorator, getGroupedTokens, upperFirstLetter } from '@salutejs/plasma-sb-utils';
 import type { TokenData } from '@salutejs/plasma-sb-utils';
 import { cx } from '@salutejs/plasma-new-hope/styled-components';
@@ -45,11 +45,9 @@ export default meta;
 const getThemes = (theme) => {
     switch (theme) {
         case 'b2b:light':
-        case 'b2c:light':
-        case 'light (legacy)':
-            return getGroupedTokens(plasma_web__light[0]);
+            return getGroupedTokens(plasma_web_default__light[0]);
         default:
-            return getGroupedTokens(plasma_web__dark[0]);
+            return getGroupedTokens(plasma_web_default__dark[0]);
     }
 };
 

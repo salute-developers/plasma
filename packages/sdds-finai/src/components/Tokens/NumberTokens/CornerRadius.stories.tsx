@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { InSpacingDecorator, getGroupedSpacingTokens } from '@salutejs/plasma-sb-utils';
+import { InSpacingDecorator, getGroupedCornerRadiusTokens } from '@salutejs/plasma-sb-utils';
 
 import { getTheme } from '../../../../.storybook/themes';
 import { ToastProvider, useToast } from '../../Toast/Toast';
@@ -16,7 +16,7 @@ import {
 } from './NumberTokens.styles';
 
 const meta: Meta = {
-    title: 'Tokens/Spacing',
+    title: 'Tokens/Corner Radius',
     decorators: [InSpacingDecorator],
 };
 
@@ -24,7 +24,7 @@ export default meta;
 
 const StoryDemo = ({ context }) => {
     const theme = getTheme(context.globals.theme, context.globals.tenant);
-    const groupedTokens = useMemo(() => getGroupedSpacingTokens(theme[0]), [theme]);
+    const groupedTokens = useMemo(() => getGroupedCornerRadiusTokens(theme[0]), [theme]);
     const { showToast } = useToast();
     const toastData = {
         view: 'default',
@@ -59,7 +59,7 @@ const StoryDemo = ({ context }) => {
 
     return (
         <TokensWrapper>
-            <TokensTitle>Spacing</TokensTitle>
+            <TokensTitle>CornerRadius</TokensTitle>
             <TokensDataWrapper>
                 <TokenDataHeader>
                     <TokenInfo>Token/</TokenInfo>

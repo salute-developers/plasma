@@ -1,12 +1,11 @@
 import React, { useRef } from 'react';
 import type { FC } from 'react';
 import styled, { css } from 'styled-components';
-import { plasmaCore } from '@salutejs/plasma-new-hope/styled-components';
+import type { CSSObject } from 'styled-components';
 import { IconPlay, IconPause, IconTrashFilled } from '@salutejs/plasma-icons';
+import { bodyS } from '@sddsjs/plasma_web';
 
 import { useAudioPlayer, formatSecondsToMintues } from './utils';
-
-const { footnote1 } = plasmaCore;
 
 const ButtonDelete = styled.button`
     position: absolute;
@@ -40,6 +39,17 @@ export const StyledControl = styled.button`
     display: flex;
 `;
 
+const selectedMixin = css`
+    background-color: var(--surface-transparent-tertiary);
+`;
+
+const disabledControlMixin = css`
+    ${StyledControl} {
+        opacity: 0.24;
+        pointer-events: none;
+    }
+`;
+
 const StyledContainer = styled.div<{ isSelected: boolean; isDisabled: boolean }>`
     position: relative;
 
@@ -56,20 +66,9 @@ const StyledContainer = styled.div<{ isSelected: boolean; isDisabled: boolean }>
 
     cursor: pointer;
 
-    ${({ isSelected }) =>
-        isSelected &&
-        css`
-            background-color: var(--surface-transparent-tertiary);
-        `}
+    ${({ isSelected }) => isSelected && selectedMixin}
 
-    ${StyledControl} {
-        ${({ isDisabled }) =>
-            isDisabled &&
-            css`
-                opacity: 0.24;
-                pointer-events: none;
-            `}
-    }
+    ${({ isDisabled }) => isDisabled && disabledControlMixin}
 `;
 
 const StyledDuration = styled.div`
@@ -85,7 +84,7 @@ const StyledDuration = styled.div`
 `;
 
 const StyledRoot = styled.div`
-    ${footnote1};
+    ${bodyS as CSSObject}
 
     position: relative;
     width: 100%;

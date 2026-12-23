@@ -128,6 +128,7 @@ describeFn('CodeInput', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): reports partial input and submits only the complete code
     it('prop: onChange', () => {
         const onChange = cy.stub().as('onChange');
 

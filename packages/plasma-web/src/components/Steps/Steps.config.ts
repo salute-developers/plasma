@@ -28,7 +28,7 @@ import {
     textSecondary,
     textSecondaryHover,
     textWarning,
-} from '@salutejs/plasma-themes/tokens/plasma_web';
+} from '@sddsjs/plasma_web';
 
 const baseItemView = `
     ${tokens.activeTitleColor}: ${textPrimary};

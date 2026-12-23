@@ -1,5 +1,5 @@
 import { css, popoverTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { shadowDownHardM, surfaceSolidTertiary } from '@salutejs/sdds-themes/tokens/sdds_insol_next';
+import { shadowDownHardM, surfaceSolidTertiary } from '@sddsjs/sdds_insol_next';
 
 export const config = {
     defaults: {

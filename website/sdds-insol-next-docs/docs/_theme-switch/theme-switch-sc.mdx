@@ -3,12 +3,12 @@ import React, { useState } from 'react';
 import { createGlobalStyle } from 'styled-components';
 
 import { Switch } from '@salutejs/sdds-insol-next/styled-components';
-import { sdds_insol_next__light, sdds_insol_next__dark } from '@salutejs/sdds-themes';
+import { sdds_insol_next_default__light, sdds_insol_next_default__dark } from '@sddsjs/sdds_insol_next';
 
 import './style.css';
 
-const LightTheme = createGlobalStyle(sdds_insol_next__light);
-const DarkTheme = createGlobalStyle(sdds_insol_next__dark);
+const LightTheme = createGlobalStyle(sdds_insol_next_default__light);
+const DarkTheme = createGlobalStyle(sdds_insol_next_default__dark);
 
 const App = () => {
     const [theme, setTheme] = useState('light');

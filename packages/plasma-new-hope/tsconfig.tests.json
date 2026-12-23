@@ -2,6 +2,8 @@
     "extends": "./tsconfig.json",
     "compilerOptions": {
         "composite": true,
+        "noEmit": false,
+        "outDir": "./node_modules/.cache/tsc-cypress",
         "strict": false,
         "noImplicitAny": false,
         "types": ["cypress", "node", "cypress-real-events", "@simonsmith/cypress-image-snapshot/types"]

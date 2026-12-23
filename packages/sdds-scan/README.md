@@ -3,7 +3,7 @@
 [![license](https://img.shields.io/github/license/salute-developers/plasma)](https://github.com/salute-developers/plasma/blob/master/LICENSE.txt)
 [![npm version](https://img.shields.io/npm/v/@salutejs/sdds-scan.svg)](https://www.npmjs.com/package/@salutejs/sdds-scan)
 [![typescript](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/dev/typescript)](https://www.typescriptlang.org/)
-[![sdds-themes](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@salutejs/sdds-themes?filename=packages%2Fsdds-scan%2Fpackage.json)](https://www.npmjs.com/package/@salutejs/sdds-themes)
+[![sdds_scan](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/sdds_scan?filename=packages%2Fsdds-scan%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/sdds_scan)
 
 Реализация компонентов для создания веб-приложений.
 
@@ -25,7 +25,7 @@
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/sdds-scan @salutejs/sdds-themes
+$ npm install --save @salutejs/sdds-scan @sddsjs/sdds_scan
 ```
 
 Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
@@ -74,21 +74,21 @@ import { Button } from '@salutejs/sdds-scan/styled-components';
 
 Тема включает в себя цветовые и типографические токены.
 
-Доступны светлая и тёмная темы — `sdds_scan__light` и `sdds_scan__dark`.
+Доступны светлая и тёмная темы — `sdds_scan_default__light` и `sdds_scan_default__dark`.
 
 ### Через импорт css-файла
 
 ```jsx
-import '@salutejs/sdds-themes/css/sdds_scan__light.css';
+import '@sddsjs/sdds_scan/css/sdds_scan_default__light.css';
 ```
 
 ### Через styled-components
 
 ```jsx
 import { createGlobalStyle } from 'styled-components';
-import { sdds_scan__light } from '@salutejs/sdds-themes';
+import { sdds_scan_default__light } from '@sddsjs/sdds_scan';
 
-const Theme = createGlobalStyle(sdds_scan__light);
+const Theme = createGlobalStyle(sdds_scan_default__light);
 
 // вызовите <Theme /> в корне приложения
 ```
@@ -100,7 +100,7 @@ const Theme = createGlobalStyle(sdds_scan__light);
 ```jsx
 // App.tsx
 import { Button, BodyL } from '@salutejs/sdds-scan';
-import '@salutejs/sdds-themes/css/sdds_scan__light.css';
+import '@sddsjs/sdds_scan/css/sdds_scan_default__light.css';
 
 export const App = () => {
     return (
@@ -112,13 +112,10 @@ export const App = () => {
 };
 ```
 
-Дизайн-токены доступны в виде js-переменных:
-
--   базовый набор — из `@salutejs/sdds-themes/tokens`
--   уникальные токены темы — из `@salutejs/sdds-themes/tokens/sdds_scan`.
+Дизайн-токены доступны в виде js-переменных из `@sddsjs/sdds_scan`.
 
 ```jsx
-import { textAccent } from '@salutejs/sdds-themes/tokens';
+import { textAccent } from '@sddsjs/sdds_scan';
 
 <p style={{ color: textAccent }}>Пример использования токена</p>;
 ```

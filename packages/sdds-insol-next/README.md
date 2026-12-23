@@ -3,7 +3,7 @@
 [![license](https://img.shields.io/github/license/salute-developers/plasma)](https://github.com/salute-developers/plasma/blob/master/LICENSE.txt)
 [![npm version](https://img.shields.io/npm/v/@salutejs/sdds-insol-next.svg)](https://www.npmjs.com/package/@salutejs/sdds-insol-next)
 [![typescript](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/dev/typescript)](https://www.typescriptlang.org/)
-[![sdds-themes](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@salutejs/sdds-themes?filename=packages%2Fsdds-insol-next%2Fpackage.json)](https://www.npmjs.com/package/@salutejs/sdds-themes)
+[![sdds_insol_next](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/sdds_insol_next?filename=packages%2Fsdds-insol-next%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/sdds_insol_next)
 
 Реализация компонентов для создания веб-приложений.
 
@@ -25,7 +25,7 @@
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/sdds-insol-next @salutejs/sdds-themes
+$ npm install --save @salutejs/sdds-insol-next @sddsjs/sdds_insol_next
 ```
 
 Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
@@ -77,21 +77,21 @@ Beta-компоненты доступны из точки входа `@salutejs
 
 Тема включает в себя цветовые и типографические токены.
 
-Доступны светлая и тёмная темы — `sdds_insol_next__light` и `sdds_insol_next__dark`.
+Доступны светлая и тёмная темы — `sdds_insol_next_default__light` и `sdds_insol_next_default__dark`.
 
 ### Через импорт css-файла
 
 ```jsx
-import '@salutejs/sdds-themes/css/sdds_insol_next__light.css';
+import '@sddsjs/sdds_insol_next/css/sdds_insol_next_default__light.css';
 ```
 
 ### Через styled-components
 
 ```jsx
 import { createGlobalStyle } from 'styled-components';
-import { sdds_insol_next__light } from '@salutejs/sdds-themes';
+import { sdds_insol_next_default__light } from '@sddsjs/sdds_insol_next';
 
-const Theme = createGlobalStyle(sdds_insol_next__light);
+const Theme = createGlobalStyle(sdds_insol_next_default__light);
 
 // вызовите <Theme /> в корне приложения
 ```
@@ -103,7 +103,7 @@ const Theme = createGlobalStyle(sdds_insol_next__light);
 ```jsx
 // App.tsx
 import { Button, BodyL } from '@salutejs/sdds-insol-next';
-import '@salutejs/sdds-themes/css/sdds_insol_next__light.css';
+import '@sddsjs/sdds_insol_next/css/sdds_insol_next_default__light.css';
 
 export const App = () => {
     return (
@@ -115,13 +115,10 @@ export const App = () => {
 };
 ```
 
-Дизайн-токены доступны в виде js-переменных:
-
--   базовый набор — из `@salutejs/sdds-themes/tokens`
--   уникальные токены темы — из `@salutejs/sdds-themes/tokens/sdds_insol_next`.
+Дизайн-токены доступны в виде js-переменных из `@sddsjs/sdds_insol_next`.
 
 ```jsx
-import { textAccent } from '@salutejs/sdds-themes/tokens';
+import { textAccent } from '@sddsjs/sdds_insol_next';
 
 <p style={{ color: textAccent }}>Пример использования токена</p>;
 ```

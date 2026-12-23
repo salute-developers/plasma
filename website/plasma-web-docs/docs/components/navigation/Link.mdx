@@ -15,13 +15,13 @@ import { PropsTable, Description, StorybookLink } from '@site/src/components';
 
 ```tsx live
 import React from 'react';
-import { P1, Link } from '@salutejs/plasma-web';
+import { TextM, Link } from '@salutejs/plasma-web';
 
 export function App() {
     return (
-        <P1>
+        <TextM>
             Скачайте <Link href="/" target="_blank">приложение</Link>.
-        </P1>
+        </TextM>
     );
 }
 ```
@@ -37,14 +37,14 @@ Prop `underline` управляет режимом подчёркивания с
 
 ```tsx live
 import React from 'react';
-import { P1, Link } from '@salutejs/plasma-web';
+import { TextM, Link } from '@salutejs/plasma-web';
 
 export function App() {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <P1><Link href="/" underline="none">Без подчёркивания</Link></P1>
-            <P1><Link href="/" underline="hover">Подчёркивание при наведении</Link></P1>
-            <P1><Link href="/" underline="always">Всегда подчёркнута</Link></P1>
+            <TextM><Link href="/" underline="none">Без подчёркивания</Link></TextM>
+            <TextM><Link href="/" underline="hover">Подчёркивание при наведении</Link></TextM>
+            <TextM><Link href="/" underline="always">Всегда подчёркнута</Link></TextM>
         </div>
     );
 }

@@ -10,7 +10,7 @@ const StyledText = styled.span`
 `;
 
 const sberdevicesDependencies = Object.entries(packageJson.dependencies)
-    .filter(([key]) => key.startsWith('@salutejs') && !key.includes('plasma-docs-ui'))
+    .filter(([key]) => (key.startsWith('@salutejs') || key.startsWith('@sddsjs')) && !key.includes('plasma-docs-ui'))
     .reduce((acc: Record<string, string>, [key, value]) => {
         acc[key] = value;
         return acc;
@@ -18,17 +18,15 @@ const sberdevicesDependencies = Object.entries(packageJson.dependencies)
 
 const indexSource = `import React from "react";
 import ReactDOM from "react-dom";
-import styled from "styled-components";
-import { light } from "@salutejs/plasma-tokens-b2b/themes";
-import { b2b } from '@salutejs/plasma-tokens-b2b/typo';
+import styled, { createGlobalStyle } from "styled-components";
+import { plasma_web_default__light } from "@sddsjs/plasma_web";
 
 import { App } from "./App";
 import "./style.css";
 
-const StyledPreview = styled.div\`
-    \${light[":root"]};
-    \${b2b[":root"]};
+const Theme = createGlobalStyle(plasma_web_default__light);
 
+const StyledPreview = styled.div\`
     padding: 1rem; 
 
     > div { 
@@ -38,9 +36,12 @@ const StyledPreview = styled.div\`
 \`
     
 ReactDOM.render(
-    <StyledPreview>
-        <App />
-    </StyledPreview>,
+    <>
+        <Theme />
+        <StyledPreview>
+            <App />
+        </StyledPreview>
+    </>,
     document.getElementById("root")
 );`;
 

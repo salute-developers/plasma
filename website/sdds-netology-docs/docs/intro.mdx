@@ -14,7 +14,7 @@ import ThemeTurnOn from './_theme-turn-on/theme-turn-on.mdx';
 import NextAppExample from './_examples/_init_next_app.mdx';
 import WepAppExample from './_examples/_init_web_app.mdx';
 
-# Библиотека компонентов для вертикали SDDS NETOLOGY
+# SDDS NETOLOGY
 
 Реализация компонентов для создания веб-приложений.
 
@@ -22,6 +22,19 @@ import WepAppExample from './_examples/_init_web_app.mdx';
 
 -   на предсобранном CSS,
 -   на [styled-components](https://styled-components.com/).
+
+:::info
+Дизайн система интегрирована с DS-Builder
+
+Токены и темы поставляются в `@sddsjs/sdds_netology`.
+:::
+
+:::caution Устаревшие зависимости
+Не рекомендуются к использованию и будут помечены как устаревшие:
+- `@salutejs/plasma-themes`
+
+[Руководство по миграции](./guides/migration.mdx)
+:::
 
 ## Установка
 
@@ -31,7 +44,7 @@ import WepAppExample from './_examples/_init_web_app.mdx';
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/sdds-netology @salutejs/plasma-themes
+$ npm install --save @salutejs/sdds-netology @sddsjs/sdds_netology
 ```
 
 Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
@@ -128,21 +141,14 @@ export const dsplL = ({
 } as unknown) as CSSObject;
 ```
 
-Есть два пути импорта токенов:
-
-:::tip
-Путь `@salutejs/plasma-themes/tokens/plasma_b2c` следует использовать, когда нужны токены, которые есть только в этой теме.
-:::
-
--   базовый набор — из `@salutejs/plasma-themes/tokens`
--   уникальные токены темы — из `@salutejs/plasma-themes/tokens/plasma_b2c`
+Все токены темы импортируются из `@sddsjs/sdds_netology`.
 
 Пример использования:
 
 ```jsx
 import React from 'react';
 import styled from 'styled-components';
-import { textAccent, backgroundPrimary, textL } from '@salutejs/plasma-themes/tokens';
+import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_netology';
 
 const AppStyled = styled.div`
     padding: 2rem;
@@ -172,6 +178,7 @@ export default App;
 
 Подробные руководства собраны в разделе «Руководства»:
 
+-   [Миграция](./guides/migration.mdx) — переход с `@salutejs/plasma-themes` на `@sddsjs/sdds_netology`
 -   [Работа с Next](./guides/next.mdx) — RSC, `'use client'`, `transpilePackages`
 -   [Как работать с MCP](./guides/how-to-mcp.mdx) — актуальная документация для AI-агентов
 -   [Как работать с sdds-icons](./guides/how-to-icons.mdx)

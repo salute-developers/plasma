@@ -7,7 +7,7 @@ import {
     surfaceTransparentSecondaryHover,
     surfaceTransparentTertiary,
     textPrimary,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+} from '@sddsjs/sdds_netology';
 
 const baseControlView = `
     ${tokens.controlIconButtonColor}: ${textPrimary};

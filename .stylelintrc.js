@@ -12,6 +12,13 @@ module.exports = {
                 'no-eol-whitespace': [true, { ignore: ['empty-lines'] }],
             },
         },
+        {
+            files: ['packages/plasma-new-hope/src/engines/{emotion,styled-components}.tsx'],
+            // Интерполяции разделяют динамические CSS-фрагменты; parser ошибочно считает эти semicolon лишними.
+            rules: {
+                'no-extra-semicolons': null,
+            },
+        },
     ],
     extends: ['stylelint-config-styled-components'],
     ignoreFiles: ['scaffold/template-docs/src/theme/Playground/index.tsx'],

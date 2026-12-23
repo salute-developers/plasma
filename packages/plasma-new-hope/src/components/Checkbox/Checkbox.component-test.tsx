@@ -126,6 +126,7 @@ describeFn('Checkbox', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): toggles from the label and reports both checked states
     it('should check the checkbox on label click', () => {
         mount(<Checkbox label="Label" description="Description" />);
 

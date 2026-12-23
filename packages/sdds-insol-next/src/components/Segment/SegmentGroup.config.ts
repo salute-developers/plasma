@@ -1,5 +1,5 @@
 import { css, segmentTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { surfaceSolidSecondary, textAccent, textSecondary } from '@salutejs/sdds-themes/tokens/sdds_insol_next';
+import { surfaceSolidSecondary, textAccent, textSecondary } from '@sddsjs/sdds_insol_next';
 
 export const config = {
     defaults: {

@@ -1,10 +1,10 @@
 import React from 'react';
 import styled from 'styled-components';
 import type { StoryObj, Meta } from '@storybook/react-vite';
+import { InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 
-import { InSpacingDecorator } from '../../helpers';
 import { Button } from '../Button';
-import { Headline4 } from '../Typography';
+import { H4 } from '../Typography';
 
 import { SmartPaginationDots, PaginationDots, PaginationDot } from '.';
 import type { SmartPaginationDotsProps } from '.';
@@ -71,7 +71,7 @@ const StoryLimited = ({ initialIndex, itemsCount, visibleItems }: StoryLimitedPr
             />
             <StyledButtonGroup>
                 <Button text="Prev" onClick={() => setIndex((i) => (i > 0 ? i - 1 : items.length - 1))} />
-                <Headline4>{index}</Headline4>
+                <H4>{index}</H4>
                 <Button text="Next" onClick={() => setIndex((i) => (i < items.length - 1 ? i + 1 : 0))} />
             </StyledButtonGroup>
         </StyledWrapper>

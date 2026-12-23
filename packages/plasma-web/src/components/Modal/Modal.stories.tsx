@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import styled from 'styled-components';
 import type { StoryObj, Meta } from '@storybook/react-vite';
+import { disableProps, InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 
 import { SSRProvider } from '../SSRProvider';
-import { disableProps, InSpacingDecorator } from '../../helpers';
 import { Button } from '../Button';
-import { P1, Headline1, Headline3 } from '../Typography';
+import { TextM, H1, H3 } from '../Typography';
 
 import { ModalView, ModalsProvider, Modal } from '.';
 import type { ModalProps } from '.';
@@ -49,8 +49,8 @@ export const Default: StoryObj<StoryModalProps> = {
         <div style={{ margin: '-1rem', padding: '1rem', background: 'rgba(8, 8, 8, 0.2)' }}>
             {/* eslint-disable-next-line no-alert */}
             <ModalView onClose={() => alert('Close!')}>
-                <Headline1>{heading}</Headline1>
-                <P1>{text}</P1>
+                <H1>{heading}</H1>
+                <TextM>{text}</TextM>
             </ModalView>
         </div>
     ),
@@ -127,9 +127,9 @@ const StoryLiveDemo = ({ withBlur, ...rest }: StoryModalProps) => {
                         withBlur={withBlur}
                         {...rest}
                     >
-                        <Headline3 id="example-modalA-title" mb="8x">
+                        <H3 id="example-modalA-title" mb="8x">
                             Модальное окно A
-                        </Headline3>
+                        </H3>
                         <StyledButton view="primary" text="Открыть окно B" onClick={() => setIsOpenB(true)} />
                         <Button text="Закрыть" onClick={onCloseA} />
                     </Modal>
@@ -142,9 +142,9 @@ const StoryLiveDemo = ({ withBlur, ...rest }: StoryModalProps) => {
                         closeButtonAriaLabel="Закрыть (кнопка-крестик)"
                         {...rest}
                     >
-                        <Headline3 id="example-modalB-title" mb="8x">
+                        <H3 id="example-modalB-title" mb="8x">
                             Модальное окно B
-                        </Headline3>
+                        </H3>
                         <StyledButton view="primary" text="Открыть окно C" onClick={() => setIsOpenC(true)} />
                         <Button text="Закрыть" onClick={onCloseB} />
 
@@ -156,14 +156,14 @@ const StoryLiveDemo = ({ withBlur, ...rest }: StoryModalProps) => {
                             closeButtonAriaLabel="Закрыть (кнопка-крестик)"
                             {...rest}
                         >
-                            <Headline3 id="example-modalC-title" mb="8x">
+                            <H3 id="example-modalC-title" mb="8x">
                                 Модальное окно C (вложенное)
-                            </Headline3>
-                            <P1>
+                            </H3>
+                            <TextM>
                                 Подмножество, исключая очевидный случай, реально стабилизирует предел
                                 последовательности. Нечетная функция решительно создает коллинеарный интеграл
                                 Гамильтона. Доказательство развивает неопровержимый постулат.
-                            </P1>
+                            </TextM>
                         </Modal>
                     </Modal>
 
@@ -175,9 +175,9 @@ const StoryLiveDemo = ({ withBlur, ...rest }: StoryModalProps) => {
                         closeButtonAriaLabel="Закрыть (кнопка-крестик)"
                         {...rest}
                     >
-                        <Headline3 id="example-modalFullHeightA-title" mb="8x">
+                        <H3 id="example-modalFullHeightA-title" mb="8x">
                             Модальное окно на всю высоту
-                        </Headline3>
+                        </H3>
                         <StyledButton
                             view="primary"
                             text="Открыть окно B на всю высоту"
@@ -194,9 +194,9 @@ const StoryLiveDemo = ({ withBlur, ...rest }: StoryModalProps) => {
                         closeButtonAriaLabel="Закрыть (кнопка-крестик)"
                         {...rest}
                     >
-                        <Headline3 id="example-modalFullHeightB-title" mb="8x">
+                        <H3 id="example-modalFullHeightB-title" mb="8x">
                             Модальное окно B
-                        </Headline3>
+                        </H3>
                         <StyledButton
                             view="primary"
                             text="Открыть окно C на всю высоту"
@@ -212,14 +212,14 @@ const StoryLiveDemo = ({ withBlur, ...rest }: StoryModalProps) => {
                             closeButtonAriaLabel="Закрыть (кнопка-крестик)"
                             {...rest}
                         >
-                            <Headline3 id="example-modalFullHeightC-title" mb="8x">
+                            <H3 id="example-modalFullHeightC-title" mb="8x">
                                 Модальное окно C на всю высоту (вложенное)
-                            </Headline3>
-                            <P1>
+                            </H3>
+                            <TextM>
                                 Подмножество, исключая очевидный случай, реально стабилизирует предел
                                 последовательности. Нечетная функция решительно создает коллинеарный интеграл
                                 Гамильтона. Доказательство развивает неопровержимый постулат.
-                            </P1>
+                            </TextM>
                         </StyledModalFullHeight>
                     </StyledModalFullHeight>
                 </ModalsProvider>

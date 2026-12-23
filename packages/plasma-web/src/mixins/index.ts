@@ -1,8 +1,6 @@
-import { createApplyPaperMixin, plasmaCore } from '@salutejs/plasma-new-hope/styled-components';
-import * as allTokens from '@salutejs/plasma-themes/tokens/plasma_web';
+import { plasmaCore } from '@salutejs/plasma-new-hope/styled-components';
 
 export const {
-    addFocus,
     syntheticFocus,
     applyBlur,
     blurs,
@@ -13,14 +11,27 @@ export const {
     applyNoSelect,
     applyRoundness,
     radiuses,
-    applySkeletonGradient,
-    applyView,
     views,
     applyScrollSnap,
     shadows,
     applySpacing,
     spacing,
 } = plasmaCore;
+
+/**
+ * @deprecated Передавайте `outlineColor` явно: цвета рамки по умолчанию нет в теме.
+ */
+export const { addFocus } = plasmaCore;
+
+/**
+ * @deprecated Задавайте фон и цвет текста токенами темы.
+ */
+export const { applyView } = plasmaCore;
+
+/**
+ * @deprecated Используйте `LineSkeleton`, `TextSkeleton` или `RectSkeleton`.
+ */
+export const { applySkeletonGradient } = plasmaCore;
 
 export type FocusProps = plasmaCore.FocusProps;
 export type OutlinedProps = plasmaCore.OutlinedProps;
@@ -38,4 +49,4 @@ export type BreakWordProps = plasmaCore.BreakWordProps;
 
 export { addScrollbar } from '../components/Scrollbar/Scrollbar';
 
-export const applyPaper = createApplyPaperMixin(allTokens);
+export { applyPaper } from './applyPaper';

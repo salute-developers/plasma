@@ -55,8 +55,17 @@ const stylesToCssVariables = (
     ctx: ResolveContext,
 ): Record<string, string> =>
     styleIds.reduce<Record<string, string>>((acc, styleId) => {
-        const properties: Record<string, PreviewPropertyValue> = styles[styleId]?.properties ?? {};
-        const params = resolveComponentParams(component, properties, ctx, `$.styles${pathKey(styleId)}.properties`);
+        const style = styles[styleId];
+        const properties: Record<string, PreviewPropertyValue> = style?.properties ?? {};
+        // Шаблон по значению вариации выбирается по паре стиля; у инвариантов и вложенных стилей выбор пуст.
+        const selection = style?.variation && style.name ? { [style.variation]: style.name } : {};
+        const params = resolveComponentParams(
+            component,
+            properties,
+            ctx,
+            `$.styles${pathKey(styleId)}.properties`,
+            selection,
+        );
         return { ...acc, ...toCoreCssVariables(component, params) };
     }, {});
 

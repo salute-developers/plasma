@@ -16,7 +16,7 @@ import {
     textPrimaryHover,
     textSecondary,
     textSecondaryActive,
-} from '@salutejs/sdds-themes/tokens/sdds_insol_next';
+} from '@sddsjs/sdds_insol_next';
 
 const roundedRadius = '1000px';
 

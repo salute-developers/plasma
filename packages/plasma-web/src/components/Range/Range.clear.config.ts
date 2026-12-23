@@ -5,7 +5,6 @@ import {
     bodyS,
     bodyXS,
     surfaceAccent,
-    surfaceClear,
     surfaceNegative,
     surfacePositive,
     surfaceSolidCardBrightness,
@@ -25,7 +24,7 @@ import {
     textSecondaryActive,
     textSecondaryHover,
     textTertiary,
-} from '@salutejs/plasma-themes/tokens/plasma_web';
+} from '@sddsjs/plasma_web';
 
 export const config = {
     defaults: {
@@ -43,7 +42,7 @@ export const config = {
 
                 ${tokens.clearDividerColor}: ${surfaceTransparentTertiary};
 
-                ${tokens.dividerColor}: ${surfaceClear};
+                ${tokens.dividerColor}: ${textPrimary};
                 ${tokens.labelColor}: ${textPrimary};
                 ${tokens.leftHelperColor}: ${textSecondary};
                 ${tokens.leftHelperColorError}: ${textNegative};

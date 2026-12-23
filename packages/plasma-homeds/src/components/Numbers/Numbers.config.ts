@@ -1,5 +1,5 @@
 import { css } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyXS, inverseTextParagraph } from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { bodyXS, inverseTextParagraph } from '@sddsjs/plasma_homeds';
 
 import { numbersTokens } from './component';
 

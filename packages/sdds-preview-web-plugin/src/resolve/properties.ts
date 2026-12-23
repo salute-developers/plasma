@@ -17,6 +17,8 @@ import type { WarningSink } from './warnings';
 export interface ResolveContext {
     meta: MetaIndex;
     templates: TemplateIndex;
+    /** Конфигурация компонента payload (`component.configuration`): по ней выбираются шаблоны этого компонента. */
+    configuration?: { component: string; name: string };
     theme: ThemeTokens;
     warnings: WarningSink;
 }
@@ -84,6 +86,7 @@ const valueForParam = (
     property: string,
     ctx: ResolveContext,
     path: string,
+    selection: Readonly<Record<string, string>>,
 ): string | undefined => {
     if (param.type === 'typography') {
         const part = typographyPartFor(param.paramName, param.part);
@@ -110,7 +113,8 @@ const valueForParam = (
         }
         return undefined;
     }
-    const template = templateFor(ctx.templates, component, property, param.paramName);
+    const configuration = ctx.configuration?.component === component ? ctx.configuration.name : undefined;
+    const template = templateFor(ctx.templates, component, property, param.paramName, selection, configuration);
     return template ? applyTemplate(template, [value]) : value;
 };
 
@@ -122,11 +126,12 @@ const writeSource = (
     property: string,
     ctx: ResolveContext,
     path: string,
+    selection: Readonly<Record<string, string>>,
 ) => {
     const resolved = resolveSource(source, ctx, path);
     if (!resolved) return;
     for (const param of params) {
-        const value = valueForParam(resolved, param, component, property, ctx, path);
+        const value = valueForParam(resolved, param, component, property, ctx, path, selection);
         if (value !== undefined) target[param.paramName] = value;
     }
 };
@@ -190,6 +195,7 @@ export const resolveComponentParams = (
     properties: Record<string, PreviewPropertyValue>,
     ctx: ResolveContext,
     path: string,
+    selection: Readonly<Record<string, string>> = {},
 ): Record<string, string> => {
     const componentMeta = ctx.meta.get(component);
     const result: Record<string, string> = {};
@@ -211,7 +217,7 @@ export const resolveComponentParams = (
         if (isRuntimeProperty(propertyMeta)) continue;
 
         if (propertyMeta.base.length) {
-            writeSource(result, propertyMeta.base, value.base, component, name, ctx, `${propertyPath}.base`);
+            writeSource(result, propertyMeta.base, value.base, component, name, ctx, `${propertyPath}.base`, selection);
         }
 
         (value.states ?? []).forEach((entry, index) => {
@@ -236,13 +242,15 @@ export const resolveComponentParams = (
                 );
                 return;
             }
-            writeSource(result, params, entry.source, component, name, ctx, `${statePath}.source`);
+            writeSource(result, params, entry.source, component, name, ctx, `${statePath}.source`, selection);
         });
 
         if (propertyMeta.base.length) {
             for (const { state, source } of derivedStateSources(value, ctx)) {
                 const params = propertyMeta.base.flatMap((base) => stateParamFor(propertyMeta, base, state) ?? []);
-                if (params.length) writeSource(result, params, source, component, name, ctx, `${propertyPath}.base`);
+                if (params.length) {
+                    writeSource(result, params, source, component, name, ctx, `${propertyPath}.base`, selection);
+                }
             }
         }
     }

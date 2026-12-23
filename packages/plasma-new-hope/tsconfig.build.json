@@ -1,0 +1,15 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": false,
+        "rootDir": "./src"
+    },
+    "include": ["./src"],
+    "exclude": [
+        "./src/helpers",
+        "./src/**/*.stories.tsx",
+        "./src/**/*.component-test.tsx",
+        "./src/**/*.test.ts",
+        "./src/**/*.test.tsx"
+    ]
+}

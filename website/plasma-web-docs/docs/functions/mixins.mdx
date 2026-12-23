@@ -55,21 +55,6 @@ const Button = styled.button<DisabledProps>`
 <Button disabled>I'm disabled</Button>;
 ```
 
-## `applyInteraction`
-
-Увеличивает/уменьшает компонент при таких видах взаимодействия, как наведение (:hover) и нажатие (:active).
-
-```tsx
-import styled from 'styled-components';
-import { InteractionProps, applyInteraction } from '@salutejs/plasma-web/mixins';
-
-const Button = styled.button<InteractionProps>`
-    ${applyInteraction}
-`;
-
-<Button scaleOnInteraction>Button!</Button>;
-```
-
 ## `applyRoundness`
 
 Применяет к компоненту скругление из списка `radiuses`.
@@ -90,7 +75,7 @@ const Button = styled.button<RoundnessProps>`
 
 ## `applySpacing`
 
-См. [Стандартные отступы](../../design/spacing).
+См. [Стандартные отступы](../legacy/spacing.mdx).
 
 ## `applyView`
 

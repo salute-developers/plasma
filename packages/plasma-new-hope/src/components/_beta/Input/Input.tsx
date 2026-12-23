@@ -5,7 +5,7 @@ import { safeUseId } from '../../../utils/react';
 import { useForkRef } from '../../../hooks/useForkRef';
 
 import type { InputProps } from './Input.types';
-import { InputControl, InputField, InputHeader, InputHelpers, InputHint, InputIndicator, InputLabel } from './ui';
+import { Control, Field, Header, Helpers, Hint, Indicator, Label } from './ui';
 import { classes } from './Input.tokens';
 import styles from './Input.module.css';
 
@@ -13,6 +13,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     (
         {
             rootProps,
+            renderInput,
             id,
             className,
             disabled,
@@ -30,6 +31,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             label,
             hint,
             placeholder,
+            'aria-label': ariaLabel,
             'aria-describedby': ariaDescribedBy,
             'aria-required': ariaRequired,
             ...rest
@@ -45,7 +47,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         const counterId = `${generatedId}-counter`;
         const hasCaption = caption != null && caption !== false;
         const hasCounter = counter != null && counter !== false;
-        const hasLabel = Boolean(label?.value);
+        const hasLabel = Boolean(label?.value) && label?.placement !== 'none';
         const hasInnerLabel = hasLabel && label?.placement === 'inner';
         const hasOuterLabel = hasLabel && !hasInnerLabel;
         const hasChips = Boolean(chips?.value?.length);
@@ -58,9 +60,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         const requiredState = ariaRequired ?? (indicator?.value === 'required' || undefined);
 
         const labelNode = (
-            <InputLabel label={label} htmlFor={inputId} hint={hint} indicator={indicator} disabled={disabled} />
+            <Label label={label} htmlFor={inputId} hint={hint} indicator={indicator} disabled={disabled} />
         );
-        const hintNode = <InputHint hint={hint} disabled={disabled} />;
+        const hintNode = <Hint hint={hint} disabled={disabled} labelPlacement={label?.placement} />;
 
         return (
             <div
@@ -73,9 +75,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                 data-has-chips={hasChips || undefined}
                 data-has-outer-hint={hasOuterHint || undefined}
                 data-has-inner-hint={hasInnerHint || undefined}
+                data-hint-size={hasOuterLabel ? 's' : 'm'}
             >
-                <InputHeader label={hasOuterLabel && labelNode} titleCaption={titleCaption} />
-                <InputField
+                <Header label={hasOuterLabel && labelNode} titleCaption={titleCaption} />
+                <Field
                     inputRef={inputRef}
                     contentBefore={contentBefore}
                     contentAfter={contentAfter}
@@ -85,14 +88,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                     label={hasInnerLabel && labelNode}
                     indicator={
                         (!hasLabel || (!hasOuterLabel && indicator?.value === 'required')) && (
-                            <InputIndicator indicator={indicator} />
+                            <Indicator indicator={indicator} />
                         )
                     }
                     hint={hasInnerHint && hintNode}
                     outerHint={hasOuterHint && hintNode}
                 >
-                    <InputControl
+                    <Control
                         {...rest}
+                        renderInput={renderInput}
+                        label={label}
                         ref={mergedInputRef}
                         id={inputId}
                         className={className}
@@ -101,11 +106,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                         textBefore={textBefore}
                         textAfter={textAfter}
                         placeholder={hasInnerLabel ? resolvedPlaceholder || ' ' : resolvedPlaceholder}
+                        aria-label={ariaLabel ?? (label?.placement === 'none' ? label.value : undefined)}
                         aria-describedby={describedBy || undefined}
                         aria-required={requiredState}
                     />
-                </InputField>
-                <InputHelpers caption={caption} counter={counter} captionId={captionId} counterId={counterId} />
+                </Field>
+                <Helpers caption={caption} counter={counter} captionId={captionId} counterId={counterId} />
             </div>
         );
     },

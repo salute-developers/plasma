@@ -1,0 +1,22 @@
+{
+    "projectId": "150c807d-3fac-422b-869e-7195bcdf01d7",
+    "designSystemId": "0da80966-1c4f-42f4-b70e-330ebd29e875",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [
+        {
+            "id": "af137b2e-e2e5-4352-b732-4ed42428a23d",
+            "designSystemId": "0da80966-1c4f-42f4-b70e-330ebd29e875",
+            "name": "plasma_b2c_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/plasma_b2c_default",
+            "alias": null,
+            "createdAt": "2026-12-16T18:16:39.105507Z",
+            "updatedAt": "2026-12-16T18:18:24.403776Z"
+        }
+    ],
+    "palettePath": ".sdds/tenants/palette.json",
+    "platforms": ["react"]
+}

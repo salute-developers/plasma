@@ -397,6 +397,7 @@ describeFn('Dropdown', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): reports the index and original item on hover without selecting it
     it('prop: onHover', () => {
         mount(
             <Dropdown
@@ -413,6 +414,7 @@ describeFn('Dropdown', () => {
         cy.get('[id$="north_america"]').trigger('mouseover');
     });
 
+    // TODO(unit-tests): selects the clicked item and reports opening and closing the menu
     it('prop: onItemSelect', () => {
         mount(
             <Dropdown

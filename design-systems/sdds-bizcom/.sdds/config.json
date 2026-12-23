@@ -1,0 +1,42 @@
+{
+    "projectId": "415b2f32-b021-4e08-a774-0dcbd6fbba94",
+    "designSystemId": "6a74c829-58f0-4b25-b93b-d2d005f8b5c8",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [
+        {
+            "id": "66924810-980f-47b4-aeb7-eb16b0290311",
+            "designSystemId": "6a74c829-58f0-4b25-b93b-d2d005f8b5c8",
+            "name": "sdds_bcp_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_bcp_default",
+            "alias": null,
+            "createdAt": "2026-12-21T15:20:51.943115Z",
+            "updatedAt": "2026-12-21T15:20:51.943115Z"
+        },
+        {
+            "id": "0e246bb0-0661-4dce-818b-d4ba92d7638c",
+            "designSystemId": "6a74c829-58f0-4b25-b93b-d2d005f8b5c8",
+            "name": "sdds_bizcom_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_bizcom_default",
+            "alias": null,
+            "createdAt": "2026-12-21T15:14:55.913855Z",
+            "updatedAt": "2026-12-21T15:14:55.913855Z"
+        },
+        {
+            "id": "d1d57ba3-fb0a-4ceb-80dd-7c071e19094b",
+            "designSystemId": "6a74c829-58f0-4b25-b93b-d2d005f8b5c8",
+            "name": "sdds_procom_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_procom_default",
+            "alias": null,
+            "createdAt": "2026-12-21T15:16:34.272801Z",
+            "updatedAt": "2026-12-21T15:16:34.272801Z"
+        }
+    ],
+    "palettePath": ".sdds/tenants/palette.json",
+    "platforms": ["react"]
+}

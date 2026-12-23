@@ -55,6 +55,13 @@ export const StyledContent = styled.div`
     max-width: 100%;
 `;
 
+export const StyledThumbWrapper = styled.div`
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+`;
+
 export const StyledThumb = styled.div`
     position: absolute;
     top: 0;

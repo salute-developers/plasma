@@ -26,6 +26,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({ rootProps, ...props },
     />
 ));
 
+const createChips = (values?: readonly string[]) => values?.map((value) => ({ value, label: value }));
+
 const getInput = () => page.getByRole('textbox', { name: 'Поле' });
 const getControl = () => getInput().element() as HTMLInputElement;
 const getNode = (className: string) => document.querySelector<HTMLElement>(`.${className}`)!;
@@ -41,7 +43,7 @@ describe('Input', () => {
             await renderInput({
                 hidePlaceholderOnChips: option,
                 placeholder: 'Введите значение',
-                chips: { value: ['Первый'] },
+                chips: { value: createChips(['Первый']) },
             });
             await expect.element(getInput()).toHaveAttribute('placeholder', 'Введите значение');
         });
@@ -52,18 +54,18 @@ describe('Input', () => {
                 await renderInput({
                     hidePlaceholderOnChips: true,
                     placeholder: 'Введите значение',
-                    chips: { value },
+                    chips: { value: createChips(value) },
                 });
                 await expect.element(getInput()).toHaveAttribute('placeholder', 'Введите значение');
             },
         );
 
-        it.each(['outer', 'inner'])('hides the placeholder with chips and an %s label', async (placement) => {
+        it.each(['outer', 'inner'] as const)('hides the placeholder with chips and an %s label', async (placement) => {
             await renderInput({
                 hidePlaceholderOnChips: true,
                 placeholder: 'Введите значение',
                 label: { value: 'Поле', placement, keepPlaceholder: true },
-                chips: { value: ['Первый'] },
+                chips: { value: createChips(['Первый']) },
             });
             expect(getControl().placeholder.trim()).toBe('');
             expect(getControl().hasAttribute('hideplaceholderonchips')).toBe(false);
@@ -79,7 +81,7 @@ describe('Input', () => {
                         label={{ value: 'Поле' }}
                         placeholder="Введите значение"
                         hidePlaceholderOnChips
-                        chips={{ value: values, onRemove: () => setValues([]) }}
+                        chips={{ value: createChips(values), onRemove: () => setValues([]) }}
                     />
                 );
             };
@@ -93,7 +95,7 @@ describe('Input', () => {
             const props: InputProps = {
                 label: { value: 'Поле' },
                 placeholder: 'Введите значение',
-                chips: { value: ['Первый'] },
+                chips: { value: createChips(['Первый']) },
             };
             const { rerender } = await render(<Input {...props} hidePlaceholderOnChips />);
             expect(getControl().placeholder).toBe('');
@@ -148,6 +150,33 @@ describe('Input', () => {
             expect(onChange).toHaveBeenCalledTimes(3);
         });
 
+        it('sizes the input to its placeholder and value when textAfter is present', async () => {
+            await renderInput({ placeholder: 'A', textAfter: 'После' });
+            const after = getNode(classes.inputTextAfter);
+            const widthDelta = () => {
+                const wrapper = getControl().parentElement;
+                const sizer = wrapper?.querySelector<HTMLElement>(':scope > span[aria-hidden="true"]');
+                if (!sizer) {
+                    return Number.POSITIVE_INFINITY;
+                }
+                const range = document.createRange();
+                range.selectNodeContents(sizer);
+                const textWidth = range.getBoundingClientRect().width;
+                range.detach();
+                return Math.abs(getControl().getBoundingClientRect().width - textWidth);
+            };
+            const gap = () => after.getBoundingClientRect().left - getControl().getBoundingClientRect().right;
+            const expectedGap = parseFloat(getComputedStyle(after).marginLeft) || 0;
+
+            await expect.poll(widthDelta).toBeLessThan(2);
+            await expect.poll(gap).toBeCloseTo(expectedGap, 0);
+
+            await getInput().fill('123');
+
+            await expect.poll(widthDelta).toBeLessThan(2);
+            await expect.poll(gap).toBeCloseTo(expectedGap, 0);
+        });
+
         it('keeps a controlled value in the consumer and accepts external updates', async () => {
             const ControlledInput = () => {
                 const [value, setValue] = useState('');
@@ -198,7 +227,7 @@ describe('Input', () => {
     });
 
     describe('accessibility', () => {
-        it.each(['outer', 'inner'])('associates the %s label with the native input', async (placement) => {
+        it.each(['outer', 'inner'] as const)('associates the %s label with the native input', async (placement) => {
             await renderInput({ label: { value: 'Поле', placement } });
             const input = getControl();
 
@@ -208,6 +237,21 @@ describe('Input', () => {
             await page.getByText('Поле', { exact: true }).click();
             await expect.element(getInput()).toHaveFocus();
         });
+
+        it.each([undefined, 'full'] as const)(
+            'uses label for the remove-button name and value for onRemove when clickArea=%s',
+            async (clickArea) => {
+                const onRemove = vi.fn();
+                await renderInput({
+                    chips: { value: [{ value: 'id', label: 'Name' }], clickArea, onRemove },
+                });
+                const removeButton = page.getByRole('button', { name: 'Удалить Name', exact: true });
+
+                await expect.element(removeButton).toBeVisible();
+                await removeButton.click();
+                expect(onRemove).toHaveBeenCalledExactlyOnceWith('id');
+            },
+        );
 
         it('generates unique IDs for fields and descriptions even with explicit input IDs', async () => {
             await render(

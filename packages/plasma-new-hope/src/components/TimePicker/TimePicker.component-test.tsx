@@ -23,6 +23,7 @@ const componentPopupProviderExists = hasComponent('PopupProvider');
 const describeFn = getDescribeFN('TimePicker');
 const itSkip = skipForPackages(['plasma-b2c', 'plasma-web', 'sdds-dfa', 'sdds-netology']);
 const itSkipHint = skipForPackages(['plasma-b2c', 'plasma-web', 'sdds-cs']);
+const longHintText = 'Текст подсказки Текст подсказкиТекст подсказки Текст подсказки';
 const itSkipClear = skipForPackages([
     'plasma-b2c',
     'plasma-giga',
@@ -262,7 +263,8 @@ describeFn('TimePicker', () => {
                     cy.get('@onChange')
                         .its('lastCall.args.1')
                         .should('deep.equal', { value: ':34:56', timeValues: { hour: null, minute: 34, second: 56 } });
-                    cy.get('input').first().type('01').should('have.value', '01:34:56');
+                    // Курсор возвращается на место в следующем кадре: без паузы WebKit вводит символ в конец.
+                    cy.get('input').first().type('01', { delay: 100 }).should('have.value', '01:34:56');
 
                     deleteWithoutKeyDown(5, 'deleteContentForward');
                     cy.get('input').first().should('have.value', '01:34:06');
@@ -667,6 +669,7 @@ describeFn('TimePicker', () => {
         cy.get('input').first().should('have.value', '12:05');
     });
 
+    // TODO(unit-tests): reports opening and closing without changing the selected time
     it('prop: onToggle', () => {
         cy.viewport(580, 800);
 
@@ -716,6 +719,7 @@ describeFn('TimePicker', () => {
         cy.get('input').eq(2).parent().should('have.text', 'PM');
     });
 
+    // TODO(unit-tests): reports a 24-hour value for digits entered in 12-hour mode
     it('hasTimeFormat: turns typed digits into a 12-hour time and a 24-hour value', () => {
         cy.viewport(580, 900);
 
@@ -843,6 +847,27 @@ describeFn('TimePicker', () => {
 
         cy.get('[data-column][data-active="true"]').should(expectTimeItemsAtTop);
 
+        cy.matchImageSnapshot();
+    });
+
+    itSkipHint('long hint above open list', () => {
+        mount(
+            <div style={{ width: 360 }}>
+                <TimePicker
+                    label="Label"
+                    hintText={longHintText}
+                    hintTrigger="hover"
+                    hintWidth="10rem"
+                    hintPlacement="bottom"
+                />
+            </div>,
+        );
+
+        cy.get('input').first().click();
+        cy.get('.sdds-core-time-picker-grid-root').should('be.visible');
+        cy.get('.popover-target svg').trigger('mouseover');
+        cy.contains(longHintText).should('be.visible');
+        cy.get('.sdds-core-time-picker-grid-root').should('be.visible');
         cy.matchImageSnapshot();
     });
 });

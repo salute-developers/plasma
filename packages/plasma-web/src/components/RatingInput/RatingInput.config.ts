@@ -25,7 +25,7 @@ import {
     surfaceAccent,
     textPrimary,
     textTertiary,
-} from '@salutejs/plasma-themes/tokens/plasma_web';
+} from '@sddsjs/plasma_web';
 
 export const config = {
     defaults: {

@@ -133,6 +133,7 @@ describeFn('NumberInput', () => {
         cy.get('input').should('have.value', '6');
     });
 
+    // TODO(unit-tests): checks the proposed increment before notifying change handlers
     it('isAllowed prevents increment values', () => {
         const onChange = cy.stub().as('incrementOnChange');
         const onIncrement = cy.stub().as('onIncrement');
@@ -385,6 +386,7 @@ describeFn('NumberInput', () => {
         cy.get('input').should('have.value', '4');
     });
 
+    // TODO(unit-tests): clamps keyboard step callbacks to min and max
     it('arrow up/down respect min/max', () => {
         mount(<InteractiveNumberInput value={0} min={0} max={10} />);
         cy.get('input').focus().trigger('keydown', { keyCode: 40, which: 40, key: 'ArrowDown', force: true });

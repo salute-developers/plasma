@@ -33,21 +33,16 @@ module.exports = {
         scope: [...commonScope, 'plasma-themes'],
     },
     'plasma-web': {
-        scope: [
-            ...commonScope,
-            'plasma-tokens-b2c',
-            'plasma-tokens-b2b',
-            'plasma-tokens-web',
-            'plasma-themes',
-            'plasma-docs-ui',
-            'plasma-web-docs',
-        ],
+        scope: [...commonScope, 'plasma-themes', 'plasma-docs-ui', 'plasma-web-docs'],
     },
     'sdds-serv': {
         scope: [...commonScope, 'plasma-docs-ui', 'sdds-serv-docs'],
     },
+    'sdds-india': {
+        scope: [...commonScope],
+    },
     'sdds-dfa': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-dfa-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'sdds-dfa-docs'],
     },
     'sdds-cs': {
         scope: [...commonScope, 'plasma-docs-ui', 'sdds-cs-docs'],
@@ -59,16 +54,16 @@ module.exports = {
         scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-insol-docs'],
     },
     'sdds-insol-next': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-insol-next-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'sdds-insol-next-docs'],
     },
     'sdds-netology': {
-        scope: [...commonScope, 'plasma-themes', 'plasma-docs-ui', 'sdds-netology-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'sdds-netology-docs'],
     },
     'sdds-scan': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-scan-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'sdds-scan-docs'],
     },
     'sdds-bizcom': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-docs-ui', 'sdds-bizcom-docs'],
+        scope: [...commonScope, 'plasma-docs-ui', 'sdds-bizcom-docs'],
     },
     'sdds-platform-ai': {
         scope: [...commonScope, 'sdds-platform-ai-docs', 'plasma-docs-ui'],

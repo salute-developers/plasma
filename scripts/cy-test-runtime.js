@@ -13,19 +13,19 @@ const theme = (dependency, name, directory = 'themes') => ({
 const packages = {
     'plasma-b2c': { ...theme('@salutejs/plasma-tokens-b2c', 'dark'), typography: true },
     'plasma-giga': theme('@sddsjs/plasma-giga', 'plasma_giga_default__light', 'theme/themes'),
-    'plasma-web': theme('@salutejs/plasma-themes', 'plasma_web__light'),
-    'plasma-homeds': theme('@salutejs/plasma-themes', 'plasma_homeds__light'),
+    'plasma-web': theme('@sddsjs/plasma_web', 'plasma_web_default__light', 'theme/themes'),
+    'plasma-homeds': theme('@sddsjs/plasma_homeds', 'plasma_homeds_default__light', 'theme/themes'),
     'sdds-cs': { ...theme('@sddsjs/sdds_cs', 'sdds_cs_default__light', 'theme/themes'), engine: 'emotion' },
     'sdds-insol': theme('@salutejs/sdds-themes', 'sdds_insol__light'),
-    'sdds-insol-next': theme('@salutejs/sdds-themes', 'sdds_insol_next__light'),
-    'sdds-netology': theme('@salutejs/plasma-themes', 'plasma_b2c__light'),
-    'sdds-bizcom': theme('@salutejs/sdds-themes', 'sdds_bizcom__light'),
+    'sdds-insol-next': theme('@sddsjs/sdds_insol_next', 'sdds_insol_next_default__light', 'theme/themes'),
+    'sdds-netology': theme('@sddsjs/sdds_netology', 'sdds_netology_default__light', 'theme/themes'),
+    'sdds-bizcom': theme('@sddsjs/sdds_bizcom', 'sdds_bizcom_default__light', 'theme/themes'),
     'sdds-serv': theme('@sddsjs/sdds_serv', 'sdds_serv_default__light', 'theme/themes'),
-    'sdds-scan': theme('@salutejs/sdds-themes', 'sdds_scan__light'),
+    'sdds-scan': theme('@sddsjs/sdds_scan', 'sdds_scan_default__light', 'theme/themes'),
     'sdds-os': theme('@sddsjs/sdds_os', 'sdds_os_default__light', 'theme/themes'),
-    'sdds-platform-ai': theme('@salutejs/sdds-themes', 'sdds_platform_ai__light'),
+    'sdds-platform-ai': theme('@sddsjs/sdds_platform_ai', 'sdds_platform_ai_default__light', 'theme/themes'),
     'sdds-finai': theme('@sddsjs/sdds_finai', 'sdds_finai_default__light', 'theme/themes'),
-    'sdds-dfa': theme('@salutejs/sdds-themes', 'sdds_dfa__light'),
+    'sdds-dfa': theme('@sddsjs/sdds_dfa', 'sdds_dfa_default__light', 'theme/themes'),
 };
 
 const generateTestRuntime = ({ packageName, rootDir = path.resolve(__dirname, '..') }) => {

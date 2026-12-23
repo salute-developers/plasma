@@ -440,6 +440,7 @@ describeFn('Table', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): reports the sort column and direction without changing row selection
     it('client sorting', () => {
         cy.viewport(1280, 600);
 

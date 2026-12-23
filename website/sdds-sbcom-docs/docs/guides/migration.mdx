@@ -1,0 +1,70 @@
+---
+id: migration
+title: Миграция
+description: "Как перейти на новый пакет с темой и токенами SDDS SBCOM: замена @salutejs-ds/sdds_sbcom на @sddsjs/sdds_sbcom, новые названия тем и импорты токенов."
+slug: /migration
+sidebar_position: 0.5
+---
+
+## Токены и темы переехали
+
+:::caution Риск несогласованности дизайн системы
+Если остаться на старых зависимостях, тема и токены в вашем проекте перестанут совпадать с макетами: появится рассинхрон между дизайном и кодом.
+:::
+
+Начиная с версии `@salutejs/sdds-sbcom@0.383.0` библиотека берёт токены и темы из нового пакета — **`@sddsjs/sdds_sbcom`**.
+
+### Почему
+
+Мы закончили интеграцию вертикали с сервисом **DS Builder**.
+
+Теперь тема и токены синхронизируются с ним, а новый пакет — это актуальное состояние темы в коде.
+
+Чтобы получать это состояние, нужно перейти на новую зависимость.
+
+### Что изменилось
+
+:::info
+Важно! Импорты компонентов не меняются: `@salutejs/sdds-sbcom`.
+:::
+
+|                          | Было                                                | Стало                                                   |
+| ------------------------ | --------------------------------------------------- | ------------------------------------------------------- |
+| Пакет с темой и токенами | `@salutejs-ds/sdds_sbcom`                           | `@sddsjs/sdds_sbcom`                                    |
+| Названия тем             | `sdds_sbcom__light`, `sdds_sbcom__dark`             | `sdds_sbcom_default__light`, `sdds_sbcom_default__dark` |
+| CSS-файлы темы           | `@salutejs-ds/sdds_sbcom/css/sdds_sbcom__light.css` | `@sddsjs/sdds_sbcom/css/sdds_sbcom_default__light.css`  |
+| CSS-модуль темы          | `@salutejs-ds/sdds_sbcom/css/sdds_sbcom.module.css` | `@sddsjs/sdds_sbcom/css/sdds_sbcom_default.module.css`  |
+| Токены                   | `@salutejs-ds/sdds_sbcom/theme/tokens`              | `@sddsjs/sdds_sbcom/theme/tokens`                       |
+
+### Как перейти
+
+#### 1. Установить новый пакет
+
+```bash
+npm install --save @salutejs/sdds-sbcom @sddsjs/sdds_sbcom
+```
+
+#### 2. Обновить подключение темы
+
+**CSS**
+
+```diff
+- import '@salutejs-ds/sdds_sbcom/css/sdds_sbcom__light.css';
++ import '@sddsjs/sdds_sbcom/css/sdds_sbcom_default__light.css';
+```
+
+**CSS-модуль**
+
+```diff
+- import styles from '@salutejs-ds/sdds_sbcom/css/sdds_sbcom.module.css';
++ import styles from '@sddsjs/sdds_sbcom/css/sdds_sbcom_default.module.css';
+```
+
+#### 3. Обновить импорты токенов
+
+Меняется только название пакета, все токены темы, включая типографические, по-прежнему импортируются из одного места.
+
+```diff
+- import { textAccent, backgroundPrimary, textL } from '@salutejs-ds/sdds_sbcom/theme/tokens';
++ import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_sbcom/theme/tokens';
+```

@@ -15,7 +15,7 @@ import {
     bodyXXS,
     bodyXXSBold,
     bodyXXSMedium,
-} from '@salutejs/sdds-themes/tokens/sdds_bizcom';
+} from '@sddsjs/sdds_bizcom';
 
 export const configL = {
     defaults: {

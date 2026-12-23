@@ -68,6 +68,7 @@ const config = {
         prism: {
             theme: themes.github,
             darkTheme: themes.dracula,
+            additionalLanguages: ['diff'],
         },
         colorMode: {
             // "light" | "dark"
@@ -241,6 +242,7 @@ const config = {
                 },
                 includeOrder: [
                     'intro*',
+                    'guides/migration*',
                     'guides/next*',
                     'guides/how-to-mcp*',
                     'guides/how-to-icons*',
@@ -252,9 +254,9 @@ const config = {
                     'form/**',
                 ],
                 rootContent: [
-                    'Установка: `npm install @salutejs/sdds-scan @salutejs/sdds-themes` (peer-зависимости: react и react-dom версии 16.13.1 или выше).',
+                    'Установка: `npm install @salutejs/sdds-scan @sddsjs/sdds_scan` (peer-зависимости: react и react-dom версии 16.13.1 или выше).',
                     'Точки входа: `@salutejs/sdds-scan` — предсобранный CSS (поставка по умолчанию), `@salutejs/sdds-scan/styled-components` — нужен styled-components@5.3.11.',
-                    'Темы: `sdds_scan__light`, `sdds_scan__dark` из `@salutejs/sdds-themes`; дизайн-токены — из `@salutejs/sdds-themes/tokens`.',
+                    'Темы: `sdds_scan_default__light`, `sdds_scan_default__dark` из `@sddsjs/sdds_scan`; дизайн-токены — из `@sddsjs/sdds_scan`.',
                     'MCP-сервер с актуальной документацией: `npx -y @salutejs/sdds-mcp@latest --lib sdds-scan`.',
                 ].join('\n\n'),
             },

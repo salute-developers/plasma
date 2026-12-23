@@ -1,10 +1,18 @@
 import React, { useRef } from 'react';
-import { mount, getComponent, getDescribeFN, hasComponent, getBaseVisualTests } from '@salutejs/plasma-cy-utils';
+import {
+    mount,
+    getComponent,
+    getDescribeFN,
+    hasComponent,
+    getBaseVisualTests,
+    skipForPackages,
+} from '@salutejs/plasma-cy-utils';
 
 import type { AutocompleteProps, SuggestionItemType } from './Autocomplete.types';
 
 const componentExists = hasComponent('Autocomplete');
 const describeFn = getDescribeFN('Autocomplete');
+const itSkipCs = skipForPackages(['sdds-cs']);
 
 const suggestions = [
     { label: 'Алексей Смирнов' },
@@ -297,6 +305,7 @@ describeFn('Autocomplete', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): keeps suggestions closed while typing below the threshold
     it('threshold', () => {
         cy.viewport(1000, 500);
 
@@ -333,6 +342,7 @@ describeFn('Autocomplete', () => {
         cy.get('@onBlur').should('have.been.calledOnce');
     });
 
+    // TODO(unit-tests): returns the clicked suggestion after typing reaches the threshold
     it('selects item by mouse click', () => {
         cy.viewport(1000, 500);
 
@@ -559,5 +569,31 @@ describeFn('Autocomplete', () => {
         cy.pressKey('Enter');
         cy.get('ul').should('not.exist');
         cy.get('input').should('have.value', 'Алексей Смирнов');
+    });
+
+    itSkipCs('long hint above open list', () => {
+        mount(
+            <div style={{ width: 360 }}>
+                <Autocomplete
+                    label="Label"
+                    suggestions={[
+                        { label: 'Алексей Смирнов' },
+                        { label: 'Наталья Морозова' },
+                        { label: 'Александр Гусев' },
+                    ]}
+                    hintText="Текст подсказки Текст подсказкиТекст подсказки Текст подсказки"
+                    hintTrigger="hover"
+                    hintWidth="10rem"
+                    hintPlacement="bottom"
+                    threshold={0}
+                />
+            </div>,
+        );
+
+        cy.get('input').click();
+        cy.get('ul').should('be.visible');
+        cy.get('.popover-target svg').trigger('mouseover');
+        cy.get('.popover-root').should('be.visible');
+        cy.matchImageSnapshot();
     });
 });

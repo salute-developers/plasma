@@ -28,7 +28,7 @@ import {
     textSecondary,
     textSecondaryHover,
     textWarning,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+} from '@sddsjs/sdds_netology';
 
 const baseItemView = `
     ${tokens.activeTitleColor}: ${textPrimary};

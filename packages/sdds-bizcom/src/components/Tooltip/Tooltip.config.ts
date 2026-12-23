@@ -1,5 +1,5 @@
 import { css, tooltipTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { bodyS, bodyXS, surfaceSolidCardBrightness, textPrimary } from '@salutejs/sdds-themes/tokens/sdds_bizcom';
+import { bodyS, bodyXS, surfaceSolidCardBrightness, textPrimary } from '@sddsjs/sdds_bizcom';
 
 export const config = {
     defaults: {

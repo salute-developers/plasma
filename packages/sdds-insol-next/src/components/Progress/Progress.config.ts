@@ -18,7 +18,7 @@ import {
     textPrimary,
     textSecondary,
     textWarning,
-} from '@salutejs/sdds-themes/tokens/sdds_insol_next';
+} from '@sddsjs/sdds_insol_next';
 
 export const config = {
     defaults: {

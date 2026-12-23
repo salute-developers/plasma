@@ -14,7 +14,17 @@ const VerticalTabs = component(mergeConfig(verticalTabsConfig as any, {}));
 const HorizontalTabItem = component(mergeConfig(horizontalTabItemConfig as any, {}));
 const VerticalTabItem = component(mergeConfig(verticalTabItemConfig as any, {}));
 
-const labels = ['Label', 'Middle label', 'Disabled', 'Very long label'];
+const defaultLabels = 'Label, Middle label, Disabled, Very long label';
+
+/** Подписи вкладок из аргумента через запятую; пустой аргумент — подписи по умолчанию. */
+const parseLabels = (value: unknown) => {
+    const labels = String(value ?? '')
+        .split(',')
+        .map((label) => label.trim())
+        .filter(Boolean);
+
+    return labels.length ? labels : defaultLabels.split(', ');
+};
 
 const TabsDefault = {
     name: 'Default',
@@ -52,10 +62,16 @@ const TabsDefault = {
             name: 'enableContentLeft',
             value: false,
         },
+        {
+            // Свои подписи, например длинные, для проверки переполнения; повторяются по кругу до itemQuantity.
+            name: 'labels',
+            value: defaultLabels,
+        },
     ],
     render: function Story(args: any) {
         const [index, setIndex] = useState(0);
-        const { itemQuantity, enableContentLeft, ...rest } = args;
+        const { itemQuantity, enableContentLeft, labels: labelsArg, ...rest } = args;
+        const labels = parseLabels(labelsArg);
         const vertical = rest.orientation === 'vertical';
         const Tabs = vertical ? VerticalTabs : HorizontalTabs;
         const TabItem = vertical ? VerticalTabItem : HorizontalTabItem;
@@ -73,7 +89,7 @@ const TabsDefault = {
                         pilled={rest.pilled}
                         selected={i === index}
                         itemIndex={i}
-                        disabled={rest.disabled || label === 'Disabled'}
+                        disabled={rest.disabled || i === 2}
                         contentLeft={enableContentLeft ? <IconPlasma size="s" color="inherit" /> : undefined}
                         onClick={() => setIndex(i)}
                     >

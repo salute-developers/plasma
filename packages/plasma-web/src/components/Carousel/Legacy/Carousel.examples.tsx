@@ -1,9 +1,9 @@
 import React, { FC } from 'react';
 import styled from 'styled-components';
+import { addFocus } from '@salutejs/plasma-new-hope/styled-components';
 
-import { addFocus } from '../../../mixins';
 import { Image, ImageProps } from '../../Image';
-import { Headline4, Footnote1 } from '../../Typography';
+import { H4, BodyS } from '../../Typography';
 
 interface CarouselCardProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
     title: string;
@@ -19,7 +19,6 @@ const StyledCard = styled.a`
     border-radius: 1rem;
 
     ${addFocus({
-        outlined: true,
         outlineRadius: '1.125rem',
     })}
 `;
@@ -47,8 +46,8 @@ export const CarouselCard: FC<CarouselCardProps> = ({
     <StyledCard {...rest}>
         <Image src={imageSrc} ratio="16 / 9" base={imageBase} alt={imageAlt} />
         <StyledCardContent>
-            <Headline4>{title}</Headline4>
-            <Footnote1>{subtitle}</Footnote1>
+            <H4>{title}</H4>
+            <BodyS>{subtitle}</BodyS>
         </StyledCardContent>
     </StyledCard>
 );

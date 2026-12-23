@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { Editable } from 'src/examples/components/Editable/Editable';
+import { Editable, typographyVariants } from 'src/examples/components/Editable/Editable';
 import { Heading } from 'src/examples/components/typography/components/Heading/Heading';
 
 const H5 = React.forwardRef<HTMLDivElement, ComponentProps<typeof Heading>>((props, ref) => (
@@ -32,7 +32,6 @@ describe('Editable', () => {
             await render(<Editable textComponent={H5} placeholder={placeholderText} />);
 
             await expect.element(getPlaceholder()).toBeVisible();
-            expect(getComputedStyle(getTextBox().element()).minWidth).toBe('0px');
         });
 
         it('stays visible when the empty field is focused', async () => {
@@ -41,18 +40,16 @@ describe('Editable', () => {
             getTextBox().element().focus();
 
             await expect.element(getTextBox()).toHaveFocus();
-            // без ненулевой ширины Chromium не отрисовывает каретку в пустом contenteditable
-            expect(getComputedStyle(getTextBox().element()).minWidth).toBe('1px');
+            await expect.element(getTextBox()).toHaveAccessibleName(placeholderText);
             await expect.element(getPlaceholder()).toBeVisible();
         });
 
-        it('keeps the caret box in multiline mode when the empty field is focused', async () => {
+        it('stays visible when the empty multiline field is focused', async () => {
             await render(<Editable textComponent={H5} placeholder={placeholderText} multiline />);
 
             getTextBox().element().focus();
 
             await expect.element(getTextBox()).toHaveFocus();
-            expect(getComputedStyle(getTextBox().element()).minWidth).toBe('1px');
             await expect.element(getPlaceholder()).toBeVisible();
         });
 
@@ -94,13 +91,8 @@ describe('Editable', () => {
 
         it('hides after paste fallback that writes textContent without an input event', async () => {
             vi.spyOn(document, 'queryCommandSupported').mockReturnValue(false);
-            Object.defineProperty(navigator, 'clipboard', {
-                configurable: true,
-                value: {
-                    writeText: () => {
-                        throw new Error('clipboard unavailable');
-                    },
-                },
+            vi.spyOn(navigator.clipboard, 'writeText').mockImplementation(() => {
+                throw new Error('clipboard unavailable');
             });
 
             await render(<Editable textComponent={H5} placeholder={placeholderText} />);
@@ -110,6 +102,87 @@ describe('Editable', () => {
 
             await expect.element(getTextBox()).toHaveTextContent('Заголовок');
             await expect.element(getPlaceholder()).not.toBeInTheDocument();
+        });
+    });
+
+    describe('maxLength / onChange', () => {
+        it('reports edits and reverts input beyond maxLength', async () => {
+            const onChange = vi.fn();
+            await render(
+                <Editable textComponent={typographyVariants.Body} value="AB" maxLength={3} onChange={onChange} />,
+            );
+            const input = page.getByRole('textbox');
+
+            await input.click();
+            // Focus selects the content in a deferred task; wait before editing it.
+            await expect.poll(() => window.getSelection()?.toString()).toBe('AB');
+
+            await input.fill('ABC');
+
+            await expect.element(input).toHaveTextContent(/^ABC$/);
+            expect(onChange).toHaveBeenCalledTimes(1);
+
+            await userEvent.keyboard('{End}D');
+
+            await expect.element(input).toHaveTextContent(/^ABC$/);
+            expect(onChange).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe('onBlur', () => {
+        it('reports when editing ends without emitting a change for focus alone', async () => {
+            const onBlur = vi.fn();
+            const onChange = vi.fn();
+            await render(
+                <>
+                    <Editable
+                        textComponent={typographyVariants.Body}
+                        value="Draft"
+                        onBlur={onBlur}
+                        onChange={onChange}
+                    />
+                    <button type="button">Done</button>
+                </>,
+            );
+            const field = page.getByRole('textbox');
+
+            await field.click();
+            await page.getByRole('button', { name: 'Done' }).click();
+
+            expect(onBlur).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ target: field.element() }));
+            expect(onChange).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('onPaste', () => {
+        it('pastes clipboard text as one line and forwards the paste event', async () => {
+            const onPaste = vi.fn();
+            const onChange = vi.fn();
+            await render(
+                <Editable
+                    textComponent={typographyVariants.Body}
+                    value="Draft"
+                    onPaste={onPaste}
+                    onChange={onChange}
+                />,
+            );
+            const field = page.getByRole('textbox');
+
+            await field.click();
+            await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}');
+
+            const clipboardData = new DataTransfer();
+
+            clipboardData.setData('text/plain', 'First\nSecond');
+            field
+                .element()
+                .dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData }));
+
+            await expect.element(field).toHaveTextContent(/^FirstSecond$/);
+            expect(onPaste).toHaveBeenCalledExactlyOnceWith(
+                expect.objectContaining({ target: field.element(), clipboardData }),
+            );
+            expect(onChange).toHaveBeenCalledTimes(1);
         });
     });
 

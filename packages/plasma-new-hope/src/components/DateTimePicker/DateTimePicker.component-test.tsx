@@ -19,6 +19,8 @@ const componentExists = hasComponent('DateTimePicker');
 const componentButtonExists = hasComponent('Button');
 const describeFn = getDescribeFN('DateTimePicker');
 const itSkip = skipForPackages(['plasma-b2c', 'plasma-web']);
+const itSkipLongHint = skipForPackages(['plasma-b2c', 'plasma-web', 'sdds-cs']);
+const longHintText = 'Текст подсказки Текст подсказкиТекст подсказки Текст подсказки';
 const itSkipClear = skipForPackages([
     'sdds-cs',
     'sdds-dfa',
@@ -723,6 +725,7 @@ describeFn('DateTimePicker', () => {
         cy.get('body').click(0, 0);
     });
 
+    // TODO(unit-tests): keeps the input blur commit separate from calendar navigation
     it('prop: onChangeVisibleDate', () => {
         cy.viewport(750, 700);
 
@@ -773,6 +776,7 @@ describeFn('DateTimePicker', () => {
         cy.get('input').eq(2).parent().should('have.text', 'PM');
     });
 
+    // TODO(unit-tests): reports a draft while typing and commits the complete local date and time
     it('hasTimeFormat: typed 24-hour hours set the meridiem and stay 24-hour in callbacks', () => {
         cy.viewport(750, 700);
 
@@ -797,6 +801,36 @@ describeFn('DateTimePicker', () => {
 
         cy.get('body').find('[data-active="true"]').last().should('be.visible');
         cy.get('[data-column][data-active="true"]').should(expectTimeItemsAtTop);
+        cy.matchImageSnapshot();
+    });
+
+    itSkipLongHint('long hint above open calendar', () => {
+        cy.viewport(750, 700);
+
+        mount(
+            <div style={{ width: 360 }}>
+                <DateTimePicker
+                    label="Label"
+                    renderFromDate={new Date(2026, 3, 1)}
+                    hintText={longHintText}
+                    hintTrigger="hover"
+                    hintWidth="10rem"
+                    hintPlacement="bottom"
+                />
+            </div>,
+        );
+
+        cy.get('input').first().click();
+        cy.get('.plasma_date-time-picker-root').should('be.visible');
+        cy.get('input')
+            .first()
+            .parents('[data-root]')
+            .first()
+            .within(() => {
+                cy.get('.popover-target svg').trigger('mouseover');
+            });
+        cy.contains(longHintText).should('be.visible');
+        cy.get('.plasma_date-time-picker-root').should('be.visible');
         cy.matchImageSnapshot();
     });
 });

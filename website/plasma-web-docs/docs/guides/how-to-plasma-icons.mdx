@@ -74,17 +74,18 @@ export function App() {
 
 ## Цвет
 
-Цвет задается свойством `color`. По умолчанию используется `var(--plasma-colors-primary)`.
+Цвет задается свойством `color`. По умолчанию используется основной цвет текста темы — токен `textPrimary` (`var(--text-primary)`).
 В `color` можно передать CSS-переменную, `currentColor`, `inherit`, обычный цвет или CSS-градиент.
 
 ```tsx live
 import React from 'react';
 import { IconSearch, IconStarFill } from '@salutejs/plasma-icons/24';
+import { textAccent } from '@sddsjs/plasma_web';
 
 export function App() {
     return (
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <IconSearch color="var(--plasma-colors-accent)" />
+            <IconSearch color={textAccent} />
             <IconStarFill color="linear-gradient(90deg, #2af598 0%, #009efd 100%)" />
         </div>
     );

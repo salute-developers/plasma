@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react-vite';
-import { plasma_b2c__light } from '@salutejs/plasma-themes/es/themes';
+import { sdds_netology_default__light } from '@sddsjs/sdds_netology';
 import { createToastNotify, getTokenUsageStories } from '@salutejs/plasma-sb-utils';
 
 import { Accordion, AccordionItem } from '../../Accordion';
@@ -8,7 +8,7 @@ import { ToastProvider, useToast } from '../../Toast/Toast';
 
 const { meta: META, Default } = getTokenUsageStories({
     configModules: import.meta.glob('../../**/*.config.{ts,tsx}', { eager: true }),
-    theme: plasma_b2c__light[0],
+    theme: sdds_netology_default__light[0],
     accordion: Accordion,
     accordionItem: AccordionItem,
     textField: TextField,

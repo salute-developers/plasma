@@ -1,0 +1,4 @@
+.root {
+    --sdds-core-mask-font-family: monospace;
+    --sdds-core-mask-selection-background-color: var(--surface-transparent-accent);
+}

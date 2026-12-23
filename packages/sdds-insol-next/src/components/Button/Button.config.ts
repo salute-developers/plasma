@@ -56,7 +56,7 @@ import {
     textPromoActive,
     textPromoHover,
     textSecondary,
-} from '@salutejs/sdds-themes/tokens/sdds_insol_next';
+} from '@sddsjs/sdds_insol_next';
 
 // INFO: Rounded radius. Should be removed after token will be added in theme
 const roundedRadius = '1000px';

@@ -3,7 +3,7 @@
 [![license](https://img.shields.io/github/license/salute-developers/plasma)](https://github.com/salute-developers/plasma/blob/master/LICENSE.txt)
 [![npm version](https://img.shields.io/npm/v/@salutejs/plasma-web.svg)](https://www.npmjs.com/package/@salutejs/plasma-web)
 [![typescript](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/dev/typescript)](https://www.typescriptlang.org/)
-[![plasma-themes](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@salutejs/plasma-themes?filename=packages%2Fplasma-web%2Fpackage.json)](https://www.npmjs.com/package/@salutejs/plasma-themes)
+[![plasma_web](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/plasma_web?filename=packages%2Fplasma-web%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/plasma_web)
 
 Реализация компонентов для создания веб-приложений.
 
@@ -24,7 +24,7 @@
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/plasma-web @salutejs/plasma-themes
+$ npm install --save @salutejs/plasma-web @sddsjs/plasma_web
 ```
 
 Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
@@ -74,21 +74,21 @@ import { Button } from '@salutejs/plasma-web/css';
 
 Тема включает в себя цветовые и типографические токены.
 
-Доступны светлая и тёмная темы — `plasma_web__light` и `plasma_web__dark`.
+Доступны светлая и тёмная темы — `plasma_web_default__light` и `plasma_web_default__dark`.
 
 ### Через импорт css-файла
 
 ```jsx
-import '@salutejs/plasma-themes/css/plasma_web__light.css';
+import '@sddsjs/plasma_web/css/plasma_web_default__light.css';
 ```
 
 ### Через styled-components
 
 ```jsx
 import { createGlobalStyle } from 'styled-components';
-import { plasma_web__light } from '@salutejs/plasma-themes';
+import { plasma_web_default__light } from '@sddsjs/plasma_web';
 
-const Theme = createGlobalStyle(plasma_web__light);
+const Theme = createGlobalStyle(plasma_web_default__light);
 
 // вызовите <Theme /> в корне приложения
 ```
@@ -100,7 +100,7 @@ const Theme = createGlobalStyle(plasma_web__light);
 ```jsx
 // App.tsx
 import { Button, BodyL } from '@salutejs/plasma-web';
-import '@salutejs/plasma-themes/css/plasma_web__light.css';
+import '@sddsjs/plasma_web/css/plasma_web_default__light.css';
 
 export const App = () => {
     return (
@@ -112,13 +112,10 @@ export const App = () => {
 };
 ```
 
-Дизайн-токены доступны в виде js-переменных:
-
--   базовый набор — из `@salutejs/plasma-themes/tokens`
--   уникальные токены темы — из `@salutejs/plasma-themes/tokens/plasma_web`.
+Дизайн-токены доступны в виде js-переменных из `@sddsjs/plasma_web`:
 
 ```jsx
-import { textAccent } from '@salutejs/plasma-themes/tokens';
+import { textAccent } from '@sddsjs/plasma_web';
 
 <p style={{ color: textAccent }}>Пример использования токена</p>;
 ```

@@ -69,6 +69,7 @@ module.exports = {
         prism: {
             theme: themes.github,
             darkTheme: themes.dracula,
+            additionalLanguages: ['diff'],
         },
         colorMode: {
             // "light" | "dark"
@@ -270,6 +271,7 @@ module.exports = {
                 },
                 includeOrder: [
                     'intro*',
+                    'guides/migration*',
                     'guides/next*',
                     'guides/how-to-mcp*',
                     'guides/how-to-icons*',
@@ -282,9 +284,9 @@ module.exports = {
                     'form/**',
                 ],
                 rootContent: [
-                    'Установка: `npm install @salutejs/sdds-insol-next @salutejs/sdds-themes` (peer-зависимости: react и react-dom версии 16.13.1 или выше).',
+                    'Установка: `npm install @salutejs/sdds-insol-next @sddsjs/sdds_insol_next` (peer-зависимости: react и react-dom версии 16.13.1 или выше).',
                     'Точки входа: `@salutejs/sdds-insol-next` — предсобранный CSS (поставка по умолчанию), `@salutejs/sdds-insol-next/styled-components` — нужен styled-components@5.3.11. Beta-компоненты — из `@salutejs/sdds-insol-next/beta`.',
-                    'Темы: `sdds_insol_next__light`, `sdds_insol_next__dark` из `@salutejs/sdds-themes`; дизайн-токены — из `@salutejs/sdds-themes/tokens`.',
+                    'Темы: `sdds_insol_next_default__light`, `sdds_insol_next_default__dark` из `@sddsjs/sdds_insol_next`; дизайн-токены — из `@sddsjs/sdds_insol_next`.',
                     'MCP-сервер с актуальной документацией: `npx -y @salutejs/sdds-mcp@latest --lib sdds-insol-next`.',
                 ].join('\n\n'),
             },

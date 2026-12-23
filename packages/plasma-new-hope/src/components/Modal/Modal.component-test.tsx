@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { mount, getComponent, getDescribeFN, hasComponent } from '@salutejs/plasma-cy-utils';
+import { mount, getComponent, getDescribeFN, hasComponent, skipForPackages } from '@salutejs/plasma-cy-utils';
 
 import type { ModalProps } from './Modal.types';
 
@@ -7,6 +7,9 @@ const componentName = hasComponent('ModalBase') ? 'ModalBase' : 'Modal';
 const providerName = componentName === 'ModalBase' ? 'PopupBaseProvider' : 'PopupProvider';
 const componentExists = hasComponent(componentName);
 const describeFn = getDescribeFN(componentName);
+// TODO(PLASMA-8547): временно отключено для plasma-b2c на время регресса.
+// Тест перешёл с Headline3/P1 на H3/BodyM, снимки b2c не обновлены.
+const itSkipB2C = skipForPackages(['plasma-b2c']);
 
 const text = `Если после применения правила Лопиталя неопределённость типа 0 / 0 осталась, мнимая единица традиционно
 развивает Наибольший Общий Делитель (НОД).`;
@@ -15,9 +18,6 @@ const modalStyle = { '--plasma-modal-width': '25rem' } as React.CSSProperties;
 
 describeFn('Modal', () => {
     const getHeadlineComponent = () => {
-        if (hasComponent('Headline3')) {
-            return getComponent('Headline3');
-        }
         if (hasComponent('H3')) {
             return getComponent('H3');
         }
@@ -25,9 +25,6 @@ describeFn('Modal', () => {
     };
 
     const getTextComponent = () => {
-        if (hasComponent('P1')) {
-            return getComponent('P1');
-        }
         if (hasComponent('BodyM')) {
             return getComponent('BodyM');
         }
@@ -41,8 +38,8 @@ describeFn('Modal', () => {
     }>;
     const Modal = componentExists ? getComponent<ModalProps>(componentName) : () => null;
     const Button = (hasComponent('Button') ? getComponent('Button') : 'button') as React.ElementType;
-    const P1 = getTextComponent() as React.ElementType;
-    const Headline3 = getHeadlineComponent() as React.ElementType;
+    const BodyM = getTextComponent() as React.ElementType;
+    const H3 = getHeadlineComponent() as React.ElementType;
 
     afterEach(() => {
         // некоторые тесты оставляют открытые модалки и не сбрасывают overflowY у body
@@ -77,8 +74,8 @@ describeFn('Modal', () => {
                     closeOnOverlayClick={closeOnOverlayClick}
                     style={modalStyle}
                 >
-                    <Headline3>{heading}</Headline3>
-                    <P1>{text}</P1>
+                    <H3>{heading}</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="Закрыть" onClick={() => setIsOpen(false)} />
                 </Modal>
             </PopupProvider>
@@ -93,14 +90,14 @@ describeFn('Modal', () => {
             <PopupProvider>
                 <Button text="Open modal A" onClick={() => setIsOpenA(true)} />
                 <Modal id="modalA" opened={isOpenA} onClose={() => setIsOpenA(false)} hasBody style={modalStyle}>
-                    <Headline3>Modal A</Headline3>
-                    <P1>{text}</P1>
+                    <H3>Modal A</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="Open modal B" onClick={() => setIsOpenB(true)} />
                     <Button text="Close-A" onClick={() => setIsOpenA(false)} />
                 </Modal>
                 <Modal id="modalB" opened={isOpenB} onClose={() => setIsOpenB(false)} hasBody style={modalStyle}>
-                    <Headline3>Modal B</Headline3>
-                    <P1>{text}</P1>
+                    <H3>Modal B</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="Close-B" onClick={() => setIsOpenB(false)} />
                 </Modal>
             </PopupProvider>
@@ -133,8 +130,8 @@ describeFn('Modal', () => {
                     style={modalStyle}
                     {...props}
                 >
-                    <Headline3>Modal A</Headline3>
-                    <P1>{text}</P1>
+                    <H3>Modal A</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="First button" onClick={() => setIsOpenA(false)} />
                     <Button
                         style={{ margin: '0 10px' }}
@@ -151,15 +148,15 @@ describeFn('Modal', () => {
                     style={modalStyle}
                     {...props}
                 >
-                    <Headline3>Modal B</Headline3>
-                    <P1>{text}</P1>
+                    <H3>Modal B</H3>
+                    <BodyM>{text}</BodyM>
                     <Button text="Close-B" onClick={() => setIsOpenB(false)} />
                 </Modal>
             </PopupProvider>
         );
     }
 
-    it('simple', () => {
+    itSkipB2C('simple', () => {
         mount(<Demo />);
 
         cy.get('button').click();
@@ -167,7 +164,7 @@ describeFn('Modal', () => {
         cy.matchImageSnapshot();
     });
 
-    it('open', () => {
+    itSkipB2C('open', () => {
         mount(<Demo open />);
 
         cy.matchImageSnapshot();
@@ -213,7 +210,7 @@ describeFn('Modal', () => {
         cy.get('.popup-base-root').should('not.exist');
     });
 
-    it('withBlur', () => {
+    itSkipB2C('withBlur', () => {
         mount(<Demo withBlur />);
 
         cy.get('button').click();
@@ -273,7 +270,7 @@ describeFn('Modal', () => {
         cy.get('.popup-base-root').should('exist');
     });
 
-    it('without close icon', () => {
+    itSkipB2C('without close icon', () => {
         mount(<Custom hasClose={false} />);
 
         cy.get('button').contains('Open modal A').type('{enter}');

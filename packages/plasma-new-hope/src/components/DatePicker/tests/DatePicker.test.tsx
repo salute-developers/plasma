@@ -636,11 +636,7 @@ describe('DatePickerRange', () => {
                     dividerIcon={<span data-testid="range-divider">–</span>}
                     hintText="Range hint"
                     hintTargetIcon={<span data-testid="hint-icon">?</span>}
-                    contentRight={
-                        <button type="button" aria-label="Open calendar">
-                            +
-                        </button>
-                    }
+                    contentRight={<span aria-label="Open calendar">+</span>}
                     onToggle={onToggle}
                 />,
             );
@@ -653,7 +649,7 @@ describe('DatePickerRange', () => {
             await page.getByText('Range title caption').hover();
             await getHintTarget().hover();
             await expect.element(page.getByText('Range hint')).toBeVisible();
-            await page.getByText('Range hint').click();
+            await page.getByText('Range hint').click({ force: true });
 
             expect(onToggle).not.toHaveBeenCalled();
             expect(queryCalendar()).toBeNull();
@@ -924,11 +920,7 @@ describe('DatePickerRange', () => {
             await render(
                 <DatePickerRange
                     isCalendarPositionedByInput
-                    contentRight={
-                        <button type="button" aria-label="Open calendar">
-                            +
-                        </button>
-                    }
+                    contentRight={<span aria-label="Open calendar">+</span>}
                     calendarContainerWidth="20rem"
                     placement="bottom-start"
                     disableFlip

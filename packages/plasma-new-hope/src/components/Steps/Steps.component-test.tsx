@@ -568,6 +568,7 @@ describeFn('Steps', () => {
         cy.matchImageSnapshot();
     });
 
+    // TODO(unit-tests): reports the item and index selected by the user
     it('prop: onChange', () => {
         const clickableItems: StepItemProps[] = [
             { title: 'Step 1', indicator: 1, status: 'active' },

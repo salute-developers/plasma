@@ -68,7 +68,7 @@ export const getIconComponent = (
 
 export const IconRoot: React.FC<IconRootProps> = ({ icon: Icon, size, color, className, style, ...rest }) => {
     const iconSize = `${sizeMap[size].scale}rem`;
-    const resolvedColor = color || 'var(--plasma-colors-primary)';
+    const resolvedColor = color || 'var(--plasma-colors-primary, var(--text-primary))';
     const gradient = isGradient(resolvedColor);
 
     return (

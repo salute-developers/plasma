@@ -13,11 +13,24 @@ import ThemeTurnOn from './_theme-turn-on/theme-turn-on.mdx';
 import NextAppExample from './_examples/_init_next_app.mdx';
 import WepAppExample from './_examples/_init_web_app.mdx';
 
-# Библиотека компонентов для вертикали SDDS CS
+# SDDS CS
 
 Реализация компонентов для создания веб-приложений.
 
 Компоненты реализованы с помощью [React](https://react.dev/) и поставляются в варианте на [emotion](https://emotion.sh/).
+
+:::info
+Дизайн система интегрирована с DS-Builder
+
+Токены и темы поставляются в `@sddsjs/sdds_cs`.
+:::
+
+:::caution Устаревшие зависимости
+Не рекомендуются к использованию и будут помечены как устаревшие:
+- `@salutejs/sdds-themes`
+
+[Руководство по миграции](./guides/migration.mdx)
+:::
 
 ## Установка
 
@@ -145,6 +158,7 @@ export default App;
 
 Подробные руководства собраны в разделе «Руководства»:
 
+-   [Миграция](./guides/migration.mdx) — переход с `@salutejs/sdds-themes` на `@sddsjs/sdds_cs`
 -   [Работа с Next](./guides/next.mdx) — RSC, `'use client'`
 -   [Как работать с MCP](./guides/how-to-mcp.mdx) — актуальная документация для AI-агентов
 -   [Как работать с sdds-icons](./guides/how-to-icons.mdx)

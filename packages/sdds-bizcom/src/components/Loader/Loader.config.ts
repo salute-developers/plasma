@@ -25,7 +25,7 @@ import {
     textPrimary,
     textSecondary,
     textWarning,
-} from '@salutejs/sdds-themes/tokens/sdds_bizcom';
+} from '@sddsjs/sdds_bizcom';
 
 export const config = {
     defaults: {

@@ -1,5 +1,5 @@
 import { css, editableTokens } from '@salutejs/plasma-new-hope/styled-components';
-import { textAccent, textPrimary, textSecondary, textTertiary } from '@salutejs/plasma-themes/tokens/plasma_homeds';
+import { textAccent, textPrimary, textSecondary, textTertiary } from '@sddsjs/plasma_homeds';
 
 export const config = {
     defaults: {

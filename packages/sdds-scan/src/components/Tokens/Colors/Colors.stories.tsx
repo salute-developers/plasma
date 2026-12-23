@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { sdds_scan__dark, sdds_scan__light } from '@salutejs/sdds-themes/es/themes';
+import { sdds_scan_default__dark, sdds_scan_default__light } from '@sddsjs/sdds_scan';
 import { InSpacingDecorator, getGroupedTokens, upperFirstLetter } from '@salutejs/plasma-sb-utils';
 import type { GroupedTokens, TokenData } from '@salutejs/plasma-sb-utils';
 import { cx } from '@salutejs/plasma-new-hope/styled-components';
@@ -43,8 +43,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, GroupedTokens> = {
-    'sdds-scan:light': getGroupedTokens(sdds_scan__light[0]),
-    'sdds-scan:dark': getGroupedTokens(sdds_scan__dark[0]),
+    'sdds-scan:light': getGroupedTokens(sdds_scan_default__light[0]),
+    'sdds-scan:dark': getGroupedTokens(sdds_scan_default__dark[0]),
 };
 
 const ColorTokenData: FC<ColorTokenDataProps> = ({

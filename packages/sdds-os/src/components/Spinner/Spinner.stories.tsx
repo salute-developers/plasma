@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect, ComponentProps } from 'react';
 import styled, { css } from 'styled-components';
 import type { StoryObj, Meta } from '@storybook/react-vite';
+import { InSpacingDecorator, disableProps } from '@salutejs/plasma-sb-utils';
 
-import { InSpacingDecorator, disableProps } from '../../helpers';
 import { Button } from '../Button';
 import { BodyL } from '../Typography';
 
@@ -40,6 +40,12 @@ export const Default: StoryObj<StorySpinnerProps> = {
     },
 };
 
+const loadingMixin = css`
+    &::after {
+        display: block;
+    }
+`;
+
 const StyledWrapper = styled.div<{ $loading?: boolean }>`
     &::after {
         position: absolute;
@@ -53,13 +59,7 @@ const StyledWrapper = styled.div<{ $loading?: boolean }>`
         background: var(--surface-solid-primary);
     }
 
-    ${({ $loading }) =>
-        $loading &&
-        css`
-            &::after {
-                display: block;
-            }
-        `}
+    ${({ $loading }) => $loading && loadingMixin}
 `;
 
 const StyledSpinner = styled(Spinner)`
