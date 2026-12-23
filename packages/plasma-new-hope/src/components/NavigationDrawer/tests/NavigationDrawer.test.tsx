@@ -5,6 +5,7 @@ import { page, userEvent } from 'vitest/browser';
 import { NavigationDrawer } from 'src/examples/components/NavigationDrawer/NavigationDrawer';
 
 import { Overlay } from '../NavigationDrawer.styles';
+import { classes } from '../NavigationDrawer.tokens';
 
 const linkSections = [{ items: [{ label: 'Docs', href: 'https://example.com/docs' }] }];
 
@@ -138,6 +139,36 @@ describe('NavigationDrawer', () => {
         await expect.element(page.getByRole('link', { name: 'Docs' })).toHaveFocus();
     });
 
+    it('requests hiding when Escape is pressed while the overlay is open', async () => {
+        const onHide = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationDrawer opened mode="overlay" onHide={onHide} sections={linkSections}>
+                    <button type="button">Page action</button>
+                </NavigationDrawer>
+            </div>,
+        );
+
+        await userEvent.keyboard('{Escape}');
+
+        expect(onHide).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not request hiding on Escape in drawer mode', async () => {
+        const onHide = vi.fn();
+        await render(
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationDrawer opened mode="drawer" onHide={onHide} sections={linkSections}>
+                    <button type="button">Page action</button>
+                </NavigationDrawer>
+            </div>,
+        );
+
+        await userEvent.keyboard('{Escape}');
+
+        expect(onHide).not.toHaveBeenCalled();
+    });
+
     it('lets content receive interaction again after the overlay closes', async () => {
         const onContentClick = vi.fn();
         const NavigationDrawerOverlay = () => {
@@ -166,5 +197,26 @@ describe('NavigationDrawer', () => {
         await page.getByRole('button', { name: 'Page action' }).click();
 
         expect(onContentClick).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the overlay sidebar and backdrop aligned in an offset container', async () => {
+        await render(
+            <div style={{ marginLeft: 200, width: 700, height: 400 }}>
+                <NavigationDrawer opened mode="overlay" sections={linkSections}>
+                    <button type="button">Page action</button>
+                </NavigationDrawer>
+            </div>,
+        );
+
+        const sidebar = document.querySelector<HTMLElement>(`.${classes.navigationDrawerSidebarOverlay}`)!;
+        const overlay = document.querySelector<HTMLElement>(String(Overlay))!;
+        const root = sidebar.parentElement!;
+        const sidebarBox = sidebar.getBoundingClientRect();
+        const overlayBox = overlay.getBoundingClientRect();
+        const rootBox = root.getBoundingClientRect();
+
+        expect(sidebarBox.left).toBeCloseTo(rootBox.left);
+        expect(overlayBox.left).toBeCloseTo(sidebarBox.right);
+        expect(overlayBox.right).toBeCloseTo(rootBox.right);
     });
 });
