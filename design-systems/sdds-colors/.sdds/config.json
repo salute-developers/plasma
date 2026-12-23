@@ -1,0 +1,11 @@
+{
+    "projectId": "841a4a32-9428-417a-975f-b487d0fa9005",
+    "designSystemId": "6a887def-7872-431a-b742-05958a3ff775",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [],
+    "palettePath": null,
+    "platforms": ["react"]
+}
