@@ -32,12 +32,12 @@ export const config = {
     variations: {
         view: {
             default: css`
-                ${skeletonTokens.gradientColor}: var(--plasma-colors-skeleton-gradient, ${surfaceSkeletonGradient});
+                ${skeletonTokens.gradientColor}: ${surfaceSkeletonGradient};
                 ${skeletonTokens.fadeInColor}: ${surfaceTransparentSecondary};
                 ${skeletonTokens.fadeOutColor}: ${surfaceTransparentTertiary};
             `,
             lighter: css`
-                ${skeletonTokens.gradientColor}: var(--plasma-colors-skeleton-gradient-lighter, ${surfaceSkeletonDeepGradient});
+                ${skeletonTokens.gradientColor}: ${surfaceSkeletonDeepGradient};
                 ${skeletonTokens.fadeInColor}: ${surfaceTransparentSecondary};
                 ${skeletonTokens.fadeOutColor}: ${surfaceTransparentTertiary};
             `,

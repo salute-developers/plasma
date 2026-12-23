@@ -1,0 +1,69 @@
+---
+id: migration
+title: Миграция
+description: "Как перейти на новый пакет с темой и токенами SDDS DFA: замена @salutejs/sdds-themes на @sddsjs/sdds_dfa, новые названия тем и импорты токенов."
+slug: /migration
+sidebar_position: 0.5
+---
+
+## Токены и темы переехали
+
+:::caution Риск несогласованности дизайн системы
+Если остаться на старых зависимостях, тема и токены в вашем проекте перестанут совпадать с макетами: появится рассинхрон между дизайном и кодом.
+:::
+
+Начиная с версии `@salutejs/sdds-dfa@0.386.0` библиотека берёт токены и темы из нового пакета — **`@sddsjs/sdds_dfa`**.
+
+### Почему
+
+Мы закончили интеграцию вертикали с сервисом **DS Builder**.
+
+Теперь тема и токены синхронизируются с ним, а новый пакет — это актуальное состояние темы в коде.
+
+Чтобы получать это состояние, нужно перейти на новую зависимость.
+
+### Что изменилось
+
+:::info
+Важно! Импорты компонентов не меняются: `@salutejs/sdds-dfa`.
+:::
+
+|                          | Было                                                                     | Стало                                               |
+| ------------------------ | ------------------------------------------------------------------------ | --------------------------------------------------- |
+| Пакет с темой и токенами | `@salutejs/sdds-themes`                                                  | `@sddsjs/sdds_dfa`                                  |
+| Названия тем             | `sdds_dfa__light`, `sdds_dfa__dark`                                      | `sdds_dfa_default__light`, `sdds_dfa_default__dark` |
+| Токены                   | `@salutejs/sdds-themes/tokens` и `@salutejs/sdds-themes/tokens/sdds_dfa` | `@sddsjs/sdds_dfa`                                  |
+
+### Как перейти
+
+#### 1. Установить новый пакет
+
+```bash
+npm install --save @salutejs/sdds-dfa @sddsjs/sdds_dfa
+```
+
+#### 2. Обновить подключение темы
+
+**styled-components**
+
+```diff
+- import { sdds_dfa__light, sdds_dfa__dark } from '@salutejs/sdds-themes';
++ import { sdds_dfa_default__light, sdds_dfa_default__dark } from '@sddsjs/sdds_dfa';
+
+- const LightTheme = createGlobalStyle(sdds_dfa__light);
+- const DarkTheme = createGlobalStyle(sdds_dfa__dark);
++ const LightTheme = createGlobalStyle(sdds_dfa_default__light);
++ const DarkTheme = createGlobalStyle(sdds_dfa_default__dark);
+```
+
+#### 3. Обновить импорты токенов
+
+Раньше было два пути: базовый набор и уникальные токены темы. Теперь все токены темы, включая типографические, импортируются из одного места.
+
+```diff
+- import { textAccent, backgroundPrimary, textL } from '@salutejs/sdds-themes/tokens';
++ import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_dfa';
+
+- import { surfaceSolidCard } from '@salutejs/sdds-themes/tokens/sdds_dfa';
++ import { surfaceSolidCard } from '@sddsjs/sdds_dfa';
+```

@@ -1,0 +1,85 @@
+---
+id: migration
+title: Миграция
+description: "Как перейти на новый пакет с темой и токенами SDDS BIZCOM: замена @salutejs/sdds-themes на @sddsjs/sdds_bizcom, новые названия тем и импорты токенов."
+slug: /migration
+sidebar_position: 0.5
+---
+
+## Токены и темы переехали
+
+:::caution Риск несогласованности дизайн системы
+Если остаться на старых зависимостях, тема и токены в вашем проекте перестанут совпадать с макетами: появится рассинхрон между дизайном и кодом.
+:::
+
+Начиная с версии `@salutejs/sdds-bizcom@0.388.0` библиотека берёт токены и темы из нового пакета — **`@sddsjs/sdds_bizcom`**.
+
+### Почему
+
+Мы закончили интеграцию вертикали с сервисом **DS Builder**.
+
+Теперь тема и токены синхронизируются с ним, а новый пакет — это актуальное состояние темы в коде.
+
+Чтобы получать это состояние, нужно перейти на новую зависимость.
+
+### Что изменилось
+
+:::info
+Важно! Импорты компонентов не меняются: `@salutejs/sdds-bizcom` и `@salutejs/sdds-bizcom/styled-components`.
+:::
+
+|                          | Было                                                                        | Стало                                                     |
+| ------------------------ | --------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Пакет с темой и токенами | `@salutejs/sdds-themes`                                                     | `@sddsjs/sdds_bizcom`                                     |
+| Названия тем             | `sdds_bizcom__light`, `sdds_bizcom__dark`                                   | `sdds_bizcom_default__light`, `sdds_bizcom_default__dark` |
+| CSS-файлы темы           | `@salutejs/sdds-themes/css/sdds_bizcom__light.css`                          | `@sddsjs/sdds_bizcom/css/sdds_bizcom_default__light.css`  |
+| CSS-модуль темы          | `@salutejs/sdds-themes/css/sdds_bizcom.module.css`                          | `@sddsjs/sdds_bizcom/css/sdds_bizcom_default.module.css`  |
+| Токены                   | `@salutejs/sdds-themes/tokens` и `@salutejs/sdds-themes/tokens/sdds_bizcom` | `@sddsjs/sdds_bizcom`                                     |
+
+### Как перейти
+
+#### 1. Установить новый пакет
+
+```bash
+npm install --save @salutejs/sdds-bizcom @sddsjs/sdds_bizcom
+```
+
+#### 2. Обновить подключение темы
+
+**styled-components**
+
+```diff
+- import { sdds_bizcom__light, sdds_bizcom__dark } from '@salutejs/sdds-themes';
++ import { sdds_bizcom_default__light, sdds_bizcom_default__dark } from '@sddsjs/sdds_bizcom';
+
+- const LightTheme = createGlobalStyle(sdds_bizcom__light);
+- const DarkTheme = createGlobalStyle(sdds_bizcom__dark);
++ const LightTheme = createGlobalStyle(sdds_bizcom_default__light);
++ const DarkTheme = createGlobalStyle(sdds_bizcom_default__dark);
+```
+
+**CSS**
+
+```diff
+- import '@salutejs/sdds-themes/css/sdds_bizcom__light.css';
++ import '@sddsjs/sdds_bizcom/css/sdds_bizcom_default__light.css';
+```
+
+**CSS-модуль**
+
+```diff
+- import styles from '@salutejs/sdds-themes/css/sdds_bizcom.module.css';
++ import styles from '@sddsjs/sdds_bizcom/css/sdds_bizcom_default.module.css';
+```
+
+#### 3. Обновить импорты токенов
+
+Раньше было два пути: базовый набор и уникальные токены темы. Теперь все токены темы, включая типографические, импортируются из одного места.
+
+```diff
+- import { textAccent, backgroundPrimary, textL } from '@salutejs/sdds-themes/tokens';
++ import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_bizcom';
+
+- import { surfaceSolidCard } from '@salutejs/sdds-themes/tokens/sdds_bizcom';
++ import { surfaceSolidCard } from '@sddsjs/sdds_bizcom';
+```

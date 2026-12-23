@@ -255,3 +255,68 @@ export const dsplL = ({
     lineHeight: 'var(--plasma-typo-dspl-l-line-height)',
 } as unknown) as CSSObject;
 ```
+
+## Миграция
+
+### Токены и темы переехали
+
+> **Риск несогласованности дизайн системы.** Если остаться на старых зависимостях, тема и токены в вашем проекте перестанут совпадать с макетами: появится рассинхрон между дизайном и кодом.
+
+Начиная с версии `@salutejs/sdds-os@0.50.0` библиотека берёт токены и темы из нового пакета — **`@sddsjs/sdds_os`**.
+
+#### Почему
+
+Мы закончили интеграцию вертикали с сервисом **DS Builder**.
+
+Теперь тема и токены синхронизируются с ним, а новый пакет — это актуальное состояние темы в коде.
+
+Чтобы получать это состояние, нужно перейти на новую зависимость.
+
+#### Что изменилось
+
+> **Важно!** Импорты компонентов не меняются: `@salutejs/sdds-os` и `@salutejs/sdds-os/styled-components`.
+
+|                          | Было                                          | Стало                                             |
+| ------------------------ | --------------------------------------------- | ------------------------------------------------- |
+| Пакет с темой и токенами | `@salutejs-ds/sdds_os`                        | `@sddsjs/sdds_os`                                 |
+| Названия тем             | `sdds_os__light`, `sdds_os__dark`             | `sdds_os_default__light`, `sdds_os_default__dark` |
+| CSS-файлы темы           | `@salutejs-ds/sdds_os/css/sdds_os__light.css` | `@sddsjs/sdds_os/css/sdds_os_default__light.css`  |
+| Токены                   | `@salutejs-ds/sdds_os`                        | `@sddsjs/sdds_os`                                 |
+
+#### Как перейти
+
+##### 1. Установить новый пакет
+
+```bash
+npm install --save @salutejs/sdds-os @sddsjs/sdds_os
+```
+
+##### 2. Обновить подключение темы
+
+**styled-components**
+
+```diff
+- import { sdds_os__light, sdds_os__dark } from '@salutejs-ds/sdds_os';
++ import { sdds_os_default__light, sdds_os_default__dark } from '@sddsjs/sdds_os';
+
+- const LightTheme = createGlobalStyle(sdds_os__light);
+- const DarkTheme = createGlobalStyle(sdds_os__dark);
++ const LightTheme = createGlobalStyle(sdds_os_default__light);
++ const DarkTheme = createGlobalStyle(sdds_os_default__dark);
+```
+
+**CSS**
+
+```diff
+- import '@salutejs-ds/sdds_os/css/sdds_os__light.css';
++ import '@sddsjs/sdds_os/css/sdds_os_default__light.css';
+```
+
+##### 3. Обновить импорты токенов
+
+Меняется только название пакета, все токены темы, включая типографические, по-прежнему импортируются из одного места.
+
+```diff
+- import { textAccent, backgroundPrimary, textL } from '@salutejs-ds/sdds_os';
++ import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_os';
+```

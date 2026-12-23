@@ -1,0 +1,77 @@
+---
+id: migration
+title: Миграция
+description: "Как перейти на новый пакет с темой и токенами PLASMA HOMEDS: замена @salutejs/plasma-themes на @sddsjs/plasma_homeds, новые названия тем и импорты токенов."
+slug: /migration
+sidebar_position: 0.5
+---
+
+## Токены и темы переехали
+
+:::caution Риск несогласованности дизайн системы
+Если остаться на старых зависимостях, тема и токены в вашем проекте перестанут совпадать с макетами: появится рассинхрон между дизайном и кодом.
+:::
+
+Начиная с версии `@salutejs/plasma-homeds@0.383.0` библиотека берёт токены и темы из нового пакета — **`@sddsjs/plasma_homeds`**.
+
+### Почему
+
+Мы закончили интеграцию вертикали с сервисом **DS Builder**.
+
+Теперь тема и токены синхронизируются с ним, а новый пакет — это актуальное состояние темы в коде.
+
+Чтобы получать это состояние, нужно перейти на новую зависимость.
+
+### Что изменилось
+
+:::info
+Важно! Импорты компонентов не меняются: `@salutejs/plasma-homeds`.
+:::
+
+|                          | Было                                                                              | Стало                                                         |
+| ------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Пакет с темой и токенами | `@salutejs/plasma-themes`                                                         | `@sddsjs/plasma_homeds`                                       |
+| Названия тем             | `plasma_homeds__light`, `plasma_homeds__dark`                                     | `plasma_homeds_default__light`, `plasma_homeds_default__dark` |
+| CSS-файлы темы           | `@salutejs/plasma-themes/css/plasma_homeds__light.css`                            | `@sddsjs/plasma_homeds/css/plasma_homeds_default__light.css`  |
+| Токены                   | `@salutejs/plasma-themes/tokens` и `@salutejs/plasma-themes/tokens/plasma_homeds` | `@sddsjs/plasma_homeds`                                       |
+
+### Как перейти
+
+#### 1. Установить новый пакет
+
+```bash
+npm install --save @salutejs/plasma-homeds @sddsjs/plasma_homeds
+```
+
+#### 2. Обновить подключение темы
+
+**styled-components**
+
+```diff
+- import { plasma_homeds__light, plasma_homeds__dark } from '@salutejs/plasma-themes';
++ import { plasma_homeds_default__light, plasma_homeds_default__dark } from '@sddsjs/plasma_homeds';
+
+- const LightTheme = createGlobalStyle(plasma_homeds__light);
+- const DarkTheme = createGlobalStyle(plasma_homeds__dark);
++ const LightTheme = createGlobalStyle(plasma_homeds_default__light);
++ const DarkTheme = createGlobalStyle(plasma_homeds_default__dark);
+```
+
+**CSS**
+
+```diff
+- import '@salutejs/plasma-themes/css/plasma_homeds__light.css';
++ import '@sddsjs/plasma_homeds/css/plasma_homeds_default__light.css';
+```
+
+#### 3. Обновить импорты токенов
+
+Раньше было два пути: базовый набор и уникальные токены темы. Теперь все токены темы, включая типографические, импортируются из одного места.
+
+```diff
+- import { textAccent, backgroundPrimary, textL } from '@salutejs/plasma-themes/tokens';
++ import { textAccent, backgroundPrimary, textL } from '@sddsjs/plasma_homeds';
+
+- import { surfaceSolidCard } from '@salutejs/plasma-themes/tokens/plasma_homeds';
++ import { surfaceSolidCard } from '@sddsjs/plasma_homeds';
+```

@@ -42,7 +42,6 @@
     },
     "include": ["./src"],
     "exclude": [
-        "./src/helpers",
         "./src/**/*.stories.tsx",
         "./src/**/*.component-test.tsx",
         "./components",

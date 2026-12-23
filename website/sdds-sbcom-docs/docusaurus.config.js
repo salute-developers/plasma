@@ -69,6 +69,7 @@ module.exports = {
         prism: {
             theme: themes.github,
             darkTheme: themes.dracula,
+            additionalLanguages: ['diff'],
         },
         colorMode: {
             // "light" | "dark"
@@ -266,6 +267,7 @@ module.exports = {
                 },
                 includeOrder: [
                     'intro*',
+                    'guides/migration*',
                     'guides/how-to-icons*',
                     'guides/how-to-plasma-icons*',
                     'guides/FAQ*',

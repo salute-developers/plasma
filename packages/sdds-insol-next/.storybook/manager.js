@@ -10,6 +10,6 @@ addons.setConfig({
 });
 
 registerPackageVersions([
-    { name: 'sdds-insol', version: libVersion },
+    { name: 'sdds-insol-next', version: libVersion },
     { name: '@sddsjs/sdds_insol_next', version: themeVersion },
 ]);

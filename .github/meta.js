@@ -10,9 +10,8 @@ const commonScope = [
 
 module.exports = {
     'plasma-homeds': {
-        scope: [...commonScope, 'plasma-themes', 'plasma-new-hope'],
+        scope: [...commonScope, 'plasma-new-hope'],
         required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
-        themes: 'plasma-themes',
     },
     'plasma-giga': {
         scope: [...commonScope, 'plasma-new-hope'],
@@ -53,9 +52,8 @@ module.exports = {
         required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
     'sdds-finai': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
-        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes', 'sdds-themes'],
-        themes: 'sdds-themes',
+        scope: [...commonScope, 'plasma-new-hope'],
+        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
     'sdds-insol': {
         scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
@@ -83,19 +81,16 @@ module.exports = {
         required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
     'sdds-os': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
-        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes', 'sdds-themes'],
-        themes: 'sdds-themes',
+        scope: [...commonScope, 'plasma-new-hope'],
+        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
     'sdds-sbcom': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
-        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes', 'sdds-themes'],
-        themes: 'sdds-themes',
+        scope: [...commonScope, 'plasma-new-hope'],
+        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
     'sdds-vc': {
-        scope: [...commonScope, 'sdds-themes', 'plasma-new-hope'],
-        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes', 'sdds-themes'],
-        themes: 'sdds-themes',
+        scope: [...commonScope, 'plasma-new-hope'],
+        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
     'sdds-icons': {
         scope: [],

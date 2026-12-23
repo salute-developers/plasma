@@ -1328,7 +1328,10 @@ describeFn('Combobox', () => {
 
         cy.get('body').click('topRight');
         cy.get('body').tab();
-        cy.get('#single').should('be.focused');
+        // tab() выделяет текст поля, а синтетический keydown в WebKit не снимает выделение, как реальная клавиша.
+        cy.get<HTMLInputElement>('#single')
+            .should('be.focused')
+            .then(([input]) => input.setSelectionRange(input.value.length, input.value.length));
         cy.pressKey('ArrowDown')
             .pressKey('ArrowDown')
             .pressKey('ArrowRight')
