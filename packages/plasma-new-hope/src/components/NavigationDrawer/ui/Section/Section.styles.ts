@@ -36,7 +36,7 @@ export const SectionHeader = styled.div`
 export const SectionDivider = styled.div`
     height: var(${tokens.dividerHeight});
     background: var(${tokens.dividerColor});
-    margin: var(${tokens.dividerMargin}) 0;
+    margin: var(${tokens.dividerMargin}, 0.625rem) 0;
 `;
 
 export const SectionIcon = styled.div`

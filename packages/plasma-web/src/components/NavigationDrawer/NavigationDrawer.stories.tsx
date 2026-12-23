@@ -154,8 +154,7 @@ const meta: Meta<typeof NavigationDrawer> = {
     parameters: {
         docs: {
             description: {
-                component:
-                    'Постоянно развёрнутое боковое меню. Для сворачивания и режимов drawer/overlay используйте NavigationRail.',
+                component: 'Статичное боковое меню с подписями пунктов.',
             },
         },
     },

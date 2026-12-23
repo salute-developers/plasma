@@ -83,6 +83,7 @@ export const MenuItem: React.FC<MenuItemProps> = (props) => {
         <Link
             className={cls(classes.navigationRailMenuLink, menuClasses)}
             href={href}
+            disabled={disabled}
             rel="noopener noreferrer"
             target={target}
         >

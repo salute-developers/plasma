@@ -1,6 +1,7 @@
 import React, { forwardRef } from 'react';
 import cls from 'classnames';
 import styled from 'styled-components';
+import { useOverlayContentLock } from 'src/hooks/useOverlayContentLock';
 
 import { RootProps } from '../../engines';
 
@@ -38,10 +39,14 @@ export const navigationDrawerRoot = (
         const isOpen = opened || !withContentLeft;
 
         const isOverlay = mode === 'overlay' || mode === 'drawer';
+        const isOverlayContentBlocked = mode === 'overlay' && opened;
+        const { sidebarRef, contentRef } = useOverlayContentLock(isOverlayContentBlocked);
 
         return (
             <Root ref={ref} {...rest}>
                 <Wrapper
+                    ref={sidebarRef}
+                    tabIndex={isOverlayContentBlocked ? -1 : undefined}
                     className={cls(
                         classes.navigationDrawerSidebar,
                         isOverlay && classes.navigationDrawerSidebarOverlay,
@@ -65,7 +70,9 @@ export const navigationDrawerRoot = (
                     {footer && <Footer>{footer}</Footer>}
                 </Wrapper>
                 {mode === 'overlay' && opened && <Overlay onClick={onHide} />}
-                <Content className={cls(isOverlay && classes.navigationDrawerContentOverlay)}>{children}</Content>
+                <Content ref={contentRef} className={cls(isOverlay && classes.navigationDrawerContentOverlay)}>
+                    {children}
+                </Content>
             </Root>
         );
     });
