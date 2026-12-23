@@ -68,6 +68,7 @@ const config = {
         prism: {
             theme: themes.github,
             darkTheme: themes.dracula,
+            additionalLanguages: ['diff'],
         },
         colorMode: {
             // "light" | "dark"
@@ -219,6 +220,7 @@ const config = {
                 },
                 includeOrder: [
                     'intro*',
+                    'guides/migration*',
                     'guides/next*',
                     'guides/how-to-mcp*',
                     'guides/how-to-icons*',

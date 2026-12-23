@@ -1,0 +1,85 @@
+---
+id: migration
+title: Миграция
+description: "Как перейти на новый пакет с темой и токенами PLASMA GIGA: замена @salutejs/plasma-themes на @sddsjs/plasma-giga, новые названия тем и импорты токенов."
+slug: /migration
+sidebar_position: 0.5
+---
+
+## Токены и темы переехали
+
+:::caution Риск несогласованности дизайн системы
+Если остаться на старых зависимостях, тема и токены в вашем проекте перестанут совпадать с макетами: появится рассинхрон между дизайном и кодом.
+:::
+
+Начиная с версии `@salutejs/plasma-giga@0.378.0` библиотека берёт токены и темы из нового пакета — **`@sddsjs/plasma-giga`**.
+
+### Почему
+
+Мы закончили интеграцию вертикали с сервисом **DS Builder**.
+
+Теперь тема и токены синхронизируются с ним, а новый пакет — это актуальное состояние темы в коде.
+
+Чтобы получать это состояние, нужно перейти на новую зависимость.
+
+### Что изменилось
+
+:::info
+Важно! Импорты компонентов не меняются: `@salutejs/plasma-giga` и `@salutejs/plasma-giga/styled-components`.
+:::
+
+|                          | Было                                                                            | Стало                                                     |
+| ------------------------ | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Пакет с темой и токенами | `@salutejs/plasma-themes`                                                       | `@sddsjs/plasma-giga`                                     |
+| Названия тем             | `plasma_giga__light`, `plasma_giga__dark`                                       | `plasma_giga_default__light`, `plasma_giga_default__dark` |
+| CSS-файлы темы           | `@salutejs/plasma-themes/css/plasma_giga__light.css`                            | `@sddsjs/plasma-giga/css/plasma_giga_default__light.css`  |
+| CSS-модуль темы          | `@salutejs/plasma-themes/css/plasma_giga.module.css`                            | `@sddsjs/plasma-giga/css/plasma_giga_default.module.css`  |
+| Токены                   | `@salutejs/plasma-themes/tokens` и `@salutejs/plasma-themes/tokens/plasma_giga` | `@sddsjs/plasma-giga`                                     |
+
+### Как перейти
+
+#### 1. Установить новый пакет
+
+```bash
+npm install --save @salutejs/plasma-giga @sddsjs/plasma-giga
+```
+
+#### 2. Обновить подключение темы
+
+**styled-components**
+
+```diff
+- import { plasma_giga__light, plasma_giga__dark } from '@salutejs/plasma-themes';
++ import { plasma_giga_default__light, plasma_giga_default__dark } from '@sddsjs/plasma-giga';
+
+- const LightTheme = createGlobalStyle(plasma_giga__light);
+- const DarkTheme = createGlobalStyle(plasma_giga__dark);
++ const LightTheme = createGlobalStyle(plasma_giga_default__light);
++ const DarkTheme = createGlobalStyle(plasma_giga_default__dark);
+```
+
+**CSS**
+
+```diff
+- import '@salutejs/plasma-themes/css/plasma_giga__light.css';
++ import '@sddsjs/plasma-giga/css/plasma_giga_default__light.css';
+```
+
+**CSS-модуль**
+
+```diff
+- import styles from '@salutejs/plasma-themes/css/plasma_giga.module.css';
++ import styles from '@sddsjs/plasma-giga/css/plasma_giga_default.module.css';
+```
+
+#### 3. Обновить импорты токенов
+
+Раньше было два пути: базовый набор и уникальные токены темы. Теперь все токены темы, включая типографические, импортируются из одного места.
+
+```diff
+- import { textAccent, backgroundPrimary, textL } from '@salutejs/plasma-themes/tokens';
++ import { textAccent, backgroundPrimary, textL } from '@sddsjs/plasma-giga';
+
+- import { surfaceSolidCard } from '@salutejs/plasma-themes/tokens/plasma_giga';
++ import { surfaceSolidCard } from '@sddsjs/plasma-giga';
+```

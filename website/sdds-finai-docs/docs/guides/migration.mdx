@@ -1,0 +1,97 @@
+---
+id: migration
+title: Миграция
+description: "Как перейти на новый пакет с темой и токенами SDDS FINAI: замена @salutejs/sdds-themes на @sddsjs/sdds_finai, новые названия тем и импорты токенов."
+slug: /migration
+sidebar_position: 0.5
+---
+
+## Токены и темы переехали
+
+:::caution Риск несогласованности дизайн системы
+Если остаться на старых зависимостях, тема и токены в вашем проекте перестанут совпадать с макетами: появится рассинхрон между дизайном и кодом.
+:::
+
+Начиная с версии `@salutejs/sdds-finai@0.364.0` библиотека берёт токены и темы из нового пакета — **`@sddsjs/sdds_finai`**.
+
+### Почему
+
+Мы закончили интеграцию вертикали с сервисом **DS Builder**.
+
+Теперь тема и токены синхронизируются с ним, а новый пакет — это актуальное состояние темы в коде.
+
+Чтобы получать это состояние, нужно перейти на новую зависимость.
+
+### Что изменилось
+
+:::info
+Важно! Импорты компонентов не меняются: `@salutejs/sdds-finai`, `@salutejs/sdds-finai/css` и `@salutejs/sdds-finai/emotion`.
+:::
+
+|                          | Было                                                                       | Стало                                                   |
+| ------------------------ | -------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Пакет с темой и токенами | `@salutejs/sdds-themes`                                                    | `@sddsjs/sdds_finai`                                    |
+| Названия тем             | `sdds_finai__light`, `sdds_finai__dark`                                    | `sdds_finai_default__light`, `sdds_finai_default__dark` |
+| CSS-файлы темы           | `@salutejs/sdds-themes/css/sdds_finai__light.css`                          | `@sddsjs/sdds_finai/css/sdds_finai_default__light.css`  |
+| CSS-модуль темы          | `@salutejs/sdds-themes/css/sdds_finai.module.css`                          | `@sddsjs/sdds_finai/css/sdds_finai_default.module.css`  |
+| Токены                   | `@salutejs/sdds-themes/tokens` и `@salutejs/sdds-themes/tokens/sdds_finai` | `@sddsjs/sdds_finai`                                    |
+
+### Как перейти
+
+#### 1. Установить новый пакет
+
+```bash
+npm install --save @salutejs/sdds-finai @sddsjs/sdds_finai
+```
+
+#### 2. Обновить подключение темы
+
+**styled-components**
+
+```diff
+- import { sdds_finai__light, sdds_finai__dark } from '@salutejs/sdds-themes';
++ import { sdds_finai_default__light, sdds_finai_default__dark } from '@sddsjs/sdds_finai';
+
+- const LightTheme = createGlobalStyle(sdds_finai__light);
+- const DarkTheme = createGlobalStyle(sdds_finai__dark);
++ const LightTheme = createGlobalStyle(sdds_finai_default__light);
++ const DarkTheme = createGlobalStyle(sdds_finai_default__dark);
+```
+
+**emotion**
+
+```diff
+- import { sdds_finai__light, sdds_finai__dark } from '@salutejs/sdds-themes';
++ import { sdds_finai_default__light, sdds_finai_default__dark } from '@sddsjs/sdds_finai';
+
+- const lightTheme = css(sdds_finai__light);
+- const darkTheme = css(sdds_finai__dark);
++ const lightTheme = css(sdds_finai_default__light);
++ const darkTheme = css(sdds_finai_default__dark);
+```
+
+**CSS**
+
+```diff
+- import '@salutejs/sdds-themes/css/sdds_finai__light.css';
++ import '@sddsjs/sdds_finai/css/sdds_finai_default__light.css';
+```
+
+**CSS-модуль**
+
+```diff
+- import styles from '@salutejs/sdds-themes/css/sdds_finai.module.css';
++ import styles from '@sddsjs/sdds_finai/css/sdds_finai_default.module.css';
+```
+
+#### 3. Обновить импорты токенов
+
+Раньше было два пути: базовый набор и уникальные токены темы. Теперь все токены темы, включая типографические, импортируются из одного места.
+
+```diff
+- import { textAccent, backgroundPrimary, textL } from '@salutejs/sdds-themes/tokens';
++ import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_finai';
+
+- import { surfaceSolidCard } from '@salutejs/sdds-themes/tokens/sdds_finai';
++ import { surfaceSolidCard } from '@sddsjs/sdds_finai';
+```
