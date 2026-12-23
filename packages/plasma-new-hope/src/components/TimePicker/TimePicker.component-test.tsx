@@ -263,7 +263,8 @@ describeFn('TimePicker', () => {
                     cy.get('@onChange')
                         .its('lastCall.args.1')
                         .should('deep.equal', { value: ':34:56', timeValues: { hour: null, minute: 34, second: 56 } });
-                    cy.get('input').first().type('01').should('have.value', '01:34:56');
+                    // Курсор возвращается на место в следующем кадре: без паузы WebKit вводит символ в конец.
+                    cy.get('input').first().type('01', { delay: 100 }).should('have.value', '01:34:56');
 
                     deleteWithoutKeyDown(5, 'deleteContentForward');
                     cy.get('input').first().should('have.value', '01:34:06');
