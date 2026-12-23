@@ -12,7 +12,7 @@ import {
     surfaceTransparentTertiary,
     textPrimary,
     textTertiaryActive,
-} from '@salutejs/sdds-themes/tokens/sdds_bizcom';
+} from '@sddsjs/sdds_bizcom';
 
 export const config = {
     defaults: {
@@ -25,7 +25,6 @@ export const config = {
                 ${navigationDrawerTokens.color}: ${textPrimary};
                 ${navigationDrawerTokens.sidebarBoxShadow}: ${shadowDownSoftS};
                 ${navigationDrawerTokens.sidebarPadding}: 1.25rem 0.75rem 0.75rem 0.75rem;
-                ${navigationDrawerTokens.sidebarGap}: 0.625rem;
                 ${navigationDrawerTokens.sidebarWidth}: 250px;
                 ${navigationDrawerTokens.sidebarBackground}: ${surfaceSolidCard};
                 ${navigationDrawerTokens.scrollbarColor}: ${surfaceTransparentTertiary};

@@ -14,7 +14,6 @@ export const Section = <T extends boolean = false>({
     isOpen,
     className,
     hasDivider = false,
-    sectionIconPlacement,
     ...rest
 }: SectionProps<T>) => {
     const [isCollapsed, setIsCollapsed] = useState(false);
@@ -25,30 +24,16 @@ export const Section = <T extends boolean = false>({
         </SectionIcon>
     );
 
-    const sectionHeaderClassName = cls(
-        classes.navigationDrawerSectionHeader,
-        sectionIconPlacement === 'end' && classes.navigationDrawerSectionIconPlacementEnd,
-    );
-
-    const headerContent =
-        sectionIconPlacement == null ? (
-            <>
-                {withContentLeft && label && icon}
-                {isOpen && <Label className={classes.navigationDrawerSectionLabel}>{label}</Label>}
-                {!withContentLeft && icon}
-            </>
-        ) : (
-            <>
-                {icon}
-                {isOpen && <Label className={classes.navigationDrawerSectionLabel}>{label}</Label>}
-            </>
-        );
-
     return (
         <StyledSection className={className} {...rest}>
             {label ? (
-                <SectionHeader className={sectionHeaderClassName} onClick={() => setIsCollapsed(!isCollapsed)}>
-                    {headerContent}
+                <SectionHeader
+                    className={classes.navigationDrawerSectionHeader}
+                    onClick={() => setIsCollapsed(!isCollapsed)}
+                >
+                    {withContentLeft && icon}
+                    {isOpen && <Label className={classes.navigationDrawerSectionLabel}>{label}</Label>}
+                    {!withContentLeft && icon}
                 </SectionHeader>
             ) : (
                 hasDivider && <SectionDivider />

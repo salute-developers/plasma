@@ -123,6 +123,10 @@ export const base = css`
         }
     }
 
+    .${classes.navigationRailSidebarExpandable} {
+        cursor: pointer;
+    }
+
     .${classes.navigationRailSidebarClosed} {
         min-width: var(${tokens.sidebarWidthClosed});
         max-width: var(${tokens.sidebarWidthClosed});

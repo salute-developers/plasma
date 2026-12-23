@@ -113,16 +113,16 @@ export const base = css`
         }
     }
 
-    .${classes.navigationDrawerSectionIconPlacementEnd} {
+    .${classes.navigationDrawerSectionHeader} {
         width: 100%;
 
         .${classes.navigationDrawerSectionIcon} {
-            order: 1;
-            margin-left: auto;
+            order: var(${tokens.sectionIconOrder}, 1);
+            margin-left: var(${tokens.sectionIconMarginLeft}, auto);
         }
 
         .${classes.navigationDrawerSectionLabel} {
-            flex: 1;
+            flex: var(${tokens.sectionLabelFlex}, 1);
             min-width: 0;
         }
     }
@@ -147,9 +147,7 @@ export const base = css`
         .${classes.navigationDrawerSectionHeader} {
             justify-content: var(${tokens.sectionClosedJustifyContent}, normal);
             padding: var(${tokens.sectionClosedPadding}, var(${tokens.sectionPadding}));
-        }
 
-        .${classes.navigationDrawerSectionIconPlacementEnd} {
             .${classes.navigationDrawerSectionIcon} {
                 margin-left: 0;
             }

@@ -2,6 +2,7 @@ export const classes = {
     navigationRailSidebar: 'navigation-rail-sidebar',
     navigationRailSidebarOverlay: 'navigation-rail-sidebar-overlay',
     navigationRailSidebarClosed: 'navigation-rail-sidebar-closed',
+    navigationRailSidebarExpandable: 'navigation-rail-sidebar-expandable',
 
     navigationRailMenuItem: 'navigation-rail-menu-item',
     navigationRailMenuLink: 'navigation-rail-menu-link',
@@ -22,7 +23,6 @@ export const tokens = {
     // Sidebar
     color: '--plasma-navigation-rail-color',
     sidebarPadding: '--plasma-navigation-rail-sidebar-padding',
-    sidebarGap: '--plasma-navigation-rail-sidebar-gap',
     sidebarWidth: '--plasma-navigation-rail-sidebar-width',
     sidebarWidthClosed: '--plasma-navigation-rail-sidebar-width-closed',
     sidebarBoxShadow: '--plasma-navigation-rail-sidebar-box-shadow',

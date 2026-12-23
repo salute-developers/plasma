@@ -1,12 +1,5 @@
 import React, { useState } from 'react';
-import {
-    mount,
-    getComponent,
-    getDescribeFN,
-    hasComponent,
-    getBaseVisualTests,
-    skipForPackages,
-} from '@salutejs/plasma-cy-utils';
+import { mount, getComponent, getDescribeFN, hasComponent, getBaseVisualTests } from '@salutejs/plasma-cy-utils';
 // @ts-ignore
 import { IconHouse, IconSettings, IconEdit } from 'override/_Icon';
 
@@ -17,7 +10,6 @@ const componentExists = hasComponent('NavigationDrawer');
 const pkgName = Cypress.env('package');
 const describeFn =
     packagesForSkip.includes(pkgName) || !componentExists ? describe.skip : getDescribeFN('NavigationDrawer');
-const itSkipForBizcom = skipForPackages(['sdds-bizcom']);
 
 const sectionsBasic = [
     {
@@ -166,7 +158,7 @@ describeFn('NavigationDrawer', () => {
         it('renders with icons when withContentLeft is true', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithIcons}>
+                    <NavigationDrawer sections={sectionsWithIcons} withContentLeft>
                         <div>Main content</div>
                     </NavigationDrawer>
                 </Container>,
@@ -177,7 +169,7 @@ describeFn('NavigationDrawer', () => {
         it('renders with custom contentLeft', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithContentLeft}>
+                    <NavigationDrawer sections={sectionsWithContentLeft} withContentLeft>
                         <div>Main content</div>
                     </NavigationDrawer>
                 </Container>,
@@ -255,7 +247,7 @@ describeFn('NavigationDrawer', () => {
         it('renders with size m', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} size="m">
+                    <NavigationDrawer sections={sectionsWithIcons} size="m" withContentLeft>
                         <div>Main content - Size M</div>
                     </NavigationDrawer>
                 </Container>,
@@ -266,7 +258,7 @@ describeFn('NavigationDrawer', () => {
         it('renders closed with size m', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} size="m" opened={false}>
+                    <NavigationDrawer sections={sectionsWithIcons} size="m" opened={false} withContentLeft>
                         <div>Main content - Size M Closed</div>
                     </NavigationDrawer>
                 </Container>,
@@ -277,7 +269,7 @@ describeFn('NavigationDrawer', () => {
         it('renders custom contentLeft with size m', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithContentLeft} size="m">
+                    <NavigationDrawer sections={sectionsWithContentLeft} size="m" withContentLeft>
                         <div>Main content - Size M Custom ContentLeft</div>
                     </NavigationDrawer>
                 </Container>,
@@ -288,7 +280,7 @@ describeFn('NavigationDrawer', () => {
         it('renders closed custom contentLeft with size m', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithContentLeft} size="m" opened={false}>
+                    <NavigationDrawer sections={sectionsWithContentLeft} size="m" opened={false} withContentLeft>
                         <div>Main content - Size M Closed Custom ContentLeft</div>
                     </NavigationDrawer>
                 </Container>,
@@ -299,7 +291,7 @@ describeFn('NavigationDrawer', () => {
         it('renders with size l', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} size="l">
+                    <NavigationDrawer sections={sectionsWithIcons} size="l" withContentLeft>
                         <div>Main content - Size L</div>
                     </NavigationDrawer>
                 </Container>,
@@ -310,7 +302,7 @@ describeFn('NavigationDrawer', () => {
         it('renders closed with size l', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} size="l" opened={false}>
+                    <NavigationDrawer sections={sectionsWithIcons} size="l" opened={false} withContentLeft>
                         <div>Main content - Size L Closed</div>
                     </NavigationDrawer>
                 </Container>,
@@ -323,7 +315,7 @@ describeFn('NavigationDrawer', () => {
         it('renders in drawer mode', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} mode="drawer" opened>
+                    <NavigationDrawer sections={sectionsWithIcons} mode="drawer" opened withContentLeft>
                         <div>Main content - Drawer mode</div>
                     </NavigationDrawer>
                 </Container>,
@@ -334,7 +326,7 @@ describeFn('NavigationDrawer', () => {
         it('renders in overlay mode', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} mode="overlay" opened>
+                    <NavigationDrawer sections={sectionsWithIcons} mode="overlay" opened withContentLeft>
                         <div>Main content - Overlay mode</div>
                     </NavigationDrawer>
                 </Container>,
@@ -347,7 +339,7 @@ describeFn('NavigationDrawer', () => {
         it('renders closed state', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} opened={false}>
+                    <NavigationDrawer sections={sectionsWithIcons} opened={false} withContentLeft>
                         <div>Main content - Closed</div>
                     </NavigationDrawer>
                 </Container>,
@@ -410,7 +402,7 @@ describeFn('NavigationDrawer', () => {
         it('should have a link to Google', () => {
             mount(
                 <Container>
-                    <NavigationDrawer sections={sectionsWithIcons}>
+                    <NavigationDrawer sections={sectionsWithIcons} withContentLeft>
                         <div>Content with Google link</div>
                     </NavigationDrawer>
                 </Container>,
@@ -450,6 +442,7 @@ describeFn('NavigationDrawer', () => {
                         mode="overlay"
                         opened={opened}
                         onHide={() => setOpened(false)}
+                        withContentLeft
                     >
                         <div data-testid="overlay-state">{opened ? 'opened' : 'closed'}</div>
                     </NavigationDrawer>
@@ -468,60 +461,32 @@ describeFn('NavigationDrawer', () => {
         });
     });
 
-    describe('sectionIconPlacement', () => {
-        itSkipForBizcom('does not pin icon to the end without explicit placement', () => {
+    describe('section header', () => {
+        it('places the disclosure icon at the end of the header', () => {
             mount(
                 <Container>
-                    {/* @ts-expect-error withContentLeft=false disables icons layout */}
-                    <NavigationDrawer sections={sectionsBasic} withContentLeft={false}>
+                    <NavigationDrawer sections={sectionsWithIcons} withContentLeft>
                         <div>Main content</div>
                     </NavigationDrawer>
                 </Container>,
             );
 
-            cy.get('.navigation-drawer-section-icon-placement-end').should('not.exist');
-        });
+            cy.get('.navigation-drawer-section-header')
+                .first()
+                .then(($header) => {
+                    const icon = $header[0].querySelector('.navigation-drawer-section-icon');
+                    const label = $header[0].querySelector('.navigation-drawer-section-label');
 
-        it('defaults to end placement in bizcom', function () {
-            if (pkgName !== 'sdds-bizcom') {
-                this.skip();
-            }
+                    expect(icon).to.exist;
+                    expect(label).to.exist;
 
-            mount(
-                <Container>
-                    <NavigationDrawer sections={sectionsWithIcons}>
-                        <div>Main content</div>
-                    </NavigationDrawer>
-                </Container>,
-            );
+                    const headerBox = $header[0].getBoundingClientRect();
+                    const iconBox = icon!.getBoundingClientRect();
+                    const labelBox = label!.getBoundingClientRect();
 
-            cy.get('.navigation-drawer-section-icon-placement-end').should('exist');
-            cy.matchImageSnapshot();
-        });
-
-        it('marks section header when placement is end', () => {
-            mount(
-                <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} sectionIconPlacement="end">
-                        <div>Main content</div>
-                    </NavigationDrawer>
-                </Container>,
-            );
-
-            cy.get('.navigation-drawer-section-icon-placement-end').should('exist');
-            cy.matchImageSnapshot();
-        });
-
-        it('keeps start placement without end class', () => {
-            mount(
-                <Container>
-                    <NavigationDrawer sections={sectionsWithIcons} sectionIconPlacement="start">
-                        <div>Main content</div>
-                    </NavigationDrawer>
-                </Container>,
-            );
-
-            cy.get('.navigation-drawer-section-icon-placement-end').should('not.exist');
+                    expect(iconBox.left).to.be.greaterThan(labelBox.right);
+                    expect(headerBox.right - iconBox.right).to.be.lessThan(iconBox.left - headerBox.left);
+                });
         });
     });
 });

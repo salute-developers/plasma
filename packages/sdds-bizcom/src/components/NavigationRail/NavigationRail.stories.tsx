@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import type { ComponentProps } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
+import { useArgs } from 'storybook/preview-api';
 import styled from 'styled-components';
 import { InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 import { IconBlankDocOutline, IconBlankOutline } from '@salutejs/plasma-icons';
@@ -29,11 +30,12 @@ const ContentLeft = styled.div`
     background-color: #99999950;
     width: 100%;
     height: 100%;
+    border-radius: 0.375rem;
 `;
 
 const sections = [
     {
-        items: [{ label: 'Item 0', icon: <IconBlankOutline />, action: action('Item 0 clicked') }],
+        items: [{ label: 'Item 0', icon: <IconBlankOutline />, onClick: action('Item 0 clicked') }],
     },
     {
         label: 'Section 1',
@@ -45,12 +47,6 @@ const sections = [
                 onClick: action('Item 1 clicked'),
             },
             { label: 'Item 2', icon: <IconBlankOutline />, onClick: action('Item 2 clicked') },
-            {
-                label: 'Link to Google',
-                icon: <IconBlankOutline />,
-                href: 'https://google.com',
-                target: '_blank',
-            },
             {
                 label: 'Item 4',
                 icon: <IconBlankOutline />,
@@ -97,34 +93,37 @@ const sections = [
     },
 ];
 
-const NavigationRailDemo = (props: ComponentProps<typeof NavigationRail>) => {
-    const [isOpen, setIsOpen] = useState(true);
+type NavigationRailStoryProps = ComponentProps<typeof NavigationRail> & {
+    onOpenedChange: (opened: boolean) => void;
+};
 
+const NavigationRailDemo = ({ opened = true, onOpenedChange, ...props }: NavigationRailStoryProps) => {
     return (
         <Container>
             <NavigationRail
                 {...props}
-                opened={isOpen}
+                opened={opened}
                 header={<SlotContainer>Header</SlotContainer>}
                 footer={<SlotContainer>Footer</SlotContainer>}
                 sections={sections}
-                onHide={() => setIsOpen(false)}
+                onHide={() => onOpenedChange(false)}
+                onOpen={() => onOpenedChange(true)}
             >
                 <span>Main content container (can be hidden in drawer and overlay mode)</span>
-                <Button onClick={() => setIsOpen(!isOpen)}>Toggle</Button>
+                <Button onClick={() => onOpenedChange(!opened)}>Toggle</Button>
             </NavigationRail>
         </Container>
     );
 };
 
-const NavigationRailWithContentLeft = (props: ComponentProps<typeof NavigationRail>) => {
-    const [isOpen, setIsOpen] = useState(true);
-
+const NavigationRailWithContentLeft = ({ opened = true, onOpenedChange, ...props }: NavigationRailStoryProps) => {
     return (
         <Container>
             <NavigationRail
                 {...props}
-                opened={isOpen}
+                opened={opened}
+                onHide={() => onOpenedChange(false)}
+                onOpen={() => onOpenedChange(true)}
                 sections={[
                     {
                         label: 'Section 1',
@@ -166,7 +165,7 @@ const NavigationRailWithContentLeft = (props: ComponentProps<typeof NavigationRa
                     },
                 ]}
             >
-                <Button onClick={() => setIsOpen(!isOpen)}>Toggle</Button>
+                <Button onClick={() => onOpenedChange(!opened)}>Toggle</Button>
             </NavigationRail>
         </Container>
     );
@@ -203,9 +202,17 @@ const meta: Meta<typeof NavigationRail> = {
             },
             description: 'Открыт / свёрнут до иконок.',
         },
+        expandOnClick: {
+            control: {
+                type: 'boolean',
+            },
+            description: 'Раскрывать свёрнутое меню по клику в любом месте сайдбара.',
+        },
     },
     args: {
         size: 's',
+        opened: true,
+        expandOnClick: false,
     },
 };
 
@@ -218,8 +225,17 @@ export const Default: Story = {
         size: 's',
         mode: 'static',
     },
+    render: function Render(args) {
+        const [, updateArgs] = useArgs();
+
+        return <NavigationRailDemo {...args} onOpenedChange={(opened) => updateArgs({ opened })} />;
+    },
 };
 
 export const CustomContentLeft: Story = {
-    render: (args) => <NavigationRailWithContentLeft {...args} />,
+    render: function Render(args) {
+        const [, updateArgs] = useArgs();
+
+        return <NavigationRailWithContentLeft {...args} onOpenedChange={(opened) => updateArgs({ opened })} />;
+    },
 };

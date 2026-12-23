@@ -27,11 +27,12 @@ const ContentLeft = styled.div`
     background-color: #99999950;
     width: 100%;
     height: 100%;
+    border-radius: 0.375rem;
 `;
 
 const sections = [
     {
-        items: [{ label: 'Item 0', icon: <IconBlankOutline />, action: action('Item 0 clicked') }],
+        items: [{ label: 'Item 0', icon: <IconBlankOutline />, onClick: action('Item 0 clicked') }],
     },
     {
         label: 'Section 1',
@@ -174,17 +175,10 @@ const meta: Meta<typeof NavigationDrawer> = {
         mode: { control: false, table: { disable: true } },
         opened: { control: false, table: { disable: true } },
         onHide: { control: false, table: { disable: true } },
-        sectionIconPlacement: {
-            options: ['start', 'end'],
-            control: {
-                type: 'select',
-            },
-        },
     },
     args: {
         size: 's',
         withContentLeft: true,
-        sectionIconPlacement: 'end',
     },
 };
 

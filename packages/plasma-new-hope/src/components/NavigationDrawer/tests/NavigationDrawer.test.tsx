@@ -55,7 +55,11 @@ describe('NavigationDrawer', () => {
         await expect
             .element(page.getByRole('link', { name: 'Docs' }))
             .toHaveAttribute('href', 'https://example.com/docs');
-        await expect.element(page.getByText('Archive')).not.toHaveAttribute('href');
+
+        const archiveAnchor = page.getByText('Archive').element().closest('a');
+
+        expect(archiveAnchor).toBeInstanceOf(HTMLAnchorElement);
+        expect(archiveAnchor?.hasAttribute('href')).toBe(false);
     });
 
     it('requests hiding on an overlay click without activating a menu item', async () => {

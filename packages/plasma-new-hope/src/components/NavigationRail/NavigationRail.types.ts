@@ -78,6 +78,10 @@ type SectionItem = {
 
 export type NavigationRailProps = {
     /**
+     * Список секций меню.
+     */
+    sections: SectionItem[];
+    /**
      * Режим отображения NavigationRail.
      * - static: статичный контент справа; поддерживает свёрнутое состояние (`opened={false}`).
      * - drawer: открывается поверх контента. Контент справа доступен для взаимодействия, нет затемнения.
@@ -96,6 +100,16 @@ export type NavigationRailProps = {
      * Callback, срабатывающий при закрытии меню. Только при mode="overlay".
      */
     onHide?: () => void;
+    /**
+     * Раскрывать свёрнутое меню по клику в любом месте сайдбара.
+     * @default false
+     */
+    expandOnClick?: boolean;
+    /**
+     * Callback раскрытия свёрнутого меню. Вызывается при клике по сайдбару,
+     * если `expandOnClick` и `opened={false}`.
+     */
+    onOpen?: () => void;
     /**
      * Ячейка для контента в начале меню.
      */
@@ -116,8 +130,4 @@ export type NavigationRailProps = {
      * Контент внутри NavigationRail.
      */
     children?: ReactNode;
-    /**
-     * Список секций меню.
-     */
-    sections: SectionItem[];
 };
