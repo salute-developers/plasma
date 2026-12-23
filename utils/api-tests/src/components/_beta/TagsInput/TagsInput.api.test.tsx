@@ -25,8 +25,8 @@ describe('Beta TagsInput API', () => {
         expectTypeOf<Props>().toHaveProperty('titleCaption').toEqualTypeOf<ReactNode>();
         expectTypeOf<Props>().toHaveProperty('contentBefore').toEqualTypeOf<ReactNode>();
         expectTypeOf<Props>().toHaveProperty('contentAfter').toEqualTypeOf<ReactNode>();
-        expectTypeOf<Props>().toHaveProperty('textBefore').toEqualTypeOf<string | undefined>();
-        expectTypeOf<Props>().toHaveProperty('textAfter').toEqualTypeOf<string | undefined>();
+        expectTypeOf<Props>().not.toHaveProperty('textBefore');
+        expectTypeOf<Props>().not.toHaveProperty('textAfter');
         expectTypeOf<Props['hint']>().toEqualTypeOf<InputProps['hint']>();
         expectTypeOf<Props['rootProps']>().toEqualTypeOf<InputProps['rootProps']>();
         expectTypeOf<Props>().toHaveProperty('hidePlaceholderOnChips').toEqualTypeOf<boolean | undefined>();
