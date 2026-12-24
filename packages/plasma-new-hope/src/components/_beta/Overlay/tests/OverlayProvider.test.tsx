@@ -1,5 +1,6 @@
 import React from 'react';
-import { describe, expect, it } from 'vitest';
+import { hydrateRoot } from 'react-dom/client';
+import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
 import { Popover } from 'src/examples/components/_beta/Popover/Popover';
@@ -26,6 +27,31 @@ const isTopHit = (node: Element) => {
 };
 
 describe('OverlayProvider', () => {
+    it('hydrates its children and mounts the portal host', async () => {
+        const container = document.createElement('div');
+        container.innerHTML = '<span>Server content</span>';
+        document.body.appendChild(container);
+
+        const child = container.firstElementChild;
+        const onRecoverableError = vi.fn();
+        const root = hydrateRoot(
+            container,
+            <OverlayProvider>
+                <span>Server content</span>
+            </OverlayProvider>,
+            { onRecoverableError },
+        );
+
+        try {
+            await expect.poll(() => document.querySelector(`[id^="${OVERLAY_HOST_ID}-"]`)).not.toBeNull();
+            expect(container.firstElementChild).toBe(child);
+            expect(onRecoverableError).not.toHaveBeenCalled();
+        } finally {
+            root.unmount();
+            container.remove();
+        }
+    });
+
     it('assigns default z-index to the portal host', async () => {
         await render(
             <OverlayProvider>
