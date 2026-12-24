@@ -78,6 +78,12 @@ export default {
         babel({
             babelHelpers: 'bundled',
             extensions: ['.ts', '.tsx'],
+            presets: [['@babel/preset-env', { modules: false }], '@babel/preset-react', '@babel/preset-typescript'],
+            plugins: [
+                '@babel/plugin-transform-class-properties',
+                'babel-plugin-annotate-pure-calls',
+                '@babel/plugin-transform-react-constant-elements',
+            ],
         }),
     ],
 };

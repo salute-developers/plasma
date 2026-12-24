@@ -5,6 +5,11 @@
     background: var(--plasma-modal-overlay-background, var(--sdds-core-modal-backdrop-color, rgba(0, 0, 0, 0.4)));
 }
 
+.overlay[data-backdrop-active='false'] {
+    /* Скрываем также фон, заданный через пользовательский style. */
+    background: transparent !important;
+}
+
 .root {
     --modal-close-size: var(--sdds-core-modal-close-icon-size, 1.5rem);
     --modal-close-offset: var(--sdds-core-modal-close-icon-offset, 2rem);
@@ -21,7 +26,7 @@
     outline: none;
 }
 
-.root[data-appearance='closeOuter'] {
+.root[data-close-position='outer'] {
     max-width: calc(100% - 2 * (1rem + var(--modal-close-offset) + var(--modal-close-size)));
 }
 
@@ -75,7 +80,7 @@
 }
 
 .closeButton[data-align='topAbsolute'],
-.root[data-appearance='closeOuter'] > .surface > .closeButton {
+.root[data-close-position='outer'] > .surface > .closeButton {
     position: absolute;
     top: var(--modal-close-offset);
     z-index: 1;
@@ -85,7 +90,7 @@
     --modal-close-inset: var(--modal-close-offset);
 }
 
-.root[data-appearance='closeOuter'] > .surface > .closeButton {
+.root[data-close-position='outer'] > .surface > .closeButton {
     --modal-close-inset: calc(-1 * (var(--modal-close-offset) + var(--modal-close-size)));
 }
 
@@ -97,7 +102,7 @@
     inset-inline-end: var(--modal-close-inset, auto);
 }
 
-.root[data-appearance='closeOuter'] > .surface > .closeButton[data-align='center'] {
+.root[data-close-position='outer'] > .surface > .closeButton[data-align='center'] {
     top: 50%;
     transform: translateY(-50%);
 }

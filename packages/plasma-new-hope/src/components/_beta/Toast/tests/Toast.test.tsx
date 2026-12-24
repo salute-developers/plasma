@@ -154,7 +154,8 @@ describe('Toast', () => {
         );
         const opener = page.getByRole('button', { name: 'Show toast' });
         await opener.click();
-        const close = page.getByRole('button', { name: 'Закрыть' });
+        await expect.element(page.getByText('File saved')).toBeInTheDocument();
+        const close = page.elementLocator(rootFor('File saved')).getByRole('button', { name: 'Закрыть' });
         await expect.element(close).toBeInTheDocument();
         close.element().focus();
         await expect.element(close).toHaveFocus();

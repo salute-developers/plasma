@@ -16,11 +16,11 @@ const config = {
     libs: [
         {
             name: '@salutejs/plasma-b2c',
-            excludeComponents: ['TextField', 'CodeArea', 'BottomSheet'],
+            excludeComponents: ['TextField', 'CodeArea', 'BottomSheet', '_beta/Modal'],
         },
         {
             name: '@salutejs/plasma-web',
-            excludeComponents: ['TextField', 'CodeArea', 'BottomSheet'],
+            excludeComponents: ['TextField', 'CodeArea', 'BottomSheet', '_beta/Modal'],
         },
         {
             name: '@salutejs/plasma-giga',
@@ -28,7 +28,7 @@ const config = {
         },
         {
             name: '@salutejs/sdds-bizcom',
-            excludeComponents: ['CodeArea', 'BottomSheet', 'Editable'],
+            excludeComponents: ['CodeArea', 'BottomSheet', 'Editable', '_beta/Modal'],
         },
         {
             name: '@salutejs/sdds-cs',
@@ -36,7 +36,7 @@ const config = {
         },
         {
             name: '@salutejs/sdds-dfa',
-            excludeComponents: ['InformationWrapper', 'CodeArea', 'BottomSheet', 'Editable'],
+            excludeComponents: ['InformationWrapper', 'CodeArea', 'BottomSheet', 'Editable', '_beta/Modal'],
         },
         {
             name: '@salutejs/sdds-finai',
@@ -44,11 +44,15 @@ const config = {
         },
         {
             name: '@salutejs/sdds-insol',
-            excludeComponents: ['RatingInput', 'CodeArea', 'BottomSheet', 'Editable'],
+            excludeComponents: ['RatingInput', 'CodeArea', 'BottomSheet', 'Editable', '_beta/Modal'],
+        },
+        {
+            name: '@salutejs/sdds-insol-next',
+            includeComponents: ['_beta/Modal'],
         },
         {
             name: '@salutejs/sdds-netology',
-            excludeComponents: ['RatingInput', 'CodeArea', 'BottomSheet', 'Editable'],
+            excludeComponents: ['RatingInput', 'CodeArea', 'BottomSheet', 'Editable', '_beta/Modal'],
         },
         {
             name: '@salutejs/sdds-platform-ai',
@@ -59,6 +63,7 @@ const config = {
                 'Editable',
                 'TextField/TextField.appearance',
                 'Select/Select.appearance',
+                '_beta/Modal',
             ],
         },
         {
@@ -70,11 +75,12 @@ const config = {
                 'Editable',
                 'TextField/TextField.appearance',
                 'Select/Select.appearance',
+                '_beta/Modal',
             ],
         },
         {
             name: '@salutejs/sdds-serv',
-            excludeComponents: ['CodeArea', 'BottomSheet', 'Editable'],
+            excludeComponents: ['CodeArea', 'BottomSheet', 'Editable', '_beta/Modal'],
         },
     ],
     includeComponents: [],

@@ -35,6 +35,43 @@ describe('OverlayManager', () => {
         vi.clearAllMocks();
     });
 
+    it('reports the previous top modal after closing and reopening layers', () => {
+        const onTopModalChange = vi.fn();
+        const manager = new OverlayManager(onTopModalChange);
+        const onCloseRequest = vi.fn();
+
+        manager.register({ id: 'a', type: 'modal', modal: true, onCloseRequest });
+        manager.register({ id: 'b', type: 'modal', modal: true, onCloseRequest });
+        manager.register({ id: 'c', type: 'modal', modal: true, onCloseRequest });
+        manager.unregister('b');
+
+        expect(onTopModalChange.mock.calls).toEqual([['a'], ['b'], ['c']]);
+
+        manager.unregister('c');
+        manager.register({ id: 'b', type: 'modal', modal: true, onCloseRequest });
+        manager.unregister('b');
+        manager.unregister('a');
+
+        expect(onTopModalChange.mock.calls).toEqual([['a'], ['b'], ['c'], ['a'], ['b'], ['a'], [undefined]]);
+    });
+
+    it('keeps the top modal when nonmodal layers or DOM roots change', () => {
+        const onTopModalChange = vi.fn();
+        const manager = new OverlayManager(onTopModalChange);
+        const onCloseRequest = vi.fn();
+
+        manager.register({ id: 'modal', type: 'modal', modal: true, onCloseRequest });
+        manager.register({ id: 'popover', type: 'popover', ownerId: 'modal', onCloseRequest });
+        manager.register({ id: 'notification', type: 'notification', closeOnModal: false, onCloseRequest });
+        manager.setLayerRoot('modal', createRoot('modal'));
+        manager.updateLayer('modal', { closeOnEscape: false });
+        manager.unregister('popover');
+        manager.unregister('notification');
+        manager.register({ id: 'modal', type: 'modal', modal: true, onCloseRequest });
+
+        expect(onTopModalChange).toHaveBeenCalledExactlyOnceWith('modal');
+    });
+
     it('locks page scroll once for several holders and releases after the last', () => {
         const manager = new OverlayManager();
 

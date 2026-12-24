@@ -35,6 +35,8 @@ export default defineConfig({
                 extends: true,
                 test: {
                     name: 'browser',
+                    // Нативный clipboard общий для браузерных контекстов разных файлов.
+                    fileParallelism: false,
                     include: ['src/**/*.test.tsx'],
                     setupFiles: ['./vitest.setup.browser.ts'],
                     browser: {

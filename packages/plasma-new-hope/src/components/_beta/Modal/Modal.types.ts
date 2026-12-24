@@ -1,6 +1,15 @@
-import type { ButtonHTMLAttributes, HTMLAttributes, RefObject } from 'react';
+import type { HTMLAttributes, RefObject } from 'react';
 
 import type { OverlayCloseRequestHandler } from '../Overlay';
+
+export type ModalRuntimeProps = {
+    /**
+     * Положение кнопки закрытия относительно окна. Значение none скрывает кнопку.
+     * @internal
+     * @default inner
+     */
+    closePosition?: 'inner' | 'outer' | 'none';
+};
 
 export type BasicModalProps = {
     /**
@@ -28,6 +37,16 @@ export type BasicModalProps = {
      */
     closeOnEsc?: boolean;
     /**
+     * Разместить кнопку закрытия до или после содержимого окна.
+     * @default after
+     */
+    closePlacement?: 'before' | 'after';
+    /**
+     * Выравнивание кнопки закрытия. В режиме topAbsolute кнопка располагается поверх содержимого.
+     * По умолчанию — top для внешней кнопки и topAbsolute для внутренней.
+     */
+    closeAlign?: 'topAbsolute' | 'top' | 'center';
+    /**
      * Сохранять содержимое закрытого окна в DOM, например чтобы запомнить введённые значения формы.
      * @default false
      */
@@ -37,10 +56,6 @@ export type BasicModalProps = {
      * @default true
      */
     lockScroll?: boolean;
-    /**
-     * Атрибуты встроенной кнопки закрытия.
-     */
-    closeButtonProps?: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'dangerouslySetInnerHTML' | 'type'>;
     /**
      * Элемент, который получает фокус при открытии.
      * По умолчанию — первый доступный элемент окна, а если его нет — само окно.
@@ -64,24 +79,11 @@ export type BasicModalProps = {
      * @default 1000
      */
     zIndex?: number;
+    /**
+     * Канал поведения от конфигурации компонента.
+     * @internal
+     */
+    _runtimeProps?: ModalRuntimeProps;
 };
 
-type ModalAppearanceProps =
-    | {
-          appearance?: 'closeInner';
-          closePlacement?: 'before' | 'after';
-          /** В режиме topAbsolute кнопка накладывается на содержимое. */
-          closeAlign?: 'topAbsolute' | 'top' | 'center';
-      }
-    | {
-          appearance: 'closeOuter';
-          closePlacement?: 'before' | 'after';
-          closeAlign?: 'top' | 'center';
-      }
-    | {
-          appearance: 'closeNone';
-          closePlacement?: never;
-          closeAlign?: never;
-      };
-
-export type ModalProps = BasicModalProps & ModalAppearanceProps & HTMLAttributes<HTMLDivElement>;
+export type ModalProps = BasicModalProps & Omit<HTMLAttributes<HTMLDivElement>, 'onToggle'>;

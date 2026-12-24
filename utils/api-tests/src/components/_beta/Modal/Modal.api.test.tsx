@@ -2,16 +2,14 @@ import * as React from 'react';
 import type { AriaRole, ComponentProps, CSSProperties, HTMLAttributes, ReactNode, RefObject } from 'react';
 import { describe, it } from 'node:test';
 import { expectTypeOf } from 'expect-type';
-import { Modal, OverlayProvider, modalClasses, modalTokens } from '@salutejs/plasma-new-hope/beta';
-import type { ModalProps, OverlayCloseReason, OverlayCloseRequestHandler } from '@salutejs/plasma-new-hope/beta';
+import { Modal, OverlayProvider, modalClasses, modalTokens, modalRuntimeProps } from '@salutejs/plasma-b2c/beta';
+import type { ModalProps, OverlayCloseReason, OverlayCloseRequestHandler } from '@salutejs/plasma-b2c/beta';
 
 type Props = ComponentProps<typeof Modal>;
-type CloseButtonProps = NonNullable<Props['closeButtonProps']>;
 
 describe('Beta Modal API', () => {
     it('Common', () => {
         expectTypeOf<Props['opened']>().toEqualTypeOf<boolean>();
-        expectTypeOf<Props['onToggle']>().toEqualTypeOf<((isOpen: boolean) => void) | undefined>();
         expectTypeOf<Props['onCloseRequest']>().toEqualTypeOf<OverlayCloseRequestHandler | undefined>();
         expectTypeOf<Props['closeOnOverlayClick']>().toEqualTypeOf<boolean | undefined>();
         expectTypeOf<Props['closeOnEsc']>().toEqualTypeOf<boolean | undefined>();
@@ -28,36 +26,49 @@ describe('Beta Modal API', () => {
         void (<Modal />);
     });
 
-    it('Supports the three close button configurations', () => {
-        expectTypeOf<Props['appearance']>().toEqualTypeOf<'closeInner' | 'closeOuter' | 'closeNone' | undefined>();
-        expectTypeOf<Props['closePlacement']>().toEqualTypeOf<'before' | 'after' | undefined>();
-        expectTypeOf<Props['closeAlign']>().toEqualTypeOf<'topAbsolute' | 'top' | 'center' | undefined>();
-        expectTypeOf<Props>({ opened: true });
-        expectTypeOf<Props>({ opened: true, closePlacement: 'after', closeAlign: 'topAbsolute' });
-        expectTypeOf<Props>({ opened: true, appearance: 'closeInner', closePlacement: 'before', closeAlign: 'top' });
-        expectTypeOf<Props>({ opened: true, appearance: 'closeInner', closePlacement: 'after', closeAlign: 'center' });
-        expectTypeOf<Props>({ opened: true, appearance: 'closeInner', closeAlign: 'topAbsolute' });
-        expectTypeOf<Props>({ opened: true, appearance: 'closeOuter', closePlacement: 'before', closeAlign: 'top' });
-        expectTypeOf<Props>({ opened: true, appearance: 'closeOuter', closePlacement: 'after', closeAlign: 'center' });
-        expectTypeOf<Props>({ opened: true, appearance: 'closeNone' });
-        void (<Modal opened appearance="closeInner" closePlacement="after" closeAlign="topAbsolute" />);
-        void (<Modal opened appearance="closeOuter" closePlacement="before" closeAlign="center" />);
-        void (<Modal opened appearance="closeNone" />);
+    it('onToggle', () => {
+        expectTypeOf<Props['onToggle']>().toEqualTypeOf<((isOpen: boolean) => void) | undefined>();
+        void (
+            <Modal
+                opened
+                onToggle={(isOpen) => {
+                    expectTypeOf(isOpen).toEqualTypeOf<boolean>();
+                }}
+            />
+        );
+
+        const onNativeToggle: React.ReactEventHandler<HTMLDivElement> = () => {};
+        // @ts-expect-error Modal visibility callbacks receive a boolean, not a native toggle event.
+        void (<Modal opened onToggle={onNativeToggle} />);
     });
 
-    it('Rejects unsupported close button combinations', () => {
-        // @ts-expect-error topAbsolute is only available for the inner close button.
-        expectTypeOf<Props>({ opened: true, appearance: 'closeOuter', closeAlign: 'topAbsolute' });
-        // @ts-expect-error closeNone does not have a close button to position.
-        expectTypeOf<Props>({ opened: true, appearance: 'closeNone', closePlacement: 'before' });
-        // @ts-expect-error closeNone does not have a close button to align.
-        expectTypeOf<Props>({ opened: true, appearance: 'closeNone', closeAlign: 'top' });
-        // @ts-expect-error Appearance is a fixed union.
+    it('Appearance presets and variations', () => {
+        expectTypeOf<Props['appearance']>().toEqualTypeOf<'closeInner' | 'closeOuter' | 'closeNone' | undefined>();
+        expectTypeOf<NonNullable<Props['size']>>().toExtend<string>();
+        expectTypeOf<string>().not.toExtend<NonNullable<Props['size']>>();
+        expectTypeOf<NonNullable<Props['view']>>().toExtend<string>();
+        expectTypeOf<string>().not.toExtend<NonNullable<Props['view']>>();
+        void (<Modal opened />);
+        void (<Modal opened appearance="closeInner" size="m" view="default" />);
+        void (<Modal opened appearance="closeOuter" />);
+        void (<Modal opened appearance="closeNone" />);
+        // @ts-expect-error Appearance is limited to the configured presets.
         void (<Modal opened appearance="default" />);
-        // @ts-expect-error Placement uses logical before/after values.
-        void (<Modal opened closePlacement="left" />);
-        // @ts-expect-error Alignment is a fixed union.
-        void (<Modal opened closeAlign="bottom" />);
+        // @ts-expect-error The configured size is m.
+        void (<Modal opened size="xl" />);
+        // @ts-expect-error The configured view is default.
+        void (<Modal opened view="primary" />);
+    });
+
+    it('Close button layout', () => {
+        expectTypeOf<Props['closePlacement']>().toEqualTypeOf<'before' | 'after' | undefined>();
+        expectTypeOf<Props['closeAlign']>().toEqualTypeOf<'topAbsolute' | 'top' | 'center' | undefined>();
+        expectTypeOf<Props>().not.toHaveProperty('closeButtonProps');
+        expectTypeOf<Props>().not.toHaveProperty('closePosition');
+        void (<Modal opened appearance="closeOuter" closePlacement="before" closeAlign="center" />);
+        void (<Modal opened appearance="closeInner" closePlacement="after" closeAlign="top" />);
+        // @ts-expect-error Position is supplied through the configuration runtime channel.
+        void (<Modal opened closePosition="inner" />);
     });
 
     it('Close request handler', () => {
@@ -73,40 +84,6 @@ describe('Beta Modal API', () => {
         void (<Modal opened onCloseRequest={async () => false} />);
         // @ts-expect-error Returning a string does not accept or reject a close request.
         void (<Modal opened onCloseRequest={() => 'cancel'} />);
-    });
-
-    it('Close button attributes', () => {
-        expectTypeOf<Props['closeButtonProps']>().toEqualTypeOf<CloseButtonProps | undefined>();
-        expectTypeOf<CloseButtonProps['aria-label']>().toEqualTypeOf<string | undefined>();
-        expectTypeOf<CloseButtonProps['disabled']>().toEqualTypeOf<boolean | undefined>();
-        expectTypeOf<CloseButtonProps['className']>().toEqualTypeOf<string | undefined>();
-        expectTypeOf<CloseButtonProps['style']>().toEqualTypeOf<CSSProperties | undefined>();
-        expectTypeOf<CloseButtonProps['onClick']>().toEqualTypeOf<
-            React.MouseEventHandler<HTMLButtonElement> | undefined
-        >();
-        expectTypeOf<CloseButtonProps>().not.toHaveProperty('children');
-        expectTypeOf<CloseButtonProps>().not.toHaveProperty('dangerouslySetInnerHTML');
-        expectTypeOf<CloseButtonProps>().not.toHaveProperty('type');
-        void (
-            <Modal
-                opened
-                closeButtonProps={{
-                    'aria-label': 'Close dialog',
-                    title: 'Close',
-                    disabled: false,
-                    className: 'close-button',
-                    style: { color: 'red' },
-                    onClick: (event) => {
-                        expectTypeOf(event.currentTarget).toEqualTypeOf<EventTarget & HTMLButtonElement>();
-                        event.preventDefault();
-                    },
-                }}
-            />
-        );
-        // @ts-expect-error The built-in button always uses type="button".
-        void (<Modal opened closeButtonProps={{ type: 'submit' }} />);
-        // @ts-expect-error The close icon is rendered by Modal.
-        void (<Modal opened closeButtonProps={{ children: 'Close' }} />);
     });
 
     it('HTMLDivElement', () => {
@@ -125,7 +102,10 @@ describe('Beta Modal API', () => {
         expectTypeOf<Props['ref']>().toEqualTypeOf<React.RefAttributes<HTMLDivElement>['ref']>();
     });
 
-    it('Style exports', () => {
+    it('Style and runtime exports', () => {
+        expectTypeOf(modalRuntimeProps.closePosition).toEqualTypeOf<string>();
+        expectTypeOf(modalRuntimeProps).not.toHaveProperty('closePlacement');
+        expectTypeOf(modalRuntimeProps).not.toHaveProperty('closeAlign');
         expectTypeOf(modalTokens.width).toEqualTypeOf<string>();
         expectTypeOf(modalTokens.backdropColor).toEqualTypeOf<string>();
         expectTypeOf(modalTokens.closeIconColor).toEqualTypeOf<string>();

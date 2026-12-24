@@ -13,7 +13,7 @@ import {
 
 import addFocusMixin from '../mixins/addFocus.module.css';
 import type { OverlayCloseReason } from '../Overlay';
-import { OverlayLayerProvider, useOverlayLayer } from '../Overlay/useOverlayLayer';
+import { OverlayLayerProvider, OverlayOwnerGuard, useOverlayLayer } from '../Overlay/useOverlayLayer';
 import { getModalExemptElements } from '../Overlay/modalIsolation';
 import { getFloatingPortalProps } from '../Popover/utils';
 
@@ -21,18 +21,17 @@ import type { ModalProps } from './Modal.types';
 import { classes } from './Modal.tokens';
 import styles from './Modal.module.css';
 
-export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
+const ModalContent = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
     const {
         children,
         opened,
         keepMounted = false,
-        closeButtonProps,
         role = 'dialog',
-        appearance = 'closeInner',
+        _runtimeProps: { closePosition = 'inner' } = {},
+        closePlacement = 'after',
+        closeAlign = closePosition === 'outer' ? 'top' : 'topAbsolute',
         className,
         style,
-        closePlacement = 'after',
-        closeAlign = appearance === 'closeOuter' ? 'top' : 'topAbsolute',
         closeOnOverlayClick = true,
         closeOnEsc = true,
         lockScroll = true,
@@ -260,21 +259,14 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
 
     const { width, maxWidth, ...overlayStyle } = style ?? {};
 
-    const closeButton = appearance !== 'closeNone' && (
+    const closeButton = closePosition !== 'none' && (
         <button
             type="button"
             aria-label="Закрыть"
-            {...closeButtonProps}
-            className={cls(
-                styles.closeButton,
-                classes.modalCloseButton,
-                addFocusMixin.focus,
-                closeButtonProps?.className,
-            )}
+            className={cls(styles.closeButton, classes.modalCloseButton, addFocusMixin.focus)}
             data-placement={closePlacement}
             data-align={closeAlign}
             onClick={(event) => {
-                closeButtonProps?.onClick?.(event);
                 if (!event.defaultPrevented) {
                     handleCloseRequest('action');
                 }
@@ -286,7 +278,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
 
     return (
         <FloatingPortal {...getPortalProps()}>
-            <OverlayLayerProvider id={overlay.layerId} portalRoot={dialogRoot}>
+            <OverlayLayerProvider id={overlay.layerId} portalRoot={dialogRoot} opened={opened}>
                 <FloatingOverlay
                     ref={setOverlayNode}
                     className={cls(styles.overlay, classes.modalOverlay, className)}
@@ -298,10 +290,12 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                     }}
                     onClick={handleOverlayClick}
                     data-overlay-mode={overlay.mode}
+                    data-backdrop-active={overlay.isTopModal}
                 >
                     <FloatingFocusManager
                         context={context}
-                        disabled={!opened}
+                        disabled={!opened || !overlay.isRegistered}
+                        modal={overlay.isTopModal}
                         initialFocus={initialFocusRef ?? 0}
                         returnFocus={focusAfterRef ?? true}
                         restoreFocus
@@ -317,7 +311,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                             aria-describedby={ariaDescribedBy}
                             className={cls(styles.root, classes.modalRoot)}
                             style={{ width, maxWidth }}
-                            data-appearance={appearance}
+                            data-close-position={closePosition}
                         >
                             <div className={cls(styles.surface, classes.modalSurface)}>
                                 {closePlacement === 'before' && closeButton}
@@ -333,3 +327,9 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         </FloatingPortal>
     );
 });
+
+export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => (
+    <OverlayOwnerGuard>
+        <ModalContent {...props} ref={ref} />
+    </OverlayOwnerGuard>
+));

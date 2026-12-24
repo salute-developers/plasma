@@ -174,12 +174,21 @@ describe('TextField', () => {
             );
 
             await getInput().click();
-            await userEvent.keyboard('{ArrowLeft}{Home}{End}{Escape}');
+            const input = getInputElement();
+            input.setSelectionRange(2, 2);
 
-            const keys = ['ArrowLeft', 'Home', 'End', 'Escape'];
+            await userEvent.keyboard('{ArrowLeft}');
+            await expect.poll(() => [input.selectionStart, input.selectionEnd]).toEqual([1, 1]);
+
+            await userEvent.keyboard('{ArrowRight}');
+            await expect.poll(() => [input.selectionStart, input.selectionEnd]).toEqual([2, 2]);
+
+            await userEvent.keyboard('{Home}{End}{Escape}');
+
+            const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Escape'];
             expect(onKeyDown.mock.calls).toEqual(keys.map((key) => [key, getInputElement(), false]));
             expect(onKeyUp.mock.calls).toEqual(keys.map((key) => [key, getInputElement()]));
-            expect(getInputElement().selectionStart).toBe(5);
+            await expect.element(getInput()).toHaveValue('Текст');
             await expect.element(getInput()).toHaveFocus();
         });
 
@@ -529,15 +538,27 @@ describe('TextField', () => {
 
         it('allows selecting and copying a readonly value', async () => {
             const onChange = vi.fn();
+            const onCopy = vi.fn();
             await render(
                 <>
-                    <TextField label={{ value: 'Источник' }} defaultValue="Текст" readOnly onChange={onChange} />
+                    <TextField
+                        label={{ value: 'Источник' }}
+                        defaultValue="Текст"
+                        readOnly
+                        onChange={onChange}
+                        onCopy={(event) => onCopy(event.currentTarget)}
+                    />
                     <TextField label={{ value: 'Получатель' }} />
                 </>,
             );
             await getInput('Источник').click();
+            await expect.element(getInput('Источник')).toHaveFocus();
             getInputElement('Источник').select();
+            await expect.element(getInput('Источник')).toHaveSelection('Текст');
+
             await userEvent.copy();
+            expect(onCopy).toHaveBeenCalledExactlyOnceWith(getInputElement('Источник'));
+
             await getInput('Получатель').click();
             await userEvent.paste();
 

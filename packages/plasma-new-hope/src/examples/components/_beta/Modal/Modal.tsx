@@ -11,18 +11,17 @@ import type { ModalAppearance, ModalVariationProps } from './Modal.config';
 type RuntimeModalProps = CoreModalProps &
     Required<ModalVariationProps> & {
         _betaConfig: typeof modalConfigurations[ModalAppearance];
-        _runtimeProps?: undefined;
     };
 
 const RuntimeModalAdapter = forwardRef<HTMLDivElement, RuntimeModalProps>(
-    ({ _betaConfig, _runtimeProps, size, view, className, ...rest }, ref) => {
+    ({ _betaConfig, appearance: _, size, view, className, ...rest }, ref) => {
         const { styles } = _betaConfig;
 
         return <CoreModal {...rest} ref={ref} className={cls(styles.size[size], styles.view[view], className)} />;
     },
 );
 
-export type ModalProps = CoreModalProps & ModalVariationProps;
+export type ModalProps = Omit<CoreModalProps, '_runtimeProps'> & ModalVariationProps;
 
 export const Modal = withBetaConfig(RuntimeModalAdapter, modalConfigurations) as React.ForwardRefExoticComponent<
     React.PropsWithoutRef<ModalProps> & React.RefAttributes<HTMLDivElement>
