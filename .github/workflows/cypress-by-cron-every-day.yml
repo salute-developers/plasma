@@ -2,7 +2,8 @@ name: Cypress component testing by schedule every day at midnight
 
 on:
   schedule:
-    - cron: 0 0 * * *
+    - cron: '0 0 * * *'
+      timezone: 'Europe/Berlin'
 
 jobs:
   cypress_plasma:
@@ -10,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scope: [web,b2c,ui,giga,homeds]
+        scope: [web,b2c,giga,homeds]
         browser: ['', 'webkit']
 
     uses: ./.github/workflows/cypress-common.yml
