@@ -65,6 +65,348 @@ const expectNotAriaHidden = (text: string) => {
 };
 
 describe('Modal', () => {
+    describe('keepMounted', () => {
+        it.each(
+            modes.flatMap((mode) => [
+                { ...mode, keepMounted: false, valueAfterReopen: '' },
+                { ...mode, keepMounted: true, valueAfterReopen: 'Draft' },
+            ]),
+        )(
+            'reopens with value "$valueAfterReopen" when keepMounted is $keepMounted in $mode mode',
+            async ({ wrap, keepMounted, valueAfterReopen }) => {
+                const Draft = () => {
+                    const [value, setValue] = useState('');
+                    return (
+                        <input aria-label="Draft" value={value} onChange={(event) => setValue(event.target.value)} />
+                    );
+                };
+                const Demo = () => {
+                    const [opened, setOpened] = useState(false);
+                    return (
+                        <>
+                            <button type="button" onClick={() => setOpened(true)}>
+                                Open
+                            </button>
+                            <Modal opened={opened} onToggle={setOpened} keepMounted={keepMounted} aria-label="Dialog">
+                                <Draft />
+                            </Modal>
+                        </>
+                    );
+                };
+
+                await render(wrap(<Demo />));
+
+                await page.getByRole('button', { name: 'Open' }).click();
+                const draft = page.getByRole('textbox', { name: 'Draft' });
+                await draft.fill('Draft');
+                const input = draft.element();
+                await page.getByRole('button', { name: 'Закрыть' }).click();
+
+                await expect.poll(() => input.isConnected).toBe(keepMounted);
+
+                await page.getByRole('button', { name: 'Open' }).click();
+
+                await expect.element(draft).toHaveValue(valueAfterReopen);
+            },
+        );
+
+        it.each(modes)('releases focus, background and scroll while hidden in $mode mode', async ({ wrap }) => {
+            const previousOverflow = document.body.style.overflow;
+            const onToggle = vi.fn();
+            const onCloseRequest = vi.fn();
+            const Demo = () => {
+                const [opened, setOpened] = useState(false);
+                return (
+                    <>
+                        <button type="button" onClick={() => setOpened(true)}>
+                            Open
+                        </button>
+                        <button type="button">Background</button>
+                        <Modal
+                            opened={opened}
+                            keepMounted
+                            closePlacement="before"
+                            onToggle={(value) => {
+                                onToggle(value);
+                                setOpened(value);
+                            }}
+                            onCloseRequest={onCloseRequest}
+                            aria-label="Dialog"
+                        >
+                            Dialog body
+                            <input aria-label="Draft" />
+                        </Modal>
+                    </>
+                );
+            };
+
+            await render(wrap(<Demo />));
+
+            await expect.element(page.getByText('Dialog body')).toBeInTheDocument();
+            await expect.element(page.getByText('Dialog body')).not.toBeVisible();
+            expect(document.body.style.overflow).toBe(previousOverflow);
+            expectNotInert('Background');
+
+            const open = page.getByRole('button', { name: 'Open' });
+            await open.click();
+
+            await expect.element(page.getByRole('button', { name: 'Закрыть' })).toHaveFocus();
+            await expect.poll(() => document.body.style.overflow).toBe('hidden');
+            expectInert('Background');
+
+            await userEvent.keyboard('{Escape}');
+
+            await expect.element(page.getByText('Dialog body')).toBeInTheDocument();
+            await expect.element(page.getByText('Dialog body')).not.toBeVisible();
+            await expect.element(open).toHaveFocus();
+            await expect.poll(() => document.body.style.overflow).toBe(previousOverflow);
+            expectNotInert('Background');
+            await userEvent.keyboard('{Tab}');
+            await expect.element(page.getByRole('button', { name: 'Background' })).toHaveFocus();
+            await userEvent.keyboard('{Escape}');
+            expect(onCloseRequest).toHaveBeenCalledExactlyOnceWith('escape');
+            expect(onToggle).toHaveBeenCalledExactlyOnceWith(false);
+
+            await open.click();
+
+            await expect.element(page.getByRole('button', { name: 'Закрыть' })).toHaveFocus();
+            await expect.poll(() => document.body.style.overflow).toBe('hidden');
+            expectInert('Background');
+        });
+    });
+
+    describe('close button', () => {
+        it.each(modes)('focuses the default close button on opening in $mode mode', async ({ wrap }) => {
+            await render(
+                wrap(
+                    <Modal opened aria-label="Dialog">
+                        Dialog body
+                    </Modal>,
+                ),
+            );
+
+            await expect.element(page.getByRole('button', { name: 'Закрыть' })).toHaveFocus();
+        });
+
+        it.each(modes)('omits the close button for closeNone in $mode mode', async ({ wrap }) => {
+            await render(
+                wrap(
+                    <Modal opened appearance="closeNone" aria-label="Dialog">
+                        Dialog body
+                    </Modal>,
+                ),
+            );
+
+            await expect.element(page.getByRole('dialog', { name: 'Dialog' })).toBeVisible();
+            await expect.element(page.getByRole('button', { name: 'Закрыть' })).not.toBeInTheDocument();
+        });
+
+        it.each(
+            modes.flatMap((mode) => [
+                { ...mode, appearance: 'closeInner' as const },
+                { ...mode, appearance: 'closeOuter' as const },
+            ]),
+        )('requests action before closing with $appearance in $mode mode', async ({ wrap, appearance }) => {
+            const onToggle = vi.fn();
+            const onCloseRequest = vi.fn(() => {
+                expect(onToggle).not.toHaveBeenCalled();
+            });
+
+            await render(
+                wrap(
+                    <Modal opened appearance={appearance} onCloseRequest={onCloseRequest} onToggle={onToggle}>
+                        Dialog body
+                    </Modal>,
+                ),
+            );
+
+            await page.getByRole('button', { name: 'Закрыть' }).click();
+
+            expect(onCloseRequest).toHaveBeenCalledExactlyOnceWith('action');
+            expect(onToggle).toHaveBeenCalledExactlyOnceWith(false);
+        });
+
+        it.each(modes)('rejects close button requests through onCloseRequest in $mode mode', async ({ wrap }) => {
+            const onCloseRequest = vi.fn(() => false);
+            const onToggle = vi.fn();
+
+            await render(
+                wrap(
+                    <Modal opened onCloseRequest={onCloseRequest} onToggle={onToggle} aria-label="Dialog">
+                        Dialog body
+                    </Modal>,
+                ),
+            );
+
+            await page.getByRole('button', { name: 'Закрыть' }).click();
+
+            await expect.element(page.getByRole('dialog', { name: 'Dialog' })).toBeVisible();
+            expect(onCloseRequest).toHaveBeenCalledExactlyOnceWith('action');
+            expect(onToggle).not.toHaveBeenCalled();
+        });
+
+        it.each(modes)('applies closeButtonProps and preserves closing in $mode mode', async ({ wrap }) => {
+            const onCloseRequest = vi.fn();
+            const onToggle = vi.fn();
+            const onClick = vi.fn((event: React.MouseEvent<HTMLButtonElement>) => {
+                expect(event.currentTarget.getAttribute('aria-label')).toBe('Close dialog');
+                expect(onCloseRequest).not.toHaveBeenCalled();
+                expect(onToggle).not.toHaveBeenCalled();
+            });
+
+            await render(
+                wrap(
+                    <Modal
+                        opened
+                        onCloseRequest={onCloseRequest}
+                        onToggle={onToggle}
+                        closeButtonProps={{ 'aria-label': 'Close dialog', title: 'Close', onClick }}
+                    >
+                        Dialog body
+                    </Modal>,
+                ),
+            );
+
+            const close = page.getByRole('button', { name: 'Close dialog' });
+            await expect.element(close).toHaveAttribute('title', 'Close');
+            await close.click();
+
+            expect(onClick).toHaveBeenCalledOnce();
+            expect(onCloseRequest).toHaveBeenCalledExactlyOnceWith('action');
+            expect(onToggle).toHaveBeenCalledExactlyOnceWith(false);
+        });
+
+        it.each(modes)('honors preventDefault in closeButtonProps.onClick in $mode mode', async ({ wrap }) => {
+            const onClick = vi.fn((event: React.MouseEvent<HTMLButtonElement>) => event.preventDefault());
+            const onCloseRequest = vi.fn();
+            const onToggle = vi.fn();
+
+            await render(
+                wrap(
+                    <Modal opened closeButtonProps={{ onClick }} onCloseRequest={onCloseRequest} onToggle={onToggle}>
+                        Dialog body
+                    </Modal>,
+                ),
+            );
+
+            await page.getByRole('button', { name: 'Закрыть' }).click();
+
+            expect(onClick).toHaveBeenCalledOnce();
+            expect(onCloseRequest).not.toHaveBeenCalled();
+            expect(onToggle).not.toHaveBeenCalled();
+        });
+
+        it.each(modes)('keeps the dialog open when the close button is disabled in $mode mode', async ({ wrap }) => {
+            const onClick = vi.fn();
+            const onCloseRequest = vi.fn();
+            const onToggle = vi.fn();
+
+            await render(
+                wrap(
+                    <Modal
+                        opened
+                        closeButtonProps={{ disabled: true, onClick }}
+                        onCloseRequest={onCloseRequest}
+                        onToggle={onToggle}
+                        aria-label="Dialog"
+                    >
+                        <button type="button">Content action</button>
+                    </Modal>,
+                ),
+            );
+
+            await expect.element(page.getByRole('button', { name: 'Закрыть' })).toBeDisabled();
+            await expect.element(page.getByRole('button', { name: 'Content action' })).toHaveFocus();
+            await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Enter}');
+
+            await expect.element(page.getByRole('dialog', { name: 'Dialog' })).toBeVisible();
+            expect(onClick).not.toHaveBeenCalled();
+            expect(onCloseRequest).not.toHaveBeenCalled();
+            expect(onToggle).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('accessibility', () => {
+        it.each(modes)('sets role, accessible name and description on the dialog in $mode mode', async ({ wrap }) => {
+            await render(
+                wrap(
+                    <Modal
+                        opened
+                        role="alertdialog"
+                        aria-labelledby="modal-heading"
+                        aria-describedby="modal-description"
+                    >
+                        <h2 id="modal-heading">Delete project?</h2>
+                        <p id="modal-description">This action cannot be undone.</p>
+                    </Modal>,
+                ),
+            );
+
+            const dialog = page.getByRole('alertdialog', { name: 'Delete project?' });
+            await expect.element(dialog).toHaveAttribute('aria-modal', 'true');
+            await expect.element(dialog).toHaveAccessibleDescription('This action cannot be undone.');
+            await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+        });
+    });
+
+    describe('portal', () => {
+        it.each(['id', 'ref'] as const)('uses the portal %s in Standalone', async (portalType) => {
+            const Demo = () => {
+                const portalRef = useRef<HTMLDivElement>(null);
+                return (
+                    <>
+                        <div id="custom-modal-portal" ref={portalRef} />
+                        <Modal
+                            opened
+                            portal={portalType === 'id' ? 'custom-modal-portal' : portalRef}
+                            aria-label="Dialog"
+                        >
+                            Dialog body
+                        </Modal>
+                    </>
+                );
+            };
+
+            await render(<Demo />);
+
+            const dialog = page.getByRole('dialog', { name: 'Dialog' });
+            await expect.element(dialog).toBeVisible();
+            expect(document.getElementById('custom-modal-portal')?.contains(dialog.element())).toBe(true);
+        });
+
+        it.each(['id', 'ref'] as const)(
+            'uses the provider host instead of the portal %s in Managed',
+            async (portalType) => {
+                const Demo = () => {
+                    const portalRef = useRef<HTMLDivElement>(null);
+                    return (
+                        <>
+                            <div id="custom-modal-portal" ref={portalRef} />
+                            <Modal
+                                opened
+                                portal={portalType === 'id' ? 'custom-modal-portal' : portalRef}
+                                aria-label="Dialog"
+                            >
+                                Dialog body
+                            </Modal>
+                        </>
+                    );
+                };
+
+                await render(
+                    <OverlayProvider>
+                        <Demo />
+                    </OverlayProvider>,
+                );
+
+                const dialog = page.getByRole('dialog', { name: 'Dialog' });
+                await expect.element(dialog).toBeVisible();
+                expect(document.getElementById('custom-modal-portal')?.contains(dialog.element())).toBe(false);
+                expect(dialog.element().closest('[id^="overlay-host-"]')).not.toBeNull();
+            },
+        );
+    });
+
     describe('stacking and inner layers', () => {
         it('closes an inner popover first on overlay click inside OverlayProvider', async () => {
             await render(
@@ -538,15 +880,15 @@ describe('Modal', () => {
             await expect.poll(() => document.body.style.overflow).toBe(previousOverflow);
         });
 
-        it('does not lock page scroll when lockScroll is false', async () => {
+        it.each(modes)('does not lock page scroll when lockScroll is false in $mode mode', async ({ wrap }) => {
             const previousOverflow = document.body.style.overflow;
 
             await render(
-                <OverlayProvider>
+                wrap(
                     <Modal opened lockScroll={false} onToggle={() => undefined} aria-label="Dialog">
                         Dialog body
-                    </Modal>
-                </OverlayProvider>,
+                    </Modal>,
+                ),
             );
 
             await expect.element(page.getByText('Dialog body')).toBeVisible();
@@ -576,6 +918,7 @@ describe('Modal', () => {
     describe('closing', () => {
         it.each(modes)('closes on overlay click in $mode mode', async ({ wrap }) => {
             const onToggle = vi.fn();
+            const onCloseRequest = vi.fn();
             const Demo = () => {
                 const [opened, setOpened] = useState(true);
 
@@ -586,6 +929,7 @@ describe('Modal', () => {
                             onToggle(nextOpened);
                             setOpened(nextOpened);
                         }}
+                        onCloseRequest={onCloseRequest}
                         aria-label="Dialog"
                     >
                         Dialog body
@@ -598,7 +942,8 @@ describe('Modal', () => {
             await clickOverlay();
 
             await expect.element(page.getByText('Dialog body')).not.toBeInTheDocument();
-            expect(onToggle).toHaveBeenCalledWith(false);
+            expect(onCloseRequest).toHaveBeenCalledExactlyOnceWith('outside');
+            expect(onToggle).toHaveBeenCalledExactlyOnceWith(false);
         });
 
         it.each(modes)(
@@ -690,16 +1035,16 @@ describe('Modal', () => {
             expect(onChildToggle).not.toHaveBeenCalled();
         });
 
-        it('rejects Escape close via onCloseRequest inside OverlayProvider', async () => {
+        it.each(modes)('rejects Escape close via onCloseRequest in $mode mode', async ({ wrap }) => {
             const onCloseRequest = vi.fn(() => false);
             const onToggle = vi.fn();
 
             await render(
-                <OverlayProvider>
+                wrap(
                     <Modal opened onToggle={onToggle} onCloseRequest={onCloseRequest} aria-label="Dialog">
                         Dialog body
-                    </Modal>
-                </OverlayProvider>,
+                    </Modal>,
+                ),
             );
 
             await userEvent.keyboard('{Escape}');
@@ -863,7 +1208,7 @@ describe('Modal', () => {
 
         it('focuses the dialog when it has no tabbable content', async () => {
             await render(
-                <Modal opened onToggle={() => undefined} aria-label="Dialog">
+                <Modal appearance="closeNone" opened onToggle={() => undefined} aria-label="Dialog">
                     Dialog body
                 </Modal>,
             );
@@ -1012,7 +1357,7 @@ describe('Modal', () => {
                         <button type="button" onClick={() => setOpened(true)}>
                             Open
                         </button>
-                        <Modal opened={opened} onToggle={setOpened} aria-label="Dialog">
+                        <Modal appearance="closeNone" opened={opened} onToggle={setOpened} aria-label="Dialog">
                             <button type="button">First</button>
                             <button type="button">Last</button>
                         </Modal>

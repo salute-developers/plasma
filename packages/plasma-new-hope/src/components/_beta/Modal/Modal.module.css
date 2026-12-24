@@ -2,23 +2,102 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--plasma-modal-overlay-background, rgba(0, 0, 0, 0.4));
+    background: var(--plasma-modal-overlay-background, var(--sdds-core-modal-backdrop-color, rgba(0, 0, 0, 0.4)));
 }
 
 .root {
+    --modal-close-size: var(--sdds-core-modal-close-icon-size, 1.5rem);
+    --modal-close-offset: var(--sdds-core-modal-close-icon-offset, 2rem);
+
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    width: var(--sdds-core-modal-width, 25rem);
     max-width: calc(100% - 2rem);
     max-height: calc(100% - 2rem);
-    padding: var(--plasma-modal-padding, 1.5rem);
-    border-radius: var(--plasma-modal-border-radius, 1rem);
-    background: var(--plasma-modal-background, #fff);
-    color: var(--plasma-modal-color, inherit);
+    border-radius: var(--plasma-modal-border-radius, var(--sdds-core-modal-border-radius, 1.25rem));
+    background: var(--plasma-modal-background, var(--sdds-core-modal-background-color, #fff));
+    color: var(--plasma-modal-color, var(--sdds-core-modal-color, inherit));
     outline: none;
 }
 
+.root[data-appearance='closeOuter'] {
+    max-width: calc(100% - 2 * (1rem + var(--modal-close-offset) + var(--modal-close-size)));
+}
+
+.surface {
+    position: relative;
+    display: flex;
+    min-height: 0;
+    gap: var(--sdds-core-modal-close-icon-gap, 0.5rem);
+    padding: var(--plasma-modal-padding, var(--sdds-core-modal-padding, 2rem));
+    border-radius: inherit;
+    background: var(--sdds-core-modal-background-overlay-color, transparent);
+}
+
 .content {
+    flex: 1 1 auto;
+    min-width: 0;
     min-height: 0;
     overflow: auto;
+}
+
+.closeButton {
+    position: relative;
+    flex: none;
+    align-self: flex-start;
+    width: var(--modal-close-size);
+    height: var(--modal-close-size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sdds-core-modal-close-icon-color, currentColor);
+    cursor: pointer;
+}
+
+.closeButton:hover {
+    color: var(--sdds-core-modal-close-icon-color-hover, var(--sdds-core-modal-close-icon-color, currentColor));
+}
+
+.closeButton:active {
+    color: var(--sdds-core-modal-close-icon-color-active, var(--sdds-core-modal-close-icon-color, currentColor));
+}
+
+.closeIcon {
+    display: block;
+    width: var(--modal-close-size);
+    height: var(--modal-close-size);
+}
+
+.closeButton[data-align='center'] {
+    align-self: center;
+}
+
+.closeButton[data-align='topAbsolute'],
+.root[data-appearance='closeOuter'] > .surface > .closeButton {
+    position: absolute;
+    top: var(--modal-close-offset);
+    z-index: 1;
+}
+
+.closeButton[data-align='topAbsolute'] {
+    --modal-close-inset: var(--modal-close-offset);
+}
+
+.root[data-appearance='closeOuter'] > .surface > .closeButton {
+    --modal-close-inset: calc(-1 * (var(--modal-close-offset) + var(--modal-close-size)));
+}
+
+.closeButton[data-placement='before'] {
+    inset-inline-start: var(--modal-close-inset, auto);
+}
+
+.closeButton[data-placement='after'] {
+    inset-inline-end: var(--modal-close-inset, auto);
+}
+
+.root[data-appearance='closeOuter'] > .surface > .closeButton[data-align='center'] {
+    top: 50%;
+    transform: translateY(-50%);
 }
