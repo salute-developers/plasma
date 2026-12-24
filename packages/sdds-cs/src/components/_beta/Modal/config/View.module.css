@@ -1,0 +1,9 @@
+.default {
+    --sdds-core-modal-background-color: var(--surface-solid-card);
+    --sdds-core-modal-background-overlay-color: var(--on-dark-surface-transparent-card);
+    --sdds-core-modal-backdrop-color: rgba(35, 35, 35, 0.2);
+    --sdds-core-modal-color: var(--text-primary);
+    --sdds-core-modal-close-icon-color: var(--text-accent);
+    --sdds-core-modal-close-icon-color-hover: var(--text-accent-minor);
+    --sdds-core-modal-close-icon-color-active: var(--text-accent-active);
+}

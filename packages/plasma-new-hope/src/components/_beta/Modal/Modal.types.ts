@@ -2,6 +2,27 @@ import type { ButtonHTMLAttributes, HTMLAttributes, RefObject } from 'react';
 
 import type { OverlayCloseRequestHandler } from '../Overlay';
 
+export type ModalRuntimeProps = {
+    /**
+     * Положение кнопки закрытия относительно окна. Значение none скрывает кнопку.
+     * @internal
+     * @default inner
+     */
+    closePosition?: 'inner' | 'outer' | 'none';
+    /**
+     * Сторона размещения кнопки закрытия.
+     * @internal
+     * @default after
+     */
+    closePlacement?: 'before' | 'after';
+    /**
+     * Выравнивание кнопки закрытия. В режиме topAbsolute кнопка позиционируется абсолютно у верхнего края окна.
+     * @internal
+     * @default topAbsolute
+     */
+    closeAlign?: 'topAbsolute' | 'top' | 'center';
+};
+
 export type BasicModalProps = {
     /**
      * Управление видимостью модального окна.
@@ -64,24 +85,11 @@ export type BasicModalProps = {
      * @default 1000
      */
     zIndex?: number;
+    /**
+     * Канал поведения от конфигурации компонента.
+     * @internal
+     */
+    _runtimeProps?: ModalRuntimeProps;
 };
 
-type ModalAppearanceProps =
-    | {
-          appearance?: 'closeInner';
-          closePlacement?: 'before' | 'after';
-          /** В режиме topAbsolute кнопка накладывается на содержимое. */
-          closeAlign?: 'topAbsolute' | 'top' | 'center';
-      }
-    | {
-          appearance: 'closeOuter';
-          closePlacement?: 'before' | 'after';
-          closeAlign?: 'top' | 'center';
-      }
-    | {
-          appearance: 'closeNone';
-          closePlacement?: never;
-          closeAlign?: never;
-      };
-
-export type ModalProps = BasicModalProps & ModalAppearanceProps & HTMLAttributes<HTMLDivElement>;
+export type ModalProps = BasicModalProps & Omit<HTMLAttributes<HTMLDivElement>, 'onToggle'>;

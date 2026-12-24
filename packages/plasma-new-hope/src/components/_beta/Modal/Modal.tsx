@@ -28,11 +28,9 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         keepMounted = false,
         closeButtonProps,
         role = 'dialog',
-        appearance = 'closeInner',
+        _runtimeProps: runtimeProps,
         className,
         style,
-        closePlacement = 'after',
-        closeAlign = appearance === 'closeOuter' ? 'top' : 'topAbsolute',
         closeOnOverlayClick = true,
         closeOnEsc = true,
         lockScroll = true,
@@ -47,6 +45,8 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         'aria-describedby': ariaDescribedBy,
         ...rest
     } = props;
+
+    const { closePosition = 'inner', closePlacement = 'after', closeAlign = 'topAbsolute' } = runtimeProps ?? {};
 
     const handleToggle = (nextOpened: boolean) => {
         if (onToggle) {
@@ -240,9 +240,6 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         setDialogRoot(node);
     };
 
-    // Floating UI прячет фон через aria-hidden; живые области оставляем в доступной зоне
-    const getInsideElements = () => getLiveRegionElements();
-
     const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
         if (!closeOnOverlayClick || event.target !== event.currentTarget) {
             return;
@@ -263,7 +260,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
 
     const { width, maxWidth, ...overlayStyle } = style ?? {};
 
-    const closeButton = appearance !== 'closeNone' && (
+    const closeButton = closePosition !== 'none' && (
         <button
             type="button"
             aria-label="Закрыть"
@@ -301,14 +298,16 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                     }}
                     onClick={handleOverlayClick}
                     data-overlay-mode={overlay.mode}
+                    data-backdrop-active={overlay.isTopModal}
                 >
                     <FloatingFocusManager
                         context={context}
-                        disabled={!opened}
+                        disabled={!opened || !overlay.isRegistered}
+                        modal={overlay.isTopModal}
                         initialFocus={initialFocusRef ?? 0}
                         returnFocus={focusAfterRef ?? true}
                         restoreFocus
-                        getInsideElements={getInsideElements}
+                        getInsideElements={getLiveRegionElements}
                     >
                         <div
                             ref={setDialogNode}
@@ -320,7 +319,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                             aria-describedby={ariaDescribedBy}
                             className={cls(styles.root, classes.modalRoot)}
                             style={{ width, maxWidth }}
-                            data-appearance={appearance}
+                            data-close-position={closePosition}
                         >
                             <div className={cls(styles.surface, classes.modalSurface)}>
                                 {closePlacement === 'before' && closeButton}

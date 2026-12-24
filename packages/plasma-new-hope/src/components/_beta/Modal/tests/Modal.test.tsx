@@ -65,6 +65,131 @@ const expectNotAriaHidden = (text: string) => {
 };
 
 describe('Modal', () => {
+    describe('backdrop', () => {
+        it.each([
+            { relation: 'nested', nested: true },
+            { relation: 'independent', nested: false },
+        ])('restores the previous backdrop after closing a $relation modal in Managed', async ({ nested }) => {
+            const Demo = () => {
+                const [secondOpened, setSecondOpened] = useState(false);
+                const second = (
+                    <Modal opened={secondOpened} onToggle={setSecondOpened} keepMounted aria-label="Second">
+                        Second body
+                        <button type="button">Second action</button>
+                    </Modal>
+                );
+
+                return (
+                    <>
+                        <Modal opened aria-label="First">
+                            <button type="button" onClick={() => setSecondOpened(true)}>
+                                Open second
+                            </button>
+                            {nested && second}
+                        </Modal>
+                        {!nested && second}
+                    </>
+                );
+            };
+
+            await render(
+                <OverlayProvider>
+                    <Demo />
+                </OverlayProvider>,
+            );
+
+            const firstDialog = page.getByRole('dialog', { name: 'First' });
+            await expect.element(firstDialog).toBeVisible();
+            const first = firstDialog.element().closest('[data-overlay-mode]')!;
+            await expect.element(page.elementLocator(first)).toHaveAttribute('data-backdrop-active', 'true');
+
+            await page.getByRole('button', { name: 'Open second' }).click();
+
+            const secondDialog = page.getByRole('dialog', { name: 'Second' });
+            await expect.element(secondDialog).toBeVisible();
+            const second = secondDialog.element().closest('[data-overlay-mode]')!;
+            await expect.element(page.elementLocator(first)).toHaveAttribute('data-backdrop-active', 'false');
+            await expect.element(page.elementLocator(second)).toHaveAttribute('data-backdrop-active', 'true');
+            await expect.element(page.getByRole('button', { name: 'Second action' })).toHaveFocus();
+
+            await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+            await expect.element(secondDialog.getByRole('button', { name: 'Закрыть' })).toHaveFocus();
+            await userEvent.keyboard('{Tab}');
+            await expect.element(page.getByRole('button', { name: 'Second action' })).toHaveFocus();
+
+            await userEvent.keyboard('{Escape}');
+
+            await expect.element(page.elementLocator(first)).toHaveAttribute('data-backdrop-active', 'true');
+            await expect.element(page.elementLocator(second)).toHaveAttribute('data-backdrop-active', 'false');
+            await expect.element(page.elementLocator(second)).not.toBeVisible();
+            await expect.element(firstDialog).toBeVisible();
+            await expect.element(page.getByRole('button', { name: 'Open second' })).toHaveFocus();
+
+            await page.getByRole('button', { name: 'Open second' }).click();
+
+            await expect.element(secondDialog).toBeVisible();
+            await expect.element(page.elementLocator(first)).toHaveAttribute('data-backdrop-active', 'false');
+            await expect.element(page.elementLocator(second)).toHaveAttribute('data-backdrop-active', 'true');
+            await expect.element(page.getByRole('button', { name: 'Second action' })).toHaveFocus();
+
+            await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+            await expect.element(secondDialog.getByRole('button', { name: 'Закрыть' })).toHaveFocus();
+            await userEvent.keyboard('{Tab}');
+            await expect.element(page.getByRole('button', { name: 'Second action' })).toHaveFocus();
+        });
+
+        it('restores the previous backdrop when the top modal is unmounted in Managed', async () => {
+            const Demo = () => {
+                const [secondOpened, setSecondOpened] = useState(false);
+                return (
+                    <>
+                        <Modal opened aria-label="First">
+                            <button type="button" onClick={() => setSecondOpened(true)}>
+                                Open second
+                            </button>
+                        </Modal>
+                        <Modal opened={secondOpened} onToggle={setSecondOpened} aria-label="Second">
+                            Second body
+                        </Modal>
+                    </>
+                );
+            };
+
+            await render(
+                <OverlayProvider>
+                    <Demo />
+                </OverlayProvider>,
+            );
+
+            const first = page.getByRole('dialog', { name: 'First' }).element().closest('[data-overlay-mode]')!;
+            await page.getByRole('button', { name: 'Open second' }).click();
+
+            await expect.element(page.elementLocator(first)).toHaveAttribute('data-backdrop-active', 'false');
+
+            await userEvent.keyboard('{Escape}');
+
+            await expect.element(page.getByRole('dialog', { name: 'Second' })).not.toBeInTheDocument();
+            await expect.element(page.elementLocator(first)).toHaveAttribute('data-backdrop-active', 'true');
+        });
+
+        it('keeps each modal backdrop active in Standalone', async () => {
+            await render(
+                <Modal opened aria-label="First">
+                    First body
+                    <Modal opened aria-label="Second">
+                        Second body
+                    </Modal>
+                </Modal>,
+            );
+
+            const first = page.getByText('First body').element().closest('[data-overlay-mode]')!;
+            const second = page.getByText('Second body').element().closest('[data-overlay-mode]')!;
+
+            await expect.element(page.elementLocator(first)).toHaveAttribute('data-backdrop-active', 'true');
+            await expect.element(page.elementLocator(second)).toHaveAttribute('data-backdrop-active', 'true');
+        });
+    });
+
     describe('keepMounted', () => {
         it.each(
             modes.flatMap((mode) => [
@@ -125,7 +250,6 @@ describe('Modal', () => {
                         <Modal
                             opened={opened}
                             keepMounted
-                            closePlacement="before"
                             onToggle={(value) => {
                                 onToggle(value);
                                 setOpened(value);
@@ -150,7 +274,7 @@ describe('Modal', () => {
             const open = page.getByRole('button', { name: 'Open' });
             await open.click();
 
-            await expect.element(page.getByRole('button', { name: 'Закрыть' })).toHaveFocus();
+            await expect.element(page.getByRole('textbox', { name: 'Draft' })).toHaveFocus();
             await expect.poll(() => document.body.style.overflow).toBe('hidden');
             expectInert('Background');
 
@@ -169,13 +293,50 @@ describe('Modal', () => {
 
             await open.click();
 
-            await expect.element(page.getByRole('button', { name: 'Закрыть' })).toHaveFocus();
+            await expect.element(page.getByRole('textbox', { name: 'Draft' })).toHaveFocus();
             await expect.poll(() => document.body.style.overflow).toBe('hidden');
             expectInert('Background');
         });
     });
 
     describe('close button', () => {
+        it.each(
+            modes.flatMap((mode) => [
+                {
+                    ...mode,
+                    appearance: 'closeInner' as const,
+                    position: 'inner',
+                    placement: 'after',
+                    align: 'topAbsolute',
+                },
+                {
+                    ...mode,
+                    appearance: 'closeOuter' as const,
+                    position: 'outer',
+                    placement: 'after',
+                    align: 'top',
+                },
+            ]),
+        )(
+            'applies close button configuration from the $appearance preset in $mode mode',
+            async ({ wrap, appearance, position, placement, align }) => {
+                await render(
+                    wrap(
+                        <Modal opened appearance={appearance} aria-label="Dialog">
+                            Dialog body
+                        </Modal>,
+                    ),
+                );
+
+                await expect
+                    .element(page.getByRole('dialog', { name: 'Dialog' }))
+                    .toHaveAttribute('data-close-position', position);
+                const close = page.getByRole('button', { name: 'Закрыть' });
+                await expect.element(close).toHaveAttribute('data-placement', placement);
+                await expect.element(close).toHaveAttribute('data-align', align);
+            },
+        );
+
         it.each(modes)('focuses the default close button on opening in $mode mode', async ({ wrap }) => {
             await render(
                 wrap(
@@ -517,9 +678,11 @@ describe('Modal', () => {
         });
 
         it('keeps an inner popover fully visible while the dialog content scrolls', async () => {
+            const contentRef = React.createRef<HTMLDivElement>();
+
             await render(
                 <OverlayProvider>
-                    <Modal opened onToggle={() => undefined} aria-label="Dialog">
+                    <Modal ref={contentRef} opened onToggle={() => undefined} aria-label="Dialog">
                         <div style={{ height: '200vh' }}>Tall body</div>
                         <Popover defaultOpened outsideClick={false} target={<button type="button">Menu</button>}>
                             Menu content
@@ -529,7 +692,7 @@ describe('Modal', () => {
             );
 
             const dialog = page.getByRole('dialog', { name: 'Dialog' }).element() as HTMLElement;
-            const scroller = dialog.firstElementChild as HTMLElement;
+            const scroller = contentRef.current!;
 
             scroller.scrollTop = scroller.scrollHeight;
 
@@ -537,13 +700,17 @@ describe('Modal', () => {
             await expect.element(page.getByText('Menu content')).toBeVisible();
 
             expect(scroller.scrollHeight).toBeGreaterThan(scroller.clientHeight);
+            expect(scroller.scrollTop).toBeGreaterThan(0);
             expect(dialog.contains(page.getByText('Menu content').element())).toBe(true);
             expect(scroller.contains(page.getByText('Menu content').element())).toBe(false);
 
-            const dialogRect = dialog.getBoundingClientRect();
-            const menuRect = page.getByText('Menu content').element().getBoundingClientRect();
-
-            expect(menuRect.bottom > dialogRect.bottom || menuRect.top < dialogRect.top).toBe(true);
+            await expect
+                .poll(() => {
+                    const dialogRect = dialog.getBoundingClientRect();
+                    const menuRect = page.getByText('Menu content').element().getBoundingClientRect();
+                    return menuRect.bottom > dialogRect.bottom || menuRect.top < dialogRect.top;
+                })
+                .toBe(true);
         });
 
         it('closes an inner popover on Escape before the modal inside OverlayProvider', async () => {
@@ -1472,26 +1639,19 @@ describe('Modal', () => {
         });
 
         it('keeps focus inside the dialog after the focused control is removed', async () => {
-            const Demo = () => {
-                const [showFirst, setShowFirst] = useState(true);
+            const Demo = ({ showFirst }: { showFirst: boolean }) => (
+                <Modal opened onToggle={() => undefined} aria-label="Dialog">
+                    {showFirst && <button type="button">Remove me</button>}
+                    <button type="button">Stay</button>
+                </Modal>
+            );
 
-                React.useEffect(() => {
-                    const timer = window.setTimeout(() => setShowFirst(false), 300);
-
-                    return () => window.clearTimeout(timer);
-                }, []);
-
-                return (
-                    <Modal opened onToggle={() => undefined} aria-label="Dialog">
-                        {showFirst && <button type="button">Remove me</button>}
-                        <button type="button">Stay</button>
-                    </Modal>
-                );
-            };
-
-            await render(<Demo />);
+            const result = await render(<Demo showFirst />);
 
             await expect.element(page.getByRole('button', { name: 'Remove me' })).toHaveFocus();
+
+            await result.rerender(<Demo showFirst={false} />);
+
             await expect.element(page.getByRole('button', { name: 'Remove me' })).not.toBeInTheDocument();
             await expect
                 .poll(() => page.getByRole('dialog', { name: 'Dialog' }).element().contains(document.activeElement))
@@ -1499,30 +1659,22 @@ describe('Modal', () => {
         });
 
         it('moves focus to the next visible control when the focused control is removed', async () => {
-            const Demo = () => {
-                const [showRemoved, setShowRemoved] = useState(true);
+            const Demo = ({ showRemoved }: { showRemoved: boolean }) => (
+                <Modal opened onToggle={() => undefined} aria-label="Dialog">
+                    <button type="button" hidden>
+                        Hidden
+                    </button>
+                    {showRemoved && <button type="button">Remove me</button>}
+                    <button type="button">Stay</button>
+                </Modal>
+            );
 
-                React.useEffect(() => {
-                    const timer = window.setTimeout(() => setShowRemoved(false), 300);
+            const result = await render(<Demo showRemoved />);
 
-                    return () => window.clearTimeout(timer);
-                }, []);
-
-                return (
-                    <Modal opened onToggle={() => undefined} aria-label="Dialog">
-                        <button type="button" hidden>
-                            Hidden
-                        </button>
-                        {showRemoved && <button type="button">Remove me</button>}
-                        <button type="button">Stay</button>
-                    </Modal>
-                );
-            };
-
-            await render(<Demo />);
-
-            await page.getByRole('button', { name: 'Remove me' }).click();
             await expect.element(page.getByRole('button', { name: 'Remove me' })).toHaveFocus();
+
+            await result.rerender(<Demo showRemoved={false} />);
+
             await expect.element(page.getByRole('button', { name: 'Remove me' })).not.toBeInTheDocument();
             await expect.element(page.getByRole('button', { name: 'Stay' })).toHaveFocus();
         });

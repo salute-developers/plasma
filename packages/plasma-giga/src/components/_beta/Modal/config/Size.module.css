@@ -1,0 +1,8 @@
+.m {
+    --sdds-core-modal-width: 25rem;
+    --sdds-core-modal-padding: 2rem;
+    --sdds-core-modal-border-radius: 1.25rem;
+    --sdds-core-modal-close-icon-size: 1.5rem;
+    --sdds-core-modal-close-icon-gap: 0.5rem;
+    --sdds-core-modal-close-icon-offset: 2rem;
+}
