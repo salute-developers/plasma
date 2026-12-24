@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { safeUseId } from '../../../utils/react';
@@ -13,6 +13,7 @@ export type OverlayMode = 'standalone' | 'managed';
 
 type OverlayLayerOwner = {
     id: string;
+    opened: boolean;
     /**
      * DOM-корень, куда потомок должен порталиться.
      * `undefined` — владелец корень не задаёт, вложенный портал идёт в портал родителя.
@@ -60,14 +61,27 @@ type UseOverlayLayerParams = {
 
 type OverlayLayerProviderProps = {
     id: string;
+    opened?: boolean;
     portalRoot?: HTMLElement | null;
     children?: ReactNode;
 };
 
 /** Передаёт id слоя потомкам, чтобы вложенный overlay получил ownerId. Modal дополнительно отдаёт корень диалога. */
-export const OverlayLayerProvider = ({ id, portalRoot, children }: OverlayLayerProviderProps) => (
-    <OverlayLayerOwnerContext.Provider value={{ id, portalRoot }}>{children}</OverlayLayerOwnerContext.Provider>
+export const OverlayLayerProvider = ({ id, opened = true, portalRoot, children }: OverlayLayerProviderProps) => (
+    <OverlayLayerOwnerContext.Provider value={{ id, opened, portalRoot }}>{children}</OverlayLayerOwnerContext.Provider>
 );
+
+/** Размонтирует вложенный overlay, пока владелец скрыт через keepMounted. */
+export const OverlayOwnerGuard = ({ children }: { children: ReactNode }) => {
+    const owner = useContext(OverlayLayerOwnerContext);
+    const opened = owner?.opened !== false;
+    const [mounted, setMounted] = useState(opened);
+
+    // При повторном открытии сначала восстанавливаются блокировки владельца, затем монтируются потомки.
+    useEffect(() => setMounted(opened), [opened]);
+
+    return opened && mounted ? <>{children}</> : null;
+};
 
 export const useOverlayLayer = ({
     type,
@@ -185,6 +199,10 @@ export const useOverlayLayer = ({
     return {
         mode,
         layerId: id,
+        /** В Managed фокус можно включать после регистрации слоя и обновления inert. */
+        isRegistered: !manager || manager.getLayers().some((layer) => layer.id === id),
+        /** В Managed затемнение отображает только верхняя модалка. */
+        isTopModal: !context || context.topModalId === id,
         ownerId,
         /** Корень диалога владельца. `undefined`, если владелец портал потомка не задаёт. */
         ownerPortalRoot,

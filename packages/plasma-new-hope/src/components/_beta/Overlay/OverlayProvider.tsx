@@ -25,11 +25,12 @@ export type OverlayProviderProps = {
 
 /**
  * Создаёт область координации: менеджер и хост в `body`.
- * На странице должен быть один глобальный `OverlayProvider`. Параллельные провайдеры не используйте.
+ * На странице должен быть один глобальный `OverlayProvider`. Множественные провайдеры не используйте.
  */
 export const OverlayProvider = ({ children, zIndex = DEFAULT_OVERLAY_HOST_Z_INDEX }: OverlayProviderProps) => {
-    const [manager] = useState(() => new OverlayManager());
     const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
+    const [topModalId, setTopModalId] = useState<string>();
+    const [manager] = useState(() => new OverlayManager(setTopModalId));
     const [host, setHost] = useState<HTMLElement | null>(null);
     const hostId = `${OVERLAY_HOST_ID}-${safeUseId()}`;
 
@@ -38,7 +39,7 @@ export const OverlayProvider = ({ children, zIndex = DEFAULT_OVERLAY_HOST_Z_INDE
     }, []);
 
     return (
-        <OverlayContext.Provider value={{ manager, host }}>
+        <OverlayContext.Provider value={{ manager, host, topModalId }}>
             {/* ToastViewport регистрируется до layout-эффектов потомков, которые могут вызвать showToast. */}
             <ToastViewport host={host} />
             {children}

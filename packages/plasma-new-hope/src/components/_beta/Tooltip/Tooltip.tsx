@@ -20,7 +20,7 @@ import {
 } from '@floating-ui/react';
 
 import { useCloseOnScroll } from '../../../hooks/useCloseOnScroll';
-import { OverlayLayerProvider, useOverlayLayer } from '../Overlay/useOverlayLayer';
+import { OverlayLayerProvider, OverlayOwnerGuard, useOverlayLayer } from '../Overlay/useOverlayLayer';
 import { ARROW_PADDING, getFloatingPortalProps, useTailStyle } from '../Popover/utils';
 import { Slot } from '../utils/Slot';
 
@@ -28,7 +28,7 @@ import { classes } from './Tooltip.tokens';
 import type { TooltipProps } from './Tooltip.types';
 import styles from './Tooltip.module.css';
 
-export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => {
+const TooltipContent = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => {
     const {
         children,
         target,
@@ -214,3 +214,9 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
         </>
     );
 });
+
+export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => (
+    <OverlayOwnerGuard>
+        <TooltipContent {...props} ref={ref} />
+    </OverlayOwnerGuard>
+));

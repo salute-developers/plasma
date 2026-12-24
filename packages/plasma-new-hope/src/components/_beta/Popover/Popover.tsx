@@ -23,7 +23,7 @@ import {
 
 import addFocusMixin from '../mixins/addFocus.module.css';
 import { Slot } from '../utils/Slot';
-import { OverlayLayerProvider, useOverlayLayer } from '../Overlay/useOverlayLayer';
+import { OverlayLayerProvider, OverlayOwnerGuard, useOverlayLayer } from '../Overlay/useOverlayLayer';
 
 import { Resizable } from './Resizable';
 import { ARROW_PADDING, matchPlacements, getFloatingPortalProps, useTailStyle } from './utils';
@@ -37,7 +37,7 @@ const CloseIcon = () => (
     </svg>
 );
 
-export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => {
+const PopoverContent = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => {
     const {
         appearance = 'default',
         children,
@@ -260,3 +260,9 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
         </>
     );
 });
+
+export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => (
+    <OverlayOwnerGuard>
+        <PopoverContent {...props} ref={ref} />
+    </OverlayOwnerGuard>
+));

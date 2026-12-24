@@ -141,6 +141,29 @@ const config = {
                             // Функция обрезки типов
                             return true;
                         },
+                        componentNameResolver: (exp, source) => {
+                            const filePath = source.fileName;
+
+                            if (!filePath.includes('/src/components/_beta/')) {
+                                return undefined;
+                            }
+
+                            let baseName = null;
+
+                            if (typeof exp?.name === 'string') {
+                                baseName = exp.name;
+                            }
+
+                            if (!baseName && exp?.name?.escapedText) {
+                                baseName = String(exp.name.escapedText);
+                            }
+
+                            if (!baseName) {
+                                baseName = path.basename(filePath).replace(/\.(ts|tsx)$/, '');
+                            }
+
+                            return `${baseName}Beta`;
+                        },
                     }).parse(
                         await fg([
                             '../../packages/plasma-giga/src/**/*.{ts,tsx}',

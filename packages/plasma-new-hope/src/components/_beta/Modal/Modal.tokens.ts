@@ -35,3 +35,8 @@ export const tokens = {
     /** @styleType color */
     closeIconColorActive: '--sdds-core-modal-close-icon-color-active',
 };
+
+export const runtimeProps = {
+    /** @styleType enum @styleValues inner outer none @styleDefault inner */
+    closePosition: 'closePosition',
+};

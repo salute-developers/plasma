@@ -5,6 +5,7 @@ import type { OverlayManager } from './OverlayManager';
 type OverlayContextValue = {
     manager: OverlayManager;
     host: HTMLElement | null;
+    topModalId: string | undefined;
 };
 
 export const OverlayContext = createContext<OverlayContextValue | null>(null);
