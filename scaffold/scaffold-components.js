@@ -53,13 +53,12 @@ async function main() {
         //  plasma/packages/plasma-new-hope/src/components/Counter/Counter.template-doc.mdx,
         //  plasma/packages/plasma-new-hope/src/components/Combobox/Combobox.template-doc.mdx,
         // ]
-        const templates = await fg(`${componentsTemplateDir}/**/*.${postfix}`);
+        // Этот генератор пишет страницы в docs/components. У beta-компонентов отдельный раздел docs/beta.
+        const templates = await fg(`${componentsTemplateDir}/**/*.${postfix}`, { ignore: ['**/_beta/**'] });
 
         // INFO: Собираем шаблоны только для существующих в этом пакете компонентов
         const data = templates.reduce((acc, template) => {
-            const [path] = template.split('.');
-            const slugs = path.split('/').reverse();
-            const component = slugs[0];
+            const component = path.basename(template, `.${postfix}`);
 
             if (components.includes(component)) {
                 return {

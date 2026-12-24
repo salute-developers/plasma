@@ -39,6 +39,7 @@
 
 -   [api-test](.agents/skills/api-test/SKILL.md) — создание API type-check тестов компонента.
 -   [create-core-component](.agents/skills/create-core-component/SKILL.md) — создание компонента с нуля в ядре и его подключение к пакетам вертикалей.
+-   [create-beta-component](.agents/skills/create-beta-component/SKILL.md) — создание beta-компонента на React и CSS Modules, конфигурации appearance через `withBetaConfig`, stories, тесты и подключение к вертикалям.
 -   [add-ai-kit](.agents/skills/add-ai-kit/SKILL.md) — подключение AI-kit к пакету вертикали: исходники, точка входа `/ai`, сборка, Storybook, документация.
 -   [migrate-test](.agents/skills/migrate-test/SKILL.md) — перенос Cypress-тестов на паттерн `plasma-new-hope`.
 -   [migrate-unit-tests](.agents/skills/migrate-unit-tests/SKILL.md) — создание unit-тестов публичного поведения компонентов и разметка дублирующих проверок в Cypress.

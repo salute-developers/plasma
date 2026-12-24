@@ -159,6 +159,15 @@ npx tsc -p packages/plasma-new-hope/tsconfig.json
 
 Сборка beta (`npm run build:beta --workspace=@salutejs/plasma-new-hope`) выпускает CSS рядом с модулем компонента. `emitCssModulesPlugin` в `rollup.beta.config.mjs` пересчитывает ссылки `url(...)` на emitted assets относительно этого CSS. При добавлении SVG или других CSS-ресурсов проверяйте, что эти ссылки существуют в обеих сборках, ESM и CJS.
 
+Соберите точку входа `/beta` Plasma Giga после сборки JavaScript и деклараций ядра.
+
+```bash
+npm run build:beta --workspace=@salutejs/plasma-new-hope
+npm run generate:typings --workspace=@salutejs/plasma-new-hope
+npm run build:beta --workspace=@salutejs/plasma-giga
+npm run generate:typings --workspace=@salutejs/plasma-giga
+```
+
 ### Запуск через Docker
 
 После установки зависимостей и сборки пакетов запустите Docker. Команда `cy:run` использует образ, указанный в `scripts/cy-run.js`; локальная установка Chromium для этого способа не нужна.
