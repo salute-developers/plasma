@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
@@ -8,6 +9,8 @@ const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 const sourceDir = path.resolve(dirname, 'src');
 const betaSourceDir = path.join(sourceDir, 'components/_beta');
+const reactDOMClientModule = 'utils/loadReactDOMClient';
+const reactDOMClientShim = `${reactDOMClientModule}.cjs`;
 const extractedCssModules = new Map();
 
 export default {
@@ -67,6 +70,27 @@ export default {
             },
         }),
         emitCssModulesPlugin(),
+        {
+            name: 'emit-react-dom-client-shim',
+            resolveId(source, importer) {
+                if (
+                    importer &&
+                    source.startsWith('.') &&
+                    path.resolve(path.dirname(importer), source) === path.join(sourceDir, reactDOMClientModule)
+                ) {
+                    return { id: `${source}.cjs`, external: true };
+                }
+                return null;
+            },
+            generateBundle() {
+                // Сохраняем необязательный require в CommonJS для сборщика приложения.
+                this.emitFile({
+                    type: 'asset',
+                    fileName: reactDOMClientShim,
+                    source: readFileSync(path.join(sourceDir, reactDOMClientShim)),
+                });
+            },
+        },
         babel({
             babelHelpers: 'bundled',
             extensions: ['.ts', '.tsx'],

@@ -9,12 +9,15 @@ type IsolationEntry = {
     cleanup: (() => void) | null;
 };
 
-/** Живые области, которые остаются доступны при открытой модалке. */
-export const LIVE_REGION_SELECTOR =
-    '[aria-live="polite"],[aria-live="assertive"],[role="status"],[role="alert"],output';
+const LIVE_REGION_SELECTOR = '[aria-live="polite"],[aria-live="assertive"],[role="status"],[role="alert"],output';
+const toastCloseButtons = new Set<HTMLButtonElement>();
 
-export const getLiveRegionElements = () =>
-    typeof document === 'undefined' ? [] : Array.from(document.querySelectorAll(LIVE_REGION_SELECTOR));
+export const getModalExemptElements = () =>
+    typeof document === 'undefined'
+        ? []
+        : [...document.querySelectorAll(LIVE_REGION_SELECTOR), ...toastCloseButtons].filter((element) =>
+              document.body.contains(element),
+          );
 
 // Активна только последняя изоляция: предыдущие модалки тоже остаются за её пределами
 const stack: IsolationEntry[] = [];
@@ -27,7 +30,7 @@ const markOutside = (allowedElements: Element[]) => {
         return null;
     }
 
-    const avoid = allowed.concat(getLiveRegionElements());
+    const avoid = allowed.concat(getModalExemptElements());
     const stop = new Set<Element>(avoid);
     const keep = new Set<Element>();
     const marked: Element[] = [];
@@ -88,6 +91,22 @@ const applyTop = () => {
     }
 };
 
+const updateTop = () => {
+    resetTop();
+    applyTop();
+};
+
+export const registerToastCloseButton = (button: HTMLButtonElement) => {
+    // Toast может появиться после открытия модалки, в том числе в отдельном React root.
+    toastCloseButtons.add(button);
+    updateTop();
+
+    return () => {
+        toastCloseButtons.delete(button);
+        updateTop();
+    };
+};
+
 /**
  * Делает недоступными (`inert`) ветки `body` вне разрешённой зоны.
  * Предки разрешённых элементов, например хост порталов, не блокируются.
@@ -109,8 +128,7 @@ export const acquireModalIsolation = (getAllowedElements: () => Element[]): Moda
                 return;
             }
 
-            resetTop();
-            applyTop();
+            updateTop();
         },
         release: () => {
             const index = stack.indexOf(entry);

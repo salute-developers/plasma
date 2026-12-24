@@ -1,0 +1,45 @@
+.default,
+.positive,
+.warning,
+.negative,
+.info {
+    --sdds-core-toast-close-color: var(--text-secondary);
+    --sdds-core-toast-close-focus-color: var(--surface-accent);
+    --sdds-core-toast-root-shadow: var(--shadow-down-soft-s);
+    --sdds-core-toast-root-background-color: var(--surface-solid-card);
+}
+
+.default {
+    --sdds-core-toast-content-before-color: var(--text-primary);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-primary);
+    --sdds-core-toast-loader-end-color: var(--surface-solid-default);
+    --sdds-core-toast-title-color: var(--text-primary);
+}
+
+.positive {
+    --sdds-core-toast-content-before-color: var(--text-positive);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-positive);
+    --sdds-core-toast-loader-end-color: var(--surface-positive);
+    --sdds-core-toast-title-color: var(--text-positive);
+}
+
+.warning {
+    --sdds-core-toast-content-before-color: var(--text-warning);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-warning);
+    --sdds-core-toast-loader-end-color: var(--surface-warning);
+    --sdds-core-toast-title-color: var(--text-warning);
+}
+
+.negative {
+    --sdds-core-toast-content-before-color: var(--text-negative);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-negative);
+    --sdds-core-toast-loader-end-color: var(--surface-negative);
+    --sdds-core-toast-title-color: var(--text-negative);
+}
+
+.info {
+    --sdds-core-toast-content-before-color: var(--text-info);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-info);
+    --sdds-core-toast-loader-end-color: var(--surface-info);
+    --sdds-core-toast-title-color: var(--text-info);
+}

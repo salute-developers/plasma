@@ -11,7 +11,7 @@ import {
 } from '@floating-ui/react';
 
 import { OverlayLayerProvider, useOverlayLayer } from '../Overlay/useOverlayLayer';
-import { getLiveRegionElements } from '../Overlay/modalIsolation';
+import { getModalExemptElements } from '../Overlay/modalIsolation';
 import { getFloatingPortalProps } from '../Popover/utils';
 
 import type { ModalProps } from './Modal.types';
@@ -208,9 +208,6 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         setDialogRoot(node);
     };
 
-    // Floating UI прячет фон через aria-hidden; живые области оставляем в доступной зоне
-    const getInsideElements = () => getLiveRegionElements();
-
     const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
         if (!closeOnOverlayClick || event.target !== event.currentTarget) {
             return;
@@ -249,7 +246,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                         initialFocus={initialFocusRef ?? 0}
                         returnFocus={focusAfterRef ?? true}
                         restoreFocus
-                        getInsideElements={getInsideElements}
+                        getInsideElements={getModalExemptElements}
                     >
                         <div
                             ref={setDialogNode}
