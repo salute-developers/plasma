@@ -1,0 +1,5 @@
+/dist
+/types
+/build-sb
+/node_modules
+/.swc
