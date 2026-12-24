@@ -1,13 +1,14 @@
 import React, { useRef, useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { Modal } from 'src/examples/components/_beta/Modal/Modal';
 import { Popover } from 'src/examples/components/_beta/Popover/Popover';
 import { Tooltip } from 'src/examples/components/_beta/Tooltip/Tooltip';
-import { Toast } from 'src/examples/components/_beta/Toast/Toast';
+import { showToast } from 'src/examples/components/_beta/Toast/Toast';
 import { Notification } from 'src/examples/components/_beta/Notification/Notification';
 import { OverlayProvider } from 'src/components/_beta/Overlay';
+import { clearToasts } from 'src/components/_beta/Toast/ToastStore';
 
 const wrapStandalone = (node: React.ReactNode) => node;
 const wrapManaged = (node: React.ReactNode) => <OverlayProvider>{node}</OverlayProvider>;
@@ -434,17 +435,21 @@ describe('Modal', () => {
             expectNotInert('Dialog body');
         });
 
-        it.each(modes)(
-            'keeps toast and notification outside inert and aria-hidden while a modal is open in $mode mode',
-            async ({ wrap }) => {
+        // Сначала Managed, поскольку Standalone сохраняет viewport на время жизни страницы.
+        describe.each([...modes].reverse())('with toast in $mode mode', ({ mode, wrap }) => {
+            afterEach(clearToasts);
+
+            it('keeps toast and notification outside inert and aria-hidden while a modal is open', async () => {
                 await render(
                     wrap(
                         <>
                             <button type="button">Background</button>
-                            <Toast opened onClose={() => undefined}>
-                                Saved
-                            </Toast>
-                            <Notification opened role="alert" onClose={() => undefined}>
+                            <Notification
+                                opened
+                                role="alert"
+                                closeLabel="Закрыть уведомление"
+                                onClose={() => undefined}
+                            >
                                 Connection lost
                             </Notification>
                             <Modal opened onToggle={() => undefined} aria-label="Dialog">
@@ -455,13 +460,53 @@ describe('Modal', () => {
                 );
 
                 await expect.element(page.getByText('Dialog body')).toBeVisible();
+                showToast('Saved');
+
+                const message = page.getByText('Saved');
+                await expect.element(message).toBeInTheDocument();
+                expect(message.element().closest('[data-overlay-mode]')?.getAttribute('data-overlay-mode')).toBe(mode);
                 expectInert('Background');
                 expectNotInert('Saved');
                 expectNotInert('Connection lost');
                 expectNotAriaHidden('Saved');
                 expectNotAriaHidden('Connection lost');
-            },
-        );
+                const close = page.getByRole('button', { name: 'Закрыть', exact: true });
+                await expect.element(close).toBeVisible();
+                close.element().focus();
+                await expect.element(close).toHaveFocus();
+                await close.click();
+                await expect.element(message).not.toBeInTheDocument();
+            });
+
+            it('keeps the close button of an already shown toast focusable', async () => {
+                const Demo = () => {
+                    const [opened, setOpened] = useState(false);
+
+                    return (
+                        <>
+                            <button type="button" onClick={() => setOpened(true)}>
+                                Open
+                            </button>
+                            <Modal opened={opened} onToggle={setOpened} aria-label="Dialog">
+                                Dialog body
+                            </Modal>
+                        </>
+                    );
+                };
+
+                await render(wrap(<Demo />));
+                showToast('Saved');
+
+                const close = page.getByRole('button', { name: 'Закрыть', exact: true });
+                await expect.element(close).toBeVisible();
+                await page.getByRole('button', { name: 'Open' }).click();
+                await expect.element(page.getByText('Dialog body')).toBeVisible();
+                close.element().focus();
+                await expect.element(close).toHaveFocus();
+                await userEvent.keyboard('{Enter}');
+                await expect.element(page.getByText('Saved')).not.toBeInTheDocument();
+            });
+        });
     });
 
     describe('lockScroll', () => {
