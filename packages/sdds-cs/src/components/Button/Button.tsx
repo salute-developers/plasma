@@ -14,7 +14,13 @@ import { config } from './Button.config';
 const mergedConfig = mergeConfig(buttonConfig, config);
 const ButtonComponent = component(mergedConfig);
 
-export type ButtonProps = ComponentProps<typeof ButtonComponent>;
+export type ButtonProps = ComponentProps<typeof ButtonComponent> & {
+    /**
+     * Размер зависит от ширины viewport: правила заданы в `responsive` конфига.
+     * @experimental
+     */
+    responsive?: boolean;
+};
 
 // INFO: Данное поведение запрошено продуктом
 const StyledButton = styled(ButtonComponent)`
