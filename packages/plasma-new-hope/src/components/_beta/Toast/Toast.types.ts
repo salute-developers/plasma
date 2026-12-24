@@ -4,8 +4,6 @@ export type ToastPosition = 'top' | 'bottom';
 export type ToastShape = 'default' | 'pilled';
 
 export type BasicToastProps = {
-    /** Показано ли сообщение. */
-    opened: boolean;
     /**
      * Время до вызова `onClose` в мс. Без значения автоматическое закрытие отключено.
      * Отсчёт приостанавливается при загрузке, наведении и фокусе внутри сообщения.
@@ -19,8 +17,6 @@ export type BasicToastProps = {
     role?: 'status' | 'alert';
     /** Показывать кнопку закрытия. @default true */
     hasClose?: boolean;
-    /** Доступное имя кнопки закрытия. @default Закрыть */
-    closeLabel?: string;
     /** Показывать тень. @default true */
     hasShadow?: boolean;
     /** Форма контейнера. @default default */
@@ -31,9 +27,9 @@ export type BasicToastProps = {
     loading?: boolean;
 };
 
-export type ToastProps = BasicToastProps & Omit<HTMLAttributes<HTMLDivElement>, 'role' | 'onClose'>;
+export type ToastProps = BasicToastProps & Omit<HTMLAttributes<HTMLDivElement>, 'role' | 'onClose' | 'children'>;
 
-export type ShowToastOptions = Omit<ToastProps, 'opened' | 'children'> & {
+export type ShowToastOptions = ToastProps & {
     /** Идентификатор тоста для последующего закрытия или обновления. */
     id?: string;
     /** Показывать несколько тостов одновременно. @default false */
@@ -41,18 +37,3 @@ export type ShowToastOptions = Omit<ToastProps, 'opened' | 'children'> & {
 };
 
 export type ShowToastProps = (text: string, options?: ShowToastOptions) => string;
-
-export type ToastContainerProps = Omit<ShowToastOptions, 'id' | 'stacking' | 'onClose'> & {
-    /** Расстояние между тостами в пикселях. @default 8 */
-    gap?: number;
-};
-
-export type InternalToastProps = ToastProps & {
-    _contained?: boolean;
-};
-
-export type ToastRenderer = (props: InternalToastProps) => ReactNode;
-
-export type InternalToastContainerProps = ToastContainerProps & {
-    _renderToast?: ToastRenderer;
-};
