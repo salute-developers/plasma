@@ -47,6 +47,10 @@ module.exports = {
         scope: [...commonScope, 'plasma-new-hope'],
         required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
+    'sdds-scpl': {
+        scope: [...commonScope, 'plasma-new-hope'],
+        required: ['plasma-icons', 'plasma-sb-utils', 'plasma-new-hope'],
+    },
     'sdds-cs': {
         scope: [...commonScope, 'plasma-new-hope'],
         required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
