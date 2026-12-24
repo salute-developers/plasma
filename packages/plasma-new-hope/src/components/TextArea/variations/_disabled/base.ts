@@ -23,7 +23,7 @@ const { styledTextArea } = classes;
 export const base = css`
     &[disabled] {
         cursor: not-allowed;
-                
+
         ${StyledHintWrapper}, ${StyledIndicator} {
             cursor: default;
         }
@@ -48,10 +48,13 @@ export const base = css`
         ${StyledHeaderSlot},
         ${StyledContent},
         ${StyledContentWrapper},
-        ${StyledTextArea},
         ${StyledLeftHelper},
         ${StyledRightHelper} {
             pointer-events: none;
+            opacity: var(${tokens.disabledInnerContentOpacity}, 1);
+        }
+
+        ${StyledTextArea} {
             opacity: var(${tokens.disabledInnerContentOpacity}, 1);
         }
     }
