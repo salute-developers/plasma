@@ -1,0 +1,106 @@
+import React, { FC } from 'react';
+import { LiveProvider, LiveEditor, LiveError, LivePreview } from 'react-live';
+import styled, { createGlobalStyle } from 'styled-components';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useIsBrowser from '@docusaurus/useIsBrowser';
+import { usePrismTheme, useColorMode } from '@docusaurus/theme-common';
+import { PlaygroundPreview } from '@salutejs/plasma-docs-ui';
+import { sdds_scpl_default__light, sdds_scpl_default__dark } from '@sddsjs/sdds_scpl';
+import Translate from '@docusaurus/Translate';
+import clsx from 'clsx';
+
+import styles from './styles.module.css';
+
+const LightTheme = createGlobalStyle(sdds_scpl_default__light);
+const DarkTheme = createGlobalStyle(sdds_scpl_default__dark);
+
+const StyledPlayground = styled.div`
+    position: relative;
+`;
+
+const getSourceWithoutImports = (source: string) => {
+    const regexp = /import\s+?(?:(?:(?:[\w*\s{},]*)\s+from\s+?)|)(?:(?:".*?")|(?:'.*?'))[\s]*?(?:;|$|)/g;
+    return source
+        .replace(regexp, '')
+        .replace(/export/g, '')
+        .trimStart();
+};
+
+const Header: FC = ({ children }) => {
+    return <div className={clsx(styles.playgroundHeader)}>{children}</div>;
+};
+
+const ResultWithHeader: FC = () => {
+    const { colorMode } = useColorMode();
+
+    return (
+        <>
+            {colorMode === 'dark' ? <DarkTheme /> : <LightTheme />}
+            <Header>
+                <Translate id="theme.Playground.result" description="The result label of the live codeblocks">
+                    Result
+                </Translate>
+            </Header>
+            <LivePreview Component={PlaygroundPreview} theme={colorMode} />
+            <LiveError />
+        </>
+    );
+};
+
+const EditorWithHeader: FC = () => {
+    return (
+        <>
+            <Header>
+                <Translate id="theme.Playground.liveEditor" description="The live editor label of the live codeblocks">
+                    Live Editor
+                </Translate>
+            </Header>
+            <LiveEditor className={styles.playgroundEditor} />
+        </>
+    );
+};
+
+type PlaygroundProps = {
+    transformCode: (code: string) => string;
+    children: string;
+} & { [key: string]: boolean | string | number };
+
+const Playground: FC<PlaygroundProps> = ({ children, transformCode, ...props }) => {
+    const isBrowser = useIsBrowser();
+    const {
+        siteConfig: {
+            themeConfig: {
+                liveCodeBlock: { playgroundPosition },
+            },
+        },
+    } = useDocusaurusContext();
+    const prismTheme = usePrismTheme();
+
+    return (
+        <div className={styles.playgroundContainer}>
+            <LiveProvider
+                key={isBrowser}
+                code={isBrowser ? getSourceWithoutImports(children).replace(/\n$/, '') : ''}
+                transformCode={transformCode || ((code) => `${code};`)}
+                theme={prismTheme}
+                {...props}
+            >
+                <StyledPlayground>
+                    {playgroundPosition === 'top' ? (
+                        <>
+                            {!props['no-execute'] && <ResultWithHeader />}
+                            <EditorWithHeader />
+                        </>
+                    ) : (
+                        <>
+                            <EditorWithHeader />
+                            {!props['no-execute'] && <ResultWithHeader />}
+                        </>
+                    )}
+                </StyledPlayground>
+            </LiveProvider>
+        </div>
+    );
+};
+
+export default Playground;
