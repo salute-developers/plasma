@@ -1,0 +1,59 @@
+---
+id: intro
+title: Введение
+sidebar_position: 1
+slug: /
+---
+
+# SDDS SCPL
+
+Компоненты для React с темами `@sddsjs/sdds_scpl`. В примерах можно менять код и переключать светлую и тёмную темы.
+
+## Подключение темы
+
+Добавьте глобальные стили один раз в корне приложения. Для тёмной темы используйте `sdds_scpl_default__dark`.
+
+```tsx
+import React from 'react';
+import { createGlobalStyle } from 'styled-components';
+import { sdds_scpl_default__light } from '@sddsjs/sdds_scpl';
+import { Button } from '@salutejs/sdds-scpl';
+
+const Theme = createGlobalStyle(sdds_scpl_default__light);
+
+export function App() {
+    return (
+        <>
+            <Theme />
+            <Button text="Создать проект" view="accent" />
+        </>
+    );
+}
+```
+
+## Модальные окна
+
+Для [ModalBase](./components/overlays/ModalBase.mdx) и [PopupBase](./components/overlays/PopupBase.mdx) подключите общий `PopupBaseProvider`.
+
+```tsx live
+import React from 'react';
+import { Button, ModalBase, PopupBaseProvider } from '@salutejs/sdds-scpl';
+
+export function App() {
+    const [opened, setOpened] = React.useState(false);
+
+    return (
+        <PopupBaseProvider>
+            <Button text="Открыть окно" onClick={() => setOpened(true)} />
+            <ModalBase opened={opened} hasBody hasClose onClose={() => setOpened(false)}>
+                <Button text="Закрыть" onClick={() => setOpened(false)} />
+            </ModalBase>
+        </PopupBaseProvider>
+    );
+}
+```
+
+## Загрузка файлов
+
+[Upload](./components/data-entry/Upload.mdx) показывает прогресс и результат загрузки файла.
+Для аудиозаписей используйте [UploadAudio](./components/data-entry/UploadAudio.mdx), для изображений и видео — [UploadVisual](./components/data-entry/UploadVisual.mdx).
