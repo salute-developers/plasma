@@ -20,14 +20,7 @@ module.exports = {
         scope: [...commonScope, 'plasma-tokens-b2b', 'plasma-themes'],
     },
     'plasma-b2c': {
-        scope: [
-            ...commonScope,
-            'plasma-tokens-b2c',
-            'plasma-tokens-web',
-            'plasma-themes',
-            'plasma-docs-ui',
-            'plasma-b2c-docs',
-        ],
+        scope: [...commonScope, 'plasma-themes', 'plasma-docs-ui', 'plasma-b2c-docs'],
     },
     'plasma-new-hope': {
         scope: [...commonScope, 'plasma-themes'],
