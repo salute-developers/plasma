@@ -1,0 +1,316 @@
+---
+id: modal
+title: Modal
+description: Модальное окно с управляемой видимостью и настройкой кнопки закрытия
+---
+
+import { PropsTable, Badge } from '@site/src/components';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Modal
+
+<Badge title="beta" description="Компонент доступен через отдельную точку входа beta" />
+
+Компонент открывает модальное окно поверх страницы, удерживает фокус внутри него и блокирует прокрутку фона. Содержимое передаётся через `children`, видимость настраивается на стороне пользователя.
+
+:::info Использование с провайдером
+
+Компонент можно использовать вместе с [`OverlayProvider`](./Overlay.mdx). Провайдер согласует порядок открытых overlay-компонентов, управление подложками и переходы фокуса.
+
+:::
+
+## Базовый пример
+
+Открывайте окно изменением `opened` и передавайте `onToggle`, чтобы обработать закрытие по крестику, Escape или клику по подложке.
+
+```tsx live
+import React from 'react';
+import { Button, TextField } from '@salutejs/{{ package }}';
+import * as Beta from '@salutejs/{{ package }}/beta';
+
+export function App() {
+    const [opened, setOpened] = React.useState(false);
+
+    return (
+        <>
+            <Button type="button" onClick={() => setOpened(true)}>Открыть окно</Button>
+
+            <Beta.Modal opened={opened} onToggle={setOpened} aria-label="Редактирование">
+                <div style={{ display: 'grid', gap: '1rem' }}>
+                    <TextField name="name" label="Имя" placeholder="Введите имя" />
+
+                    <Button type="button" onClick={() => setOpened(false)}>Сохранить</Button>
+                </div>
+            </Beta.Modal>
+        </>
+    );
+}
+```
+
+`onToggle` сообщает желаемое состояние. Приложение должно обновить `opened`, чтобы окно закрылось.
+
+## Примеры
+
+<Tabs>
+    <TabItem value="size" label="Размер и оформление" default>
+
+        По умолчанию ширина окна равна `25rem`. `style.width` и `style.maxWidth` позволяют задать ширину для конкретного сценария.
+
+        ```tsx live
+        import React from 'react';
+        import { Button, TextField } from '@salutejs/{{ package }}';
+        import * as Beta from '@salutejs/{{ package }}/beta';
+
+        export function App() {
+            const [opened, setOpened] = React.useState(false);
+
+            return (
+                <>
+                    <Button type="button" onClick={() => setOpened(true)}>Открыть широкое окно</Button>
+
+                    <Beta.Modal
+                        opened={opened}
+                        onToggle={setOpened}
+                        aria-label="Настройки"
+                        style={{ width: '90%', maxWidth: 640 }}
+                    >
+                        <div style={{ display: 'grid', gap: '1rem' }}>
+                            <TextField label="Название" placeholder="Введите название" />
+
+                            <Button type="button" onClick={() => setOpened(false)}>Сохранить</Button>
+                        </div>
+                    </Beta.Modal>
+                </>
+            );
+        }
+        ```
+
+        `className` и остальные свойства `style` применяются к подложке. Для оформления частей компонента используйте `modalTokens` и `modalClasses`.
+
+    </TabItem>
+    <TabItem value="closing" label="Закрытие">
+
+        По умолчанию окно запрашивает закрытие по Escape, крестику и клику по подложке. Управлять этим поведением помогают следующие свойства.
+
+        | Свойство | По умолчанию | Назначение |
+        | --- | --- | --- |
+        | `closeOnEsc` | `true` | Закрывать окно по Escape |
+        | `closeOnOverlayClick` | `true` | Закрывать окно по клику на подложку |
+        | `onCloseRequest` | — | Получить причину закрытия и при необходимости вернуть `false` |
+
+        `onCloseRequest` вызывается перед `onToggle(false)`. Он получает `escape` при нажатии Escape, `outside` при клике по подложке и `action` при нажатии встроенного крестика. Это поведение одинаково в Managed и Standalone.
+
+        Возврат `false` оставляет окно открытым. Обработчик синхронный. Чтобы выполнить асинхронную проверку, верните `false`, а после её завершения обновите `opened` в приложении.
+
+        В Managed также возможны причины `replace` и `owner-unmount`. Они означают закрытие по правилам стека или при удалении владельца и выполняются независимо от возвращённого значения.
+
+        У кнопок, переданных через `children`, приложение самостоятельно задаёт обработчик закрытия.
+
+        В примере текст в поле считается несохранённым изменением. Пока поле заполнено, `onCloseRequest` отменяет закрытие по крестику, Escape и клику по подложке. Кнопка «Сохранить» завершает редактирование.
+
+        ```tsx live
+        import React from 'react';
+        import { Button, TextField } from '@salutejs/{{ package }}';
+        import * as Beta from '@salutejs/{{ package }}/beta';
+
+        export function App() {
+            const [opened, setOpened] = React.useState(false);
+            const [name, setName] = React.useState('');
+
+            return (
+                <>
+                    <Button type="button" onClick={() => setOpened(true)}>Редактировать имя</Button>
+
+                    <Beta.Modal
+                        opened={opened}
+                        onToggle={setOpened}
+                        onCloseRequest={() => !name.trim()}
+                        aria-label="Редактирование имени"
+                    >
+                        <div style={{ display: 'grid', gap: '1rem' }}>
+                            <TextField
+                                label="Имя"
+                                value={name}
+                                onChange={(event) => setName(event.currentTarget.value)}
+                            />
+
+                            <Button
+                                type="button"
+                                onClick={() => {
+                                    setName('');
+                                    setOpened(false);
+                                }}
+                            >
+                                Сохранить
+                            </Button>
+                        </div>
+                    </Beta.Modal>
+                </>
+            );
+        }
+        ```
+
+    </TabItem>
+    <TabItem value="close-button" label="Атрибуты крестика">
+
+        Чтобы изменить подпись для скринридера, передайте `closeButtonProps={{ 'aria-label': 'Закрыть окно' }}`. Также доступны `disabled`, `title`, `className`, `style` и обработчики событий HTML-кнопки.
+
+        `closeButtonProps.onClick` вызывается перед запросом закрытия. Вызов `event.preventDefault()` отменяет запрос. Содержимое и `type="button"` задаёт компонент.
+
+        ```tsx live
+        import React from 'react';
+        import { Button } from '@salutejs/{{ package }}';
+        import * as Beta from '@salutejs/{{ package }}/beta';
+
+        export function App() {
+            const [opened, setOpened] = React.useState(false);
+
+            return (
+                <>
+                    <Button type="button" onClick={() => setOpened(true)}>Открыть окно</Button>
+
+                    <Beta.Modal
+                        opened={opened}
+                        onToggle={setOpened}
+                        closeButtonProps={{ 'aria-label': 'Закрыть окно', title: 'Закрыть окно' }}
+                        aria-label="Атрибуты крестика"
+                    >
+                        <p style={{ paddingInlineEnd: '2rem' }}>
+                            Наведите на крестик, чтобы увидеть его подпись.
+                        </p>
+                        <Button type="button" onClick={() => setOpened(false)}>Готово</Button>
+                    </Beta.Modal>
+                </>
+            );
+        }
+        ```
+
+    </TabItem>
+    <TabItem value="keep-mounted" label="Сохранение содержимого">
+
+        По умолчанию содержимое размонтируется при закрытии. Локальное состояние вложенных компонентов и введённые в неконтролируемые поля значения сбрасываются.
+
+        `keepMounted` сохраняет содержимое в DOM и скрывает окно. Это удобно для черновика формы, который должен остаться после повторного открытия. У скрытого окна отключается управление фокусом и освобождается блокировка прокрутки.
+
+        ```tsx live
+        import React from 'react';
+        import { Button, TextField } from '@salutejs/{{ package }}';
+        import * as Beta from '@salutejs/{{ package }}/beta';
+
+        export function App() {
+            const [opened, setOpened] = React.useState(false);
+
+            return (
+                <>
+                    <Button type="button" onClick={() => setOpened(true)}>Открыть черновик</Button>
+
+                    <Beta.Modal opened={opened} onToggle={setOpened} keepMounted aria-label="Черновик">
+                        <div style={{ display: 'grid', gap: '1rem' }}>
+                            <TextField label="Черновик" placeholder="Введите текст и откройте окно повторно" />
+                            <Button type="button" onClick={() => setOpened(false)}>Закрыть</Button>
+                        </div>
+                    </Beta.Modal>
+                </>
+            );
+        }
+        ```
+
+    </TabItem>
+    <TabItem value="focus" label="Фокус">
+
+        Задайте доступное имя через `aria-label`. Если внутри окна есть видимый заголовок, передайте его `id` в `aria-labelledby`. Краткое описание можно связать через `aria-describedby`.
+
+        Эти атрибуты передаются на элемент с ролью диалога. По умолчанию используется `role="dialog"`. Для важного сообщения, требующего ответа, можно указать `role="alertdialog"`.
+
+        После открытия фокус переходит на первый доступный элемент, а при его отсутствии — на само окно. Для выбора элемента передайте `initialFocusRef`.
+
+        Tab и Shift+Tab циклически перемещают фокус внутри открытой модалки. После закрытия он возвращается на элемент, который был активен перед открытием. `focusAfterRef` позволяет выбрать другую цель, например следующую строку списка после удаления текущей.
+
+        Переданный в `ref` элемент — контейнер содержимого `children`.
+
+        ```tsx live
+        import React from 'react';
+        import { Button, TextField } from '@salutejs/{{ package }}';
+        import * as Beta from '@salutejs/{{ package }}/beta';
+
+        export function App() {
+            const [opened, setOpened] = React.useState(false);
+            const initialFocusRef = React.useRef<HTMLInputElement>(null);
+            const focusAfterRef = React.useRef<HTMLButtonElement>(null);
+
+            return (
+                <>
+                    <Button ref={focusAfterRef} type="button" onClick={() => setOpened(true)}>Открыть форму</Button>
+
+                    <Beta.Modal
+                        opened={opened}
+                        onToggle={setOpened}
+                        initialFocusRef={initialFocusRef}
+                        focusAfterRef={focusAfterRef}
+                        aria-label="Контактные данные"
+                    >
+                        <div style={{ display: 'grid', gap: '1rem' }}>
+                            <TextField label="Имя" />
+                            <TextField ref={initialFocusRef} label="Электронная почта" type="email" />
+
+                            <Button type="button" onClick={() => setOpened(false)}>Сохранить</Button>
+                        </div>
+                    </Beta.Modal>
+                </>
+            );
+        }
+        ```
+
+    </TabItem>
+</Tabs>
+
+## Работа с OverlayProvider
+
+Компонент работает в двух режимах.
+
+| Режим | Подключение | Портал и порядок |
+| --- | --- | --- |
+| Standalone | Без `OverlayProvider` | Можно настроить через `portal` и `zIndex` |
+| Managed | Внутри `OverlayProvider` | Используется область провайдера и общий стек |
+
+Для согласованного поведения нескольких всплывающих компонентов подключите один `OverlayProvider` в корне приложения. Escape и клик снаружи будут закрывать верхний подходящий слой.
+
+### Несколько модалок
+
+Модалка, открытая последней, оказывается сверху и получает фокус. Фон и предыдущие окна становятся недоступными для взаимодействия через `inert`. Tab и Shift+Tab удерживают фокус в верхнем диалоге.
+
+Затемнение отображается только у верхней открытой модалки. При открытии следующего окна подложка предыдущего становится прозрачной. После закрытия верхнего окна затемнение возвращается к предыдущему. Это работает и с `keepMounted`, и с вложенными модалками.
+
+Цвет активной подложки берётся из настроек соответствующей `Modal`. В Standalone каждая модалка управляет своим затемнением самостоятельно.
+
+Popover и Tooltip, открытые из модалки, остаются в её доступной области и закрываются раньше самой модалки.
+
+```tsx live
+import React from 'react';
+import { Button } from '@salutejs/{{ package }}';
+import * as Beta from '@salutejs/{{ package }}/beta';
+
+export function App() {
+    const [opened, setOpened] = React.useState(false);
+
+    return (
+        <Beta.OverlayProvider>
+            <Button type="button" onClick={() => setOpened(true)}>Открыть окно</Button>
+
+            <Beta.Modal opened={opened} onToggle={setOpened} aria-label="Дополнительные настройки">
+                <Beta.Popover target={<Button type="button">Показать подсказку</Button>}>
+                    Дополнительная информация
+                </Beta.Popover>
+                <Button type="button" onClick={() => setOpened(false)}>Закрыть</Button>
+            </Beta.Modal>
+        </Beta.OverlayProvider>
+    );
+}
+```
+
+`lockScroll` работает в обоих режимах и по умолчанию равен `true`. Если несколько окон блокируют страницу, прокрутка освобождается после закрытия последнего из них. В Managed свойства `portal` и `zIndex` модалки игнорируются. Базовый `zIndex` всей области задаётся на `OverlayProvider`.
+
+## API
+
+<PropsTable name="ModalBeta" />

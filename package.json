@@ -180,7 +180,7 @@
     "minimatch@>=8 <11": "11.0.9",
     "pacote@^21": "21.5.3",
     "postcss@^8": "$postcss",
-    "qs@^6": "6.17.1",
+    "qs@^6": "6.17.2",
     "semver@^7": "$semver",
     "smol-toml": "1.9.1",
     "svgo@^2": "2.8.4",

@@ -185,6 +185,10 @@ export const useOverlayLayer = ({
     return {
         mode,
         layerId: id,
+        /** В Managed фокус можно включать после регистрации слоя и обновления inert. */
+        isRegistered: !manager || manager.getLayers().some((layer) => layer.id === id),
+        /** В Managed затемнение отображает только верхняя модалка. */
+        isTopModal: !context || context.topModalId === id,
         ownerId,
         /** Корень диалога владельца. `undefined`, если владелец портал потомка не задаёт. */
         ownerPortalRoot,

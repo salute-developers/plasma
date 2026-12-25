@@ -80,6 +80,7 @@ export type OverlayLayer = {
  *   (Popover, Tooltip) и их потомков; предков модалки и слои с `closeOnModal: false` не закрывает;
  * - при снятии владельца просит закрыть его потомков с причиной `owner-unmount`;
  * - отдаёт список активных слоёв через `getLayers`;
+ * - сообщает провайдеру о смене верхней модалки, чтобы затемнение оставалось только у неё;
  * - необработанный Escape запрашивает закрытие одного слоя с `closeOnEscape` и причиной `escape`:
  *   при открытой модалке — верхнего слоя её цепочки, иначе последнего открытого слоя;
  * - клик снаружи запрашивает закрытие только верхнего слоя с `closeOnOutside` с причиной `outside`:
@@ -107,6 +108,14 @@ export class OverlayManager {
     private scrollLockHolders = new Set<string>();
 
     private isolation: ModalIsolation | null = null;
+
+    private topModalId: string | undefined;
+
+    private readonly onTopModalChange?: (id: string | undefined) => void;
+
+    constructor(onTopModalChange?: (id: string | undefined) => void) {
+        this.onTopModalChange = onTopModalChange;
+    }
 
     register(layer: OverlayLayer) {
         // Закрытие слоя по группе
@@ -171,7 +180,7 @@ export class OverlayManager {
             document.addEventListener('click', this.handleClick);
         }
 
-        this.syncIsolation();
+        this.syncModalState();
     }
 
     /** Обновляет правила закрытия уже открытого слоя, не снимая его и не закрывая потомков. */
@@ -194,7 +203,7 @@ export class OverlayManager {
         }
 
         layer.root = root;
-        this.syncIsolation();
+        this.syncModalState();
     }
 
     /** Обновляет источник уже зарегистрированного слоя. */
@@ -228,7 +237,7 @@ export class OverlayManager {
             document.removeEventListener('click', this.handleClick);
         }
 
-        this.syncIsolation();
+        this.syncModalState();
     }
 
     private getTopModal(): OverlayLayer | undefined {
@@ -243,8 +252,16 @@ export class OverlayManager {
         return root ? [root] : [];
     }
 
-    private syncIsolation() {
-        if (!this.getTopModal()) {
+    private syncModalState() {
+        const topModal = this.getTopModal();
+        const topModalId = topModal?.id;
+
+        if (this.topModalId !== topModalId) {
+            this.topModalId = topModalId;
+            this.onTopModalChange?.(topModalId);
+        }
+
+        if (!topModal) {
             this.isolation?.release();
             this.isolation = null;
             return;

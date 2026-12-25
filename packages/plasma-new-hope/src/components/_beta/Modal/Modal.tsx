@@ -1,5 +1,6 @@
-import React, { forwardRef, useEffect, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import cls from 'classnames';
+import { CloseOutline } from '@salutejs/sdds-icons/24/CloseOutline';
 import {
     useFloating,
     useInteractions,
@@ -10,36 +11,61 @@ import {
     FloatingPortal,
 } from '@floating-ui/react';
 
+import addFocusMixin from '../mixins/addFocus.module.css';
+import type { OverlayCloseReason } from '../Overlay';
 import { OverlayLayerProvider, useOverlayLayer } from '../Overlay/useOverlayLayer';
 import { getLiveRegionElements } from '../Overlay/modalIsolation';
 import { getFloatingPortalProps } from '../Popover/utils';
 
 import type { ModalProps } from './Modal.types';
+import { classes } from './Modal.tokens';
 import styles from './Modal.module.css';
 
 export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
     const {
         children,
         opened,
+        keepMounted = false,
+        closeButtonProps,
+        role = 'dialog',
+        _runtimeProps: runtimeProps,
+        className,
+        style,
         closeOnOverlayClick = true,
         closeOnEsc = true,
         lockScroll = true,
         onToggle,
         onCloseRequest,
-        zIndex = 1000,
+        zIndex = style?.zIndex ?? 1000,
         portal,
         initialFocusRef,
         focusAfterRef,
         'aria-label': ariaLabel,
         'aria-labelledby': ariaLabelledBy,
         'aria-describedby': ariaDescribedBy,
-        // @ts-ignore
-        _configClassName,
         ...rest
     } = props;
 
+    const { closePosition = 'inner', closePlacement = 'after', closeAlign = 'topAbsolute' } = runtimeProps ?? {};
+
     const handleToggle = (nextOpened: boolean) => {
-        onToggle?.(nextOpened);
+        if (onToggle) {
+            onToggle(nextOpened);
+        }
+    };
+
+    const handleCloseRequest = (reason: OverlayCloseReason) => {
+        if (reason === 'escape' && !closeOnEsc) {
+            return;
+        }
+
+        const rejected = onCloseRequest?.(reason) === false;
+
+        if ((reason === 'escape' || reason === 'outside' || reason === 'action') && rejected) {
+            return;
+        }
+
+        handleToggle(false);
     };
 
     const overlay = useOverlayLayer({
@@ -49,20 +75,22 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         modal: true,
         // Подложку модалки обрабатывает сама модалка по click
         closeOnOutside: false,
-        onCloseRequest: (reason) => {
-            if (reason === 'escape' && !closeOnEsc) {
-                return;
-            }
-
-            const rejected = onCloseRequest?.(reason) === false;
-
-            if ((reason === 'escape' || reason === 'outside' || reason === 'action') && rejected) {
-                return;
-            }
-
-            handleToggle(false);
-        },
+        onCloseRequest: handleCloseRequest,
     });
+
+    // Зона модалки включает узел портала, чтобы дочерние слои оставались доступны.
+    const { setRoot } = overlay;
+    const setOverlayNode = useCallback(
+        (node: HTMLDivElement | null) => {
+            const portalNode = node?.parentElement ?? null;
+            // При повторном открытии порядок порталов должен соответствовать порядку открытия окон.
+            if (opened && keepMounted && portalNode?.nextElementSibling) {
+                portalNode.parentElement?.appendChild(portalNode);
+            }
+            setRoot(portalNode);
+        },
+        [setRoot, opened, keepMounted],
+    );
 
     const getPortalProps = () => {
         // Вложенная модалка рендерится в портал владельца
@@ -80,7 +108,13 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
 
     const { refs, context } = useFloating({
         open: opened,
-        onOpenChange: handleToggle,
+        onOpenChange: (nextOpened, _event, reason) => {
+            if (reason === 'escape-key') {
+                handleCloseRequest('escape');
+                return;
+            }
+            handleToggle(nextOpened);
+        },
     });
 
     const dismiss = useDismiss(context, {
@@ -88,9 +122,9 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         // Клик по подложке обрабатывается явно, чтобы передать причину `outside`
         outsidePress: false,
     });
-    const role = useRole(context, { role: 'dialog' });
+    const roleInteraction = useRole(context);
 
-    const { getFloatingProps } = useInteractions([dismiss, role]);
+    const { getFloatingProps } = useInteractions([dismiss, roleInteraction]);
     const [dialogRoot, setDialogRoot] = useState<HTMLElement | null>(null);
     const wasOpenedRef = useRef(false);
     const focusAfterRefLatest = useRef(focusAfterRef);
@@ -112,43 +146,41 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         let cancelled = false;
 
         queueMicrotask(() => {
-            queueMicrotask(() => {
-                if (cancelled) {
-                    return;
-                }
+            if (cancelled) {
+                return;
+            }
 
-                const active = document.activeElement as HTMLElement | null;
-                const lost =
-                    !active ||
-                    active === document.body ||
-                    active === document.documentElement ||
-                    !active.isConnected ||
-                    (active.getAttribute('aria-hidden') === 'true' && active.tabIndex === -1);
+            const active = document.activeElement as HTMLElement | null;
+            const lost =
+                !active ||
+                active === document.body ||
+                active === document.documentElement ||
+                !active.isConnected ||
+                (active.getAttribute('aria-hidden') === 'true' && active.tabIndex === -1);
 
-                if (!lost) {
-                    return;
-                }
+            if (!lost) {
+                return;
+            }
 
-                const fallback = focusAfterRefLatest.current?.current;
+            const fallback = focusAfterRefLatest.current?.current;
 
-                if (fallback?.isConnected) {
-                    fallback.focus();
-                    return;
-                }
+            if (fallback?.isConnected) {
+                fallback.focus();
+                return;
+            }
 
-                const { body } = document;
-                const hadTabIndex = body.hasAttribute('tabindex');
+            const { body } = document;
+            const hadTabIndex = body.hasAttribute('tabindex');
 
-                if (!hadTabIndex) {
-                    body.tabIndex = -1;
-                }
+            if (!hadTabIndex) {
+                body.tabIndex = -1;
+            }
 
-                body.focus();
+            body.focus();
 
-                if (!hadTabIndex) {
-                    body.removeAttribute('tabindex');
-                }
-            });
+            if (!hadTabIndex) {
+                body.removeAttribute('tabindex');
+            }
         });
 
         return () => {
@@ -208,9 +240,6 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
         setDialogRoot(node);
     };
 
-    // Floating UI прячет фон через aria-hidden; живые области оставляем в доступной зоне
-    const getInsideElements = () => getLiveRegionElements();
-
     const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
         if (!closeOnOverlayClick || event.target !== event.currentTarget) {
             return;
@@ -222,47 +251,82 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
             return;
         }
 
-        if (onCloseRequest?.('outside') === false) {
-            return;
-        }
-
-        handleToggle(false);
+        handleCloseRequest('outside');
     };
 
-    if (!opened) {
+    if (!opened && !keepMounted) {
         return null;
     }
+
+    const { width, maxWidth, ...overlayStyle } = style ?? {};
+
+    const closeButton = closePosition !== 'none' && (
+        <button
+            type="button"
+            aria-label="Закрыть"
+            {...closeButtonProps}
+            className={cls(
+                styles.closeButton,
+                classes.modalCloseButton,
+                addFocusMixin.focus,
+                closeButtonProps?.className,
+            )}
+            data-placement={closePlacement}
+            data-align={closeAlign}
+            onClick={(event) => {
+                closeButtonProps?.onClick?.(event);
+                if (!event.defaultPrevented) {
+                    handleCloseRequest('action');
+                }
+            }}
+        >
+            <CloseOutline className={cls(styles.closeIcon, classes.modalCloseIcon)} aria-hidden="true" />
+        </button>
+    );
 
     return (
         <FloatingPortal {...getPortalProps()}>
             <OverlayLayerProvider id={overlay.layerId} portalRoot={dialogRoot}>
                 <FloatingOverlay
-                    // Зона модалки — узел портала: диалог и дочерние слои внутри него остаются доступны
-                    ref={(node) => overlay.setRoot(node?.parentElement ?? null)}
-                    className={styles.overlay}
-                    style={{ zIndex: overlay.mode === 'managed' ? undefined : zIndex }}
+                    ref={setOverlayNode}
+                    className={cls(styles.overlay, classes.modalOverlay, className)}
+                    hidden={!opened}
+                    style={{
+                        ...overlayStyle,
+                        display: opened ? overlayStyle.display : 'none',
+                        zIndex: overlay.mode === 'managed' ? undefined : zIndex,
+                    }}
                     onClick={handleOverlayClick}
                     data-overlay-mode={overlay.mode}
+                    data-backdrop-active={overlay.isTopModal}
                 >
                     <FloatingFocusManager
                         context={context}
+                        disabled={!opened || !overlay.isRegistered}
+                        modal={overlay.isTopModal}
                         initialFocus={initialFocusRef ?? 0}
                         returnFocus={focusAfterRef ?? true}
                         restoreFocus
-                        getInsideElements={getInsideElements}
+                        getInsideElements={getLiveRegionElements}
                     >
                         <div
                             ref={setDialogNode}
                             tabIndex={-1}
                             aria-modal="true"
-                            {...getFloatingProps()}
+                            {...getFloatingProps({ role })}
                             aria-label={ariaLabel}
                             aria-labelledby={ariaLabelledBy}
                             aria-describedby={ariaDescribedBy}
-                            className={cls(styles.root, _configClassName)}
+                            className={cls(styles.root, classes.modalRoot)}
+                            style={{ width, maxWidth }}
+                            data-close-position={closePosition}
                         >
-                            <div ref={ref} {...rest} className={cls(styles.content, rest.className)}>
-                                {children}
+                            <div className={cls(styles.surface, classes.modalSurface)}>
+                                {closePlacement === 'before' && closeButton}
+                                <div ref={ref} {...rest} className={cls(styles.content, classes.modalContent)}>
+                                    {children}
+                                </div>
+                                {closePlacement === 'after' && closeButton}
                             </div>
                         </div>
                     </FloatingFocusManager>

@@ -8,12 +8,13 @@ allowed-tools: Glob, Grep, Read, Write, Edit, Bash, Agent
 
 Тесты фиксируют публичный TypeScript API компонента через `expectTypeOf` из `expect-type`. Они не рендерят компонент и не проверяют его runtime-поведение.
 
-Исходный файл пишется для `@salutejs/plasma-b2c`, затем `script.mjs` генерирует варианты для всех настроенных библиотек. `describe` и `it` из `node:test` используются только для структуры: текущая проверка запускает `tsc`, а не Node test runner.
+Исходный файл всегда пишется для `@salutejs/plasma-b2c`, включая beta-импорты из `@salutejs/plasma-b2c/beta`, затем `script.mjs` генерирует варианты для настроенных библиотек. Наличие компонента или точки входа в B2C не требуется: исходник служит шаблоном, а typecheck выполняется на сгенерированных тестах поддерживаемых вертикалей. `describe` и `it` из `node:test` используются только для структуры: текущая проверка запускает `tsc`, а не Node test runner.
 
 ## Архитектурный контекст
 
 -   Тесты: `utils/api-tests/src/components/{ComponentName}/{ComponentName}.api.test.tsx`
 -   `utils/api-tests/script.mjs` копирует тесты из `src/` в `tests/{lib}/`, заменяя импорт `@salutejs/plasma-b2c` на каждую целевую библиотеку
+-   `includeComponents` и `excludeComponents` в `script.mjs` задают компоненты каждой целевой библиотеки. Для `_beta/Modal` целевые пакеты — CS, Giga, FinAI и Insol Next: у остальных библиотек путь исключён, у Insol Next включена только модалка. Базовый пакет остаётся `@salutejs/plasma-b2c`, суффикс `/beta` сохраняется при подстановке. Чтобы подключить новую вертикаль, обнови её фильтры и `devDependencies` API-тестов, не дублируя импорты и проверки в исходном тесте
 -   Общие тесты утилит из `src/utils/` копируются один раз в `tests/shared/` без генерации вариантов для вертикалей и замены импортов
 -   `utils/api-tests/tests/` генерируется при запуске, исключён из Git и не редактируется вручную
 
@@ -21,7 +22,7 @@ allowed-tools: Glob, Grep, Read, Write, Edit, Bash, Agent
 
 ## Шаг 1 — Найти определение типов компонента
 
-1. Найти экспорт компонента в `packages/plasma-b2c`
+1. Найти экспорт компонента в `packages/plasma-b2c`. Если компонент там отсутствует, изучить экспорт одной из поддерживающих его вертикалей; базовые импорты в исходном тесте всё равно оставить из B2C
 2. Найти основные типы в `packages/plasma-new-hope/src/components/$ARGUMENTS/*.types.ts` либо во внутренних папках компонента.
 3. Обратить внимание на:
     - Дискриминированные юнионы (conditional props)
@@ -261,7 +262,7 @@ npm run test --workspace=@salutejs/sdds-api-tests
 
 ## Важные правила
 
-1. **Только `@salutejs/plasma-b2c`** в импортах компонентных тестов — `script.mjs` заменит на остальные библиотеки. В общих тестах из `src/utils/` импортируй публичный API `@salutejs/plasma-new-hope`
+1. **Только `@salutejs/plasma-b2c`** в импортах компонентных тестов, включая `/beta`, даже если компонента или точки входа в B2C пока нет. Поддерживаемые компоненты целевых вертикалей задаются через `includeComponents` / `excludeComponents` в генераторе. В общих тестах из `src/utils/` импортируй публичный API `@salutejs/plasma-new-hope`
 2. **Типы из `plasma-new-hope`** как источник истины — не тестировать b2c-only пропсы (например `status`, `caption`, `animatedHint` для TextField). Проп может быть b2c-only для одного компонента, но общим для другого (например `helperText` — b2c-only в TextField, но общий в Combobox). Всегда проверять по new-hope типам конкретного компонента
 3. **Вариативные пропсы** — паттерн `toExtend`, НЕ `toEqualTypeOf` — конфиги сужают по-разному в каждой библиотеке
 4. **Не проверять `@deprecated` пропсы** (помеченные `@deprecated`)
@@ -278,7 +279,7 @@ npm run test --workspace=@salutejs/sdds-api-tests
 ## Чеклист
 
 -   [ ] Файл создан в `utils/api-tests/src/components/$ARGUMENTS/$ARGUMENTS.api.test.tsx`
--   [ ] Импорт компонента из `@salutejs/plasma-b2c`
+-   [ ] Импорт компонента из `@salutejs/plasma-b2c` или его точки входа `/beta`
 -   [ ] Все собственные пропсы покрыты в `Common`
 -   [ ] Вариации (`view`, `size` и т.д.) покрыты в `Variations`
 -   [ ] HTML-атрибуты покрыты в `HTML...Element`

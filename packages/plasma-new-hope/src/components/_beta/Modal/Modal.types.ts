@@ -1,6 +1,27 @@
-import type { HTMLAttributes, ReactNode, RefObject } from 'react';
+import type { ButtonHTMLAttributes, HTMLAttributes, RefObject } from 'react';
 
 import type { OverlayCloseRequestHandler } from '../Overlay';
+
+export type ModalRuntimeProps = {
+    /**
+     * Положение кнопки закрытия относительно окна. Значение none скрывает кнопку.
+     * @internal
+     * @default inner
+     */
+    closePosition?: 'inner' | 'outer' | 'none';
+    /**
+     * Сторона размещения кнопки закрытия.
+     * @internal
+     * @default after
+     */
+    closePlacement?: 'before' | 'after';
+    /**
+     * Выравнивание кнопки закрытия. В режиме topAbsolute кнопка позиционируется абсолютно у верхнего края окна.
+     * @internal
+     * @default topAbsolute
+     */
+    closeAlign?: 'topAbsolute' | 'top' | 'center';
+};
 
 export type BasicModalProps = {
     /**
@@ -8,9 +29,15 @@ export type BasicModalProps = {
      */
     opened: boolean;
     /**
-     * Содержимое модального окна.
+     * Событие открытия/закрытия модального окна.
      */
-    children?: ReactNode;
+    onToggle?: (isOpen: boolean) => void;
+    /**
+     * Вызывается перед закрытием окна и получает причину. Верните `false`, чтобы оставить
+     * окно открытым при клике по подложке (`outside`), нажатии кнопки закрытия (`action`)
+     * или нажатии Escape (`escape`).
+     */
+    onCloseRequest?: OverlayCloseRequestHandler;
     /**
      * Закрывать окно по клику на подложку.
      * @default true
@@ -18,16 +45,23 @@ export type BasicModalProps = {
     closeOnOverlayClick?: boolean;
     /**
      * Закрывать окно по Escape.
-     * При `false` окно остаётся открытым. Внутри OverlayProvider модалка всё равно
-     * забирает Escape и не отдаёт его родителю или фону.
      * @default true
      */
     closeOnEsc?: boolean;
+    /**
+     * Сохранять содержимое закрытого окна в DOM, например чтобы запомнить введённые значения формы.
+     * @default false
+     */
+    keepMounted?: boolean;
     /**
      * Блокировать прокрутку страницы, пока окно открыто.
      * @default true
      */
     lockScroll?: boolean;
+    /**
+     * Атрибуты встроенной кнопки закрытия.
+     */
+    closeButtonProps?: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'dangerouslySetInnerHTML' | 'type'>;
     /**
      * Элемент, который получает фокус при открытии.
      * По умолчанию — первый доступный элемент окна, а если его нет — само окно.
@@ -39,30 +73,12 @@ export type BasicModalProps = {
      */
     focusAfterRef?: RefObject<HTMLElement | null>;
     /**
-     * Доступное имя диалога. Попадает на элемент с `role="dialog"`.
-     * Если есть видимый заголовок, лучше `aria-labelledby`.
+     * Портал для модального окна.
+     * Принимает id контейнера или ref.
+     * Внутри OverlayProvider не применяется: используется хост провайдера.
+     * @default Без использования portal окно рендерится перед </body>.
      */
-    'aria-label'?: string;
-    /**
-     * Id видимого заголовка, который даёт диалогу доступное имя.
-     */
-    'aria-labelledby'?: string;
-    /**
-     * Id элемента с кратким описанием диалога.
-     */
-    'aria-describedby'?: string;
-    /**
-     * Событие открытия/закрытия модального окна.
-     */
-    onToggle?: (isOpen: boolean) => void;
-    /**
-     * Запрос закрытия с причиной.
-     * Вернуть `false`, чтобы отклонить (только `escape` / `outside` / `action`).
-     * Escape учитывается только внутри OverlayProvider; клик по подложке — в обоих режимах.
-     * При `closeOnEsc={false}` окно не закрывается, и этот колбэк не получает `escape`.
-     * Внутри OverlayProvider модалка всё равно забирает Escape и не отдаёт его ниже.
-     */
-    onCloseRequest?: OverlayCloseRequestHandler;
+    portal?: string | RefObject<HTMLElement | null>;
     /**
      * CSS-свойство z-index подложки.
      * Внутри OverlayProvider не применяется: порядок задаётся положением в общем контейнере.
@@ -70,12 +86,10 @@ export type BasicModalProps = {
      */
     zIndex?: number;
     /**
-     * Портал для модального окна.
-     * Принимает id контейнера или ref.
-     * Внутри OverlayProvider не применяется: используется хост провайдера.
-     * @default Без использования portal окно рендерится перед </body>.
+     * Канал поведения от конфигурации компонента.
+     * @internal
      */
-    portal?: string | RefObject<HTMLElement | null>;
+    _runtimeProps?: ModalRuntimeProps;
 };
 
-export type ModalProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & BasicModalProps;
+export type ModalProps = BasicModalProps & Omit<HTMLAttributes<HTMLDivElement>, 'onToggle'>;

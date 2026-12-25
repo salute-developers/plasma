@@ -14,6 +14,7 @@ export const DEFAULT_OVERLAY_HOST_Z_INDEX = 9000;
 type OverlayContextValue = {
     manager: OverlayManager;
     host: HTMLElement | null;
+    topModalId: string | undefined;
 };
 
 const OverlayContext = createContext<OverlayContextValue | null>(null);
@@ -32,15 +33,16 @@ export type OverlayProviderProps = {
 
 /**
  * Создаёт область координации: менеджер и хост в `body`.
- * На странице должен быть один глобальный `OverlayProvider`. Параллельные провайдеры не используйте.
+ * На странице должен быть один глобальный `OverlayProvider`. Множественные провайдеры не используйте.
  */
 export const OverlayProvider = ({ children, zIndex = DEFAULT_OVERLAY_HOST_Z_INDEX }: OverlayProviderProps) => {
-    const [manager] = useState(() => new OverlayManager());
+    const [topModalId, setTopModalId] = useState<string>();
+    const [manager] = useState(() => new OverlayManager(setTopModalId));
     const [host, setHost] = useState<HTMLElement | null>(null);
     const hostId = `${OVERLAY_HOST_ID}-${safeUseId()}`;
 
     return (
-        <OverlayContext.Provider value={{ manager, host }}>
+        <OverlayContext.Provider value={{ manager, host, topModalId }}>
             {children}
             {typeof document !== 'undefined' &&
                 createPortal(<div id={hostId} ref={setHost} style={{ position: 'relative', zIndex }} />, document.body)}
