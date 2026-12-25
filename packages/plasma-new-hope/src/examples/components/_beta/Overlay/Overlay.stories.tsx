@@ -7,7 +7,7 @@ import { Button } from '../../Button/Button';
 import { Modal } from '../Modal/Modal';
 import { Notification } from '../Notification/Notification';
 import { Popover } from '../Popover/Popover';
-import { Toast } from '../Toast/Toast';
+import { useDemoToast } from '../Toast/useDemoToast';
 import { Tooltip } from '../Tooltip/Tooltip';
 
 const meta: Meta = {
@@ -137,9 +137,9 @@ const PopoverBody = ({ title, children }: { title: string; children?: ReactNode 
 
 const PlaygroundDemo = () => {
     const [modalOpened, setModalOpened] = React.useState(false);
-    const [toastOpened, setToastOpened] = React.useState(false);
     const [notificationOpened, setNotificationOpened] = React.useState(false);
     const [backgroundClicks, setBackgroundClicks] = React.useState(0);
+    const { show: showToast } = useDemoToast();
 
     return (
         <Scenario
@@ -167,7 +167,10 @@ const PlaygroundDemo = () => {
                     Подсказка при наведении. Клик снаружи её не закрывает.
                 </Tooltip>
                 <Button onClick={() => setModalOpened(true)}>Открыть Modal</Button>
-                <Button view="secondary" onClick={() => setToastOpened(true)}>
+                <Button
+                    view="secondary"
+                    onClick={() => showToast('При наведении или фокусе таймер останавливается', { duration: 6000 })}
+                >
                     Показать Toast
                 </Button>
                 <Button view="secondary" onClick={() => setNotificationOpened(true)}>
@@ -203,14 +206,6 @@ const PlaygroundDemo = () => {
                 </p>
             </div>
 
-            <Toast
-                opened={toastOpened}
-                duration={8000}
-                onClose={() => setToastOpened(false)}
-                style={{ ...messageStyle, bottom: '1.25rem' }}
-            >
-                Toast: таймер останавливается при наведении или фокусе
-            </Toast>
             <Notification
                 opened={notificationOpened}
                 role="alert"
@@ -547,9 +542,9 @@ export const ModalFeatures: StoryObj = {
 };
 
 const MessagesDemo = () => {
-    const [toastOpened, setToastOpened] = React.useState(false);
     const [notificationOpened, setNotificationOpened] = React.useState(false);
     const [modalOpened, setModalOpened] = React.useState(false);
+    const { show: showToast } = useDemoToast();
 
     return (
         <Scenario
@@ -564,21 +559,17 @@ const MessagesDemo = () => {
             ]}
         >
             <div style={rowStyle}>
-                <Button onClick={() => setToastOpened(true)}>Показать Toast</Button>
+                <Button
+                    onClick={() => showToast('При наведении или фокусе таймер останавливается', { duration: 6000 })}
+                >
+                    Показать Toast
+                </Button>
                 <Button view="secondary" onClick={() => setNotificationOpened(true)}>
                     Показать Notification
                 </Button>
                 <Button onClick={() => setModalOpened(true)}>Открыть Modal</Button>
             </div>
 
-            <Toast
-                opened={toastOpened}
-                duration={6000}
-                onClose={() => setToastOpened(false)}
-                style={{ ...messageStyle, bottom: '1.25rem' }}
-            >
-                При наведении или фокусе таймер останавливается
-            </Toast>
             <Notification
                 opened={notificationOpened}
                 role="status"

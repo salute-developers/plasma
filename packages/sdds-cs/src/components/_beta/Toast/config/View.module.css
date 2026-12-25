@@ -1,0 +1,60 @@
+.solid,
+.coloredText,
+.tinted {
+    --sdds-core-toast-root-background-color: var(--surface-solid-card-brightness, #212629ff);
+    --sdds-core-toast-title-color: var(--text-primary, #fffffff5);
+    --sdds-core-toast-close-color: var(--text-accent, #0c9c0c);
+    --sdds-core-toast-close-focus-color: var(--surface-accent, #0c9c0c);
+}
+
+.default {
+    --sdds-core-toast-content-before-color: var(--text-primary, #fffffff5);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-primary, #ffffff99);
+    --sdds-core-toast-loader-end-color: var(--surface-solid-default, #f7f9fb);
+    --sdds-core_private-toast-tinted-background: var(--surface-solid-primary, #13181b);
+}
+
+.positive {
+    --sdds-core-toast-content-before-color: var(--text-positive, #1a9e32);
+    --sdds-core-toast-loader-start-color: transparent;
+    --sdds-core-toast-loader-end-color: var(--surface-positive, #1a9e32);
+    --sdds-core_private-toast-tinted-background: var(
+        --surface-positive-minor,
+        color-mix(in srgb, var(--surface-positive, #1a9e32) 20%, var(--surface-solid-primary, #13181b))
+    );
+}
+
+.warning {
+    --sdds-core-toast-content-before-color: var(--text-warning, #fa5f05);
+    --sdds-core-toast-loader-start-color: transparent;
+    --sdds-core-toast-loader-end-color: var(--surface-warning, #fa5f05);
+    --sdds-core_private-toast-tinted-background: var(--surface-warning-minor, #3d1d0a);
+}
+
+.negative {
+    --sdds-core-toast-content-before-color: var(--text-negative, #ff293e);
+    --sdds-core-toast-loader-start-color: transparent;
+    --sdds-core-toast-loader-end-color: var(--surface-negative, #ff293e);
+    --sdds-core_private-toast-tinted-background: var(--surface-negative-minor, #4a0d13);
+}
+
+.info {
+    --sdds-core-toast-content-before-color: var(--text-info, #118cdf);
+    --sdds-core-toast-loader-start-color: transparent;
+    --sdds-core-toast-loader-end-color: var(--surface-info, #118cdf);
+    --sdds-core_private-toast-tinted-background: var(--surface-info-minor, #0c283b);
+}
+
+.coloredText {
+    --sdds-core-toast-title-color: var(--sdds-core-toast-content-before-color);
+}
+
+.tinted {
+    --sdds-core-toast-root-background-color: var(--sdds-core_private-toast-tinted-background);
+}
+
+.solid :global(.sdds-core-toast-close:hover),
+.coloredText :global(.sdds-core-toast-close:hover),
+.tinted :global(.sdds-core-toast-close:hover) {
+    color: var(--text-accent-minor, #17d317);
+}

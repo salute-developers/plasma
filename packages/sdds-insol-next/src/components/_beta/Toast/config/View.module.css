@@ -1,0 +1,51 @@
+.solid,
+.coloredText,
+.tinted {
+    --sdds-core-toast-root-background-color: var(--surface-solid-card-brightness, #20282dff);
+    --sdds-core-toast-title-color: var(--text-primary, #fffffff5);
+    --sdds-core-toast-close-color: var(--text-secondary, #f2f5f88f);
+    --sdds-core-toast-close-focus-color: var(--surface-accent, #109c84ff);
+}
+
+.default {
+    --sdds-core-toast-content-before-color: var(--text-primary, #fffffff5);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-primary, #ffffff0f);
+    --sdds-core-toast-loader-end-color: var(--surface-solid-default, #f7f9fb);
+    --sdds-core_private-toast-tinted-background: var(--surface-solid-primary, #13181b);
+}
+
+.positive {
+    --sdds-core-toast-content-before-color: var(--text-positive, #29ccb1ff);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-positive, #109c8433);
+    --sdds-core-toast-loader-end-color: var(--surface-positive, #109c84ff);
+    --sdds-core_private-toast-tinted-background: var(--surface-positive-minor, #0a3d35ff);
+}
+
+.warning {
+    --sdds-core-toast-content-before-color: var(--text-warning, #ff7024);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-warning, #fa5f0533);
+    --sdds-core-toast-loader-end-color: var(--surface-warning, #fa5f05);
+    --sdds-core_private-toast-tinted-background: var(--surface-warning-minor, #3d1d0a);
+}
+
+.negative {
+    --sdds-core-toast-content-before-color: var(--text-negative, #ff3d51);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-negative, #ff293e33);
+    --sdds-core-toast-loader-end-color: var(--surface-negative, #ff293e);
+    --sdds-core_private-toast-tinted-background: var(--surface-negative-minor, #4a0d13);
+}
+
+.info {
+    --sdds-core-toast-content-before-color: var(--text-info, #166dc4ff);
+    --sdds-core-toast-loader-start-color: var(--surface-transparent-info, #166dc433);
+    --sdds-core-toast-loader-end-color: var(--surface-info, #166dc4ff);
+    --sdds-core_private-toast-tinted-background: var(--surface-info-minor, #10375eff);
+}
+
+.coloredText {
+    --sdds-core-toast-title-color: var(--sdds-core-toast-content-before-color);
+}
+
+.tinted {
+    --sdds-core-toast-root-background-color: var(--sdds-core_private-toast-tinted-background);
+}

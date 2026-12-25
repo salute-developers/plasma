@@ -1,0 +1,156 @@
+.stack {
+    position: fixed;
+    inset-inline: var(--sdds-core-toast-root-offset, 1rem);
+    display: flex;
+    gap: 0.5rem;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+
+.stack[data-managed='false'] {
+    z-index: var(--sdds-core-toast-root-z-index, 1000);
+}
+
+.stack[data-position='top'] {
+    inset-block-start: calc(var(--sdds-core-toast-root-offset, 1rem) + env(safe-area-inset-top, 0px));
+}
+
+.stack[data-position='bottom'] {
+    inset-block-end: calc(var(--sdds-core-toast-root-offset, 1rem) + env(safe-area-inset-bottom, 0px));
+    flex-direction: column-reverse;
+}
+
+.item {
+    max-inline-size: 100%;
+    pointer-events: auto;
+}
+
+.root {
+    inline-size: max-content;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--sdds-core-toast-close-gap);
+    padding-inline: var(--sdds-core-toast-root-padding-inline);
+    padding-block: var(--sdds-core-toast-root-padding-block);
+    border-radius: var(--sdds-core-toast-root-border-radius);
+    background: var(--sdds-core-toast-root-background-color);
+    color: var(--sdds-core-toast-title-color, inherit);
+}
+
+.root[data-shape='pilled'] {
+    border-radius: var(--sdds-core-toast-root-pilled-border-radius);
+}
+
+.root[data-shadow='true'] {
+    box-shadow: var(--sdds-core-toast-root-shadow);
+}
+
+.root[data-closing='true'] {
+    pointer-events: none;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    gap: var(--sdds-core-toast-content-before-gap);
+    padding-inline: var(--sdds-core-toast-content-padding-inline);
+}
+
+.contentBefore {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--sdds-core-toast-content-before-size);
+    block-size: var(--sdds-core-toast-content-before-size);
+    color: var(--sdds-core-toast-content-before-color, currentColor);
+}
+
+.contentBefore > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.title {
+    min-inline-size: 0;
+    padding-inline: var(--sdds-core-toast-title-padding-inline);
+    overflow-wrap: anywhere;
+
+    font-family: var(--sdds-core-toast-title-font-family);
+    font-size: var(--sdds-core-toast-title-font-size);
+    font-style: var(--sdds-core-toast-title-font-style);
+    font-weight: var(--sdds-core-toast-title-font-weight);
+    letter-spacing: var(--sdds-core-toast-title-letter-spacing);
+    line-height: var(--sdds-core-toast-title-line-height);
+}
+
+.close {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sdds-core-toast-close-color, currentColor);
+    cursor: pointer;
+}
+
+.closeIcon {
+    display: block;
+    inline-size: var(--sdds-core-toast-close-icon-size, 1.5rem);
+    block-size: var(--sdds-core-toast-close-icon-size, 1.5rem);
+}
+
+.close::before {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    inline-size: max(100%, 1.5rem);
+    block-size: max(100%, 1.5rem);
+    border-radius: 0.25rem;
+}
+
+.close:focus-visible {
+    outline: none;
+}
+
+.close:focus-visible::before {
+    outline: 0.125rem solid var(--sdds-core-toast-close-focus-color, currentColor);
+}
+
+.loader {
+    inline-size: var(--sdds-core-toast-loader-size);
+    block-size: var(--sdds-core-toast-loader-size);
+    border-radius: 50%;
+    background: conic-gradient(
+        from 90deg,
+        var(--sdds-core-toast-loader-start-color, transparent),
+        var(--sdds-core-toast-loader-end-color, currentColor)
+    );
+    mask-image: radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--sdds-core-toast-loader-thickness)),
+        black calc(100% - var(--sdds-core-toast-loader-thickness) + 0.5px)
+    );
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader {
+        animation: none;
+    }
+}

@@ -1,0 +1,51 @@
+.solid,
+.coloredText,
+.tinted {
+    --sdds-core-toast-root-background-color: var(--inverse-surface-solid-card-brightness, #ffffffff);
+    --sdds-core-toast-title-color: var(--inverse-text-primary, #080808f5);
+    --sdds-core-toast-close-color: var(--inverse-text-secondary, #0808088f);
+    --sdds-core-toast-close-focus-color: var(--inverse-surface-accent, #122654ff);
+}
+
+.default {
+    --sdds-core-toast-content-before-color: var(--inverse-text-primary, #080808f5);
+    --sdds-core-toast-loader-start-color: var(--inverse-surface-transparent-primary, #0808080d);
+    --sdds-core-toast-loader-end-color: var(--inverse-surface-solid-default, #122654ff);
+    --sdds-core_private-toast-tinted-background: var(--inverse-surface-solid-primary, #f2f2f2ff);
+}
+
+.positive {
+    --sdds-core-toast-content-before-color: var(--inverse-text-positive, #1a9e32);
+    --sdds-core-toast-loader-start-color: var(--inverse-surface-transparent-positive, #1a9e321f);
+    --sdds-core-toast-loader-end-color: var(--inverse-surface-positive, #1a9e32);
+    --sdds-core_private-toast-tinted-background: var(--inverse-surface-positive-minor, #9efaaf);
+}
+
+.warning {
+    --sdds-core-toast-content-before-color: var(--inverse-text-warning, #fa5f05);
+    --sdds-core-toast-loader-start-color: var(--inverse-surface-transparent-warning, #fa5f051f);
+    --sdds-core-toast-loader-end-color: var(--inverse-surface-warning, #fa5f05);
+    --sdds-core_private-toast-tinted-background: var(--inverse-surface-warning-minor, #fee2d2);
+}
+
+.negative {
+    --sdds-core-toast-content-before-color: var(--inverse-text-negative, #f31b31);
+    --sdds-core-toast-loader-start-color: var(--inverse-surface-transparent-negative, #ff293e1f);
+    --sdds-core-toast-loader-end-color: var(--inverse-surface-negative, #ff293e);
+    --sdds-core_private-toast-tinted-background: var(--inverse-surface-negative-minor, #ffe0e3);
+}
+
+.info {
+    --sdds-core-toast-content-before-color: var(--inverse-text-info, #2a72f8);
+    --sdds-core-toast-loader-start-color: var(--inverse-surface-transparent-info, #2a72f81f);
+    --sdds-core-toast-loader-end-color: var(--inverse-surface-info, #3f81fd);
+    --sdds-core_private-toast-tinted-background: var(--inverse-surface-info-minor, #dee9ff);
+}
+
+.coloredText {
+    --sdds-core-toast-title-color: var(--sdds-core-toast-content-before-color);
+}
+
+.tinted {
+    --sdds-core-toast-root-background-color: var(--sdds-core_private-toast-tinted-background);
+}

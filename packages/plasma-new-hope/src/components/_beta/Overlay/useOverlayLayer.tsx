@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { safeUseId } from '../../../utils/react';
 
-import { useOverlayContext } from './OverlayProvider';
+import { useOverlayContext } from './OverlayContext';
 import { acquireModalIsolation } from './modalIsolation';
 import type { ModalIsolation } from './modalIsolation';
 import { acquirePageScrollLock, releasePageScrollLock } from './pageScrollLock';
