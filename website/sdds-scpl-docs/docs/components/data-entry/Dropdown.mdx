@@ -1,0 +1,536 @@
+---
+id: dropdown
+slug: /components/dropdown
+title: Dropdown
+description: "Выпадающее многоуровневое меню со списком действий."
+---
+
+import { PropsTable, Description } from '@site/src/components';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Dropdown
+Выпадающий многоуровневый список.
+
+<Description name="Dropdown" />
+
+## Использование
+Обязательным параметром является только массив `items`.
+Внутри items может быть такой же вложенный массив items.
+
+Формат следующий:
+
+```tsx
+type ItemOption = {
+    /**
+     *  Значение у item.
+     */
+    value: string | number;
+    /**
+     * Label у item.
+     */
+    label: string;
+    /**
+     * Сторона открытия вложенного выпадающего списка относительно текущего элемента.
+     * Значения `top`, `bottom`, `left` и `right` устарели (deprecated) и будут удалены.
+     */
+    placement?: DropdownPlacement;
+    /**
+     * Список дочерних items.
+     */
+    items?: ItemOption[];
+    /**
+     * Слот в начале дочернего выпадающего списка.
+     */
+    beforeList?: ReactNode;
+    /**
+     * Item не активен.
+     */
+    disabled?: boolean;
+    /**
+     * Слот для контента слева.
+     */
+    contentLeft?: ReactNode;
+    /**
+     * Слот для контента справа.
+     */
+    contentRight?: ReactNode;
+    /**
+     * Отобразить ли разделитель до элемента.
+     */
+    dividerBefore?: boolean;
+    /**
+     * Отобразить ли разделитель после элемента.
+     */
+    dividerAfter?: boolean;
+    /**
+     * Classname для item.
+     */
+    className?: string;
+    /**
+     * Способ открытия дочернего списка.
+     */
+    trigger?: DropdownTrigger;
+    /**
+     * Максимальная высота дочернего выпадающего списка.
+     */
+    listMaxHeight?: CSSProperties['height'];
+    /**
+     * Скрытие элемента, а также всех его дочерних элементов.
+     */
+    hidden?: boolean;
+};
+```
+
+Параметр `flip` (по умолчанию `true`) включает коррекцию стороны открытия, если список не помещается в экран. При `flip={false}` список остаётся на стороне, заданной через `placement`.
+
+## Примеры
+
+<Tabs>
+    <TabItem value="default" label="Default" default>
+        ```tsx live
+        import React from 'react';
+        import { Button, Dropdown } from '@salutejs/sdds-scpl';
+
+        export function App() {
+            const items = [
+                {
+                    value: 'north_america',
+                    label: 'Северная Америка',
+                },
+                {
+                    value: 'south_america',
+                    label: 'Южная Америка',
+                    items: [
+                        {
+                            value: 'brazil',
+                            label: 'Бразилия',
+                            items: [
+                                {
+                                    value: 'rio_de_janeiro',
+                                    label: 'Рио-де-Жанейро',
+                                },
+                                {
+                                    value: 'sao_paulo',
+                                    label: 'Сан-Паулу',
+                                },
+                            ],
+                        },
+                        {
+                            value: 'argentina',
+                            label: 'Аргентина',
+                        },
+                    ],
+                },
+            ];
+
+            return (
+                <div style={{ height:"300px" }}>
+                    <Dropdown
+                        items={items}
+                    >
+                        <Button text="Список стран" />
+                    </Dropdown>
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+
+    <TabItem value="size" label="Size">
+        Размер `Dropdown` задается с помощью свойства `size`.<br />
+        Возможные значения свойства: `"xl"`, `"l"`, `"m"`, `"s"` или `"xs"`.
+
+        ```tsx live
+        import React from 'react';
+        import { Button, Dropdown } from '@salutejs/sdds-scpl';
+
+        export function App() {
+            const items = [
+                {
+                    value: 'north_america',
+                    label: 'Северная Америка',
+                },
+                {
+                    value: 'south_america',
+                    label: 'Южная Америка',
+                    items: [
+                        {
+                            value: 'brazil',
+                            label: 'Бразилия',
+                            items: [
+                                {
+                                    value: 'rio_de_janeiro',
+                                    label: 'Рио-де-Жанейро',
+                                },
+                                {
+                                    value: 'sao_paulo',
+                                    label: 'Сан-Паулу',
+                                },
+                            ],
+                        },
+                        {
+                            value: 'argentina',
+                            label: 'Аргентина',
+                        },
+                    ],
+                },
+            ];
+
+            return (
+                <div style={{ height: "300px", display: "flex", gap: "50px" }}>
+                    <Dropdown
+                        items={items}
+                        size="xl"
+                    >
+                        <Button text="Список стран" />
+                    </Dropdown>
+
+                    <Dropdown
+                        items={items}
+                        size="l"
+                    >
+                        <Button text="Список стран" />
+                    </Dropdown>
+
+                    <Dropdown
+                        items={items}
+                        size="m" // default
+                    >
+                        <Button text="Список стран" />
+                    </Dropdown>
+
+                    <Dropdown
+                        items={items}
+                        size="s"
+                    >
+                        <Button text="Список стран" />
+                    </Dropdown>
+
+                    <Dropdown
+                        items={items}
+                        size="xs"
+                    >
+                        <Button text="Список стран" />
+                    </Dropdown>
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+
+    <TabItem value="placement" label="Placement">
+        Параметр `placement` может принимать следующие значения : `"top-start"`, `"top-center"`, `"top-end"`, `"right-start"`, `"right-center"`, `"right-end"`, `"bottom-start"`, `"bottom-center"`, `"bottom-end"`, `"left-start"`, `"left-center"`, `"left-end"`, `"auto"`.<br />
+        Default value для placement - `"bottom-start"`.<br />
+        :::warning
+        Значения `"top"`, `"bottom"`, `"left"` и `"right"` устарели (**deprecated**) и будут удалены. Используйте `"top-start"`, `"bottom-start"`, `"left-start"` и `"right-start"`.
+        :::
+
+        ```tsx live
+        import React from 'react';
+        import { Button, Dropdown } from '@salutejs/sdds-scpl';
+
+        export function App() {
+            const items = [
+                { value: 'north_america', label: 'Северная Америка' },
+                { value: 'south_america', label: 'Южная Америка' },
+            ];
+            const buttonStyle = { width: '200px' };
+
+            return (
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "32px", width: "fit-content", margin: "0 auto", padding: "160px" }}>
+                    <div style={{ display: "flex", gap: "16px" }}>
+                        <Dropdown items={items} placement="top-start" listWidth="140px">
+                            <Button text="top-start" style={buttonStyle} />
+                        </Dropdown>
+                        <Dropdown items={items} placement="top-center" listWidth="140px">
+                            <Button text="top-center" style={buttonStyle} />
+                        </Dropdown>
+                        <Dropdown items={items} placement="top-end" listWidth="140px">
+                            <Button text="top-end" style={buttonStyle} />
+                        </Dropdown>
+                    </div>
+
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", alignSelf: "stretch" }}>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                            <Dropdown items={items} placement="left-start" listWidth="140px">
+                                <Button text="left-start" style={buttonStyle} />
+                            </Dropdown>
+                            <Dropdown items={items} placement="left-center" listWidth="140px">
+                                <Button text="left-center" style={buttonStyle} />
+                            </Dropdown>
+                            <Dropdown items={items} placement="left-end" listWidth="140px">
+                                <Button text="left-end" style={buttonStyle} />
+                            </Dropdown>
+                        </div>
+                        <Dropdown items={items} placement="auto" listWidth="140px">
+                            <Button text="auto" style={buttonStyle} />
+                        </Dropdown>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                            <Dropdown items={items} placement="right-start" listWidth="140px">
+                                <Button text="right-start" style={buttonStyle} />
+                            </Dropdown>
+                            <Dropdown items={items} placement="right-center" listWidth="140px">
+                                <Button text="right-center" style={buttonStyle} />
+                            </Dropdown>
+                            <Dropdown items={items} placement="right-end" listWidth="140px">
+                                <Button text="right-end" style={buttonStyle} />
+                            </Dropdown>
+                        </div>
+                    </div>
+
+                    <div style={{ display: "flex", gap: "16px" }}>
+                        <Dropdown items={items} placement="bottom-start" listWidth="140px">
+                            <Button text="bottom-start" style={buttonStyle} />
+                        </Dropdown>
+                        <Dropdown items={items} placement="bottom-center" listWidth="140px">
+                            <Button text="bottom-center" style={buttonStyle} />
+                        </Dropdown>
+                        <Dropdown items={items} placement="bottom-end" listWidth="140px">
+                            <Button text="bottom-end" style={buttonStyle} />
+                        </Dropdown>
+                    </div>
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+
+
+    <TabItem value="trigger" label="Trigger">
+        Параметр `trigger` принимает строку: `"click"`, `"hover"` или `"longPress"`.<br />
+        Default value - `"click"`.<br />
+
+        При `"longPress"` список открывается после удержания нажатия на target.<br />
+        Время удержания задаётся свойством `longPressDelay` в миллисекундах, по умолчанию `500`.<br />
+        Вложенные списки наследуют `trigger` и `longPressDelay`; для отдельного пункта способ открытия можно задать через `item.trigger`.
+
+        ```tsx live
+        import React from 'react';
+        import { Button, Dropdown } from '@salutejs/sdds-scpl';
+
+        export function App() {
+            const items = [
+                {
+                    value: 'north_america',
+                    label: 'Северная Америка',
+                },
+                {
+                    value: 'south_america',
+                    label: 'Южная Америка',
+                    items: [
+                        {
+                            value: 'brazil',
+                            label: 'Бразилия',
+                            items: [
+                                {
+                                    value: 'rio_de_janeiro',
+                                    label: 'Рио-де-Жанейро',
+                                },
+                                {
+                                    value: 'sao_paulo',
+                                    label: 'Сан-Паулу',
+                                },
+                            ],
+                        },
+                        {
+                            value: 'argentina',
+                            label: 'Аргентина',
+                        },
+                    ],
+                },
+            ];
+
+            return (
+                <div style={{ height: "300px", display: "flex", gap: "50px" }}>
+                    <Dropdown
+                        items={items}
+                        trigger="hover"
+                    >
+                        <Button text="Hover" />
+                    </Dropdown>
+
+                    <Dropdown
+                        items={items}
+                        trigger="longPress"
+                        longPressDelay={700}
+                    >
+                        <Button text="Long press" />
+                    </Dropdown>
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+
+    <TabItem value="portal" label="Portal">
+        Иногда возникает необходимость вынесения выпадающего списка на уровни выше в DOM. К примеру, когда у родительского блока имеется scroll, и список будет обрезаться, чего хотелось бы избежать.\
+        Для такой реализации имеется пропс `portal`, который принимает либо `ref` либо `id` html-тега.
+
+        ```tsx live
+        import React, { useRef } from 'react';
+        import { Dropdown } from '@salutejs/sdds-scpl';
+
+        export function App() {
+            const items = [
+                {
+                    value: 'north_america',
+                    label: 'Северная Америка',
+                },
+                {
+                    value: 'south_america',
+                    label: 'Южная Америка',
+                    items: [
+                        {
+                            value: 'brazil',
+                            label: 'Бразилия',
+                            items: [
+                                {
+                                    value: 'rio_de_janeiro',
+                                    label: 'Рио-де-Жанейро',
+                                },
+                                {
+                                    value: 'sao_paulo',
+                                    label: 'Сан-Паулу',
+                                },
+                            ],
+                        },
+                        {
+                            value: 'argentina',
+                            label: 'Аргентина',
+                        },
+                    ],
+                },
+            ];
+
+            const ref = useRef(null)
+
+            return (
+                <div style={{ position: "relative", height: "300px" }} ref={ref}>
+                    <Dropdown items={items} portal={ref}>
+                        <Button text="Список стран" />
+                    </Dropdown>
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+    <TabItem value="slots" label="beforeList / afterList">
+        `beforeList` и `afterList` добавляют контент в начало и конец списка.
+
+        :::note
+        Слоты закреплены: скроллится только список, `listMaxHeight` ограничивает его, а не весь попап.
+        :::
+
+        ```tsx live
+        import React, { useState } from 'react';
+        import { BodyXS, Button, Divider, Dropdown, TabItem, Tabs } from '@salutejs/sdds-scpl';
+
+        export function App() {
+            const regions = [
+                {
+                    value: 'europe',
+                    label: 'Европа',
+                    items: [
+                        {
+                            value: 'germany',
+                            label: 'Германия',
+                            items: [
+                                { value: 'berlin', label: 'Берлин' },
+                                { value: 'munich', label: 'Мюнхен' },
+                            ],
+                        },
+                        { value: 'france', label: 'Франция' },
+                        { value: 'italy', label: 'Италия' },
+                    ],
+                },
+                {
+                    value: 'america',
+                    label: 'Америка',
+                    items: [
+                        {
+                            value: 'brazil',
+                            label: 'Бразилия',
+                            items: [
+                                { value: 'rio_de_janeiro', label: 'Рио-де-Жанейро' },
+                                { value: 'sao_paulo', label: 'Сан-Паулу' },
+                            ],
+                        },
+                        { value: 'argentina', label: 'Аргентина' },
+                    ],
+                },
+                {
+                    value: 'asia',
+                    label: 'Азия',
+                    items: [
+                        { value: 'japan', label: 'Япония' },
+                        { value: 'china', label: 'Китай' },
+                        { value: 'thailand', label: 'Таиланд' },
+                    ],
+                },
+            ];
+
+            const [regionIndex, setRegionIndex] = useState(0);
+            const [selected, setSelected] = useState(null);
+
+            const region = regions[regionIndex];
+
+            return (
+                <div style={{ height:"340px" }}>
+                    <Dropdown
+                        items={region.items}
+                        listWidth="20rem"
+                        onItemSelect={(item) => setSelected(item)}
+                        beforeList={
+                            <Tabs view="filled" size="xs" stretch>
+                                {regions.map((item, index) => (
+                                    <TabItem
+                                        key={item.value}
+                                        view="secondary"
+                                        size="xs"
+                                        tabIndex={0}
+                                        selected={index === regionIndex}
+                                        onClick={() => setRegionIndex(index)}
+                                    >
+                                        {item.label}
+                                    </TabItem>
+                                ))}
+                            </Tabs>
+                        }
+                        afterList={
+                            <>
+                                <Divider />
+                                <BodyXS style={{ padding: '0.5rem 0.75rem', color: 'var(--text-secondary)' }}>
+                                    {`Направлений в разделе: ${region.items.length}`}
+                                </BodyXS>
+                            </>
+                        }
+                    >
+                        <Button text={selected ? selected.label : 'Куда летим?'} />
+                    </Dropdown>
+                </div>
+            );
+        }
+        ```
+    </TabItem>
+</Tabs>
+
+## Клавиатурная навигация
+
+Данный компонент соответствует требования W3C: [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) и частично [TreeView](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/).
+
+- `Tab` - закрывает Dropdown. Перемещает фокус на следующий элемент на странице;
+- `Enter` - открывает/закрывает Dropdown. Если на элементе - выбирает его;
+- `Space` - открывает/закрывает Dropdown. Если на элементе - выбирает его;
+- `Home` - открывает Dropdown и перемещает фокус на первый элемент;
+- `End` - открывает Dropdown и перемещает фокус на последний элемент;
+- `PageUp` - перемещает фокус на 10 элементов выше либо в начало списка;
+- `PageDown` - перемещает фокус на 10 элементов ниже либо в конце списка;
+- `ArrowUp` - открывает Dropdown и перемещает фокус на первый элемент. Перемещает фокус на один элемент выше;
+- `ArrowDown` - открывает Dropdown и перемещает фокус на первый элемент. Перемещает фокус на один элемент ниже;
+- `ArrowRight` - если фокус на элементе вложенного списка - открывает его и перемещает фокус на первый элемент;
+- `ArrowLeft` - закрывает текущий список и перемещает фокус на предыдущий;
+
+## API
+
+<PropsTable name="Dropdown" />

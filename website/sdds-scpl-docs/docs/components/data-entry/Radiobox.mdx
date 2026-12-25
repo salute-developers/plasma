@@ -1,0 +1,85 @@
+---
+id: radiobox
+slug: /components/radiobox
+title: Radiobox
+description: "Радиокнопка — выбор одного значения из группы."
+---
+
+import { PropsTable, Description } from '@site/src/components';
+
+# Radiobox
+<Description name="Radiobox" />
+
+:::caution Устаревшие значения для свойства view
+Актуальным значением для свойства `view` - является `accent`.
+
+Все остальные значения `deprecated` и будут удалены в ближайшее время!
+:::
+
+## Использование
+Компонент `Radiobox` может содержать лейбл и описание.
+По умолчанию, контент внутри лейбла и описания многострочный. Для того, чтобы стал однострочным, необходимо использовать свойство `singleLine`(по умолчанию `false`).
+
+```tsx live
+import React from 'react';
+import { Radiobox } from '@salutejs/sdds-scpl';
+
+export function App() {
+    return (
+        <Radiobox label="Радиокнопка" description="Описание" defaultChecked />
+    );
+}
+```
+
+## Группа радиокнопок
+Компоненты `Radiobox` следует объединять в `RadioGroup`
+```tsx live
+<RadioGroup aria-labelledby="radiogroup-title-id">
+    <H3 id="radiogroup-title-id">Заголовок</H3>
+    <Radiobox name="radio-1" label="Радиокнопка 1" description="Описание 1" defaultChecked />
+    <Radiobox name="radio-1" label="Радиокнопка 2" description="Описание 2" />
+</RadioGroup>
+```
+
+### Группа радиокнопок на List
+
+Для группы радиокнопок используйте `List` и `ListItem`.
+
+```tsx live
+import { useState } from 'react';
+import { List, ListItem, Radiobox } from '@salutejs/sdds-scpl';
+
+export function App() {
+    const items = [
+        { value: 'russian', label: 'Русский', description: 'Родной язык для 150 млн человек' },
+        { value: 'english', label: 'Английский', description: 'Самый распространённый язык в мире' },
+        { value: 'french', label: 'Французский' },
+        { value: 'chinese', label: 'Китайский' },
+    ];
+
+    const [value, setValue] = useState('russian');
+
+    const onChange = (nextValue) => () => setValue(nextValue);
+
+    return (
+        <List role="radiogroup" aria-label="Язык" variant="tight">
+            {items.map((item) => (
+                <ListItem key={item.value} tabIndex={-1}>
+                    <Radiobox
+                        name="language"
+                        value={item.value}
+                        label={item.label}
+                        description={item.description}
+                        checked={value === item.value}
+                        onChange={onChange(item.value)}
+                    />
+                </ListItem>
+            ))}
+        </List>
+    );
+}
+```
+
+## API
+
+<PropsTable name="Radiobox" exclude={['css', 'focused', 'readOnly']} include={['defaultChecked']} />

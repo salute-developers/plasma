@@ -1,0 +1,36 @@
+---
+id: avatarGroup
+slug: /components/avatarGroup
+title: AvatarGroup
+description: "Группа аватаров с наложением друг на друга."
+---
+
+import { PropsTable, Description } from '@site/src/components';
+
+# AvatarGroup
+<Description name="AvatarGroup" />
+
+AvatarGroup это обертка для Avatar. Принимает в себя группу из аватаров.
+
+```tsx live
+import React from 'react';
+import { Avatar, AvatarGroup } from '@salutejs/sdds-scpl';
+
+export function App() {
+    return (
+        <div>
+            <AvatarGroup>
+                {Array(5)
+                    .fill(true)
+                    .map(() => (
+                        <Avatar size="xxl" url="https://avatars.githubusercontent.com/u/1813468?v=4" />
+                    ))}
+            </AvatarGroup>
+        </div>
+    );
+}
+```
+
+## API
+
+<PropsTable name="AvatarGroup" exclude={['css']} />
