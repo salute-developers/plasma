@@ -1,7 +1,15 @@
 import styled from 'styled-components';
-import { segmentTokens } from '@salutejs/plasma-new-hope/styled-components';
+import { segmentTokens, bodyXS } from '@salutejs/plasma-new-hope/styled-components';
+import {
+    bodyM,
+    textParagraph,
+    textParagraphActive,
+    textParagraphHover,
+    textSecondary,
+    textSecondaryActive,
+    textTertiary,
+} from '@sddsjs/plasma_b2c';
 
-import { bodyXS } from '../../../tokens';
 import { AccordionItem } from '../../Accordion';
 import { SegmentItem } from '../../Segment/Segment';
 
@@ -22,7 +30,7 @@ export const SubthemeSwitcher = styled.div`
         top: 50%;
         transform: translate(-100%, -50%);
         left: -0.75rem;
-        color: var(--text-tertiary);
+        color: ${textTertiary};
 
         ${bodyXS};
     }
@@ -38,20 +46,20 @@ export const AccordionInfo = styled.div`
     grid-template-columns: 16.75rem 9.938rem 2.375rem 3.813rem 9.313rem;
     grid-column-gap: 1.5rem;
 
-    font-family: var(--plasma-typo-body-m-font-family);
-    font-size: var(--plasma-typo-body-m-font-size);
-    font-style: var(--plasma-typo-body-m-font-style);
-    font-weight: var(--plasma-typo-body-m-font-weight);
-    letter-spacing: var(--plasma-typo-body-m-letter-spacing);
-    line-height: var(--plasma-typo-body-m-line-height);
+    font-family: ${bodyM.fontFamily};
+    font-size: ${bodyM.fontSize};
+    font-style: ${bodyM.fontStyle};
+    font-weight: ${bodyM.fontWeight};
+    letter-spacing: ${bodyM.letterSpacing};
+    line-height: ${bodyM.lineHeight};
 `;
 
 export const Subcategory = styled.div`
-    color: var(--text-secondary);
+    color: ${textSecondary};
 `;
 
 export const ColumnTitle = styled.div`
-    color: var(--text-tertiary);
+    color: ${textTertiary};
     transition: opacity 0.2s;
 
     &.color {
@@ -73,7 +81,7 @@ export const StyledAccordionItem = styled(AccordionItem)`
     width: 50.375rem;
 
     div > div > div > svg {
-        color: var(--text-secondary);
+        color: ${textSecondary};
     }
 
     .accordion-item-body {
@@ -121,12 +129,12 @@ export const StateDataWrapper = styled.div`
 `;
 
 export const OpacityPart = styled.span`
-    color: var(--text-secondary);
+    color: ${textSecondary};
     padding-left: 0.125rem;
 `;
 
 export const TokenInfo = styled.div`
-    color: var(--text-paragraph);
+    color: ${textParagraph};
 
     cursor: default;
 
@@ -149,31 +157,31 @@ export const TokenInfo = styled.div`
     }
 
     &:not(.no-interaction):hover {
-        color: var(--text-paragraph-hover);
+        color: ${textParagraphHover};
 
         ${OpacityPart} {
-            color: var(--text-paragraph-hover);
+            color: ${textParagraphHover};
         }
     }
 
     &:not(.no-interaction):active {
-        color: var(--text-paragraph-active);
+        color: ${textParagraphActive};
 
         ${OpacityPart} {
-            color: var(--text-secondary-active);
+            color: ${textSecondaryActive};
         }
     }
 
     &.state {
         padding-left: 1.5rem;
-        color: var(--text-secondary);
+        color: ${textSecondary};
 
         &:hover {
-            color: var(--text-secondary);
+            color: ${textSecondary};
         }
 
         &:active {
-            color: var(--text-secondary-active);
+            color: ${textSecondaryActive};
         }
     }
 `;

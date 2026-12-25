@@ -1,8 +1,7 @@
 import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_b2c__dark, plasma_b2c__light } from '@salutejs/plasma-themes/es/themes';
-import { InSpacingDecorator, getGroupedSpacingTokens } from '@salutejs/plasma-sb-utils';
-import type { GroupedNumberTokens } from '@salutejs/plasma-sb-utils';
+import { plasma_b2c_default__dark, plasma_b2c_default__light } from '@sddsjs/plasma_b2c';
+import { InSpacingDecorator, getGroupedCornerRadiusTokens } from '@salutejs/plasma-sb-utils';
 
 import { ToastProvider, useToast } from '../../Toast/Toast';
 import type { ShowToastArgs } from '../../Toast';
@@ -17,19 +16,23 @@ import {
 } from './NumberTokens.styles';
 
 const meta: Meta = {
-    title: 'Tokens/Spacing',
+    title: 'Tokens/Corner Radius',
     decorators: [InSpacingDecorator],
 };
 
 export default meta;
 
-const themes: Record<string, GroupedNumberTokens> = {
-    light: getGroupedSpacingTokens(plasma_b2c__light[0]),
-    dark: getGroupedSpacingTokens(plasma_b2c__dark[0]),
+const getThemes = (theme) => {
+    switch (theme) {
+        case 'light':
+            return getGroupedCornerRadiusTokens(plasma_b2c_default__light[0]);
+        default:
+            return getGroupedCornerRadiusTokens(plasma_b2c_default__dark[0]);
+    }
 };
 
 const StoryDemo = ({ context }) => {
-    const groupedTokens = themes[context.globals.theme];
+    const groupedTokens = getThemes(context.globals.theme);
     const { showToast } = useToast();
     const toastData = {
         view: 'default',
@@ -64,7 +67,7 @@ const StoryDemo = ({ context }) => {
 
     return (
         <TokensWrapper>
-            <TokensTitle>Spacing</TokensTitle>
+            <TokensTitle>CornerRadius</TokensTitle>
             <TokensDataWrapper>
                 <TokenDataHeader>
                     <TokenInfo>Token/</TokenInfo>

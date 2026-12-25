@@ -21,9 +21,8 @@ var sdds_cs_1 = require("@sddsjs/sdds_cs");
 var sdds_os_1 = require("@sddsjs/sdds_os");
 var sdds_finai_1 = require("@sddsjs/sdds_finai");
 var plasma_web_1 = require("@sddsjs/plasma_web");
+var plasma_b2c_1 = require("@sddsjs/plasma_b2c");
 var sdds_netology_1 = require("@sddsjs/sdds_netology");
-var themes_1 = require("@salutejs/plasma-tokens-b2c/themes");
-var plasma_typo_1 = require("@salutejs/plasma-typo");
 var ThemeGIGA = (0, styled_components_1.createGlobalStyle)(plasma_giga_1.plasma_giga_default__light);
 var ThemeCS = (0, styled_components_1.createGlobalStyle)(sdds_cs_1.sdds_cs_default__light);
 var ThemeINSOL = (0, styled_components_1.createGlobalStyle)(sdds_themes_1.sdds_insol__light);
@@ -38,9 +37,7 @@ var ThemeFINAI = (0, styled_components_1.createGlobalStyle)(sdds_finai_1.sdds_fi
 var ThemeDFA = (0, styled_components_1.createGlobalStyle)(sdds_dfa_1.sdds_dfa_default__light);
 var ThemeWEB = (0, styled_components_1.createGlobalStyle)(plasma_web_1.plasma_web_default__light);
 var ThemeHOMEDS = (0, styled_components_1.createGlobalStyle)(plasma_homeds_1.plasma_homeds_default__light);
-var StandardTypoStyle = (0, styled_components_1.createGlobalStyle)(plasma_typo_1.standard);
-var CompatibleTypoStyle = (0, styled_components_1.createGlobalStyle)(plasma_typo_1.compatible);
-var ColorB2CStyle = (0, styled_components_1.createGlobalStyle)(themes_1.dark);
+var ThemeB2C = (0, styled_components_1.createGlobalStyle)(plasma_b2c_1.plasma_b2c_default__dark);
 var themes = {
     'plasma-giga': react_1.default.createElement(ThemeGIGA, null),
     'sdds-cs': react_1.default.createElement(ThemeCS, null),
@@ -49,6 +46,7 @@ var themes = {
     'sdds-netology': react_1.default.createElement(ThemeNETOLOGY, null),
     'sdds-bizcom': react_1.default.createElement(ThemeBIZCOM, null),
     'plasma-web': react_1.default.createElement(ThemeWEB, null),
+    'plasma-b2c': react_1.default.createElement(ThemeB2C, null),
     'sdds-serv': react_1.default.createElement(ThemeSERV, null),
     'sdds-scan': react_1.default.createElement(ThemeSCAN, null),
     'sdds-os': react_1.default.createElement(ThemeOS, null),
@@ -58,17 +56,11 @@ var themes = {
     'plasma-homeds': react_1.default.createElement(ThemeHOMEDS, null),
 };
 var isTestPackageSupported = function (packageName) {
-    return packageName === 'plasma-b2c' || Object.prototype.hasOwnProperty.call(themes, packageName);
+    return Object.prototype.hasOwnProperty.call(themes, packageName);
 };
 exports.isTestPackageSupported = isTestPackageSupported;
 var TestTheme = function (_a) {
     var packageName = _a.packageName;
-    if (packageName === 'plasma-b2c') {
-        return (react_1.default.createElement(react_1.default.Fragment, null,
-            react_1.default.createElement(StandardTypoStyle, null),
-            react_1.default.createElement(CompatibleTypoStyle, null),
-            react_1.default.createElement(ColorB2CStyle, null)));
-    }
     return themes[packageName] || null;
 };
 exports.TestTheme = TestTheme;

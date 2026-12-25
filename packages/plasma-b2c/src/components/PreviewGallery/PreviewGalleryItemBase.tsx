@@ -2,6 +2,13 @@ import React, { memo } from 'react';
 import styled, { css } from 'styled-components';
 import { plasmaCore } from '@salutejs/plasma-new-hope/styled-components';
 import { IconDone, IconDrag } from '@salutejs/plasma-icons';
+import {
+    onDarkTextPrimary,
+    onDarkTextSecondary,
+    onDarkTextTertiary,
+    textAccent,
+    textNegative,
+} from '@sddsjs/plasma_b2c';
 
 import { AddionalItemProps, StatusType, TooltipItem } from './types';
 
@@ -29,19 +36,19 @@ export const buttonMixin = (vPosition: 'left' | 'right', bgColor: string, color:
 `;
 
 export const StyledSelectButton = styled.button`
-    ${buttonMixin('left', 'var(--text-accent)', 'var(--on-dark-text-primary)')};
+    ${buttonMixin('left', textAccent, onDarkTextPrimary)}
 `;
 
 export const StyledTrashButton = styled.button`
-    ${buttonMixin('right', 'var(--text-negative)', 'var(--on-dark-text-secondary)')};
+    ${buttonMixin('right', textNegative, onDarkTextSecondary)}
 
     &:hover {
-        color: var(--on-dark-text-primary);
+        color: ${onDarkTextPrimary};
     }
 `;
 
 export const StyledIconDrag: typeof IconDrag = styled(IconDrag)`
-    ${buttonMixin('left', 'transparent', 'var(--on-dark-text-primary)')};
+    ${buttonMixin('left', 'transparent', onDarkTextPrimary)}
 
     svg {
         opacity: 0.24;
@@ -55,7 +62,7 @@ export const StyledCaption: styledCaption = styled(Footnote2)`
     position: absolute;
     left: 0.625rem;
     bottom: 0.5rem;
-    color: var(--on-dark-text-tertiary);
+    color: ${onDarkTextTertiary};
 `;
 
 export const StyledItem = styled.div<{ width?: string }>`

@@ -5,6 +5,7 @@ import {
     bodyS,
     bodyXS,
     bodyXXS,
+    shadowDownHardM,
     surfaceAccent,
     surfaceNegative,
     surfacePositive,
@@ -35,7 +36,7 @@ import {
     textSecondaryHover,
     textTertiary,
     textWarning,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+} from '@sddsjs/plasma_b2c';
 
 export const config = {
     defaults: {
@@ -636,7 +637,7 @@ export const config = {
         hintView: {
             default: css`
                 ${tokens.tooltipBackgroundColor}: ${surfaceSolidCardBrightness};
-                ${tokens.tooltipBoxShadow}: var(--shadow-down-hard-m, 0px 4px 12px 0px rgba(0, 0, 0, 0.16), 0px 1px 4px 0px rgba(0, 0, 0, 0.08));
+                ${tokens.tooltipBoxShadow}: ${shadowDownHardM};
                 ${tokens.tooltipColor}: ${textPrimary};
                 ${tokens.tooltipArrowBackground}: ${surfaceSolidCardBrightness};
             `,

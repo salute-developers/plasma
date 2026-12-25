@@ -1,7 +1,7 @@
 import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import styled from 'styled-components';
-import { blackPrimary, surfaceSolid03, whitePrimary, whiteSecondary } from '@salutejs/plasma-tokens-b2c';
+import { onDarkTextPrimary, onDarkTextSecondary, onLightTextPrimary, surfaceSolidTertiary } from '@sddsjs/plasma_b2c';
 import { IconStarFill } from '@salutejs/plasma-icons';
 import { additional } from '@salutejs/plasma-colors';
 import { InSpacingDecorator } from '@salutejs/plasma-sb-utils';
@@ -51,21 +51,21 @@ type Story = StoryObj<StoryCardProps>;
 
 const StyledCardBadge = styled(CardBadge)`
     border-radius: 1rem;
-    background-color: ${whitePrimary};
-    color: ${blackPrimary};
+    background-color: ${onDarkTextPrimary};
+    color: ${onLightTextPrimary};
 
     left: 1.25rem;
     top: 1rem;
 `;
 
 const StyledBodyM = styled(BodyM)`
-    color: ${whiteSecondary};
+    color: ${onDarkTextSecondary};
 `;
 
 const StyledH4 = styled(H4)`
     margin: 0.25rem 0;
 
-    color: ${whitePrimary};
+    color: ${onDarkTextPrimary};
 `;
 
 const StyledDescription = styled.div`
@@ -138,7 +138,7 @@ export const WithBackground: Story = {
                 outlined={outlined}
                 scaleOnFocus={scaleOnFocus}
                 roundness={roundness}
-                background={surfaceSolid03}
+                background={surfaceSolidTertiary}
             >
                 <CardBody>
                     <CardMedia src="./images/320_320_0.jpg" placeholder="./images/320_320_1.jpg" ratio={ratio} />

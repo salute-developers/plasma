@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 import { IconTrash, IconTrashFilled, IconPlus } from '@salutejs/plasma-icons';
-import { surfaceSolid01 } from '@salutejs/plasma-tokens-b2c';
+import { surfaceSolidPrimary } from '@sddsjs/plasma_b2c';
 
 import { arrayItemRemoving, arrayItemSelecting, arrayItemSwapping, PreviewGallery } from '.';
 import type { PreviewGalleryItemProps, PreviewGalleryProps } from '.';
@@ -32,7 +32,7 @@ type Story = StoryObj<PreviewGalleryProps>;
 
 const StyledAddButton = styled.div`
     width: 100%;
-    background: ${surfaceSolid01};
+    background: ${surfaceSolidPrimary};
     display: flex;
     justify-content: center;
     align-items: center;

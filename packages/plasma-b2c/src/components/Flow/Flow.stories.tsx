@@ -2,6 +2,7 @@ import React, { ComponentProps } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import { InSpacingDecorator, disableProps } from '@salutejs/plasma-sb-utils';
 import styled from 'styled-components';
+import { surfaceTransparentPrimary } from '@sddsjs/plasma_b2c';
 
 import { Flow } from './Flow';
 
@@ -13,7 +14,7 @@ const widths = [100, 32, 171, 74, 179, 55];
 const heights = [10, 50, 45, 33, 14, 55];
 
 const FlowCustom = styled(Flow)`
-    background: var(--surface-transparent-primary);
+    background: ${surfaceTransparentPrimary};
     border-radius: 0.5rem;
 `;
 

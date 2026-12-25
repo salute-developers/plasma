@@ -16,9 +16,8 @@ import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
 import { sdds_os_default__light } from '@sddsjs/sdds_os';
 import { sdds_finai_default__light } from '@sddsjs/sdds_finai';
 import { plasma_web_default__light } from '@sddsjs/plasma_web';
+import { plasma_b2c_default__dark } from '@sddsjs/plasma_b2c';
 import { sdds_netology_default__light } from '@sddsjs/sdds_netology';
-import { dark } from '@salutejs/plasma-tokens-b2c/themes';
-import { standard as standardTypo, compatible as compatibleTypo } from '@salutejs/plasma-typo';
 
 const ThemeGIGA = createGlobalStyle(plasma_giga_default__light);
 const ThemeCS = createGlobalStyle(sdds_cs_default__light);
@@ -34,9 +33,7 @@ const ThemeFINAI = createGlobalStyle(sdds_finai_default__light);
 const ThemeDFA = createGlobalStyle(sdds_dfa_default__light);
 const ThemeWEB = createGlobalStyle(plasma_web_default__light);
 const ThemeHOMEDS = createGlobalStyle(plasma_homeds_default__light);
-const StandardTypoStyle = createGlobalStyle(standardTypo);
-const CompatibleTypoStyle = createGlobalStyle(compatibleTypo);
-const ColorB2CStyle = createGlobalStyle(dark);
+const ThemeB2C = createGlobalStyle(plasma_b2c_default__dark);
 
 const themes = {
     'plasma-giga': <ThemeGIGA />,
@@ -46,6 +43,7 @@ const themes = {
     'sdds-netology': <ThemeNETOLOGY />,
     'sdds-bizcom': <ThemeBIZCOM />,
     'plasma-web': <ThemeWEB />,
+    'plasma-b2c': <ThemeB2C />,
     'sdds-serv': <ThemeSERV />,
     'sdds-scan': <ThemeSCAN />,
     'sdds-os': <ThemeOS />,
@@ -56,19 +54,9 @@ const themes = {
 };
 
 export const isTestPackageSupported = (packageName: string) =>
-    packageName === 'plasma-b2c' || Object.prototype.hasOwnProperty.call(themes, packageName);
+    Object.prototype.hasOwnProperty.call(themes, packageName);
 
 export const TestTheme: FC<{ packageName: string }> = ({ packageName }) => {
-    if (packageName === 'plasma-b2c') {
-        return (
-            <>
-                <StandardTypoStyle />
-                <CompatibleTypoStyle />
-                <ColorB2CStyle />
-            </>
-        );
-    }
-
     return themes[packageName as keyof typeof themes] || null;
 };
 

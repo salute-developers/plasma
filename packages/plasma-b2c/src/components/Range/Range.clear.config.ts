@@ -4,8 +4,8 @@ import {
     bodyM,
     bodyS,
     bodyXS,
+    shadowDownHardM,
     surfaceAccent,
-    surfaceClear,
     surfaceNegative,
     surfacePositive,
     surfaceSolidCardBrightness,
@@ -25,7 +25,7 @@ import {
     textSecondaryActive,
     textSecondaryHover,
     textTertiary,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+} from '@sddsjs/plasma_b2c';
 
 export const config = {
     defaults: {
@@ -43,7 +43,7 @@ export const config = {
 
                 ${tokens.clearDividerColor}: ${surfaceTransparentTertiary};
 
-                ${tokens.dividerColor}: ${surfaceClear};
+                ${tokens.dividerColor}: ${textPrimary};
                 ${tokens.labelColor}: ${textPrimary};
                 ${tokens.leftHelperColor}: ${textSecondary};
                 ${tokens.leftHelperColorError}: ${textNegative};
@@ -508,7 +508,7 @@ export const config = {
         hintView: {
             default: css`
                 ${tokens.tooltipBackgroundColor}: ${surfaceSolidCardBrightness};
-                ${tokens.tooltipBoxShadow}: var(--shadow-down-hard-m, 0px 4px 12px 0px rgba(0, 0, 0, 0.16),0px 1px 4px 0px rgba(0, 0, 0, 0.08));
+                ${tokens.tooltipBoxShadow}: ${shadowDownHardM};
                 ${tokens.tooltipColor}: ${textPrimary};
                 ${tokens.tooltipArrowBackground}: ${surfaceSolidCardBrightness};
             `,

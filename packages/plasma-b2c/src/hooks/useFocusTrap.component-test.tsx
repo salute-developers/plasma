@@ -13,7 +13,6 @@ describe('plasma-web: useFocusTrap', () => {
     const ModalsProvider = getComponent('ModalsProvider');
     const Modal = getComponent('Modal');
     const Button = getComponent('Button');
-    const P1 = getComponent('P1');
     const useFocusTrap = getComponent('useFocusTrap');
 
     function Demo() {

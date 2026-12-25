@@ -1,8 +1,8 @@
 import React, { FC } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_b2c__dark, plasma_b2c__light } from '@salutejs/plasma-themes/es/themes';
+import { plasma_b2c_default__dark, plasma_b2c_default__light } from '@sddsjs/plasma_b2c';
 import { InSpacingDecorator, getGroupedTokens, upperFirstLetter } from '@salutejs/plasma-sb-utils';
-import type { GroupedTokens, TokenData } from '@salutejs/plasma-sb-utils';
+import type { TokenData } from '@salutejs/plasma-sb-utils';
 import { cx } from '@salutejs/plasma-new-hope/styled-components';
 
 import { Accordion } from '../../Accordion/Accordion';
@@ -42,9 +42,13 @@ const meta: Meta = {
 
 export default meta;
 
-const themes: Record<string, GroupedTokens> = {
-    light: getGroupedTokens(plasma_b2c__light[0]),
-    dark: getGroupedTokens(plasma_b2c__dark[0]),
+const getThemes = (theme) => {
+    switch (theme) {
+        case 'light':
+            return getGroupedTokens(plasma_b2c_default__light[0]);
+        default:
+            return getGroupedTokens(plasma_b2c_default__dark[0]);
+    }
 };
 
 const ColorTokenData: FC<ColorTokenDataProps> = ({
@@ -81,7 +85,7 @@ const ColorTokenData: FC<ColorTokenDataProps> = ({
 };
 
 const StoryDemoColor = ({ context }) => {
-    const groupedTokens = themes[context.globals.theme];
+    const groupedTokens = getThemes(context.globals.theme);
     const { showToast } = useToast();
     const { selectedSegmentItems } = useSegment();
     const toastData = {

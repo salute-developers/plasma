@@ -7,7 +7,7 @@ export const config = {
     variations: {
         size: {
             m: css`
-                ${typographyTokens.typoFontFamily}: var(--plasma-typo-subtitle-font-family, 'SB Sans Text',sans-serif));
+                ${typographyTokens.typoFontFamily}: var(--plasma-typo-subtitle-font-family, 'SB Sans Text',sans-serif);
                 ${typographyTokens.typoFontSize}: var(--plasma-typo-subtitle-font-size, 1.25rem);
                 ${typographyTokens.typoFontStyle}: var(--plasma-typo-subtitle-font-style, normal);
                 ${typographyTokens.typoFontWeight}: var(--plasma-typo-subtitle-font-weight, 400);

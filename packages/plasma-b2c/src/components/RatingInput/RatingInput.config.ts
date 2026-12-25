@@ -6,6 +6,8 @@ import {
     bodyMBold,
     bodyS,
     bodySBold,
+    dataYellow,
+    dataYellowTransparent,
     dsplL,
     dsplLBold,
     dsplM,
@@ -25,7 +27,7 @@ import {
     surfaceAccent,
     textPrimary,
     textTertiary,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+} from '@sddsjs/plasma_b2c';
 
 export const config = {
     defaults: {
@@ -44,8 +46,8 @@ export const config = {
             `,
             accent: css`
                 ${tokens.color}: ${textPrimary};
-                ${tokens.iconColor}: var(--data-yellow, #f3a912);
-                ${tokens.outlineIconColor}: var(--data-yellow-transparent, #f3a9128f);
+                ${tokens.iconColor}: ${dataYellow};
+                ${tokens.outlineIconColor}: ${dataYellowTransparent};
                 ${tokens.limitLabelColor}: ${textTertiary};
                 ${tokens.focusColor}: ${surfaceAccent};
             `,

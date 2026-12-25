@@ -3,6 +3,7 @@ import type { StoryObj, Meta } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { IconChevronRight } from '@salutejs/plasma-icons';
 import styled from 'styled-components';
+import { textSecondary } from '@sddsjs/plasma_b2c';
 
 import { Avatar } from '../Avatar';
 
@@ -32,7 +33,7 @@ const getSize = (size: SizesCell): SizesAvatar => {
 };
 
 const ChevronRight = styled(IconChevronRight)`
-    color: var(--text-secondary);
+    color: ${textSecondary};
 `;
 
 const meta: Meta<typeof Cell> = {

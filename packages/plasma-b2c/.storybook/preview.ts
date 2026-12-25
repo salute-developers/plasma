@@ -18,20 +18,6 @@ const preview: Preview = {
                 items: ['light', 'dark'],
             },
         },
-        typoVersion: {
-            description: 'Global typography version for components',
-            toolbar: {
-                title: 'Typography version',
-                items: ['standard', 'old'],
-            },
-        },
-        breakWord: {
-            description: 'Break word for typography',
-            toolbar: {
-                title: 'Break word',
-                items: ['yes', 'no'],
-            },
-        },
         viewContainer: {
             description: 'ViewContainer mode for components',
             toolbar: {
@@ -43,8 +29,6 @@ const preview: Preview = {
     },
     initialGlobals: {
         theme: 'dark',
-        typoVersion: 'standard',
-        breakWord: 'yes',
         viewContainer: DEFAULT_MODE,
     },
     parameters: {

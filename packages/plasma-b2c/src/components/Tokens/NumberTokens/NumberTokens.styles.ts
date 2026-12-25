@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { bodyM, h2, textParagraph, textParagraphActive, textParagraphHover, textSecondary } from '@sddsjs/plasma_b2c';
 
 export const TokensWrapper = styled.div`
     margin-top: 1.5rem;
@@ -11,12 +12,12 @@ export const TokensWrapper = styled.div`
 
 export const TokensTitle = styled.h2`
     margin: 0;
-    font-family: var(--plasma-typo-h2-font-family);
-    font-size: var(--plasma-typo-h2-font-size);
-    font-style: var(--plasma-typo-h2-font-style);
-    font-weight: var(--plasma-typo-h2-font-weight);
-    letter-spacing: var(--plasma-typo-h2-letter-spacing);
-    line-height: var(--plasma-typo-h2-line-height);
+    font-family: ${h2.fontFamily};
+    font-size: ${h2.fontSize};
+    font-style: ${h2.fontStyle};
+    font-weight: ${h2.fontWeight};
+    letter-spacing: ${h2.letterSpacing};
+    line-height: ${h2.lineHeight};
 `;
 
 export const TokensDataWrapper = styled.div`
@@ -27,26 +28,26 @@ export const TokensDataWrapper = styled.div`
 
 export const TokenInfo = styled.p`
     margin: 0;
-    font-family: var(--plasma-typo-body-m-font-family);
-    font-size: var(--plasma-typo-body-m-font-size);
-    font-style: var(--plasma-typo-body-m-font-style);
-    font-weight: var(--plasma-typo-body-m-font-weight);
-    letter-spacing: var(--plasma-typo-body-m-letter-spacing);
-    line-height: var(--plasma-typo-body-m-line-height);
+    font-family: ${bodyM.fontFamily};
+    font-size: ${bodyM.fontSize};
+    font-style: ${bodyM.fontStyle};
+    font-weight: ${bodyM.fontWeight};
+    letter-spacing: ${bodyM.letterSpacing};
+    line-height: ${bodyM.lineHeight};
     cursor: copy;
 
-    color: var(--text-paragraph);
+    color: ${textParagraph};
 
     &.value {
         text-align: end;
     }
 
     &:hover {
-        color: var(--text-paragraph-hover);
+        color: ${textParagraphHover};
     }
 
     &:active {
-        color: var(--text-paragraph-active);
+        color: ${textParagraphActive};
     }
 `;
 
@@ -59,16 +60,16 @@ export const TokenData = styled.div`
 
 export const TokenDataHeader = styled(TokenData)`
     ${TokenInfo} {
-        color: var(--text-secondary);
+        color: ${textSecondary};
         cursor: default;
         pointer-events: none;
 
         &:hover {
-            color: var(--text-secondary);
+            color: ${textSecondary};
         }
 
         &:active {
-            color: var(--text-secondary);
+            color: ${textSecondary};
         }
     }
 `;

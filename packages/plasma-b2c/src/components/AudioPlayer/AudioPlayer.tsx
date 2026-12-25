@@ -1,12 +1,11 @@
 import React, { useRef } from 'react';
 import type { FC } from 'react';
 import styled, { css } from 'styled-components';
-import { plasmaCore } from '@salutejs/plasma-new-hope/styled-components';
+import type { CSSObject } from 'styled-components';
 import { IconPlay, IconPause, IconTrashFilled } from '@salutejs/plasma-icons';
+import { bodyS, surfaceTransparentSecondary, surfaceTransparentTertiary, textPrimary } from '@sddsjs/plasma_b2c';
 
 import { useAudioPlayer, formatSecondsToMintues } from './utils';
-
-const { footnote1 } = plasmaCore;
 
 const ButtonDelete = styled.button`
     position: absolute;
@@ -22,12 +21,12 @@ const ButtonDelete = styled.button`
     cursor: pointer;
 
     svg {
-        color: var(--surface-transparent-tertiary);
+        color: ${surfaceTransparentTertiary};
     }
 
     &:hover {
         svg {
-            color: var(--text-primary);
+            color: ${textPrimary};
         }
     }
 `;
@@ -38,6 +37,17 @@ export const StyledControl = styled.button`
     cursor: pointer;
 
     display: flex;
+`;
+
+const selectedMixin = css`
+    background-color: ${surfaceTransparentTertiary};
+`;
+
+const disabledControlMixin = css`
+    ${StyledControl} {
+        opacity: 0.24;
+        pointer-events: none;
+    }
 `;
 
 const StyledContainer = styled.div<{ isSelected: boolean; isDisabled: boolean }>`
@@ -56,20 +66,9 @@ const StyledContainer = styled.div<{ isSelected: boolean; isDisabled: boolean }>
 
     cursor: pointer;
 
-    ${({ isSelected }) =>
-        isSelected &&
-        css`
-            background-color: var(--surface-transparent-tertiary);
-        `}
+    ${({ isSelected }) => isSelected && selectedMixin}
 
-    ${StyledControl} {
-        ${({ isDisabled }) =>
-            isDisabled &&
-            css`
-                opacity: 0.24;
-                pointer-events: none;
-            `}
-    }
+    ${({ isDisabled }) => isDisabled && disabledControlMixin}
 `;
 
 const StyledDuration = styled.div`
@@ -78,14 +77,14 @@ const StyledDuration = styled.div`
 
     text-align: right;
 
-    color: var(--text-primary);
+    color: ${textPrimary};
 
     mix-blend-mode: normal;
     opacity: 0.5;
 `;
 
 const StyledRoot = styled.div`
-    ${footnote1};
+    ${bodyS as CSSObject}
 
     position: relative;
     width: 100%;
@@ -99,13 +98,13 @@ const StyledRoot = styled.div`
     }
 
     &:hover ${StyledContainer} {
-        background-color: var(--surface-transparent-secondary);
+        background-color: ${surfaceTransparentSecondary};
     }
 `;
 
 const StyledTitle = styled.div`
     margin-left: 1rem;
-    color: var(--text-primary);
+    color: ${textPrimary};
 `;
 
 export interface AudioPlayerProps {

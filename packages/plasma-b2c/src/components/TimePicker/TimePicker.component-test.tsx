@@ -1,10 +1,11 @@
 import React from 'react';
 import { mount, getComponent } from '@salutejs/plasma-cy-utils';
 import styled from 'styled-components';
+import { shadowDownSoftS, surfaceSolidCard } from '@sddsjs/plasma_b2c';
 
 const Content = styled.div`
-    background: var(--surface-solid-card);
-    box-shadow: var(--shadow-down-soft-s);
+    background: ${surfaceSolidCard};
+    box-shadow: ${shadowDownSoftS};
     padding: 1rem;
     box-sizing: border-box;
 `;
