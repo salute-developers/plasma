@@ -23,6 +23,7 @@
     "@salutejs/sdds-dfa": "0.385.0",
     "@salutejs/sdds-finai": "0.378.0",
     "@salutejs/sdds-insol": "0.382.0",
+    "@salutejs/sdds-insol-next": "0.381.0",
     "@salutejs/sdds-netology": "0.386.0",
     "@salutejs/sdds-platform-ai": "0.386.0",
     "@salutejs/sdds-scan": "0.385.0",

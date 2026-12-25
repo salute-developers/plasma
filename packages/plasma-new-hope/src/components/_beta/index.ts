@@ -1,4 +1,4 @@
-export { withBetaConfig } from '../../engines';
+export { resolveBetaConfiguration, withBetaConfig } from '../../engines';
 
 export * from './EmbeddedButton';
 export * from './Popover';
