@@ -67,15 +67,18 @@ export type NavigationDrawerProps = {
      * - drawer: открывается поверх контента. Контент справа доступен для взаимодействия, нет затемнения.
      * - overlay: открывается поверх контента. Контент справа не доступен для взаимодействия, есть затемнение.
      * @default static
+     * @deprecated NavigationDrawer предназначен для статичного меню.
      */
     mode?: 'static' | 'drawer' | 'overlay';
     /**
      * Флаг для открытия/закрытия NavigationDrawer. Если не указан, то NavigationDrawer открыт.
      * @default true
+     * @deprecated NavigationDrawer предназначен для статичного меню.
      */
     opened?: boolean;
     /**
      * Callback, срабатывающий при закрытии меню. Только при mode="overlay".
+     * @deprecated NavigationDrawer предназначен для статичного меню.
      */
     onHide?: () => void;
     /**

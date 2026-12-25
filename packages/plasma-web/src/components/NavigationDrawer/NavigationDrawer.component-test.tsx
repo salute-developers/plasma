@@ -367,5 +367,103 @@ describe('plasma-web: NavigationDrawer', () => {
             cy.contains('Link to Google').should('exist');
             cy.contains('Link to Google').should('have.attr', 'href', 'https://google.com');
         });
+
+        it('collapses and expands section on header click', () => {
+            mount(
+                <Container>
+                    <NavigationDrawer sections={sectionsBasic} withContentLeft={false}>
+                        <div>Main content</div>
+                    </NavigationDrawer>
+                </Container>,
+            );
+
+            cy.contains('Item 1 Selected').should('exist');
+            cy.contains('Section 1').click();
+            cy.contains('Item 1 Selected').should('not.exist');
+            cy.get('.navigation-drawer-arrow-inverse').should('exist');
+
+            cy.contains('Section 1').click();
+            cy.contains('Item 1 Selected').should('exist');
+            cy.get('.navigation-drawer-arrow-inverse').should('not.exist');
+        });
+
+        it('calls onHide when overlay is clicked', () => {
+            const NavigationDrawerWithOverlay = () => {
+                const [opened, setOpened] = useState(true);
+
+                return (
+                    <NavigationDrawer
+                        sections={sectionsWithIcons}
+                        mode="overlay"
+                        opened={opened}
+                        onHide={() => setOpened(false)}
+                    >
+                        <div data-testid="overlay-state">{opened ? 'opened' : 'closed'}</div>
+                    </NavigationDrawer>
+                );
+            };
+
+            mount(
+                <Container>
+                    <NavigationDrawerWithOverlay />
+                </Container>,
+            );
+
+            cy.get('[data-testid="overlay-state"]').should('contain', 'opened');
+            cy.get('.navigation-drawer-sidebar').next().click({ force: true });
+            cy.get('[data-testid="overlay-state"]').should('contain', 'closed');
+        });
+    });
+
+    describe('section header', () => {
+        it('places the disclosure icon at the start of the header when withContentLeft is true', () => {
+            mount(
+                <Container>
+                    <NavigationDrawer sections={sectionsWithIcons}>
+                        <div>Main content</div>
+                    </NavigationDrawer>
+                </Container>,
+            );
+
+            cy.get('.navigation-drawer-section-header')
+                .first()
+                .then(($header) => {
+                    const icon = $header[0].querySelector('.navigation-drawer-section-icon');
+                    const label = $header[0].querySelector('.navigation-drawer-section-label');
+
+                    expect(icon).to.exist;
+                    expect(label).to.exist;
+
+                    const iconBox = icon!.getBoundingClientRect();
+                    const labelBox = label!.getBoundingClientRect();
+
+                    expect(iconBox.right).to.be.lessThan(labelBox.left);
+                });
+        });
+
+        it('places the disclosure icon at the end of the header when withContentLeft is false', () => {
+            mount(
+                <Container>
+                    <NavigationDrawer sections={sectionsBasic} withContentLeft={false}>
+                        <div>Main content</div>
+                    </NavigationDrawer>
+                </Container>,
+            );
+
+            cy.get('.navigation-drawer-section-header')
+                .first()
+                .then(($header) => {
+                    const icon = $header[0].querySelector('.navigation-drawer-section-icon');
+                    const label = $header[0].querySelector('.navigation-drawer-section-label');
+
+                    expect(icon).to.exist;
+                    expect(label).to.exist;
+
+                    const iconBox = icon!.getBoundingClientRect();
+                    const labelBox = label!.getBoundingClientRect();
+
+                    expect(iconBox.left).to.be.greaterThan(labelBox.right);
+                });
+        });
     });
 });

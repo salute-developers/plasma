@@ -19,7 +19,7 @@ export const Section = <T extends boolean = false>({
     const [isCollapsed, setIsCollapsed] = useState(false);
 
     const icon = (
-        <SectionIcon>
+        <SectionIcon className={classes.navigationDrawerSectionIcon}>
             <ArrowIcon className={cls(isCollapsed && classes.navigationDrawerArrowInverse)} color="inherit" />
         </SectionIcon>
     );
@@ -27,9 +27,12 @@ export const Section = <T extends boolean = false>({
     return (
         <StyledSection className={className} {...rest}>
             {label ? (
-                <SectionHeader onClick={() => setIsCollapsed(!isCollapsed)}>
-                    {withContentLeft && label && icon}
-                    {isOpen && <Label>{label}</Label>}
+                <SectionHeader
+                    className={classes.navigationDrawerSectionHeader}
+                    onClick={() => setIsCollapsed(!isCollapsed)}
+                >
+                    {withContentLeft && icon}
+                    {isOpen && <Label className={classes.navigationDrawerSectionLabel}>{label}</Label>}
                     {!withContentLeft && icon}
                 </SectionHeader>
             ) : (

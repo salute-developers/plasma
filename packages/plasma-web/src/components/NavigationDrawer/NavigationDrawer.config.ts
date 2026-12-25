@@ -9,6 +9,7 @@ import {
     surfaceTransparentSecondary,
     surfaceTransparentSecondaryHover,
     surfaceTransparentTertiary,
+    textPrimary,
     textTertiaryActive,
 } from '@sddsjs/plasma_web';
 
@@ -20,15 +21,19 @@ export const config = {
     variations: {
         view: {
             default: css`
+                ${navigationDrawerTokens.color}: ${textPrimary};
                 ${navigationDrawerTokens.sidebarBoxShadow}: ${shadowDownSoftS};
                 ${navigationDrawerTokens.sidebarPadding}: 1.25rem 0.75rem 0.75rem 0.75rem;
-                ${navigationDrawerTokens.sidebarGap}: 0.625rem;
                 ${navigationDrawerTokens.sidebarWidth}: 250px;
                 ${navigationDrawerTokens.sidebarBackground}: ${surfaceSolidCard};
+                ${navigationDrawerTokens.scrollbarColor}: ${surfaceTransparentTertiary};
 
                 ${navigationDrawerTokens.sectionColor}: ${textTertiaryActive};
                 ${navigationDrawerTokens.sectionFontSize}: 0.75rem;
                 ${navigationDrawerTokens.sectionHeaderGap}: 0.75rem;
+                ${navigationDrawerTokens.sectionIconOrder}: 0;
+                ${navigationDrawerTokens.sectionIconMarginLeft}: 0;
+                ${navigationDrawerTokens.sectionLabelFlex}: 0 1 auto;
 
                 ${navigationDrawerTokens.menuItemGap}: 0.75rem;
                 ${navigationDrawerTokens.menuItemPadding}: 0.75rem;
@@ -73,6 +78,7 @@ export const config = {
                 ${navigationDrawerTokens.menuItemFontLineHeight}: ${bodyS.lineHeight};
                 ${navigationDrawerTokens.menuItemContentLeftSize}: 1.5rem;
                 ${navigationDrawerTokens.menuItemContentLeftMargin}: 0.5rem;
+                ${navigationDrawerTokens.dividerMargin}: 0.625rem;
             `,
             m: css`
                 ${navigationDrawerTokens.iconSize}: 1.25rem;
@@ -89,6 +95,7 @@ export const config = {
                 ${navigationDrawerTokens.menuItemFontLineHeight}: ${bodyM.lineHeight};
                 ${navigationDrawerTokens.menuItemContentLeftSize}: 2.25rem;
                 ${navigationDrawerTokens.menuItemContentLeftMargin}: 0.375rem;
+                ${navigationDrawerTokens.dividerMargin}: 0.625rem;
             `,
         },
     },

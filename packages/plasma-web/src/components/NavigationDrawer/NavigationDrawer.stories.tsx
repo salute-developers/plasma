@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import type { ComponentProps } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import styled from 'styled-components';
 import { InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 import { IconBlankDocOutline, IconBlankOutline } from '@salutejs/plasma-icons';
-
-import { Button } from '../Button';
 
 import { NavigationDrawer } from './NavigationDrawer';
 
@@ -29,11 +27,12 @@ const ContentLeft = styled.div`
     background-color: #99999950;
     width: 100%;
     height: 100%;
+    border-radius: 0.375rem;
 `;
 
 const sections = [
     {
-        items: [{ label: 'Item 0', icon: <IconBlankOutline />, action: action('Item 0 clicked') }],
+        items: [{ label: 'Item 0', icon: <IconBlankOutline />, onClick: action('Item 0 clicked') }],
     },
     {
         label: 'Section 1',
@@ -90,33 +89,25 @@ const sections = [
 ];
 
 const NavigationDrawerDemo = (props: ComponentProps<typeof NavigationDrawer>) => {
-    const [isOpen, setIsOpen] = useState(true);
-
     return (
         <Container>
             <NavigationDrawer
                 {...props}
-                opened={isOpen}
                 header={<SlotContainer>Header</SlotContainer>}
                 footer={<SlotContainer>Footer</SlotContainer>}
                 sections={sections}
-                onHide={() => setIsOpen(false)}
             >
-                <span>Main content container (can be hidden in drawer and overlay mode)</span>
-                <Button onClick={() => setIsOpen(!isOpen)}>Toggle</Button>
+                <span>Main content</span>
             </NavigationDrawer>
         </Container>
     );
 };
 
 const NavigationDrawerWithContentLeft = (props: ComponentProps<typeof NavigationDrawer>) => {
-    const [isOpen, setIsOpen] = useState(true);
-
     return (
         <Container>
             <NavigationDrawer
                 {...props}
-                opened={isOpen}
                 sections={[
                     {
                         label: 'Section 1',
@@ -151,7 +142,7 @@ const NavigationDrawerWithContentLeft = (props: ComponentProps<typeof Navigation
                 ]}
                 withContentLeft
             >
-                <Button onClick={() => setIsOpen(!isOpen)}>Toggle</Button>
+                <span>Main content</span>
             </NavigationDrawer>
         </Container>
     );
@@ -161,6 +152,13 @@ const meta: Meta<typeof NavigationDrawer> = {
     title: 'Layout/NavigationDrawer',
     component: NavigationDrawerDemo,
     decorators: [InSpacingDecorator],
+    parameters: {
+        docs: {
+            description: {
+                component: 'Статичное боковое меню с подписями пунктов.',
+            },
+        },
+    },
     argTypes: {
         size: {
             options: size,
@@ -173,12 +171,9 @@ const meta: Meta<typeof NavigationDrawer> = {
                 type: 'boolean',
             },
         },
-        mode: {
-            options: ['static', 'drawer', 'overlay'],
-            control: {
-                type: 'select',
-            },
-        },
+        mode: { control: false, table: { disable: true } },
+        opened: { control: false, table: { disable: true } },
+        onHide: { control: false, table: { disable: true } },
     },
     args: {
         size: 's',
@@ -191,10 +186,10 @@ export default meta;
 type Story = StoryObj<typeof NavigationDrawer>;
 
 export const Default: Story = {
+    render: (args) => <NavigationDrawerDemo {...args} />,
     args: {
         size: 's',
         withContentLeft: true,
-        mode: 'static',
     },
 };
 

@@ -3,6 +3,8 @@ import cls from 'classnames';
 import styled from 'styled-components';
 
 import { RootProps } from '../../engines';
+import { useEscKeyDown } from '../../hooks';
+import { useOverlayContentLock } from '../../hooks/useOverlayContentLock';
 
 import { NavigationDrawerProps } from './NavigationDrawer.types';
 import { base as viewCSS } from './variations/_view/base';
@@ -34,10 +36,19 @@ export const navigationDrawerRoot = (
         const isOpen = opened || !withContentLeft;
 
         const isOverlay = mode === 'overlay' || mode === 'drawer';
+        const isOverlayContentBlocked = mode === 'overlay' && opened;
+        const { sidebarRef, contentRef } = useOverlayContentLock(isOverlayContentBlocked);
+
+        useEscKeyDown({
+            opened: isOverlayContentBlocked,
+            onClose: () => onHide?.(),
+        });
 
         return (
             <Root ref={ref} {...rest}>
                 <Wrapper
+                    ref={sidebarRef}
+                    tabIndex={isOverlayContentBlocked ? -1 : undefined}
                     className={cls(
                         classes.navigationDrawerSidebar,
                         isOverlay && classes.navigationDrawerSidebarOverlay,
@@ -60,7 +71,9 @@ export const navigationDrawerRoot = (
                     {footer && <Footer>{footer}</Footer>}
                 </Wrapper>
                 {mode === 'overlay' && opened && <Overlay onClick={onHide} />}
-                <Content className={cls(isOverlay && classes.navigationDrawerContentOverlay)}>{children}</Content>
+                <Content ref={contentRef} className={cls(isOverlay && classes.navigationDrawerContentOverlay)}>
+                    {children}
+                </Content>
             </Root>
         );
     });
