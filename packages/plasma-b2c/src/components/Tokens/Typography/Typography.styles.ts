@@ -1,7 +1,15 @@
 import styled from 'styled-components';
-import { segmentTokens } from '@salutejs/plasma-new-hope/styled-components';
+import { segmentTokens, bodyXS, bodyM } from '@salutejs/plasma-new-hope/styled-components';
+import {
+    textParagraph,
+    textParagraphActive,
+    textParagraphHover,
+    textPrimary,
+    textSecondary,
+    textTertiary,
+    textTertiaryActive,
+} from '@sddsjs/plasma_b2c';
 
-import { bodyXS, bodyM } from '../../../tokens';
 import { AccordionItem } from '../../Accordion';
 import { SegmentItem } from '../../Segment/Segment';
 
@@ -36,7 +44,7 @@ export const BreakpointSwitcher = styled.div`
         top: 50%;
         transform: translate(-100%, -50%);
         left: -0.75rem;
-        color: var(--text-tertiary);
+        color: ${textTertiary};
 
         ${bodyXS};
     }
@@ -48,13 +56,13 @@ export const StyledSegmentItem = styled(SegmentItem)`
 `;
 
 export const AccordionTypographyTitle = styled.div`
-    color: var(--text-secondary);
+    color: ${textSecondary};
 
     ${bodyM};
 `;
 
 export const FontFamily = styled.span`
-    color: var(--text-tertiary);
+    color: ${textTertiary};
 `;
 
 export const AccordionInfo = styled.div`
@@ -103,16 +111,16 @@ export const TokenInfoWrapper = styled.div`
 
 export const TokenShortName = styled.div`
     cursor: copy;
-    color: var(--text-paragraph);
+    color: ${textParagraph};
 
     ${bodyM};
 
     &:hover {
-        color: var(--text-paragraph-hover);
+        color: ${textParagraphHover};
     }
 
     &:active {
-        color: var(--text-paragraph-active);
+        color: ${textParagraphActive};
     }
 `;
 
@@ -130,7 +138,7 @@ export const TokenText = styled.div<{
     fontStyle: string;
     isDisplay: boolean;
 }>`
-    color: var(--text-primary);
+    color: ${textPrimary};
 
     font-size: ${({ fontSize }) => fontSize};
     font-weight: ${({ fontWeight }) => fontWeight};
@@ -142,11 +150,11 @@ export const TokenText = styled.div<{
 `;
 
 export const TokenPropValue = styled.div`
-    color: var(--text-paragraph);
+    color: ${textParagraph};
 `;
 
 export const TokenPropName = styled.div`
-    color: var(--text-tertiary);
+    color: ${textTertiary};
 `;
 
 export const TokenPropsWrapper = styled.div`
@@ -161,17 +169,17 @@ export const TokenPropsWrapper = styled.div`
 
     &:hover {
         ${TokenPropValue} {
-            color: var(--text-paragraph-hover);
+            color: ${textParagraphHover};
         }
     }
 
     &:active {
         ${TokenPropValue} {
-            color: var(--text-paragraph-active);
+            color: ${textParagraphActive};
         }
 
         ${TokenPropName} {
-            color: var(--text-tertiary-active);
+            color: ${textTertiaryActive};
         }
     }
 `;

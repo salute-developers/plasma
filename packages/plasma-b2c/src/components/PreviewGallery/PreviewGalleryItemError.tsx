@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import styled from 'styled-components';
 import { IconPictureFilled } from '@salutejs/plasma-icons';
+import { surfaceSolidCard, surfaceSolidSecondary } from '@sddsjs/plasma_b2c';
 
 import { AddionalItemProps } from './types';
 import { StyledIconDrag, StyledItem, StyledTrashButton, PreviewGalleryItemProps } from './PreviewGalleryItemBase';
@@ -10,8 +11,8 @@ const StyledErrorImage = styled.div`
     border-radius: 0.75rem;
     padding-bottom: 56.25%;
 
-    background-color: var(--surface-solid-secondary);
-    color: var(--surface-solid-card);
+    background-color: ${surfaceSolidSecondary};
+    color: ${surfaceSolidCard};
 `;
 
 const StyledIconPictureFilled = styled(IconPictureFilled)`

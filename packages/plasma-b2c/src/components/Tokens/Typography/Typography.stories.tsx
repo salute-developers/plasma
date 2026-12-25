@@ -1,6 +1,6 @@
 import React, { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import { plasma_b2c__dark, plasma_b2c__light } from '@salutejs/plasma-themes';
+import { plasma_b2c_default__dark, plasma_b2c_default__light } from '@sddsjs/plasma_b2c';
 import {
     InSpacingDecorator,
     getGroupedTypographyTokens,
@@ -8,12 +8,7 @@ import {
     upperFirstLetter,
     typographyToCssMap,
 } from '@salutejs/plasma-sb-utils';
-import type {
-    TypographyStructure,
-    Breakpoint,
-    TypographyProperties,
-    TypographyWeight,
-} from '@salutejs/plasma-sb-utils';
+import type { Breakpoint, TypographyProperties, TypographyWeight } from '@salutejs/plasma-sb-utils';
 
 import { Accordion } from '../../Accordion/Accordion';
 import { ToastProvider, useToast } from '../../Toast/Toast';
@@ -48,9 +43,13 @@ const meta: Meta = {
 
 export default meta;
 
-const themes: Record<string, TypographyStructure> = {
-    light: getGroupedTypographyTokens(plasma_b2c__light[0]),
-    dark: getGroupedTypographyTokens(plasma_b2c__dark[0]),
+const getThemes = (theme) => {
+    switch (theme) {
+        case 'light':
+            return getGroupedTypographyTokens(plasma_b2c_default__light[0]);
+        default:
+            return getGroupedTypographyTokens(plasma_b2c_default__dark[0]);
+    }
 };
 
 type FontWeightControllerProps = {
@@ -182,7 +181,7 @@ const TokenData: FC<TokenDataProps> = ({ title, token, size, fontFamily, fontWei
 };
 
 const StoryDemoTypography = ({ context }) => {
-    const groupedTokens = themes[context.globals.theme];
+    const groupedTokens = getThemes(context.globals.theme);
 
     const actualFontWeights = Object.keys(groupedTokens) as Array<TypographyWeight>;
     const [fontWeight, setFontWeight] = useState<TypographyWeight>(actualFontWeights[0]);

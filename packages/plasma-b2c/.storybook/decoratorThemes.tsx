@@ -1,10 +1,13 @@
 import React from 'react';
 import { createGlobalStyle } from 'styled-components';
 
-import { b2c } from '@salutejs/plasma-tokens-b2c';
-import { plasma_b2c__light, plasma_b2c__dark } from '@salutejs/plasma-themes';
-import { link, linkHover, linkActive } from '@salutejs/plasma-tokens-web';
-import { standard as standardTypo, compatible as compatibleTypo } from '@salutejs/plasma-typo';
+import {
+    plasma_b2c_default__light,
+    plasma_b2c_default__dark,
+    textAccent,
+    textAccentHover,
+    textAccentActive,
+} from '@sddsjs/plasma_b2c';
 
 import { ViewContainer } from '../src/components/ViewContainer/ViewContainer';
 
@@ -14,28 +17,25 @@ const DocumentStyle = createGlobalStyle`
         min-height: 100vh;
         background-color: var(--background-primary);
     }
+
     a {
-        color: ${link};
+        color: ${textAccent};
         text-decoration: underline;
 
         &:hover {
-            color: ${linkHover};
+            color: ${textAccentHover};
         }
-      
+
         &:active {
-            color: ${linkActive};
+            color: ${textAccentActive};
         }
     }
 `;
 /* stylelint-enable */
 
-const OldTypo = createGlobalStyle(b2c);
-const TypoStyle = createGlobalStyle(standardTypo);
-const CompatibleTypoStyle = createGlobalStyle(compatibleTypo);
-
 const themes = {
-    light: createGlobalStyle(plasma_b2c__light),
-    dark: createGlobalStyle(plasma_b2c__dark),
+    light: createGlobalStyle(plasma_b2c_default__light),
+    dark: createGlobalStyle(plasma_b2c_default__dark),
 };
 
 export const DEFAULT_MODE = 'default';
@@ -79,14 +79,6 @@ export const withTheme = (Story, context) => {
     return (
         <div style={viewContainerType.style}>
             <ViewContainer view={viewContainerType.view}>
-                {context.globals.typoVersion === 'standard' ? (
-                    <>
-                        <TypoStyle breakWord={context.globals.breakWord === 'yes'} />
-                        <CompatibleTypoStyle />
-                    </>
-                ) : (
-                    <OldTypo />
-                )}
                 <Theme />
                 <DocumentStyle />
                 <Story {...context} />

@@ -1,8 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
 import { IconClose } from '@salutejs/plasma-icons';
+import { surfaceSolidCard } from '@sddsjs/plasma_b2c';
 
-import { Button } from '../_Button';
+import { IconButton } from '../IconButton';
 
 export interface ModalViewProps extends React.HTMLAttributes<HTMLDivElement> {
     /**
@@ -36,14 +37,14 @@ const StyledBody = styled.div`
     max-width: 100%;
 
     border-radius: 1.25rem;
-    background-color: var(--surface-solid-card);
+    background-color: ${surfaceSolidCard};
 
     pointer-events: all;
 `;
 const StyledContent = styled.div`
     padding: 2rem;
 `;
-const StyledButtonClose = styled(Button({ design: 'web' })).attrs(() => ({ view: 'clear' }))`
+const StyledButtonClose = styled(IconButton)`
     position: absolute;
     top: 0;
     right: 0;
@@ -63,12 +64,9 @@ export const ModalView = React.forwardRef<HTMLDivElement, ModalViewProps>(
                 <StyledBody {...rest} ref={ref} role={role} aria-modal="true">
                     <StyledContent>{children}</StyledContent>
                     {showCloseButton && (
-                        <StyledButtonClose
-                            aria-label={closeButtonAriaLabel}
-                            onClick={onClose}
-                            size="s"
-                            contentLeft={<IconClose size="s" color="inherit" />}
-                        />
+                        <StyledButtonClose aria-label={closeButtonAriaLabel} onClick={onClose} view="clear" size="s">
+                            <IconClose size="s" color="inherit" />
+                        </StyledButtonClose>
                     )}
                 </StyledBody>
             </StyledWrapper>

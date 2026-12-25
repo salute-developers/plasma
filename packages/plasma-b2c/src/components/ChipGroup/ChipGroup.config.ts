@@ -16,7 +16,7 @@ import {
     surfaceTransparentSecondaryActive,
     surfaceTransparentSecondaryHover,
     textPrimary,
-} from '@salutejs/plasma-themes/tokens/plasma_b2c';
+} from '@sddsjs/plasma_b2c';
 
 export const config = {
     defaults: {

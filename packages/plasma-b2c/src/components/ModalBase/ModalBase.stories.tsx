@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import styled, { css } from 'styled-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { surfaceSolid02 } from '@salutejs/plasma-tokens-b2c';
+import { surfaceSolidSecondary } from '@sddsjs/plasma_b2c';
 import { disableProps, InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 
 import { SSRProvider } from '../SSRProvider';
@@ -155,7 +155,7 @@ const StyledWrapper = styled.div`
 `;
 
 const Content = styled.div`
-    background: ${surfaceSolid02};
+    background: ${surfaceSolidSecondary};
     padding: 1rem;
 `;
 

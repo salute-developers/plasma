@@ -14,7 +14,7 @@
 ### Установка зависимостей
 
 ```bash
-$ npm install --save @salutejs/plasma-b2c @salutejs/plasma-themes
+$ npm install --save @salutejs/plasma-b2c @sddsjs/plasma_b2c
 ```
 
 Для работы со `styled-components`, необходимо установить
@@ -30,7 +30,7 @@ $ npm install --save styled-components@5.3.11
 ```jsx
 import styled from 'styled-components';
 import { Button } from '@salutejs/plasma-b2c';
-import { textAccent } from '@salutejs/plasma-themes/tokens';
+import { textAccent } from '@sddsjs/plasma_b2c';
 
 export const App = () => {
     const StyledP = styled.p`
@@ -129,9 +129,9 @@ import { Button } from '@salutejs/plasma-b2c';
 import React from 'react';
 import { createGlobalStyle } from 'styled-components';
 import { Button, BodyL } from '@salutejs/plasma-b2c';
-import { plasma_b2c__light } from '@salutejs/plasma-themes';
+import { plasma_b2c_default__light } from '@sddsjs/plasma_b2c';
 
-const Theme = createGlobalStyle(plasma_b2c__light);
+const Theme = createGlobalStyle(plasma_b2c_default__light);
 
 const App = () => {
     return (
@@ -155,7 +155,7 @@ import React from 'react';
 
 import { Button, BodyL } from '@salutejs/plasma-b2c';
 
-import '@salutejs/plasma-themes/css/plasma_b2c__dark.css';
+import '@sddsjs/plasma_b2c/css/plasma_b2c_default__dark.css';
 
 const App = () => {
     return (
@@ -175,24 +175,21 @@ export default App;
 
 ```js
 /** Основной цвет текста */
-export const textPrimary = 'var(--text-primary, #F5F5F5)';
+export const textPrimary = 'var(--text-primary, #FFFFFFF5)';
 /** Основной фон */
-export const backgroundPrimary = 'var(--background-primary, #000000)';
+export const backgroundPrimary = 'var(--background-primary, #080808)';
 ```
 
 ### Способы подключения
 
-Есть два пути импорта токенов:
-
--   Из вертикали `@salutejs/plasma-themes/tokens` (подходит в большинстве случаев, т.к там лежит весь базовый набор токенов)
--   Непосредственно из темы `@salutejs/plasma-themes/tokens/plasma-b2c` (следует использовать, когда необходимо импортировать уникальные токены, которые используются только в этой теме)
+Все токены темы импортируются из пакета `@sddsjs/plasma_b2c`.
 
 ### Использование
 
 ```jsx
 import React from 'react';
 import styled from 'styled-components';
-import { textAccent, backgroundPrimary, textL } from '@salutejs/plasma-themes/tokens';
+import { textAccent, backgroundPrimary, textL } from '@sddsjs/plasma_b2c';
 
 const AppStyled = styled.div`
     padding: 2rem;

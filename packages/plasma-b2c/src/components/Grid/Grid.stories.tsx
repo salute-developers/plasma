@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta } from '@storybook/react-vite';
 import { InSpacingDecorator } from '@salutejs/plasma-sb-utils';
 import styled from 'styled-components';
+import { inverseTextPrimary } from '@sddsjs/plasma_b2c';
 
 import { Col, Grid, Row } from './Grid';
 
@@ -19,7 +20,7 @@ const StyledContent = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--inverse-text-primary);
+    border: 1px solid ${inverseTextPrimary};
 `;
 
 export const Default = {

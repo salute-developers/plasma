@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { plasmaCore } from '@salutejs/plasma-new-hope/styled-components';
+import { textNegative, textPositive } from '@sddsjs/plasma_b2c';
 
 import { StatusType } from './types';
 
@@ -7,10 +8,10 @@ const { Caption } = plasmaCore;
 
 const statuses = {
     error: {
-        color: 'var(--text-negative)',
+        color: textNegative,
     },
     success: {
-        color: 'var(--text-positive)',
+        color: textPositive,
     },
 };
 

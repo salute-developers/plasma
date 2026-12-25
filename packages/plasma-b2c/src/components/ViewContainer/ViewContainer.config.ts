@@ -1,5 +1,5 @@
 import { css } from '@salutejs/plasma-new-hope/styled-components';
-import { viewContainer } from '@salutejs/plasma-themes/tokens/plasma_b2c';
+import { viewContainer } from '@sddsjs/plasma_b2c';
 
 export const config = {
     variations: {

@@ -4,8 +4,9 @@ import type { ComponentProps } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { disableProps, InSpacingDecorator } from '@salutejs/plasma-sb-utils';
+import { overlaySoft } from '@sddsjs/plasma_b2c';
 
-import { Button } from '../Button/Button';
+import { Button } from '../Button';
 
 import { Overlay } from '.';
 
@@ -66,7 +67,7 @@ const StoryDefault = (props: StoryOverlayProps) => {
 export const Default: StoryObj<StoryOverlayProps> = {
     args: {
         zIndex: '100',
-        backgroundColorProperty: 'var(--overlay-soft)',
+        backgroundColorProperty: overlaySoft,
         withBlur: false,
         transparent: false,
         isClickable: true,
