@@ -171,6 +171,59 @@ describeFn('TextArea', () => {
         cy.matchImageSnapshot();
     });
 
+    const overflowingValue = Array.from({ length: 40 }, (_, index) => `Line ${index}`).join('\n');
+
+    const scrollOverflowingTextarea = () => {
+        cy.get('textarea')
+            .should(($textarea) => {
+                expect($textarea[0].scrollHeight).to.be.greaterThan($textarea[0].clientHeight);
+                expect($textarea[0].scrollTop).to.eq(0);
+            })
+            .realMouseWheel({ deltaY: 160 });
+
+        cy.get('textarea').should(($textarea) => {
+            expect($textarea[0].scrollTop).to.be.greaterThan(0);
+        });
+    };
+
+    it('overflow scrolling', function () {
+        if (Cypress.browser.family === 'webkit') {
+            this.skip();
+        }
+
+        mount(<TextArea rows={3} defaultValue={overflowingValue} />);
+
+        scrollOverflowingTextarea();
+    });
+
+    it('overflow scrolling, readOnly', function () {
+        if (Cypress.browser.family === 'webkit') {
+            this.skip();
+        }
+
+        mount(<TextArea rows={3} readOnly defaultValue={overflowingValue} />);
+
+        cy.get('textarea').should('have.attr', 'readonly');
+        scrollOverflowingTextarea();
+        cy.get('textarea').click();
+        cy.realType('draft');
+        cy.get('textarea').should('have.value', overflowingValue);
+    });
+
+    it('overflow scrolling, disabled', function () {
+        if (Cypress.browser.family === 'webkit') {
+            this.skip();
+        }
+
+        mount(<TextArea rows={3} disabled defaultValue={overflowingValue} />);
+
+        cy.get('textarea').should('be.disabled');
+        scrollOverflowingTextarea();
+        cy.get('textarea').click({ force: true });
+        cy.realType('draft');
+        cy.get('textarea').should('have.value', overflowingValue);
+    });
+
     it('placeholder with multiline', () => {
         mount(
             <>
