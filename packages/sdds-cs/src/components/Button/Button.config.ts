@@ -17,7 +17,48 @@ import {
     textAccentMinor,
     textSecondary,
 } from '@sddsjs/sdds_cs';
-import { css, buttonTokens } from '@salutejs/plasma-new-hope/emotion';
+import { css, buttonTokens, getResponsiveCSS } from '@salutejs/plasma-new-hope/emotion';
+
+// INFO: Объявления размеров — строки, чтобы использовать их и в `variations.size`, и в `responsive`.
+const sizeM = `
+    ${buttonTokens.buttonHeight}: 3rem;
+    ${buttonTokens.buttonWidth}: 11.25rem;
+    ${buttonTokens.buttonPadding}: 1rem;
+    ${buttonTokens.buttonRadius}: 0.75rem;
+    ${buttonTokens.buttonFontFamily}: ${bodyM.fontFamily};
+    ${buttonTokens.buttonFontSize}: ${bodyM.fontSize};
+    ${buttonTokens.buttonFontStyle}: ${bodyM.fontStyle};
+    ${buttonTokens.buttonFontWeight}: ${bodyMBold.fontWeight};
+    ${buttonTokens.buttonLetterSpacing}: ${bodyM.letterSpacing};
+    ${buttonTokens.buttonLineHeight}: ${bodyM.lineHeight};
+
+    ${buttonTokens.buttonSpinnerSize}: 1.375rem;
+    ${buttonTokens.buttonSpinnerColor}: inherit;
+
+    ${buttonTokens.buttonLeftContentMargin}: 0 0.5rem 0 0;
+    ${buttonTokens.buttonRightContentMargin}: 0 0 0 0.5rem;
+    ${buttonTokens.buttonValueMargin}: 0 0 0 0.5rem;
+`;
+
+const sizeS = `
+    ${buttonTokens.buttonHeight}: 2.5rem;
+    ${buttonTokens.buttonWidth}: 11.25rem;
+    ${buttonTokens.buttonPadding}: 1rem;
+    ${buttonTokens.buttonRadius}: 0.75rem;
+    ${buttonTokens.buttonFontFamily}: ${bodyM.fontFamily};
+    ${buttonTokens.buttonFontSize}: ${bodyM.fontSize};
+    ${buttonTokens.buttonFontStyle}: ${bodyM.fontStyle};
+    ${buttonTokens.buttonFontWeight}: ${bodyMBold.fontWeight};
+    ${buttonTokens.buttonLetterSpacing}: ${bodyM.letterSpacing};
+    ${buttonTokens.buttonLineHeight}: ${bodyM.lineHeight};
+
+    ${buttonTokens.buttonSpinnerSize}: 1.375rem;
+    ${buttonTokens.buttonSpinnerColor}: inherit;
+
+    ${buttonTokens.buttonLeftContentMargin}: 0 0.25rem 0 -0.125rem;
+    ${buttonTokens.buttonRightContentMargin}: 0 -0.125rem 0 0.25rem;
+    ${buttonTokens.buttonValueMargin}: 0 0 0 0.25rem;
+`;
 
 export const config = {
     defaults: {
@@ -62,61 +103,10 @@ export const config = {
         },
         size: {
             m: css`
-                ${buttonTokens.buttonHeight}: 3rem;
-                ${buttonTokens.buttonWidth}: 11.25rem;
-                ${buttonTokens.buttonPadding}: 1rem;
-                ${buttonTokens.buttonRadius}: 0.75rem;
-                ${buttonTokens.buttonFontFamily}: ${bodyM.fontFamily};
-                ${buttonTokens.buttonFontSize}: ${bodyM.fontSize};
-                ${buttonTokens.buttonFontStyle}: ${bodyM.fontStyle};
-                ${buttonTokens.buttonFontWeight}: ${bodyMBold.fontWeight};
-                ${buttonTokens.buttonLetterSpacing}: ${bodyM.letterSpacing};
-                ${buttonTokens.buttonLineHeight}: ${bodyM.lineHeight};
-
-                ${buttonTokens.buttonSpinnerSize}: 1.375rem;
-                ${buttonTokens.buttonSpinnerColor}: inherit;
-
-                ${buttonTokens.buttonLeftContentMargin}: 0 0.5rem 0 0;
-                ${buttonTokens.buttonRightContentMargin}: 0 0 0 0.5rem;
-                ${buttonTokens.buttonValueMargin}: 0 0 0 0.5rem;
+                ${sizeM}
             `,
             s: css`
-                ${buttonTokens.buttonHeight}: 2.5rem;
-                ${buttonTokens.buttonWidth}: 11.25rem;
-                ${buttonTokens.buttonPadding}: 1rem;
-                ${buttonTokens.buttonRadius}: 0.75rem;
-                ${buttonTokens.buttonFontFamily}: ${bodyM.fontFamily};
-                ${buttonTokens.buttonFontSize}: ${bodyM.fontSize};
-                ${buttonTokens.buttonFontStyle}: ${bodyM.fontStyle};
-                ${buttonTokens.buttonFontWeight}: ${bodyMBold.fontWeight};
-                ${buttonTokens.buttonLetterSpacing}: ${bodyM.letterSpacing};
-                ${buttonTokens.buttonLineHeight}: ${bodyM.lineHeight};
-
-                ${buttonTokens.buttonSpinnerSize}: 1.375rem;
-                ${buttonTokens.buttonSpinnerColor}: inherit;
-
-                ${buttonTokens.buttonLeftContentMargin}: 0 0.25rem 0 -0.125rem;
-                ${buttonTokens.buttonRightContentMargin}: 0 -0.125rem 0 0.25rem;
-                ${buttonTokens.buttonValueMargin}: 0 0 0 0.25rem;
-            `,
-            sr: css`
-                ${buttonTokens.buttonHeight}: 2.5rem;
-                ${buttonTokens.buttonWidth}: 11.25rem;
-                ${buttonTokens.buttonFontFamily}: ${bodyM.fontFamily};
-                ${buttonTokens.buttonFontSize}: ${bodyM.fontSize};
-                ${buttonTokens.buttonFontStyle}: ${bodyM.fontStyle};
-                ${buttonTokens.buttonFontWeight}: ${bodyMBold.fontWeight};
-                ${buttonTokens.buttonLetterSpacing}: ${bodyM.letterSpacing};
-                ${buttonTokens.buttonLineHeight}: ${bodyM.lineHeight};
-
-                ${buttonTokens.buttonSpinnerSize}: 1.375rem;
-                ${buttonTokens.buttonSpinnerColor}: inherit;
-
-                ${buttonTokens.buttonLeftContentMargin}: 0 0.25rem 0 0;
-                ${buttonTokens.buttonRightContentMargin}: 0 0 0 0.25rem;
-                ${buttonTokens.buttonValueMargin}: 0 0 0 0.25rem;
-                ${buttonTokens.buttonAdditionalContentMargin}: 0 0 0 0.25rem;
-                ${buttonTokens.buttonAdditionalContentMarginRightWidthValue}: 0.25rem;
+                ${sizeS}
             `,
         },
         focused: {
@@ -130,4 +120,10 @@ export const config = {
             fixed: css``,
         },
     },
+    responsive: css`
+        ${getResponsiveCSS([
+            { from: 0, size: sizeM },
+            { from: 560, size: sizeS },
+        ])}
+    `,
 };

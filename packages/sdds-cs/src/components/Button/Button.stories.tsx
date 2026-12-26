@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import type { Meta } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { getButtonStories } from '@salutejs/plasma-sb-utils';
 
 import { Counter } from '../Counter/Counter';
@@ -29,3 +29,25 @@ const meta: Meta<ButtonProps> = {
 export default meta;
 
 export { Default, WithValue };
+
+export const Responsive: StoryObj<ButtonProps> = {
+    ...Default,
+    args: {
+        ...Default.args,
+        responsive: true,
+    },
+    argTypes: {
+        ...Default.argTypes,
+        responsive: {
+            control: { type: 'boolean' },
+        },
+    },
+    parameters: {
+        docs: {
+            description: {
+                story:
+                    'При `responsive` размер задаёт ширина viewport: до 559px — `m`, от 560px — `s`. Проп `size` не действует.',
+            },
+        },
+    },
+};
