@@ -47,16 +47,8 @@ export default {
     plugins: [
         linaria({
             exclude: ['plasma-core/src/collectPackageInfo.ts'],
-            // Правила linaria по умолчанию исполняют CJS из node_modules целиком: из индекса ядра это тянет CodeArea
-            // с react-syntax-highlighter, который в песочнице linaria падает. Ядро вычисляется с вырезанием
-            // неиспользуемого (shaker), как в рабочей области plasma, где ядро подключено не из node_modules.
-            rules: [
-                { action: require.resolve('@linaria/shaker') },
-                { test: /[\\/]node_modules[\\/]/, action: 'ignore' },
-                { test: /[\\/]node_modules[\\/]@salutejs[\\/]plasma-new-hope[\\/]/, action: require.resolve('@linaria/shaker') },
-            ],
             tagResolver: (source, tag) => {
-                if (source === '@salutejs/plasma-new-hope/css') {
+                if (source === '@salutejs/plasma-new-hope') {
                     if (tag === 'css') {
                         // TODO: move to node@20
                         // return import.meta.resolve('@linaria/core/processors/css');
