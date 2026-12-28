@@ -1,0 +1,104 @@
+---
+id: migration
+title: Миграция
+description: "Как перейти на новый пакет с темой и токенами PLASMA B2C: замена @salutejs/plasma-themes, plasma-tokens-b2c, plasma-tokens-web и plasma-typo на @sddsjs/plasma_b2c, новые названия тем и импорты токенов."
+slug: /migration
+sidebar_position: 0.5
+---
+
+## Токены и темы переехали
+
+:::caution Риск несогласованности дизайн системы
+Если остаться на старых зависимостях, тема и токены в вашем проекте перестанут совпадать с макетами: появится рассинхрон между дизайном и кодом.
+:::
+
+Начиная с версии `@salutejs/plasma-b2c@1.657.0` библиотека берёт токены и темы из нового пакета — **`@sddsjs/plasma_b2c`**.
+
+### Почему
+
+Мы закончили интеграцию вертикали с сервисом **DS Builder**.
+
+Теперь тема и токены синхронизируются с ним, а новый пакет — это актуальное состояние темы в коде.
+
+Чтобы получать это состояние, нужно перейти на новую зависимость.
+
+### Что изменилось
+
+:::info
+Важно! Импорты компонентов не меняются: `@salutejs/plasma-b2c` и `@salutejs/plasma-b2c/css`.
+:::
+
+|                          | Было                                                                                                             | Стало                                                     |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Пакет с темой и токенами | `@salutejs/plasma-themes`, `@salutejs/plasma-tokens-b2c`, `@salutejs/plasma-tokens-web`, `@salutejs/plasma-typo` | `@sddsjs/plasma_b2c`                                      |
+| Названия тем             | `plasma_b2c__light`, `plasma_b2c__dark`; `light`, `dark` из `@salutejs/plasma-tokens-b2c/themes`                  | `plasma_b2c_default__light`, `plasma_b2c_default__dark`   |
+| CSS-файлы темы           | `@salutejs/plasma-themes/css/plasma_b2c__light.css`                                                              | `@sddsjs/plasma_b2c/css/plasma_b2c_default__light.css`    |
+| CSS-модуль темы          | `@salutejs/plasma-themes/css/plasma_b2c.module.css`                                                              | `@sddsjs/plasma_b2c/css/plasma_b2c_default.module.css`    |
+| Токены                   | `@salutejs/plasma-themes/tokens`, `@salutejs/plasma-themes/tokens/plasma_b2c`, `@salutejs/plasma-tokens-b2c`     | `@sddsjs/plasma_b2c`                                      |
+| Типографика              | глобальные стили `standard` и `compatible` из `@salutejs/plasma-typo`                                            | входит в тему `@sddsjs/plasma_b2c`                        |
+
+### Как перейти
+
+#### 1. Установить новый пакет
+
+```bash
+npm uninstall @salutejs/plasma-themes @salutejs/plasma-tokens-b2c @salutejs/plasma-tokens-web @salutejs/plasma-typo
+npm install --save @salutejs/plasma-b2c @sddsjs/plasma_b2c
+```
+
+#### 2. Обновить подключение темы
+
+**styled-components**
+
+```diff
+- import { plasma_b2c__light, plasma_b2c__dark } from '@salutejs/plasma-themes';
++ import { plasma_b2c_default__light, plasma_b2c_default__dark } from '@sddsjs/plasma_b2c';
+
+- const LightTheme = createGlobalStyle(plasma_b2c__light);
+- const DarkTheme = createGlobalStyle(plasma_b2c__dark);
++ const LightTheme = createGlobalStyle(plasma_b2c_default__light);
++ const DarkTheme = createGlobalStyle(plasma_b2c_default__dark);
+```
+
+**CSS**
+
+```diff
+- import '@salutejs/plasma-themes/css/plasma_b2c__light.css';
++ import '@sddsjs/plasma_b2c/css/plasma_b2c_default__light.css';
+```
+
+**CSS-модуль**
+
+```diff
+- import styles from '@salutejs/plasma-themes/css/plasma_b2c.module.css';
++ import styles from '@sddsjs/plasma_b2c/css/plasma_b2c_default.module.css';
+```
+
+#### 3. Убрать отдельное подключение типографики
+
+Если тема подключалась через `@salutejs/plasma-tokens-b2c`, а типографика — через `@salutejs/plasma-typo`, замените их на одну тему: типографические переменные уже входят в `@sddsjs/plasma_b2c`.
+
+```diff
+- import { dark } from '@salutejs/plasma-tokens-b2c/themes';
+- import { standard, compatible } from '@salutejs/plasma-typo';
++ import { plasma_b2c_default__dark } from '@sddsjs/plasma_b2c';
+
+- const Theme = createGlobalStyle(dark);
+- const TypoStyle = createGlobalStyle(standard);
+- const CompatibleTypoStyle = createGlobalStyle(compatible);
++ const Theme = createGlobalStyle(plasma_b2c_default__dark);
+```
+
+#### 4. Обновить импорты токенов
+
+Раньше было несколько путей: базовый набор, уникальные токены темы и пакет `plasma-tokens-b2c`. Теперь все токены темы, включая типографические, импортируются из одного места.
+
+```diff
+- import { textAccent, backgroundPrimary, textL } from '@salutejs/plasma-themes/tokens';
++ import { textAccent, backgroundPrimary, textL } from '@sddsjs/plasma_b2c';
+
+- import { surfaceSolidCard } from '@salutejs/plasma-themes/tokens/plasma_b2c';
++ import { surfaceSolidCard } from '@sddsjs/plasma_b2c';
+```
+
+Токены из `@salutejs/plasma-tokens-b2c` (`text`, `accent`, `surfaceSolid01` и другие) называются иначе. Таблица соответствия старых и новых имён — на странице [Устаревшие пакеты и компоненты](./deprecated-packages.mdx#3-замените-импорты-токенов).

@@ -1,0 +1,23 @@
+```jsx
+import React from 'react';
+import { Button, BodyL } from '@salutejs/plasma-b2c/css';
+
+import '@sddsjs/plasma_b2c/css/plasma_b2c_default__light.css';
+
+const App = () => {
+    return (
+        <>
+            <BodyL>Hello world</BodyL>
+            <Button text="This is themed button" />
+        </>
+    );
+};
+
+export default App;
+```
+
+Или подключите тему в файле, где собраны все стили приложения, например `index.css`
+
+```css
+@import '@sddsjs/plasma_b2c/css/plasma_b2c_default__light.css';
+```

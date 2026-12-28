@@ -45,11 +45,6 @@ module.exports = {
             },
             items: [
                 {
-                    href: `https://plasma.sberdevices.ru${prPrefix}/ui/`,
-                    position: 'left',
-                    label: 'UI',
-                },
-                {
                     href: `https://plasma.sberdevices.ru${prPrefix}/web/`,
                     position: 'left',
                     label: 'WEB',
@@ -112,6 +107,7 @@ module.exports = {
         prism: {
             theme: themes.github,
             darkTheme: themes.dracula,
+            additionalLanguages: ['diff'],
         },
         colorMode: {
             // "light" | "dark"
@@ -275,6 +271,53 @@ module.exports = {
                 },
             };
         },
+        [
+            'docusaurus-plugin-llms',
+            {
+                excludeImports: true,
+                removeDuplicateHeadings: true,
+                generateLLMsTxt: true,
+                generateLLMsFullTxt: true,
+                // routeBasePath доков — '/', как в preset-classic; иначе плагин строит ссылки с /docs/
+                docsDir: [{ path: 'docs', routeBasePath: '/' }],
+                // .md-копии страниц в выдаче сборки: ссылки в llms.txt ведут на них (конвенция llmstxt.org)
+                generateMarkdownFiles: true,
+                // Docusaurus (_examples, components/_*) не имеют маршрутов
+                ignoreFiles: ['**/_*/**', '**/_*.md', '**/_*.mdx'],
+                title: 'Библиотека компонентов PLASMA B2C',
+                description: 'Два варианта поставки: styled-components (по умолчанию) и предсобранный CSS.',
+                version: pckgJson.dependencies['@salutejs/plasma-b2c'],
+                // страницы guides/* имеют абсолютный slug (/next, /how-to-mcp, ...) — плагин не учитывает
+                // его при сопоставлении с маршрутами, поэтому вычищаем служебные сегменты из URL вручную
+                pathTransformation: {
+                    ignorePaths: ['docs', 'guides'],
+                },
+                includeOrder: [
+                    'intro*',
+                    'guides/migration*',
+                    'guides/next*',
+                    'guides/how-to-mcp*',
+                    'guides/how-to-icons*',
+                    'guides/how-to-plasma-icons*',
+                    'guides/react_17*',
+                    'guides/FAQ*',
+                    'typography/how-to-typography*',
+                    'components/**',
+                    'functions/**',
+                    'form/**',
+                    // устаревшее — в конце, после актуальных разделов
+                    'guides/deprecated-packages*',
+                    'typography/Typography-legacy*',
+                    'legacy/**',
+                ],
+                rootContent: [
+                    'Установка: `npm install @salutejs/plasma-b2c @sddsjs/plasma_b2c` (peer-зависимости: react и react-dom версии 16.13.1 или выше, styled-components версии 5.3.11 или выше — для поставки по умолчанию).',
+                    'Точки входа: `@salutejs/plasma-b2c` — styled-components (поставка по умолчанию), `@salutejs/plasma-b2c/css` — предсобранный CSS.',
+                    'Темы: `plasma_b2c_default__light`, `plasma_b2c_default__dark` из `@sddsjs/plasma_b2c`; дизайн-токены — из `@sddsjs/plasma_b2c`.',
+                    'MCP-сервер с актуальной документацией: `npx -y @salutejs/sdds-mcp@latest --lib plasma-b2c`; поддерживаются версии библиотеки начиная с `1.611.0`.',
+                ].join('\n\n'),
+            },
+        ],
     ],
     markdown: {
         hooks: {
