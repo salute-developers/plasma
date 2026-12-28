@@ -12,8 +12,15 @@ import { config as verticalConfig } from './vertical/VerticalTabItem.config';
 
 type TabsProps = ComponentProps<typeof Tabs>;
 
-const { meta: META, Default, HeaderTabs } = getTabsStories({
+const { meta: META, Default, HeaderTabs: HeaderTabsStory } = getTabsStories({
     component: Tabs,
+    defaultArgs: { appearance: 'default' },
+    additionalArgTypes: {
+        appearance: {
+            options: ['default', 'segment'],
+            control: { type: 'select' },
+        },
+    },
     tabItemComponent: TabItem,
     iconTabItemComponent: IconTabItem,
     dropdownComponent: Dropdown,
@@ -27,5 +34,14 @@ const meta: Meta<TabsProps> = {
 };
 
 export default meta;
+
+const HeaderTabs = {
+    ...HeaderTabsStory,
+    args: { ...HeaderTabsStory?.args, appearance: 'default' },
+    argTypes: {
+        ...HeaderTabsStory?.argTypes,
+        appearance: { table: { disable: true } },
+    },
+};
 
 export { Default, HeaderTabs };

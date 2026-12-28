@@ -68,6 +68,7 @@ export const createDefaultStory = ({
     return (props: any) => {
         const {
             orientation,
+            appearance,
             disabled,
             disableScroll,
             itemQuantity,
@@ -107,7 +108,8 @@ export const createDefaultStory = ({
             hasDivider,
             disabled,
             size,
-            view: 'divider',
+            view: appearance === 'segment' ? 'filled' : 'divider',
+            ...(appearance && { appearance }),
             ...(orientation === 'vertical' && { dividerAlign }),
             ...(orientation === 'horizontal' ? { orientation: 'horizontal', stretch } : { orientation: 'vertical' }),
             ...(clip === 'scroll' && { style: orientation === 'horizontal' ? { width } : { height } }),
@@ -117,7 +119,8 @@ export const createDefaultStory = ({
             orientation,
             disabled,
             disableScroll,
-            view: 'divider',
+            view: appearance === 'segment' ? 'default' : 'divider',
+            ...(appearance && { appearance }),
             tabIndex: !disabled ? 0 : -1,
             size,
         };
@@ -150,7 +153,12 @@ export const createDefaultStory = ({
                                 </TabItem>
                             ))}
                             {dropdownItems.length > 0 && (
-                                <div style={{ marginLeft: orientation === 'horizontal' ? '1.75rem' : '0' }}>
+                                <div
+                                    style={{
+                                        marginLeft:
+                                            orientation === 'horizontal' && appearance !== 'segment' ? '1.75rem' : '0',
+                                    }}
+                                >
                                     <Dropdown
                                         size={size}
                                         items={dropdownItems}
@@ -158,7 +166,8 @@ export const createDefaultStory = ({
                                     >
                                         <TabItem
                                             key="item:ShowAll"
-                                            view="divider"
+                                            view={appearance === 'segment' ? 'default' : 'divider'}
+                                            appearance={appearance}
                                             tabIndex={!disabled ? 0 : -1}
                                             disabled={disabled}
                                             size={size}
@@ -198,7 +207,9 @@ export const createDefaultStory = ({
                                 >
                                     <IconTabItem
                                         key="item:ShowAll"
-                                        view="divider"
+                                        {...(appearance === 'segment' && { orientation })}
+                                        view={appearance === 'segment' ? 'default' : 'divider'}
+                                        appearance={appearance}
                                         tabIndex={!disabled ? 0 : -1}
                                         disabled={disabled}
                                         size={size}
