@@ -14,8 +14,10 @@ export const config = {
             default: [
                 baseConfig.variations.view.default,
                 css`
-                    ${tabsTokens.itemMarginLeftFilled}: 0;
-                    ${tabsTokens.itemMarginLeft}: 0;
+                    && {
+                        ${tabsTokens.itemMarginLeftFilled}: 0;
+                        ${tabsTokens.itemMarginLeft}: 0;
+                    }
                 `,
             ],
         },
@@ -23,31 +25,41 @@ export const config = {
             xs: [
                 baseConfig.variations.size.xs,
                 css`
-                    ${tabsTokens.itemBorderRadius}: 0.5rem;
+                    && {
+                        ${tabsTokens.itemBorderRadius}: 0.5rem;
+                    }
                 `,
             ],
             s: [
                 baseConfig.variations.size.s,
                 css`
-                    ${tabsTokens.itemBorderRadius}: 0.625rem;
+                    && {
+                        ${tabsTokens.itemBorderRadius}: 0.625rem;
+                    }
                 `,
             ],
             m: [
                 baseConfig.variations.size.m,
                 css`
-                    ${tabsTokens.itemBorderRadius}: 0.75rem;
+                    && {
+                        ${tabsTokens.itemBorderRadius}: 0.75rem;
+                    }
                 `,
             ],
             l: [
                 baseConfig.variations.size.l,
                 css`
-                    ${tabsTokens.itemBorderRadius}: 0.875rem;
+                    && {
+                        ${tabsTokens.itemBorderRadius}: 0.875rem;
+                    }
                 `,
             ],
         },
         pilled: {
             true: css`
-                ${tabsTokens.itemBorderRadius}: 1.625rem;
+                && {
+                    ${tabsTokens.itemBorderRadius}: 1.625rem;
+                }
             `,
         },
     },

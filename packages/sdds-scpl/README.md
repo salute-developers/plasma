@@ -7,7 +7,10 @@
 
 Реализация компонентов для создания веб-приложений.
 
-Компоненты реализованы с помощью [React](https://react.dev/) и поставляются в варианте на [styled-components](https://styled-components.com/).
+Компоненты реализованы с помощью [React](https://react.dev/) и поставляются в двух вариантах:
+
+-   на [styled-components](https://styled-components.com/) (по умолчанию),
+-   на предсобранном CSS.
 
 ## Ссылки
 
@@ -17,23 +20,41 @@
 
 ## Установка
 
-Требуются `react` и `react-dom` версии `16.13.1` или выше, `styled-components` версии `5.3.11` и иконки Plasma версии `1.x`:
+Требуются `react` и `react-dom` версии `16.13.1` или выше:
 
 ```bash
 $ npm install --save react react-dom
 $ npm install --save @salutejs/sdds-scpl @sddsjs/sdds_scpl
-$ npm install --save styled-components@5.3.11 @salutejs/plasma-icons@^1
 ```
+
+Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
+
+Для варианта на styled-components:
+
+```bash
+$ npm install --save styled-components@5.3.11
+```
+
+Для CSS-варианта дополнительные команды установки не требуются.
 
 ## Варианты поставки
 
-| Точка входа           | Реализация        | Дополнительные зависимости |
-| --------------------- | ----------------- | -------------------------- |
-| `@salutejs/sdds-scpl` | styled-components | `styled-components@5.3.11` |
+> **Примечание:** Вариант на styled-components является поставкой по умолчанию.
+
+Библиотека доступна из двух точек входа:
+
+| Точка входа               | Реализация        | Дополнительные зависимости |
+| ------------------------- | ----------------- | -------------------------- |
+| `@salutejs/sdds-scpl`     | styled-components | `styled-components@5.3.11` |
+| `@salutejs/sdds-scpl/css` | предсобранный CSS | нет                        |
 
 ```jsx
 import { Button } from '@salutejs/sdds-scpl';
+// или
+import { Button } from '@salutejs/sdds-scpl/css';
 ```
+
+CSS-поставка соответствует набору компонентов Plasma Web `/css`. Некоторые унаследованные компоненты и утилиты доступны только в поставке на styled-components; вместо `Modal` в CSS-варианте используйте `ModalBase`.
 
 ## Подключение шрифтов
 
@@ -93,7 +114,7 @@ export const App = () => {
 };
 ```
 
-Дизайн-токены доступны в виде js-переменных из `@sddsjs/sdds_scpl`:
+Дизайн-токены доступны в виде js-переменных из `@sddsjs/sdds_scpl`.
 
 ```jsx
 import { textAccent } from '@sddsjs/sdds_scpl';
@@ -103,8 +124,8 @@ import { textAccent } from '@sddsjs/sdds_scpl';
 
 ## SSR и Next.js
 
--   Библиотека поддерживает React Server Components (App Router) **только** при **явном** использовании директивы `'use client'` в модулях, импортирующих компоненты.
--   Добавьте пакеты в `transpilePackages` в `next.config.js`:
+-   В App Router импортируйте компоненты в клиентских модулях с директивой `'use client'`.
+-   Для CSS-варианта поставки добавьте пакеты в `transpilePackages` в `next.config.js`:
 
 ```js
 const nextConfig = {
