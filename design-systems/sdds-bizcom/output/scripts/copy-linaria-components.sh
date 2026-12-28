@@ -18,14 +18,6 @@ else
     : > src-css/index.d.ts
 fi
 
-# Палитра необязательна: без `.sdds/palette/colors.json` её в пакете нет. Без экспорта в сборочном индексе
-# rollup не выпустит `palette/index.js`, хотя tsc создаст `palette/index.d.ts`.
-if [ -d src/palette ]; then
-    cp -R src/palette src-css/palette
-    echo "export * from './palette';" >> src-css/index.ts
-    echo "export * from './palette';" >> src-css/index.d.ts
-fi
-
 for component in $components; do
     cp -R src/components/$component src-css/components/;
     grep -E "\<$component\>" src/index.ts >> src-css/index.ts
@@ -40,8 +32,8 @@ for file in $files; do
     echo $file;
 done;
 
-# plasma-new-hope/styled-components => plasma-new-hope/css: корень ядра — styled-components-сборка, linaria её вычислить не может.
+# plasma-new-hope/styled-components => plasma-new-hope
 # Без файлов `perl -i` читает stdin и ждёт ввода из терминала.
 if [ -n "$files" ]; then
-    perl -p -i -e "s/\/styled-components/\/css/g" $files
+    perl -p -i -e "s/\/styled-components//g" $files
 fi
