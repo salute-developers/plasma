@@ -32,7 +32,7 @@ const config = {
         },
         {
             name: '@salutejs/sdds-cs',
-            excludeComponents: ['RatingInput', 'Select', 'InformationWrapper', 'CodeArea', 'BottomSheet', 'Editable'],
+            excludeComponents: ['RatingInput', 'Select', 'CodeArea', 'BottomSheet', 'Editable', 'Wheel'],
         },
         {
             name: '@salutejs/sdds-dfa',
