@@ -51,11 +51,6 @@ module.exports = {
             },
             items: [
                 {
-                    href: `https://plasma.sberdevices.ru${prPrefix}/ui/`,
-                    position: 'left',
-                    label: 'UI',
-                },
-                {
                     type: 'doc',
                     position: 'left',
                     docId: 'intro',

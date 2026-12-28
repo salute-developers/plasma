@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Icons from '@salutejs/plasma-icons';
 import * as SddsIcons from '@salutejs/sdds-icons/24';
-import * as Tokens from '@salutejs/plasma-tokens-b2c';
+import * as Tokens from '@sddsjs/plasma_b2c';
 import * as B2C from '@salutejs/plasma-b2c';
 import { Filler } from '@salutejs/plasma-docs-ui';
 import styled from 'styled-components';

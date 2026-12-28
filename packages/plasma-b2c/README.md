@@ -1,241 +1,166 @@
-# Библиотека компонентов Plasma B2C
+# Библиотека компонентов "PLASMA B2C"
 
-Набор компонентов и утилит для создания web-приложений на базе [ReactJS](https://reactjs.org/).
+[![license](https://img.shields.io/github/license/salute-developers/plasma)](https://github.com/salute-developers/plasma/blob/master/LICENSE.txt)
+[![npm version](https://img.shields.io/npm/v/@salutejs/plasma-b2c.svg)](https://www.npmjs.com/package/@salutejs/plasma-b2c)
+[![typescript](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/dev/typescript)](https://www.typescriptlang.org/)
+[![plasma_b2c](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/plasma_b2c?filename=packages%2Fplasma-b2c%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/plasma_b2c)
 
-## Использование
+Реализация компонентов для создания веб-приложений.
 
-Библиотека реализована с помощью:
+Компоненты реализованы с помощью [React](https://react.dev/) и поставляются в двух вариантах:
 
--   [typescript](https://www.typescriptlang.org/)
--   [styled-components](https://styled-components.com/) (рекомендуем использовать версию `5.3.11`)
+-   на [styled-components](https://styled-components.com/) (по умолчанию),
+-   на предсобранном CSS.
 
-Однако их использование **необязательно**!
+## Ссылки
 
-### Установка зависимостей
+-   [Документация](https://plasma.sberdevices.ru/b2c/) — гайды, список компонентов с примерами и API
+-   [Подключение в Next.js](https://plasma.sberdevices.ru/b2c/next/)
+-   [Задать вопрос или сообщить о проблеме](https://github.com/salute-developers/plasma/issues)
+
+## Установка
+
+Требуются `react` и `react-dom` версии `16.13.1` или выше:
 
 ```bash
+$ npm install --save react react-dom
 $ npm install --save @salutejs/plasma-b2c @sddsjs/plasma_b2c
 ```
 
-Для работы со `styled-components`, необходимо установить
+Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
+
+Для варианта на styled-components:
 
 ```bash
 $ npm install --save styled-components@5.3.11
 ```
 
-### Использование компонентов
+CSS-вариант дополнительных зависимостей не требует.
 
-Все компоненты доступны напрямую из пакета
+## Варианты поставки
+
+> **Примечание:** Вариант на styled-components является поставкой по умолчанию.
+
+Один и тот же набор компонентов доступен из двух точек входа:
+
+| Точка входа                | Реализация        | Дополнительные зависимости |
+| -------------------------- | ----------------- | -------------------------- |
+| `@salutejs/plasma-b2c`     | styled-components | `styled-components@5.3.11` |
+| `@salutejs/plasma-b2c/css` | предсобранный CSS | нет                        |
 
 ```jsx
-import styled from 'styled-components';
 import { Button } from '@salutejs/plasma-b2c';
-import { textAccent } from '@sddsjs/plasma_b2c';
-
-export const App = () => {
-    const StyledP = styled.p`
-        color: ${textAccent};
-    `;
-
-    return (
-        <>
-            <Button>Hello, B2C!</Button>
-            <StyledP>Token usage example</StyledP>
-        </>
-    );
-};
+// или
+import { Button } from '@salutejs/plasma-b2c/css';
 ```
 
 ## Подключение шрифтов
 
-Типографическая система основана на фирменных шрифтах.
+Типографическая система основана на фирменных шрифтах, они поставляются с CDN.
 
-Для того чтобы шрифт было удобно поставлять в web-приложения, шрифт был загружен на **CDN**
-
-Для использования типографической системы необходимо загрузить два `css` файла в зависимости от используемых шрифтов в теме.
-
-### Create react app
-
-Добавить внутрь тега `head`.
+Добавьте три css-файла внутрь тега `<head>`.
 
 ```html
-<html>
-    <head>
-        <link rel="stylesheet" href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansText.0.2.0.css" />
-        <link
-            rel="stylesheet"
-            href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansDisplay.0.2.0.css"
-        />
-        <title>B2C App</title>
-    </head>
-    <body>
-        ...
-    </body>
-</html>
-```
-
-### NextJs
-
-```tsx
-import Head from 'next/head';
-
-import { H2, Button } from '@salutejs/plasma-b2c';
-
-export default function Home() {
-    return (
-        <>
-            <Head>
-                <title>Create Next App with plasma-b2c components</title>
-                <link
-                    rel="stylesheet"
-                    href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansText.0.2.0.css"
-                />
-                <link
-                    rel="stylesheet"
-                    href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansDisplay.0.2.0.css"
-                />
-            </Head>
-            <div>
-                <main>
-                    <div>
-                        <H2> Salute B2C </H2>
-                        <Button text="Hello" />
-                    </div>
-                </main>
-            </div>
-        </>
-    );
-}
-```
-
-**Примечание:** Библиотека поддерживает работу с **RSC** только при **явном использовании** директивы **'use client'**.
-
-```js
-'use client';
-
-import { Button } from '@salutejs/plasma-b2c';
+<link rel="stylesheet" href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansText.0.2.0.css" />
+<link rel="stylesheet" href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansDisplay.0.2.0.css" />
+<link rel="stylesheet" href="https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/SBSansTextMono.0.2.0.css" />
 ```
 
 ## Подключение темы
 
-Точкой входа является корень приложения:
+Тема подключается один раз в корне приложения.
 
--   Если вы используете [Create React App](https://create-react-app.dev), делайте вызов внутри `src/index.tsx`.
--   Если вы используете [Next.js](https://nextjs.org/), создайте файл `pages/_app.tsx` и подключите стили в нем.
+> **Примечание:** Для [Next.js](https://nextjs.org/) — в `pages/_app.tsx`.
 
-### Styled components
+Тема включает в себя цветовые и типографические токены.
+
+Доступны светлая и тёмная темы — `plasma_b2c_default__light` и `plasma_b2c_default__dark`.
+
+### Через импорт css-файла
 
 ```jsx
-import React from 'react';
+import '@sddsjs/plasma_b2c/css/plasma_b2c_default__light.css';
+```
+
+### Через styled-components
+
+```jsx
 import { createGlobalStyle } from 'styled-components';
-import { Button, BodyL } from '@salutejs/plasma-b2c';
 import { plasma_b2c_default__light } from '@sddsjs/plasma_b2c';
 
 const Theme = createGlobalStyle(plasma_b2c_default__light);
 
-const App = () => {
-    return (
-        <>
-            <Theme />
-            <BodyL>Hello B2C</BodyL>
-            <Button text="This is themed button" />
-        </>
-    );
-};
-
-export default App;
+// вызовите <Theme /> в корне приложения
 ```
 
-### CSS
+Переключение темы в рантайме и подключение через css-модули описаны в [документации](https://plasma.sberdevices.ru/b2c/).
 
-Подключение с помощью импорта css файла:
+## Использование компонентов
 
 ```jsx
-import React from 'react';
-
+// App.tsx
 import { Button, BodyL } from '@salutejs/plasma-b2c';
+import '@sddsjs/plasma_b2c/css/plasma_b2c_default__light.css';
 
-import '@sddsjs/plasma_b2c/css/plasma_b2c_default__dark.css';
-
-const App = () => {
+export const App = () => {
     return (
         <>
-            <BodyL>Hello world</BodyL>
-            <Button text="This is themed button" />
+            <BodyL>Hello, Plasma!</BodyL>
+            <Button>Кнопка</Button>
         </>
     );
 };
-
-export default App;
 ```
 
-## Токены
+Дизайн-токены доступны в виде js-переменных из `@sddsjs/plasma_b2c`:
 
-Все `css` токены завернуты в `js` переменные для более удобного доступа:
+```jsx
+import { textAccent } from '@sddsjs/plasma_b2c';
+
+<p style={{ color: textAccent }}>Пример использования токена</p>;
+```
+
+## SSR и Next.js
+
+-   Библиотека поддерживает React Server Components (App Router) **только** при **явном** использовании директивы `'use client'` в модулях, импортирующих компоненты.
+-   Для CSS-варианта поставки добавьте пакеты в `transpilePackages` в `next.config.js`:
 
 ```js
-/** Основной цвет текста */
-export const textPrimary = 'var(--text-primary, #FFFFFFF5)';
-/** Основной фон */
-export const backgroundPrimary = 'var(--background-primary, #080808)';
-```
-
-### Способы подключения
-
-Все токены темы импортируются из пакета `@sddsjs/plasma_b2c`.
-
-### Использование
-
-```jsx
-import React from 'react';
-import styled from 'styled-components';
-import { textAccent, backgroundPrimary, textL } from '@sddsjs/plasma_b2c';
-
-const AppStyled = styled.div`
-    padding: 2rem;
-    color: ${textAccent};
-    background-color: ${backgroundPrimary};
-`;
-
-const Container = styled.div`
-    ${textL};
-    margin: 1rem;
-`;
-
-const App = () => {
-    return (
-        <AppStyled>
-            <Container>
-                <span>Hello B2C</span>
-            </Container>
-        </AppStyled>
-    );
+const nextConfig = {
+    transpilePackages: ['@salutejs/plasma-b2c', '@salutejs/plasma-new-hope', '@salutejs/plasma-icons'],
 };
-
-export default App;
 ```
 
-## Типографика
+Подробности — в [гайде по Next.js](https://plasma.sberdevices.ru/b2c/next/).
 
-Рекомендуем использовать типографические компоненты, которые поставляет библиотека.
+## MCP-сервер для AI-агентов
 
-```ts
-import { BodyL, DsplL, H3 } from '@salutejs/plasma-b2c';
+> **Примечание**: Поддерживаются версии библиотеки начиная с `1.611.0` — нужная указывается параметром `--version`.
+
+Библиотека предоставляет [MCP-сервер](https://plasma.sberdevices.ru/b2c/how-to-mcp/) `@salutejs/sdds-mcp` — через него LLM-агент (Claude Code, Cursor и др.) получает актуальную документацию:
+
+-   список компонентов
+-   описание props
+-   примеры использования
+-   токены и гайды.
+
+Сервер работает по `stdio`:
+
+```bash
+npx -y @salutejs/sdds-mcp@latest --lib plasma-b2c
 ```
 
-### Токены типографики на примере компонента `DsplL`
+Если агент настраивается через конфигурацию, используйте шаблон:
 
-Так же в пакете есть типографические токены, для случаев, когда необходимо точечно применить типографику к контейнеру.
-
-```tsx
-import { CSSObject } from 'styled-components';
-
-export const dsplL = ({
-    fontFamily: 'var(--plasma-typo-dspl-l-font-family)',
-    fontSize: 'var(--plasma-typo-dspl-l-font-size)',
-    fontStyle: 'var(--plasma-typo-dspl-l-font-style)',
-    fontWeight: 'var(--plasma-typo-dspl-l-font-weight)',
-    letterSpacing: 'var(--plasma-typo-dspl-l-letter-spacing)',
-    lineHeight: 'var(--plasma-typo-dspl-l-line-height)',
-} as unknown) as CSSObject;
+```json
+{
+    "mcpServers": {
+        "plasma-b2c": {
+            "command": "npx",
+            "args": ["-y", "@salutejs/sdds-mcp@latest", "--lib", "plasma-b2c"]
+        }
+    }
+}
 ```
+
+Подробности и список инструментов — в [гайде по MCP](https://plasma.sberdevices.ru/b2c/how-to-mcp/).

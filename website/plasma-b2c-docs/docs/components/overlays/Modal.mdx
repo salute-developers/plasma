@@ -1,0 +1,65 @@
+---
+id: modal
+slug: /components/modal
+title: Modal
+description: "Доступное модальное диалоговое окно."
+---
+
+import { PropsTable, Description, StorybookLink, Badge } from '@site/src/components';
+
+# Modal
+
+<Badge />
+
+<Description name="Modal" />
+<StorybookLink name="Modal" />
+
+## Использование
+
+### Провайдер контекста
+Поместите `ModalsProvider` в [корень приложения](../../#подключение-темы) или там, где будете применять модальные окна:
+
+```tsx title="index.ts"
+import ReactDOM from 'react-dom';
+import { ModalsProvider } from '@salutejs/plasma-b2c';
+
+import { App } from './App';
+
+ReactDOM.render(
+    <ModalsProvider>
+        <App />
+    </ModalsProvider>,
+    document.getElementById('root')
+);
+```
+
+### Вызов модального окна
+После подключения `ModalsProvider` поместите компонент `Modal` туда, где необходимо применить модальное окно:
+
+```tsx live
+import React, { useCallback, useState } from 'react';
+import { Modal, H3, TextM, Button } from '@salutejs/plasma-b2c';
+
+export function App() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const close = useCallback(() => {
+      setIsOpen(false);
+    });
+
+    return (
+        <div>
+            <Button text="Открыть модальное окно" onClick={() => setIsOpen(!isOpen)} />
+            <Modal isOpen={isOpen} onClose={close}>
+                <H3 mb={10}>Модальное окно</H3>
+                <TextM>Содержимое модального окна.</TextM>
+                <Button text="Закрыть" onClick={close} />
+            </Modal>
+        </div>
+    );
+}
+```
+
+## API
+
+<PropsTable name="Modal" />

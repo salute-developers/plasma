@@ -1,0 +1,20 @@
+```jsx
+import React from 'react';
+import { createGlobalStyle } from 'styled-components';
+import { Button, BodyL } from '@salutejs/plasma-b2c';
+import { plasma_b2c_default__light } from '@sddsjs/plasma_b2c';
+
+const Theme = createGlobalStyle(plasma_b2c_default__light);
+
+const App = () => {
+    return (
+        <>
+            <Theme />
+            <BodyL>Hello world</BodyL>
+            <Button text="This is themed button" />
+        </>
+    );
+};
+
+export default App;
+```
