@@ -790,6 +790,7 @@ export const iconSectionsSet = {
         oneHalfOutline: 'OneHalfOutline',
         oneHalfFill: 'OneHalfFill',
         hashOutline: 'HashOutline',
+        hashFill: 'HashFill',
     },
     Toggle: {
         bellDashFill: 'BellDashFill',
