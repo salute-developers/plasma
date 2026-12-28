@@ -22,7 +22,6 @@ export const config = {
             default: css`
                 ${navigationDrawerTokens.sidebarBoxShadow}: ${shadowDownSoftS};
                 ${navigationDrawerTokens.sidebarPadding}: 1.25rem 0.75rem 0.75rem 0.75rem;
-                ${navigationDrawerTokens.sidebarGap}: 0.625rem;
                 ${navigationDrawerTokens.sidebarWidth}: 250px;
                 ${navigationDrawerTokens.sidebarBackground}: ${surfaceSolidCard};
 
