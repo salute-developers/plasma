@@ -69,6 +69,64 @@ export function App() {
 }
 ```
 
+### Сегментные табы
+
+Для отображения вкладок в виде сегментов используйте `appearance="segment"` у `Tabs` и каждого `TabItem` или `IconTabItem`. Для контейнера доступен `view="filled"`, для элементов — `view="default"`.
+
+```tsx live
+import React, { useState } from 'react';
+import { Tabs, TabItem, IconTabItem } from '@salutejs/sdds-scpl';
+import { IconClock, IconDone, IconClose } from '@salutejs/plasma-icons';
+
+export function App() {
+    const [index, setIndex] = useState(0);
+    const [iconIndex, setIconIndex] = useState(0);
+    const items = ['Все', 'Активные', 'Архив'];
+    const icons = [IconClock, IconDone, IconClose];
+
+    return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <Tabs appearance="segment" view="filled" size="s" index={index}>
+                {items.map((label, i) => (
+                    <TabItem
+                        appearance="segment"
+                        view="default"
+                        size="s"
+                        key={label}
+                        itemIndex={i}
+                        selected={i === index}
+                        onIndexChange={setIndex}
+                        onClick={() => setIndex(i)}
+                        tabIndex={0}
+                    >
+                        {label}
+                    </TabItem>
+                ))}
+            </Tabs>
+
+            <Tabs appearance="segment" view="filled" size="s" index={iconIndex}>
+                {icons.map((Icon, i) => (
+                    <IconTabItem
+                        appearance="segment"
+                        view="default"
+                        size="s"
+                        key={items[i]}
+                        aria-label={items[i]}
+                        itemIndex={i}
+                        selected={i === iconIndex}
+                        onIndexChange={setIconIndex}
+                        onClick={() => setIconIndex(i)}
+                        tabIndex={0}
+                    >
+                        <Icon size="xs" color="inherit" />
+                    </IconTabItem>
+                ))}
+            </Tabs>
+        </div>
+    );
+}
+```
+
 ### Пример с прокруткой
 При выборе таба происходит прокрутка до выбранного таба.
 

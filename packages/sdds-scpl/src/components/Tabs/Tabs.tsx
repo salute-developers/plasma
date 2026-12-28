@@ -1,14 +1,17 @@
-import React, { ComponentProps } from 'react';
+import React, { ComponentProps, forwardRef } from 'react';
 import {
     horizontalTabsConfig,
     verticalTabsConfig,
     component,
     mergeConfig,
     BaseTabsProps,
+    createConditionalComponent,
 } from '@salutejs/plasma-new-hope/styled-components';
 
+import { config as segmentConfig } from './horizontal/HorizontalTabs.segment.config';
 import { config as horizontalConfig } from './horizontal/HorizontalTabs.config';
 import { config as verticalConfig } from './vertical/VerticalTabs.config';
+import { config as verticalSegmentConfig } from './vertical/VerticalTabs.segment.config';
 
 const mergedHorizontalTabsConfig = mergeConfig(horizontalTabsConfig, horizontalConfig);
 const mergedVerticalTabsConfig = mergeConfig(verticalTabsConfig, verticalConfig);
@@ -56,15 +59,29 @@ type CustomHorizontalTabsProps = {
     outsideScroll?: boolean | { left?: string; right?: string };
 };
 
-type TabsProps = (BaseTabsProps & CustomHorizontalTabsProps) | ComponentProps<typeof VerticalTabs>;
+type TabsDefaultProps = (BaseTabsProps & CustomHorizontalTabsProps) | ComponentProps<typeof VerticalTabs>;
+
+const TabsDefault = forwardRef<HTMLDivElement, TabsDefaultProps>((props, ref) => {
+    if (props.orientation === 'vertical') {
+        return <VerticalTabs ref={ref} {...props} />;
+    }
+
+    return <HorizontalTabs ref={ref} {...(props as any)} />;
+});
+
+const HorizontalTabsSegment = component(mergeConfig(horizontalTabsConfig, segmentConfig));
+const VerticalTabsSegment = component(mergeConfig(verticalTabsConfig, verticalSegmentConfig));
+type TabsSegmentProps = ComponentProps<typeof HorizontalTabsSegment> | ComponentProps<typeof VerticalTabsSegment>;
+
+const TabsSegment = forwardRef<HTMLDivElement, TabsSegmentProps>((props, ref) => {
+    if (props.orientation === 'vertical') {
+        return <VerticalTabsSegment ref={ref} {...props} />;
+    }
+    return <HorizontalTabsSegment ref={ref} {...props} />;
+});
 
 /**
  * Контейнер вкладок, основной компонент для пользовательской сборки вкладок.
  */
-export const Tabs = (props: TabsProps) => {
-    if (props.orientation === 'vertical') {
-        return <VerticalTabs {...props} />;
-    }
-
-    return <HorizontalTabs {...(props as any)} />;
-};
+export const Tabs = createConditionalComponent({ default: TabsDefault, segment: TabsSegment });
+export type TabsProps = ComponentProps<typeof Tabs>;
