@@ -223,4 +223,33 @@ describe('NavigationDrawer', () => {
         expect(overlayBox.left).toBeCloseTo(sidebarBox.right);
         expect(overlayBox.right).toBeCloseTo(rootBox.right);
     });
+
+    it.each(['s', 'm'])('centers an icon larger than its container in the size %s item', async (size) => {
+        await render(
+            <NavigationDrawer
+                size={size}
+                sections={[
+                    {
+                        items: [
+                            {
+                                label: 'Inbox',
+                                icon: <span data-testid="icon" style={{ display: 'block', width: 24, height: 24 }} />,
+                            },
+                        ],
+                    },
+                ]}
+            />,
+        );
+
+        const icon = page.getByTestId('icon').element().getBoundingClientRect();
+        const container = document
+            .querySelector<HTMLElement>(`.${classes.navigationDrawerMenuItemIcon}`)!
+            .getBoundingClientRect();
+        const item = document
+            .querySelector<HTMLElement>(`.${classes.navigationDrawerMenuItem}`)!
+            .getBoundingClientRect();
+
+        expect(icon.left + icon.width / 2).toBeCloseTo(container.left + container.width / 2);
+        expect(icon.top + icon.height / 2).toBeCloseTo(item.top + item.height / 2);
+    });
 });

@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components';
+import { linkTokens } from 'src/components/Link';
 
 import { classes, tokens } from './NavigationDrawer.tokens';
 
@@ -47,6 +48,7 @@ export const base = css`
     }
 
     .${classes.navigationDrawerMenuItemDisabled} {
+        ${linkTokens.linkDisabledOpacity}: var(${tokens.menuItemDisabledOpacity});
         cursor: not-allowed;
         opacity: var(${tokens.menuItemDisabledOpacity});
     }
@@ -116,13 +118,8 @@ export const base = css`
     .${classes.navigationDrawerSectionHeader} {
         width: 100%;
 
-        .${classes.navigationDrawerSectionIcon} {
-            order: var(${tokens.sectionIconOrder}, 1);
-            margin-left: var(${tokens.sectionIconMarginLeft}, auto);
-        }
-
         .${classes.navigationDrawerSectionLabel} {
-            flex: var(${tokens.sectionLabelFlex}, 1);
+            flex: 1;
             min-width: 0;
         }
     }
@@ -147,10 +144,6 @@ export const base = css`
         .${classes.navigationDrawerSectionHeader} {
             justify-content: var(${tokens.sectionClosedJustifyContent}, normal);
             padding: var(${tokens.sectionClosedPadding}, var(${tokens.sectionPadding}));
-
-            .${classes.navigationDrawerSectionIcon} {
-                margin-left: 0;
-            }
         }
     }
 

@@ -320,4 +320,37 @@ describe('NavigationRail', () => {
         expect(overlayBox.left).toBeCloseTo(sidebarBox.right);
         expect(overlayBox.right).toBeCloseTo(rootBox.right);
     });
+
+    it.each(['s', 'm', 'l'])('keeps icons in place when the size %s menu opens', async (size) => {
+        const icon = <svg width="100%" height="100%" />;
+        const sections = [
+            {
+                label: 'Main',
+                items: [
+                    { label: 'Docs', icon },
+                    { label: 'Profile', contentLeft: icon },
+                    { label: 'Inbox', icon, counter: 5, extraPlacement: 'end' as const },
+                ],
+            },
+        ];
+        const Rail = ({ opened }: { opened: boolean }) => (
+            <div style={{ width: 700, height: 400 }}>
+                <NavigationRail size={size} opened={opened} sections={sections} />
+            </div>
+        );
+        const getIconPositions = () =>
+            Array.from(document.querySelectorAll(`.${classes.navigationRailSidebar} svg`), (element) => {
+                const { left, top } = element.getBoundingClientRect();
+
+                return { left, top };
+            });
+        const { rerender } = await render(<Rail opened={false} />);
+        const closedPositions = getIconPositions();
+
+        await rerender(<Rail opened />);
+
+        await expect.element(page.getByText('Docs')).toBeVisible();
+        expect(closedPositions).toHaveLength(4);
+        expect(getIconPositions()).toEqual(closedPositions);
+    });
 });

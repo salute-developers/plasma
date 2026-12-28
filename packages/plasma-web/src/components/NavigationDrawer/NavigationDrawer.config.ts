@@ -31,9 +31,6 @@ export const config = {
                 ${navigationDrawerTokens.sectionColor}: ${textTertiaryActive};
                 ${navigationDrawerTokens.sectionFontSize}: 0.75rem;
                 ${navigationDrawerTokens.sectionHeaderGap}: 0.75rem;
-                ${navigationDrawerTokens.sectionIconOrder}: 0;
-                ${navigationDrawerTokens.sectionIconMarginLeft}: 0;
-                ${navigationDrawerTokens.sectionLabelFlex}: 0 1 auto;
 
                 ${navigationDrawerTokens.menuItemGap}: 0.75rem;
                 ${navigationDrawerTokens.menuItemPadding}: 0.75rem;
@@ -43,6 +40,10 @@ export const config = {
                 ${navigationDrawerTokens.menuItemDisabledOpacity}: 0.4;
                 ${navigationDrawerTokens.menuItemIndicatorSize}: 0.5rem;
                 ${navigationDrawerTokens.menuItemIndicatorColor}: ${surfaceSolidDefault};
+
+                ${navigationDrawerTokens.iconContainerDisplay}: flex;
+                ${navigationDrawerTokens.iconAlignItems}: center;
+                ${navigationDrawerTokens.iconJustifyContent}: center;
 
                 ${navigationDrawerTokens.dividerColor}: ${surfaceTransparentTertiary};
                 ${navigationDrawerTokens.dividerHeight}: 1px;
@@ -70,7 +71,7 @@ export const config = {
                 ${navigationDrawerTokens.sidebarWidthClosed}: 2.5rem;
                 ${navigationDrawerTokens.sectionPadding}: 0.625rem 0.75rem;
                 ${navigationDrawerTokens.sectionBorderRadius}: 0.625rem;
-                ${navigationDrawerTokens.iconMargin}: 1px 0 0 1px;
+                ${navigationDrawerTokens.iconMargin}: 0;
                 ${navigationDrawerTokens.menuItemFontFamily}: ${bodyS.fontFamily};
                 ${navigationDrawerTokens.menuItemFontStyle}: ${bodyS.fontStyle};
                 ${navigationDrawerTokens.menuItemFontWeight}: ${bodyS.fontWeight};
@@ -87,7 +88,7 @@ export const config = {
                 ${navigationDrawerTokens.sidebarWidthClosed}: 3rem;
                 ${navigationDrawerTokens.sectionPadding}: 0.75rem;
                 ${navigationDrawerTokens.sectionBorderRadius}: 0.75rem;
-                ${navigationDrawerTokens.iconMargin}: 2px 0 0 2px;
+                ${navigationDrawerTokens.iconMargin}: 0;
                 ${navigationDrawerTokens.menuItemFontFamily}: ${bodyM.fontFamily};
                 ${navigationDrawerTokens.menuItemFontStyle}: ${bodyM.fontStyle};
                 ${navigationDrawerTokens.menuItemFontWeight}: ${bodyM.fontWeight};

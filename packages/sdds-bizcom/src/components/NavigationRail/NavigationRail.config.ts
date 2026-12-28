@@ -46,7 +46,6 @@ export const config = {
                 ${navigationRailTokens.overlayBackground}: ${surfaceTransparentSecondary};
 
                 ${navigationRailTokens.counterBorderRadius}: 1rem;
-                ${navigationRailTokens.counterPadding}: 0 0.125rem;
                 ${navigationRailTokens.counterBackground}: ${surfaceSolidDefault};
                 ${navigationRailTokens.counterColor}: ${surfaceSolidCard};
                 ${navigationRailTokens.counterFontFamily}: ${bodyXXS.fontFamily};
@@ -65,7 +64,8 @@ export const config = {
                 ${navigationRailTokens.sidebarWidth}: 300px;
                 ${navigationRailTokens.sidebarWidthClosed}: 2.5rem;
                 ${navigationRailTokens.sectionHeaderHeight}: 2.5rem;
-                ${navigationRailTokens.sectionPadding}: 0.6875rem 0.625rem;
+                ${navigationRailTokens.sectionPadding}: 0.6875rem 0.75rem;
+                ${navigationRailTokens.sectionHeaderGap}: 0.625rem;
                 ${navigationRailTokens.sectionBorderRadius}: 0.75rem;
                 ${navigationRailTokens.sectionIconSize}: 1rem;
                 ${navigationRailTokens.sectionFontSize}: ${bodyS.fontSize};
@@ -75,17 +75,19 @@ export const config = {
                 ${navigationRailTokens.sectionLetterSpacing}: ${bodyS.letterSpacing};
                 ${navigationRailTokens.sectionLineHeight}: ${bodyS.lineHeight};
                 ${navigationRailTokens.iconMargin}: 0;
-                ${navigationRailTokens.menuItemPadding}: 0.6875rem 0.75rem 0.6875rem 0.375rem;
-                ${navigationRailTokens.menuItemGap}: 0.5rem;
+                ${navigationRailTokens.menuItemPadding}: 0.6875rem 0.75rem 0.6875rem 0.5rem;
+                ${navigationRailTokens.menuItemGap}: 0.375rem;
                 ${navigationRailTokens.menuItemFontFamily}: ${bodyS.fontFamily};
                 ${navigationRailTokens.menuItemFontStyle}: ${bodyS.fontStyle};
                 ${navigationRailTokens.menuItemFontWeight}: ${bodyS.fontWeight};
                 ${navigationRailTokens.menuItemFontLetterSpacing}: ${bodyS.letterSpacing};
                 ${navigationRailTokens.menuItemFontLineHeight}: ${bodyS.lineHeight};
                 ${navigationRailTokens.menuItemContentLeftSize}: 1.5rem;
-                ${navigationRailTokens.menuItemContentLeftMargin}: 0.5rem;
+                ${navigationRailTokens.menuItemContentLeftMargin}: 0.375rem;
                 ${navigationRailTokens.dividerMargin}: 0.5rem;
                 ${navigationRailTokens.counterHeight}: 1rem;
+                ${navigationRailTokens.counterPadding}: 0 0.25rem;
+                ${navigationRailTokens.counterOffset}: -0.25rem;
             `,
             m: css`
                 ${navigationRailTokens.iconSize}: 1.5rem;
@@ -116,6 +118,8 @@ export const config = {
                 ${navigationRailTokens.menuItemContentLeftMargin}: 0.5rem;
                 ${navigationRailTokens.dividerMargin}: 0.625rem;
                 ${navigationRailTokens.counterHeight}: 1rem;
+                ${navigationRailTokens.counterPadding}: 0 0.25rem;
+                ${navigationRailTokens.counterOffset}: -0.125rem;
             `,
             l: css`
                 ${navigationRailTokens.iconSize}: 1.5rem;
@@ -147,6 +151,8 @@ export const config = {
                 ${navigationRailTokens.menuItemContentLeftMargin}: 1rem;
                 ${navigationRailTokens.dividerMargin}: 0.75rem;
                 ${navigationRailTokens.counterHeight}: 1.25rem;
+                ${navigationRailTokens.counterPadding}: 0 0.375rem;
+                ${navigationRailTokens.counterOffset}: -0.25rem;
             `,
         },
     },

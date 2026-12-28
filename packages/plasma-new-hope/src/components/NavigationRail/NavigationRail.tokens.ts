@@ -83,6 +83,7 @@ export const tokens = {
     counterBorderRadius: '--plasma-navigation-rail-avatar-extra-counter-border-radius',
     counterHeight: '--plasma-navigation-rail-avatar-extra-counter-height',
     counterPadding: '--plasma-navigation-rail-avatar-extra-counter-padding',
+    counterOffset: '--plasma-navigation-rail-avatar-extra-counter-offset',
 
     counterFontFamily: '--plasma-navigation-rail-avatar-extra-counter-font-family',
     counterFontSize: '--plasma-navigation-rail-avatar-extra-counter-font-size',
