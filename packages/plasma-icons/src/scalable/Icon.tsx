@@ -788,6 +788,7 @@ export const iconSectionsSet = {
         toothbrushFill: 'ToothbrushFill',
         toothbrushOutline: 'ToothbrushOutline',
         oneHalfOutline: 'OneHalfOutline',
+        oneHalfFill: 'OneHalfFill',
     },
     Toggle: {
         bellDashFill: 'BellDashFill',
