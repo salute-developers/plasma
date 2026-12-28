@@ -59,7 +59,6 @@ export const config = {
                 ${navigationDrawerTokens.overlayBackground}: ${surfaceTransparentSecondary};
 
                 ${navigationDrawerTokens.counterBorderRadius}: 1rem;
-                ${navigationDrawerTokens.counterPadding}: 0 0.125rem;
                 ${navigationDrawerTokens.counterBackground}: ${surfaceSolidDefault};
                 ${navigationDrawerTokens.counterColor}: ${surfaceSolidCard};
                 ${navigationDrawerTokens.counterFontFamily}: ${bodyXXS.fontFamily};
@@ -98,6 +97,7 @@ export const config = {
                 ${navigationDrawerTokens.menuItemContentLeftMargin}: 0.375rem;
                 ${navigationDrawerTokens.dividerMargin}: 0.625rem;
                 ${navigationDrawerTokens.counterHeight}: 1rem;
+                ${navigationDrawerTokens.counterPadding}: 0 0.125rem;
             `,
             m: css`
                 ${navigationDrawerTokens.iconSize}: 1.5rem;
@@ -126,6 +126,7 @@ export const config = {
                 ${navigationDrawerTokens.menuItemContentLeftMargin}: 0.5rem;
                 ${navigationDrawerTokens.dividerMargin}: 0.625rem;
                 ${navigationDrawerTokens.counterHeight}: 1rem;
+                ${navigationDrawerTokens.counterPadding}: 0 0.125rem;
             `,
             l: css`
                 ${navigationDrawerTokens.iconSize}: 1.5rem;
@@ -155,6 +156,7 @@ export const config = {
                 ${navigationDrawerTokens.menuItemContentLeftMargin}: 0.5rem;
                 ${navigationDrawerTokens.dividerMargin}: 0.75rem;
                 ${navigationDrawerTokens.counterHeight}: 1.25rem;
+                ${navigationDrawerTokens.counterPadding}: 0 0.375rem;
             `,
         },
     },

@@ -31,9 +31,8 @@ export const Section = <T extends boolean = false>({
                     className={classes.navigationDrawerSectionHeader}
                     onClick={() => setIsCollapsed(!isCollapsed)}
                 >
-                    {withContentLeft && icon}
                     {isOpen && <Label className={classes.navigationDrawerSectionLabel}>{label}</Label>}
-                    {!withContentLeft && icon}
+                    {icon}
                 </SectionHeader>
             ) : (
                 hasDivider && <SectionDivider />

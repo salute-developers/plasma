@@ -416,7 +416,7 @@ describe('plasma-web: NavigationDrawer', () => {
     });
 
     describe('section header', () => {
-        it('places the disclosure icon at the start of the header when withContentLeft is true', () => {
+        it('places the disclosure icon at the end of the header when withContentLeft is true', () => {
             mount(
                 <Container>
                     <NavigationDrawer sections={sectionsWithIcons}>
@@ -436,8 +436,12 @@ describe('plasma-web: NavigationDrawer', () => {
 
                     const iconBox = icon!.getBoundingClientRect();
                     const labelBox = label!.getBoundingClientRect();
+                    const headerContentRight =
+                        $header[0].getBoundingClientRect().right -
+                        parseFloat(getComputedStyle($header[0]).paddingRight);
 
-                    expect(iconBox.right).to.be.lessThan(labelBox.left);
+                    expect(iconBox.left).to.be.greaterThan(labelBox.right);
+                    expect(iconBox.right).to.be.closeTo(headerContentRight, 0.5);
                 });
         });
 
@@ -461,8 +465,12 @@ describe('plasma-web: NavigationDrawer', () => {
 
                     const iconBox = icon!.getBoundingClientRect();
                     const labelBox = label!.getBoundingClientRect();
+                    const headerContentRight =
+                        $header[0].getBoundingClientRect().right -
+                        parseFloat(getComputedStyle($header[0]).paddingRight);
 
                     expect(iconBox.left).to.be.greaterThan(labelBox.right);
+                    expect(iconBox.right).to.be.closeTo(headerContentRight, 0.5);
                 });
         });
     });

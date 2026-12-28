@@ -34,7 +34,6 @@ export const config = {
                 ${navigationRailTokens.overlayBackground}: var(--surface-transparent-secondary);
 
                 ${navigationRailTokens.counterBorderRadius}: 1rem;
-                ${navigationRailTokens.counterPadding}: 0 0.125rem;
                 ${navigationRailTokens.counterBackground}: var(--surface-solid-default);
                 ${navigationRailTokens.counterColor}: var(--surface-solid-card);
                 ${navigationRailTokens.counterFontFamily}: var(--plasma-typo-body-xxs-font-family);
@@ -53,7 +52,8 @@ export const config = {
                 ${navigationRailTokens.sidebarWidth}: 300px;
                 ${navigationRailTokens.sidebarWidthClosed}: 2.5rem;
                 ${navigationRailTokens.sectionHeaderHeight}: 2.5rem;
-                ${navigationRailTokens.sectionPadding}: 0.6875rem 0.625rem;
+                ${navigationRailTokens.sectionPadding}: 0.6875rem 0.75rem;
+                ${navigationRailTokens.sectionHeaderGap}: 0.625rem;
                 ${navigationRailTokens.sectionBorderRadius}: 0.75rem;
                 ${navigationRailTokens.sectionIconSize}: 1rem;
                 ${navigationRailTokens.sectionFontSize}: var(--plasma-typo-body-s-font-size);
@@ -63,17 +63,19 @@ export const config = {
                 ${navigationRailTokens.sectionLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
                 ${navigationRailTokens.sectionLineHeight}: var(--plasma-typo-body-s-line-height);
                 ${navigationRailTokens.iconMargin}: 0;
-                ${navigationRailTokens.menuItemPadding}: 0.6875rem 0.75rem 0.6875rem 0.375rem;
-                ${navigationRailTokens.menuItemGap}: 0.5rem;
+                ${navigationRailTokens.menuItemPadding}: 0.6875rem 0.75rem 0.6875rem 0.5rem;
+                ${navigationRailTokens.menuItemGap}: 0.375rem;
                 ${navigationRailTokens.menuItemFontFamily}: var(--plasma-typo-body-s-font-family);
                 ${navigationRailTokens.menuItemFontStyle}: var(--plasma-typo-body-s-font-style);
                 ${navigationRailTokens.menuItemFontWeight}: var(--plasma-typo-body-s-font-weight);
                 ${navigationRailTokens.menuItemFontLetterSpacing}: var(--plasma-typo-body-s-letter-spacing);
                 ${navigationRailTokens.menuItemFontLineHeight}: var(--plasma-typo-body-s-line-height);
                 ${navigationRailTokens.menuItemContentLeftSize}: 1.5rem;
-                ${navigationRailTokens.menuItemContentLeftMargin}: 0.5rem;
+                ${navigationRailTokens.menuItemContentLeftMargin}: 0.375rem;
                 ${navigationRailTokens.dividerMargin}: 0.5rem;
                 ${navigationRailTokens.counterHeight}: 1rem;
+                ${navigationRailTokens.counterPadding}: 0 0.25rem;
+                ${navigationRailTokens.counterOffset}: -0.25rem;
             `,
             m: css`
                 ${navigationRailTokens.iconSize}: 1.5rem;
@@ -104,6 +106,8 @@ export const config = {
                 ${navigationRailTokens.menuItemContentLeftMargin}: 0.5rem;
                 ${navigationRailTokens.dividerMargin}: 0.625rem;
                 ${navigationRailTokens.counterHeight}: 1rem;
+                ${navigationRailTokens.counterPadding}: 0 0.25rem;
+                ${navigationRailTokens.counterOffset}: -0.125rem;
             `,
             l: css`
                 ${navigationRailTokens.iconSize}: 1.5rem;
@@ -135,6 +139,8 @@ export const config = {
                 ${navigationRailTokens.menuItemContentLeftMargin}: 1rem;
                 ${navigationRailTokens.dividerMargin}: 0.75rem;
                 ${navigationRailTokens.counterHeight}: 1.25rem;
+                ${navigationRailTokens.counterPadding}: 0 0.375rem;
+                ${navigationRailTokens.counterOffset}: -0.25rem;
             `,
         },
     },

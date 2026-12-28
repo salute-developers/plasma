@@ -44,9 +44,6 @@ export const tokens = {
     sectionClosedJustifyContent: '--plasma-navigation-drawer-section-closed-justify-content',
     sectionBorderRadius: '--plasma-navigation-drawer-section-border-radius',
     sectionIconSize: '--plasma-navigation-drawer-section-icon-size',
-    sectionIconOrder: '--plasma-navigation-drawer-section-icon-order',
-    sectionIconMarginLeft: '--plasma-navigation-drawer-section-icon-margin-left',
-    sectionLabelFlex: '--plasma-navigation-drawer-section-label-flex',
 
     // Menu Item
     menuItemGap: '--plasma-navigation-drawer-menu-item-gap',

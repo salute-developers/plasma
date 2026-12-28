@@ -1,0 +1,129 @@
+---
+id: navigationdrawer
+slug: /components/navigationdrawer
+title: NavigationDrawer
+description: "Постоянно развёрнутое боковое навигационное меню с подписями пунктов."
+---
+
+import { PropsTable, Description } from '@site/src/components';
+
+# NavigationDrawer
+
+<Description name="NavigationDrawer" />
+
+## Назначение
+
+`NavigationDrawer` — **статичное** боковое навигационное меню с подписями пунктов.
+
+### Когда использовать NavigationDrawer
+
+- Нужна постоянная боковая навигация с видимыми названиями пунктов
+- Меню остаётся развёрнутым на протяжении всего сценария
+
+### Когда использовать NavigationRail
+
+Если нужно **сворачивать** меню до иконок или показывать его поверх контента, используйте [`NavigationRail`](./NavigationRail.mdx) — там для этого предназначены `opened`, `mode` и `onHide`.
+
+:::warning Deprecated
+Свойства `mode`, `opened` и `onHide` у `NavigationDrawer` устарели и сохранены только для обратной совместимости.
+Новый код не должен на них опираться: для раскрытия/сворачивания и режимов `drawer` / `overlay` используйте `NavigationRail`.
+:::
+
+## Использование
+
+Основные параметры:
+
+- `sections` — список секций меню
+- `withContentLeft` — показывать слева у пунктов иконку или `contentLeft`
+- `header` / `footer` — слоты в начале и конце меню
+- `size` / `view` — размер и вид
+
+### Структура меню
+
+Меню состоит из секций, каждая из которых может содержать:
+
+- `label` — заголовок секции (опционально)
+- `hasDivider` — разделитель; по умолчанию `false`. Отображается только если нет заголовка
+- `items` — список элементов меню
+
+### Элементы меню
+
+Каждый элемент меню может содержать:
+
+- `label` — текст
+- `icon` — иконку (при `withContentLeft`)
+- `contentLeft` — контент слева вместо иконки (при `withContentLeft`)
+- `counter` — счётчик
+- `hasIndicator` — индикатор
+- `onClick` / `href` / `target` — действие или ссылка
+
+## Примеры
+
+### Базовое использование
+
+```tsx live
+import React from 'react';
+import { NavigationDrawer } from '@salutejs/sdds-bizcom';
+import { IconBlankOutline, IconSettingsFill, IconHomeAltFill, IconLogout, IconStacksOutline } from '@salutejs/plasma-icons';
+
+export function App() {
+    return (
+        <div style={{position: 'relative'}}>
+            <NavigationDrawer
+                withContentLeft={true}
+                sections={[
+                    {
+                        label: 'Основная секция',
+                        items: [
+                            {
+                                label: 'Главная',
+                                icon: <IconHomeAltFill />,
+                                selected: true,
+                                onClick: () => console.log('Главная')
+                            },
+                            {
+                                label: 'Настройки',
+                                icon: <IconSettingsFill />,
+                                onClick: () => console.log('Настройки'),
+                            },
+                        ]
+                    },
+                    {
+                        label: 'Документы',
+                        items: [
+                            {
+                                label: 'Обзор документов',
+                                icon: <IconBlankOutline />,
+                                onClick: () => console.log('Обзор документов'),
+                            },
+                            {
+                                label: 'С индикатором',
+                                icon: <IconStacksOutline />,
+                                onClick: () => console.log('С индикатором'),
+                                hasIndicator: true
+                            },
+                        ]
+                    },
+                    {
+                        items: [
+                            {
+                                label: 'Выход',
+                                icon: <IconLogout />,
+                                onClick: () => console.log('Выход')
+                            },
+                        ]
+                    }
+                ]}
+            >
+                <div style={{ padding: '20px' }}>
+                    <p>Основной контент приложения</p>
+                </div>
+            </NavigationDrawer>
+        </div>
+    );
+}
+```
+
+## API
+
+<PropsTable name="NavigationDrawer" exclude={['css']} />

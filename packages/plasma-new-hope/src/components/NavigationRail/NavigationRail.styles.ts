@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components';
+import { linkTokens } from 'src/components/Link';
 
 import { classes, tokens } from './NavigationRail.tokens';
 
@@ -50,6 +51,7 @@ export const base = css`
     }
 
     .${classes.navigationRailMenuItemDisabled} {
+        ${linkTokens.linkDisabledOpacity}: var(${tokens.menuItemDisabledOpacity});
         cursor: not-allowed;
         opacity: var(${tokens.menuItemDisabledOpacity});
     }
@@ -72,13 +74,6 @@ export const base = css`
             right: 0;
             margin: 0;
         }
-
-        .${classes.navigationRailMenuCounter} {
-            position: absolute;
-            top: -0.25rem;
-            right: -0.25rem;
-            margin: 0;
-        }
     }
 
     .${classes.navigationRailMenuIndicator} {
@@ -90,8 +85,8 @@ export const base = css`
 
     .${classes.navigationRailMenuCounter} {
         position: absolute;
-        top: -0.625rem;
-        right: -0.625rem;
+        top: var(${tokens.counterOffset});
+        right: var(${tokens.counterOffset});
         margin: 0;
     }
 
@@ -134,11 +129,6 @@ export const base = css`
         .${classes.navigationRailMenuItem} {
             justify-content: center;
             padding: calc((var(${tokens.sidebarWidthClosed}) - var(${tokens.iconContainerSize})) / 2);
-        }
-
-        .${classes.navigationRailSectionHeader} {
-            justify-content: center;
-            padding: calc((var(${tokens.sidebarWidthClosed}) - var(${tokens.sectionIconSize})) / 2);
         }
     }
 
