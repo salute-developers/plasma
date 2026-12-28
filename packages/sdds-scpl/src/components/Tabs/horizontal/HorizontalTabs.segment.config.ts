@@ -22,25 +22,33 @@ export const config = {
             xs: [
                 baseConfig.variations.size.xs,
                 css`
-                    ${tabsTokens.tabsBorderRadius}: 0.625rem;
+                    && {
+                        ${tabsTokens.tabsBorderRadius}: 0.625rem;
+                    }
                 `,
             ],
             s: [
                 baseConfig.variations.size.s,
                 css`
-                    ${tabsTokens.tabsBorderRadius}: 0.75rem;
+                    && {
+                        ${tabsTokens.tabsBorderRadius}: 0.75rem;
+                    }
                 `,
             ],
             m: [
                 baseConfig.variations.size.m,
                 css`
-                    ${tabsTokens.tabsBorderRadius}: 0.875rem;
+                    && {
+                        ${tabsTokens.tabsBorderRadius}: 0.875rem;
+                    }
                 `,
             ],
             l: [
                 baseConfig.variations.size.l,
                 css`
-                    ${tabsTokens.tabsBorderRadius}: 1rem;
+                    && {
+                        ${tabsTokens.tabsBorderRadius}: 1rem;
+                    }
                 `,
             ],
         },

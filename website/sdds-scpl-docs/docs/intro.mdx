@@ -9,6 +9,22 @@ slug: /
 
 Компоненты для React с темами `@sddsjs/sdds_scpl`. В примерах можно менять код и переключать светлую и тёмную темы.
 
+## Варианты поставки
+
+По умолчанию компоненты поставляются на styled-components. Для использования предсобранного CSS импортируйте компоненты из `@salutejs/sdds-scpl/css`. Компоненты и их контекстные провайдеры импортируйте из одной поставки.
+
+```tsx
+import { Button } from '@salutejs/sdds-scpl';
+// или
+import { Button } from '@salutejs/sdds-scpl/css';
+```
+
+Для CSS-варианта подключите тему через импорт css-файла:
+
+```tsx
+import '@sddsjs/sdds_scpl/css/sdds_scpl_default__light.css';
+```
+
 ## Подключение темы
 
 Добавьте глобальные стили один раз в корне приложения. Для тёмной темы используйте `sdds_scpl_default__dark`.
