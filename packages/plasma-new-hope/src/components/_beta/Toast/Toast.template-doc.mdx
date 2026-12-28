@@ -1,0 +1,206 @@
+---
+id: toast
+title: Toast
+description: Краткое уведомление с управлением показом, обновлением и закрытием
+---
+
+import { Badge } from '@site/src/components';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Toast
+
+<Badge title="beta" description="Компонент доступен через отдельную точку входа beta" />
+
+Toast показывает краткое сообщение поверх страницы, например подтверждение сохранения или результат загрузки. Вызовите `showToast` из `@salutejs/{{ package }}/beta` и передайте текст первым аргументом.
+
+:::info Использование с провайдером
+
+Toast работает самостоятельно. Чтобы включить его в общий стек всплывающих слоёв, разместите один `OverlayProvider` в корне приложения до первого вызова `showToast`.
+
+:::
+
+## Базовый пример
+
+`duration` задаёт время показа в миллисекундах. Оно отсчитывается после анимации появления. В примере сообщение появляется снизу и закрывается через три секунды. Кнопка «Закрыть» позволяет скрыть его раньше.
+
+```tsx live
+import React from 'react';
+import { Button } from '@salutejs/{{ package }}';
+import * as Beta from '@salutejs/{{ package }}/beta';
+
+export function App() {
+    return (
+        <Button
+            type="button"
+            text="Показать уведомление"
+            onClick={() => Beta.showToast('Изменения сохранены', { duration: 3000 })}
+        />
+    );
+}
+```
+
+## Примеры
+
+<Tabs>
+    <TabItem value="appearance" label="Оформление" default>
+
+        `appearance` определяет, где применяется статусный цвет. В `default` он окрашивает иконку перед текстом, в `coloredText` — иконку и текст, в `tinted` — иконку и фон. Сам статус задаётся через `view`. Для округлой формы передайте `shape: 'pilled'`.
+
+        В примере кнопки меняют оформление одного сообщения с помощью общего `id`.
+
+        ```tsx live
+        import React from 'react';
+        import { Button } from '@salutejs/{{ package }}';
+        import { IconInfo } from '@salutejs/plasma-icons';
+        import * as Beta from '@salutejs/{{ package }}/beta';
+
+        export function App() {
+            const show = (appearance: Beta.ShowToastOptions['appearance']) =>
+                Beta.showToast('Отчёт обновлён', {
+                    id: 'toast-example-appearance',
+                    appearance,
+                    view: 'info',
+                    contentBefore: <IconInfo size="s" color="inherit" />,
+                    duration: 4000,
+                });
+
+            return (
+                <div style=\{{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <Button type="button" text="Default" onClick={() => show('default')} />
+                    <Button type="button" text="Colored text" onClick={() => show('coloredText')} />
+                    <Button type="button" text="Tinted" onClick={() => show('tinted')} />
+                </div>
+            );
+        }
+        ```
+
+    </TabItem>
+    <TabItem value="stacking" label="Стек и позиция">
+
+        По умолчанию вызовы без явного `id` используют одну запись. Чтобы показывать независимые сообщения, передайте разные `id` или включите `stacking: true`. В режиме стека каждый вызов без явного `id` получает свой идентификатор.
+
+        Позиции `top` и `bottom` образуют отдельные стеки по центру соответствующего края. Новое сообщение появляется ближе к краю.
+
+        ```tsx live
+        import React from 'react';
+        import { Button } from '@salutejs/{{ package }}';
+        import * as Beta from '@salutejs/{{ package }}/beta';
+
+        export function App() {
+            const showAtBottom = () => {
+                Beta.showToast('Файл сохранён', { view: 'positive', stacking: true, duration: 4000 });
+                Beta.showToast('Отчёт готов к просмотру', { view: 'info', stacking: true, duration: 4000 });
+            };
+
+            return (
+                <div style=\{{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <Button type="button" text="Показать два снизу" onClick={showAtBottom} />
+                    <Button
+                        type="button"
+                        text="Показать сверху"
+                        onClick={() =>
+                            Beta.showToast('Профиль обновлён', { position: 'top', stacking: true, duration: 4000 })
+                        }
+                    />
+                </div>
+            );
+        }
+        ```
+
+    </TabItem>
+    <TabItem value="updating" label="Обновление и закрытие">
+
+        Вызов `showToast` с тем же `id` меняет сообщение на месте и запускает отсчёт заново. Если в новом вызове опущен `position`, карточка остаётся в прежнем стеке.
+
+        В примере один и тот же тост показывает ход операции и её результат. Кнопка «Скрыть» закрывает его по идентификатору. Состояние `loading` показывает индикатор и приостанавливает отсчёт.
+
+        ```tsx live
+        import React from 'react';
+        import { Button } from '@salutejs/{{ package }}';
+        import * as Beta from '@salutejs/{{ package }}/beta';
+
+        export function App() {
+            const id = 'toast-example-upload';
+
+            React.useEffect(() => () => Beta.hideToast(id), [id]);
+
+            return (
+                <div style=\{{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <Button
+                        type="button"
+                        text="Начать загрузку"
+                        onClick={() => Beta.showToast('Файл загружается', { id, loading: true })}
+                    />
+                    <Button
+                        type="button"
+                        text="Завершить загрузку"
+                        onClick={() => Beta.showToast('Файл загружен', { id, view: 'positive', duration: 4000 })}
+                    />
+                    <Button type="button" text="Скрыть" onClick={() => Beta.hideToast(id)} />
+                </div>
+            );
+        }
+        ```
+
+        Без `duration` сообщение остаётся на экране до закрытия. Наведение указателя и фокус внутри тоста приостанавливают отсчёт. `onClose` вызывается при нажатии встроенной кнопки или истечении таймера. Программное закрытие через `hideToast` выполняется без вызова `onClose`.
+
+    </TabItem>
+
+</Tabs>
+
+## Работа с OverlayProvider
+
+Если тосты используются вместе с модальными окнами или другими всплывающими элементами, подключите `OverlayProvider` в корне приложения до первого вызова `showToast`. Провайдер управляет порядком слоёв. Например, тост об успешном сохранении появится поверх открытого модального окна и останется на экране после закрытия окна клавишей Escape.
+
+Если первый вызов `showToast` произошёл без провайдера, Toast создаст свою область для сообщений. Следующие тосты будут появляться в этой же области.
+
+```tsx
+import React from 'react';
+import { Button } from '@salutejs/{{ package }}';
+import { OverlayProvider, showToast } from '@salutejs/{{ package }}/beta';
+
+export function App() {
+    return (
+        <OverlayProvider>
+            <Button
+                type="button"
+                text="Показать уведомление"
+                onClick={() => showToast('Настройки сохранены', { duration: 3000 })}
+            />
+        </OverlayProvider>
+    );
+}
+```
+
+## Доступность
+
+Текст сообщения объявляется с ролью `status`. Для срочного сообщения можно передать `role: 'alert'`. Фокус при появлении остаётся на текущем элементе. Доступное имя кнопки закрытия — «Закрыть».
+
+## API
+
+| Функция                                                       | Назначение                                                           |
+| ------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `showToast(text: string, options?: ShowToastOptions): string` | Добавляет или обновляет сообщение и возвращает идентификатор записи. |
+| `hideToast(id: string): void`                                 | Закрывает сообщение по идентификатору.                               |
+
+### Параметры `ShowToastOptions`
+
+| Параметр        | Тип или значения                                               | По умолчанию                                         | Назначение                                                                     |
+| --------------- | -------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `id`            | `string`                                                       | `'toast'` или автоматический ID при `stacking: true` | Идентификатор для обновления и закрытия.                                       |
+| `stacking`      | `boolean`                                                      | `false`                                              | Создавать отдельную карточку для каждого вызова без явного `id`.               |
+| `position`      | `'top'`, `'bottom'`                                            | `'bottom'` для нового сообщения                      | Край экрана.                                                                   |
+| `duration`      | `number`                                                       | —                                                    | Время до автоматического закрытия в миллисекундах.                             |
+| `onClose`       | `() => void`                                                   | —                                                    | Обработчик закрытия кнопкой или по таймеру.                                    |
+| `appearance`    | `'default'`, `'coloredText'`, `'tinted'`                       | `'default'`                                          | Оформление сообщения.                                                          |
+| `view`          | `'default'`, `'positive'`, `'warning'`, `'negative'`, `'info'` | `'default'`                                          | Статус сообщения.                                                              |
+| `size`          | `'{{ toastSize }}'`                                            | `'{{ toastSize }}'`                                  | Размер карточки в этой библиотеке.                                             |
+| `shape`         | `'default'`, `'pilled'`                                        | `'default'`                                          | Форма карточки.                                                                |
+| `hasShadow`     | `boolean`                                                      | `true`                                               | Показывать тень, если она задана оформлением.                                  |
+| `contentBefore` | `ReactNode`                                                    | —                                                    | Декоративное содержимое перед текстом.                                         |
+| `loading`       | `boolean`                                                      | `false`                                              | Заменить содержимое перед текстом индикатором загрузки и приостановить таймер. |
+| `hasClose`      | `boolean`                                                      | `true`                                               | Показывать кнопку закрытия.                                                    |
+| `role`          | `'status'`, `'alert'`                                          | `'status'`                                           | Роль области объявления текста.                                                |
+
+`className`, `style` и HTML-атрибуты применяются к корню карточки. Для настройки оформления используйте CSS-переменные из `toastTokens` и стабильные классы из `toastClasses`. Они экспортируются из той же точки входа `/beta`.
