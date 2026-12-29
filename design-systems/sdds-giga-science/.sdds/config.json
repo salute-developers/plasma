@@ -15,16 +15,6 @@
             "alias": null,
             "createdAt": "2026-12-29T08:25:59.496373Z",
             "updatedAt": "2026-12-29T08:25:59.496373Z"
-        },
-        {
-            "id": "ac97f224-a6ea-4898-9945-8828ff3ad6c2",
-            "designSystemId": "124c17dd-68cc-45fc-871c-05da068b1aec",
-            "name": "sdds_giga_science_malachite",
-            "description": null,
-            "directoryPath": ".sdds/tenants/sdds_giga_science_malachite",
-            "alias": null,
-            "createdAt": "2026-12-29T09:06:34.572012Z",
-            "updatedAt": "2026-12-29T09:06:34.572012Z"
         }
     ],
     "palettePath": ".sdds/tenants/palette.json",

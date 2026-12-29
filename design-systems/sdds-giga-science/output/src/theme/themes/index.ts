@@ -2,5 +2,3 @@
 
 export { sdds_giga_science_default__dark } from './sdds_giga_science_default__dark';
 export { sdds_giga_science_default__light } from './sdds_giga_science_default__light';
-export { sdds_giga_science_malachite__dark } from './sdds_giga_science_malachite__dark';
-export { sdds_giga_science_malachite__light } from './sdds_giga_science_malachite__light';
