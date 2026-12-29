@@ -1,0 +1,20 @@
+```jsx
+import React from 'react';
+import { Global, css } from '@emotion/react';
+import { Button, BodyL } from '@salutejs/sdds-giga-science/emotion';
+import { sdds_giga_science_default__light } from '@sddsjs/sdds_giga_science';
+
+const themeStyle = css(sdds_giga_science_default__light);
+
+const App = () => {
+    return (
+        <>
+            <Global styles={themeStyle} />
+            <BodyL>Hello world</BodyL>
+            <Button text="This is themed button" />
+        </>
+    );
+};
+
+export default App;
+```

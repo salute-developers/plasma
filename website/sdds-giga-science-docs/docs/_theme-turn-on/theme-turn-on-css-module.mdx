@@ -1,0 +1,21 @@
+import TipCssModules from '../_utils/_tip-css-modules.mdx';
+
+<TipCssModules />
+
+```jsx
+import React from 'react';
+import { Button, BodyL } from '@salutejs/sdds-giga-science';
+
+import styles from '@sddsjs/sdds_giga_science/css/sdds_giga_science_default.module.css';
+
+const App = () => {
+    return (
+        <div className={styles.light}>
+            <BodyL>Hello world</BodyL>
+            <Button text="This is themed button" />
+        </div>
+    );
+};
+
+export default App;
+```
