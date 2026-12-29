@@ -1,3 +1,4 @@
+export * from './Notification';
 export * from './Mask';
 export * from './Modal';
 export * from './Overlay';

@@ -1,0 +1,30 @@
+.default,
+.positive,
+.warning,
+.negative,
+.info {
+    --sdds-core-notification-color: var(--text-primary, #f3f7faf5);
+    --sdds-core-notification-background: var(--surface-transparent-card, #f9f9f90f);
+    --sdds-core-notification-description-color: var(--text-secondary, #cfdbe49e);
+    --sdds-core-notification-icon-color: currentColor;
+    --sdds-core-notification-close-color: var(--text-secondary, #cfdbe49e);
+    --sdds-core-notification-close-hover-color: var(--text-secondary-hover, #cedae3ff);
+    --sdds-core-notification-close-focus-color: var(--surface-accent, #1f9eeb);
+    --sdds-core-notification-shadow: var(--shadow-down-hard-s, 0 4px 12px -3px #08080829, 0 1px 4px -2px #08080814);
+}
+
+.positive {
+    --sdds-core-notification-color: var(--text-positive, #20b43a);
+}
+
+.warning {
+    --sdds-core-notification-color: var(--text-warning, #f3621c);
+}
+
+.negative {
+    --sdds-core-notification-color: var(--text-negative, #ff4b59);
+}
+
+.info {
+    --sdds-core-notification-color: var(--text-info, #1f9eeb);
+}
