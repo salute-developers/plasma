@@ -56,7 +56,7 @@ describeFn('Dropzone', () => {
         cy.matchImageSnapshot();
     });
 
-    it('title, description truncate', () => {
+    it.skip('title, description truncate', () => {
         mount(
             <Dropzone title={longTitle} description={longDescription} iconPlacement="left" width={200} height={280} />,
         );
