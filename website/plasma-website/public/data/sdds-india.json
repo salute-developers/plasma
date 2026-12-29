@@ -1,4 +1,91 @@
 {
+  "0.3.0": {
+    "date": "2026-12-29",
+    "core": [
+      {
+        "component": "TagsInput",
+        "children": [
+          {
+            "text": "добавлен TagsInput в поставку beta",
+            "link": "https://github.com/salute-developers/plasma/pull/3499",
+            "id": 3499
+          }
+        ]
+      },
+      {
+        "component": "Skeleton",
+        "children": [
+          {
+            "text": "Исправлена ошибка приводящая к скачку в конце цикла анимации из-за широкого `tiled-слоя`",
+            "link": "https://github.com/salute-developers/plasma/pull/3513",
+            "id": 3513
+          }
+        ]
+      },
+      {
+        "component": "Tooltip, Popover",
+        "children": [
+          {
+            "text": "исправлена ошибка смещения при монтирование со свойством opened",
+            "link": "https://github.com/salute-developers/plasma/pull/3520",
+            "id": 3520
+          }
+        ]
+      },
+      {
+        "component": "Textarea",
+        "children": [
+          {
+            "text": "исправлена ошибка из-за чего в состоянии `disabled` блокировалось выделение текста и scroll",
+            "link": "https://github.com/salute-developers/plasma/pull/3514",
+            "id": 3514
+          }
+        ]
+      },
+      {
+        "component": "NavigationRail",
+        "children": [
+          {
+            "text": "Добавлен **новый** компонент раскрывающегося бокового меню",
+            "link": "https://github.com/salute-developers/plasma/pull/3468",
+            "id": 3468
+          }
+        ]
+      },
+      {
+        "component": "NavigationDrawer",
+        "children": [
+          {
+            "text": "Функции, связанные с закрытием меню объявлены deprecated",
+            "link": "https://github.com/salute-developers/plasma/pull/3468",
+            "id": 3468
+          }
+        ]
+      },
+      {
+        "component": "Select",
+        "children": [
+          {
+            "text": "Исправлено ограничение высоты выпадающих списков, включая вложенные, древовидные и виртуализированные, доступным пространством.\n\nИсправлена обработка listMaxHeight для древовидных и виртуализированных списков.\n\nИсправлена прокрутка к активной опции при клавиатурной навигации в виртуализированных списках.",
+            "link": "https://github.com/salute-developers/plasma/pull/3489",
+            "id": 3489
+          }
+        ]
+      }
+    ],
+    "lib": [
+      {
+        "component": "Colors",
+        "children": [
+          {
+            "text": "исправлена ошибка наследования цвета от родителя",
+            "link": "https://github.com/salute-developers/plasma/pull/3520",
+            "id": 3520
+          }
+        ]
+      }
+    ]
+  },
   "0.2.0": {
     "date": "2026-12-23",
     "core": [
