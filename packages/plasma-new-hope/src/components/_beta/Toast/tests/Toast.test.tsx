@@ -6,7 +6,8 @@ import { hideToast, showToast } from 'src/examples/components/_beta/Toast/Toast'
 import { Modal } from 'src/examples/components/_beta/Modal/Modal';
 import { OVERLAY_HOST_ID, OverlayProvider } from 'src/components/_beta/Overlay';
 import { toastClasses } from 'src/components/_beta/Toast';
-import { clearToasts } from 'src/components/_beta/Toast/ToastStore';
+
+import { clearToasts } from '../store/ToastStore';
 
 const rootFor = (text: string) => page.getByText(text).element().closest(`.${toastClasses.root}`) as HTMLElement;
 const wait = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds));

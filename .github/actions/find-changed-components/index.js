@@ -104,7 +104,7 @@ const extractComponents = (files) => {
         return [];
     }
 
-    const regex = new RegExp(`(${packages.join('|')})\\/src\\/components\\/([^\\/]+)`);
+    const regex = new RegExp(`packages/(${packages.join('|')})/src/(?:examples/)?components/(?:_beta/)?([^/]+)/`);
 
     files.forEach((file) => {
         const match = file.match(regex);
@@ -133,7 +133,7 @@ const findDependentComponents = (changedComponents) => {
 
                 output.split('\n').forEach((line) => {
                     if (line.trim()) {
-                        const dependentMatch = line.match(new RegExp(`${CORE_DIR}/([^/]+)/`));
+                        const dependentMatch = line.match(new RegExp(`${CORE_DIR}/(?:_beta/)?([^/]+)/`));
                         if (dependentMatch && dependentMatch[1] !== component) {
                             dependents.add(dependentMatch[1]);
                         }
