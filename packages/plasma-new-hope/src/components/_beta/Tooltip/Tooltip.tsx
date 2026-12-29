@@ -1,4 +1,4 @@
-import React, { forwardRef, useState, useRef } from 'react';
+import React, { forwardRef, useRef } from 'react';
 import cls from 'classnames';
 import {
     useFloating,
@@ -20,7 +20,7 @@ import {
 } from '@floating-ui/react';
 
 import { useCloseOnScroll } from '../../../hooks/useCloseOnScroll';
-import { OverlayLayerProvider, OverlayOwnerGuard, useOverlayLayer } from '../Overlay/useOverlayLayer';
+import { OverlayLayerProvider, useOverlayLayer, useOverlayTriggerState } from '../Overlay/useOverlayLayer';
 import { ARROW_PADDING, getFloatingPortalProps, useTailStyle } from '../Popover/utils';
 import { Slot } from '../utils/Slot';
 
@@ -28,7 +28,7 @@ import { classes } from './Tooltip.tokens';
 import type { TooltipProps } from './Tooltip.types';
 import styles from './Tooltip.module.css';
 
-const TooltipContent = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => {
+export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => {
     const {
         children,
         target,
@@ -50,13 +50,9 @@ const TooltipContent = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
         ...rest
     } = props;
 
-    const [opened, setOpened] = useState(false);
+    const { ownerOpened, opened, handleToggle } = useOverlayTriggerState();
 
     const arrowRef = useRef<HTMLDivElement | null>(null);
-
-    const handleToggle = (nextOpened: boolean) => {
-        setOpened(nextOpened);
-    };
 
     const { refs, floatingStyles, context, middlewareData, placement: calculatedPlacement, isPositioned } = useFloating(
         {
@@ -127,20 +123,20 @@ const TooltipContent = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
     };
 
     const click = useClick(context, {
-        enabled: trigger === 'click' || trigger === 'hover',
+        enabled: ownerOpened && (trigger === 'click' || trigger === 'hover'),
         ignoreMouse: trigger === 'hover',
     });
-    const focus = useFocus(context, { enabled: trigger === 'focus' });
+    const focus = useFocus(context, { enabled: ownerOpened && trigger === 'focus' });
     // В Managed Escape и клик снаружи маршрутизирует менеджер
     const dismiss = useDismiss(context, {
-        enabled: true,
+        enabled: ownerOpened,
         escapeKey: !isManaged,
         outsidePress: !isManaged,
     });
     const role = useRole(context, { role: 'tooltip' });
     const hover = useHover(context, {
         mouseOnly: true,
-        enabled: trigger === 'hover',
+        enabled: ownerOpened && trigger === 'hover',
         move: !closeOnScroll,
         handleClose: safePolygon({
             requireIntent: false,
@@ -214,9 +210,3 @@ const TooltipContent = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => 
         </>
     );
 });
-
-export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => (
-    <OverlayOwnerGuard>
-        <TooltipContent {...props} ref={ref} />
-    </OverlayOwnerGuard>
-));

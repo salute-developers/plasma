@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
+import { useIsomorphicLayoutEffect } from '../../../hooks/useIsomorphicLayoutEffect';
 import { safeUseId } from '../../../utils/react';
 
 import { useOverlayContext } from './OverlayContext';
@@ -14,6 +15,7 @@ export type OverlayMode = 'standalone' | 'managed';
 type OverlayLayerOwner = {
     id: string;
     opened: boolean;
+    activeRef: React.RefObject<boolean>;
     /**
      * DOM-корень, куда потомок должен порталиться.
      * `undefined` — владелец корень не задаёт, вложенный портал идёт в портал родителя.
@@ -67,20 +69,70 @@ type OverlayLayerProviderProps = {
 };
 
 /** Передаёт id слоя потомкам, чтобы вложенный overlay получил ownerId. Modal дополнительно отдаёт корень диалога. */
-export const OverlayLayerProvider = ({ id, opened = true, portalRoot, children }: OverlayLayerProviderProps) => (
-    <OverlayLayerOwnerContext.Provider value={{ id, opened, portalRoot }}>{children}</OverlayLayerOwnerContext.Provider>
-);
+export const OverlayLayerProvider = ({ id, opened = true, portalRoot, children }: OverlayLayerProviderProps) => {
+    const activeRef = useRef(opened);
 
-/** Размонтирует вложенный overlay, пока владелец скрыт через keepMounted. */
-export const OverlayOwnerGuard = ({ children }: { children: ReactNode }) => {
+    // Состояние владельца должно быть известно до снятия регистрации потомков в useEffect.
+    useIsomorphicLayoutEffect(() => {
+        activeRef.current = opened;
+
+        return () => {
+            activeRef.current = false;
+        };
+    }, [opened]);
+
+    return (
+        <OverlayLayerOwnerContext.Provider value={{ id, opened, activeRef, portalRoot }}>
+            {children}
+        </OverlayLayerOwnerContext.Provider>
+    );
+};
+
+const useOverlayOwnerState = () => {
     const owner = useContext(OverlayLayerOwnerContext);
     const opened = owner?.opened !== false;
-    const [mounted, setMounted] = useState(opened);
+    const [ready, setReady] = useState(opened);
 
-    // При повторном открытии сначала восстанавливаются блокировки владельца, затем монтируются потомки.
-    useEffect(() => setMounted(opened), [opened]);
+    // При повторном открытии target может сразу получить фокус. Слой регистрируем после блокировок владельца.
+    useEffect(() => setReady(opened), [opened]);
 
-    return opened && mounted ? <>{children}</> : null;
+    return { ownerOpened: opened, layerReady: opened && ready };
+};
+
+/** Вложенная модалка размонтируется целиком, пока владелец скрыт через keepMounted. */
+export const OverlayOwnerGuard = ({ children }: { children: ReactNode }) => {
+    const { layerReady } = useOverlayOwnerState();
+
+    return layerReady ? <>{children}</> : null;
+};
+
+type OverlayTriggerStateProps = {
+    opened?: boolean;
+    defaultOpened?: boolean;
+    onToggle?: (opened: boolean) => void;
+};
+
+/** У Popover и Tooltip target остаётся в форме, а всплывающая часть при скрытии владельца сбрасывается. */
+export const useOverlayTriggerState = ({ opened, defaultOpened = false, onToggle }: OverlayTriggerStateProps = {}) => {
+    const { ownerOpened, layerReady } = useOverlayOwnerState();
+    const [innerOpened, setInnerOpened] = useState(defaultOpened);
+
+    useEffect(() => {
+        if (!layerReady) {
+            setInnerOpened(defaultOpened);
+        }
+    }, [layerReady, defaultOpened]);
+
+    const handleToggle = (nextOpened: boolean) => {
+        if (!ownerOpened) {
+            return;
+        }
+
+        setInnerOpened(nextOpened);
+        onToggle?.(nextOpened);
+    };
+
+    return { ownerOpened, opened: layerReady && (opened ?? innerOpened), handleToggle };
 };
 
 export const useOverlayLayer = ({
@@ -98,6 +150,7 @@ export const useOverlayLayer = ({
     const owner = useContext(OverlayLayerOwnerContext);
     const ownerId = owner?.id;
     const ownerPortalRoot = owner?.portalRoot;
+    const modalOwnerActiveRef = modal ? owner?.activeRef : undefined;
     const id = safeUseId();
     const manager = context?.manager;
 
@@ -132,11 +185,11 @@ export const useOverlayLayer = ({
 
     // Регистрация слоя
     useEffect(() => {
-        if (!manager || !opened) {
+        if (!opened || (!manager && !modalOwnerActiveRef)) {
             return;
         }
 
-        manager.register({
+        manager?.register({
             id,
             type,
             group,
@@ -147,11 +200,29 @@ export const useOverlayLayer = ({
             closeOnOutside,
             closeOnEscape,
             closeOnModal,
-            onCloseRequest: (reason) => onCloseRequestRef.current(reason),
+            onCloseRequest: (reason) => {
+                // Вложенная Modal сама уведомляет о закрытии владельца независимо от порядка снятия слоёв.
+                if (reason !== 'owner-unmount' || !modalOwnerActiveRef) {
+                    onCloseRequestRef.current(reason);
+                }
+            },
         });
 
-        return () => manager.unregister(id);
-    }, [opened]);
+        return () => {
+            manager?.unregister(id);
+            if (!modalOwnerActiveRef || modalOwnerActiveRef.current) {
+                return;
+            }
+
+            // При повторном запуске эффектов в StrictMode владелец снова активен к концу текущего шага.
+            const requestClose = onCloseRequestRef.current;
+            queueMicrotask(() => {
+                if (!modalOwnerActiveRef.current) {
+                    requestClose('owner-unmount');
+                }
+            });
+        };
+    }, [opened, modalOwnerActiveRef]);
 
     // Пока слой открыт, актуальные правила закрытия обновляются на месте
     useEffect(() => {

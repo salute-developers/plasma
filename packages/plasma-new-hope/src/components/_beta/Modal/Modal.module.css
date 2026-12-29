@@ -31,11 +31,12 @@
 }
 
 .surface {
+    --modal-padding: var(--plasma-modal-padding, var(--sdds-core-modal-padding, 2rem));
+    --modal-close-gap: var(--sdds-core-modal-close-icon-gap, 0.5rem);
+
     position: relative;
     display: flex;
     min-height: 0;
-    gap: var(--sdds-core-modal-close-icon-gap, 0.5rem);
-    padding: var(--plasma-modal-padding, var(--sdds-core-modal-padding, 2rem));
     border-radius: inherit;
     background: var(--sdds-core-modal-background-overlay-color, transparent);
 }
@@ -44,7 +45,17 @@
     flex: 1 1 auto;
     min-width: 0;
     min-height: 0;
+    padding: var(--modal-padding);
+    border-radius: inherit;
     overflow: auto;
+}
+
+.root[data-close-position='inner'] > .surface > .closeButton:not([data-align='topAbsolute']) + .content {
+    padding-inline-start: var(--modal-close-gap);
+}
+
+.root[data-close-position='inner'] > .surface > .content:has(+ .closeButton:not([data-align='topAbsolute'])) {
+    padding-inline-end: var(--modal-close-gap);
 }
 
 .closeButton {
@@ -53,7 +64,7 @@
     align-self: flex-start;
     width: var(--modal-close-size);
     height: var(--modal-close-size);
-    margin: 0;
+    margin: var(--modal-padding);
     padding: 0;
     border: 0;
     background: none;
@@ -83,6 +94,7 @@
 .root[data-close-position='outer'] > .surface > .closeButton {
     position: absolute;
     top: var(--modal-close-offset);
+    margin: 0;
     z-index: 1;
 }
 
@@ -95,10 +107,12 @@
 }
 
 .closeButton[data-placement='before'] {
+    margin-inline-end: 0;
     inset-inline-start: var(--modal-close-inset, auto);
 }
 
 .closeButton[data-placement='after'] {
+    margin-inline-start: 0;
     inset-inline-end: var(--modal-close-inset, auto);
 }
 

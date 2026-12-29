@@ -3,7 +3,7 @@ import type { ModalIsolation } from './modalIsolation';
 import { acquirePageScrollLock, releasePageScrollLock } from './pageScrollLock';
 
 /**
- * Причина запроса закрытия слоя в Managed-режиме.
+ * Причина запроса закрытия слоя.
  */
 export type OverlayCloseReason = 'escape' | 'outside' | 'action' | 'replace' | 'owner-unmount';
 

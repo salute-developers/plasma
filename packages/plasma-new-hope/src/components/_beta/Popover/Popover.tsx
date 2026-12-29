@@ -23,7 +23,7 @@ import {
 
 import addFocusMixin from '../mixins/addFocus.module.css';
 import { Slot } from '../utils/Slot';
-import { OverlayLayerProvider, OverlayOwnerGuard, useOverlayLayer } from '../Overlay/useOverlayLayer';
+import { OverlayLayerProvider, useOverlayLayer, useOverlayTriggerState } from '../Overlay/useOverlayLayer';
 
 import { Resizable } from './Resizable';
 import { ARROW_PADDING, matchPlacements, getFloatingPortalProps, useTailStyle } from './utils';
@@ -37,13 +37,13 @@ const CloseIcon = () => (
     </svg>
 );
 
-const PopoverContent = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => {
+export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => {
     const {
         appearance = 'default',
         children,
         target,
         opened: outerOpened,
-        defaultOpened = false,
+        defaultOpened,
         trigger = 'click',
         placement = 'bottom',
         hasTail = true,
@@ -65,20 +65,14 @@ const PopoverContent = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
         ...rest
     } = props;
 
-    const [innerOpened, setInnerOpened] = useState(defaultOpened);
-
-    const opened = outerOpened ?? innerOpened;
+    const { ownerOpened, opened, handleToggle } = useOverlayTriggerState({
+        opened: outerOpened,
+        defaultOpened,
+        onToggle,
+    });
 
     const arrowRef = useRef<HTMLDivElement | null>(null);
     const [availableWidth, setAvailableWidth] = useState<number>();
-
-    const handleToggle = (nextOpened: boolean) => {
-        setInnerOpened(nextOpened);
-
-        if (onToggle) {
-            onToggle(nextOpened);
-        }
-    };
 
     const { refs, floatingStyles, context, middlewareData, placement: calculatedPlacement, isPositioned } = useFloating(
         {
@@ -164,19 +158,19 @@ const PopoverContent = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
     };
 
     const click = useClick(context, {
-        enabled: trigger === 'click' || matchMedia('(hover: none)').matches,
+        enabled: ownerOpened && (trigger === 'click' || matchMedia('(hover: none)').matches),
     });
-    const focus = useFocus(context, { enabled: trigger === 'focus' });
+    const focus = useFocus(context, { enabled: ownerOpened && trigger === 'focus' });
     // В Managed Escape и клик снаружи маршрутизирует менеджер
     const dismiss = useDismiss(context, {
-        enabled: true,
+        enabled: ownerOpened,
         escapeKey: !isManaged,
         outsidePress: !isManaged && outsideClick,
     });
     const role = useRole(context);
     const hover = useHover(context, {
         mouseOnly: true,
-        enabled: trigger === 'hover',
+        enabled: ownerOpened && trigger === 'hover',
         handleClose: safePolygon({
             requireIntent: false,
         }),
@@ -260,9 +254,3 @@ const PopoverContent = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
         </>
     );
 });
-
-export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => (
-    <OverlayOwnerGuard>
-        <PopoverContent {...props} ref={ref} />
-    </OverlayOwnerGuard>
-));
