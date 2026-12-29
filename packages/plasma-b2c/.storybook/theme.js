@@ -21,7 +21,7 @@ export default create({
     barBg: '#FFFFFF',
 
     // Logo
-    brandTitle: 'Plasma Web UI Kit',
+    brandTitle: 'Plasma B2C UI Kit',
     brandUrl: 'https://plasma.sberdevices.ru',
     brandImage: `./images/plasma-logo.png`,
 });
