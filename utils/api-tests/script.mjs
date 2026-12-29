@@ -82,10 +82,6 @@ const config = {
             name: '@salutejs/sdds-serv',
             excludeComponents: ['CodeArea', 'BottomSheet', 'Editable', '_beta/Modal'],
         },
-        {
-            name: '@salutejs/sdds-giga-science',
-            excludeComponents: ['CodeArea', 'BottomSheet', 'Editable'],
-        },
     ],
     includeComponents: [],
     excludeComponents: [],
