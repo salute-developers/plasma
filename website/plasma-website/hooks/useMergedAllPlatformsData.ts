@@ -84,16 +84,6 @@ const verticals: Record<
             },
         },
     },
-    GigaScience: {
-        title: 'React',
-        package: '@salutejs/giga-science',
-        version: PACKAGES_INFO['@salutejs/giga-science'][0],
-        links: {
-            storybook: {
-                href: '/giga-science-storybook/',
-            },
-        },
-    },
     SDDSFinAI: {
         title: 'React',
         package: '@salutejs/sdds-finai',
