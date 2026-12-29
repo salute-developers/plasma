@@ -65,10 +65,30 @@ describe('Beta Modal API', () => {
         expectTypeOf<Props['closeAlign']>().toEqualTypeOf<'topAbsolute' | 'top' | 'center' | undefined>();
         expectTypeOf<Props>().not.toHaveProperty('closeButtonProps');
         expectTypeOf<Props>().not.toHaveProperty('closePosition');
-        void (<Modal opened appearance="closeOuter" closePlacement="before" closeAlign="center" />);
-        void (<Modal opened appearance="closeInner" closePlacement="after" closeAlign="top" />);
         // @ts-expect-error Position is supplied through the configuration runtime channel.
         void (<Modal opened closePosition="inner" />);
+    });
+
+    it('Restricts close button layout by appearance', () => {
+        void (<Modal opened closePlacement="after" closeAlign="topAbsolute" />);
+        void (<Modal opened appearance="closeInner" closePlacement="before" closeAlign="topAbsolute" />);
+        void (<Modal opened appearance="closeInner" closePlacement="after" closeAlign="top" />);
+        void (<Modal opened appearance="closeInner" closeAlign="center" />);
+        void (<Modal opened appearance="closeOuter" closePlacement="before" closeAlign="center" />);
+        void (<Modal opened appearance="closeOuter" closePlacement="after" closeAlign="top" />);
+        // @ts-expect-error Only the inner close button supports absolute positioning.
+        void (<Modal opened appearance="closeOuter" closeAlign="topAbsolute" />);
+        // @ts-expect-error There is no close button to position.
+        void (<Modal opened appearance="closeNone" closePlacement="before" />);
+        // @ts-expect-error There is no close button to align.
+        void (<Modal opened appearance="closeNone" closeAlign="center" />);
+
+        const layout = { closePlacement: 'after', closeAlign: 'topAbsolute' } as const;
+        void (<Modal opened {...layout} />);
+        // @ts-expect-error Spread props must match the selected appearance too.
+        void (<Modal opened appearance="closeOuter" {...layout} />);
+        // @ts-expect-error A hidden close button has no layout.
+        void (<Modal opened appearance="closeNone" {...layout} />);
     });
 
     it('Close request handler', () => {

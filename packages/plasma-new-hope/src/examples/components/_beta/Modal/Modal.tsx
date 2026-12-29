@@ -8,6 +8,17 @@ import type { ModalProps as CoreModalProps } from '../../../../components/_beta/
 import { modalConfigurations } from './Modal.config';
 import type { ModalAppearance, ModalVariationProps } from './Modal.config';
 
+type ModalDefaultAppearance = typeof modalConfigurations.closeInner.defaults.appearance;
+
+type ModalConfigurationProps<Appearance extends ModalAppearance> = {
+    closePlacement?: typeof modalConfigurations[Appearance]['meta']['closePlacements'][number];
+    closeAlign?: typeof modalConfigurations[Appearance]['meta']['closeAlignments'][number];
+} & (Appearance extends ModalDefaultAppearance ? { appearance?: Appearance } : { appearance: Appearance });
+
+type ModalStructureProps = {
+    [Appearance in ModalAppearance]: ModalConfigurationProps<Appearance>;
+};
+
 type RuntimeModalProps = CoreModalProps &
     Required<ModalVariationProps> & {
         _betaConfig: typeof modalConfigurations[ModalAppearance];
@@ -21,8 +32,23 @@ const RuntimeModalAdapter = forwardRef<HTMLDivElement, RuntimeModalProps>(
     },
 );
 
-export type ModalProps = Omit<CoreModalProps, '_runtimeProps'> & ModalVariationProps;
+type ModalPropsByAppearance<Appearance extends ModalAppearance> = Omit<
+    CoreModalProps,
+    'closePlacement' | 'closeAlign' | '_runtimeProps'
+> &
+    ModalVariationProps<Appearance> &
+    ModalStructureProps[Appearance];
 
-export const Modal = withBetaConfig(RuntimeModalAdapter, modalConfigurations) as React.ForwardRefExoticComponent<
-    React.PropsWithoutRef<ModalProps> & React.RefAttributes<HTMLDivElement>
->;
+export type ModalProps = ModalPropsByAppearance<ModalAppearance>;
+
+// Сохраняем поля forwardRef и выводим допустимые значения пропсов в JSX по выбранному appearance.
+type ModalComponent = React.ForwardRefExoticComponent<ModalProps & React.RefAttributes<HTMLDivElement>>;
+
+export const Modal = withBetaConfig(RuntimeModalAdapter, modalConfigurations) as Pick<
+    ModalComponent,
+    keyof ModalComponent
+> & {
+    <Appearance extends ModalAppearance = ModalDefaultAppearance>(
+        props: ModalPropsByAppearance<Appearance> & React.RefAttributes<HTMLDivElement>,
+    ): ReturnType<ModalComponent>;
+};

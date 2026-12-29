@@ -24,6 +24,7 @@ export type BasicModalProps = {
      * Вызывается перед закрытием окна и получает причину. Верните `false`, чтобы оставить
      * окно открытым при клике по подложке (`outside`), нажатии кнопки закрытия (`action`)
      * или нажатии Escape (`escape`).
+     * При `owner-unmount` и `replace` возврат `false` не отменяет закрытие.
      */
     onCloseRequest?: OverlayCloseRequestHandler;
     /**

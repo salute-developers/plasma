@@ -9,7 +9,9 @@ import { Modal } from './Modal';
 import type { ModalProps } from './Modal';
 import { modalConfigurations } from './Modal.config';
 
-const { closeInner } = modalConfigurations;
+type StoryProps = ModalProps & {
+    outerCloseAlign?: typeof modalConfigurations.closeOuter.meta.closeAlignments[number];
+};
 
 const BaseDemo = (args: ModalProps) => {
     const [opened, setOpened] = React.useState(false);
@@ -29,33 +31,54 @@ const BaseDemo = (args: ModalProps) => {
     );
 };
 
-const meta: Meta<ModalProps> = {
+const meta: Meta<StoryProps> = {
     title: '_Beta/Overlay/Modal',
     component: Modal,
-    render: (args) => <BaseDemo {...args} />,
+    render: ({ outerCloseAlign, ...args }) =>
+        args.appearance === 'closeOuter' ? <BaseDemo {...args} closeAlign={outerCloseAlign} /> : <BaseDemo {...args} />,
     argTypes: {
         appearance: { options: Object.keys(modalConfigurations), control: 'select' },
-        size: { options: [closeInner.defaults.size], control: 'select' },
-        view: { options: [closeInner.defaults.view], control: 'select' },
-        closePlacement: { options: ['before', 'after'], control: 'select' },
-        closeAlign: { options: ['topAbsolute', 'top', 'center'], control: 'select' },
+        closePlacement: {
+            options: modalConfigurations.closeInner.meta.closePlacements,
+            control: 'select',
+            if: { arg: 'appearance', neq: 'closeNone' },
+        },
+        closeAlign: {
+            options: modalConfigurations.closeInner.meta.closeAlignments,
+            control: 'select',
+            if: { arg: 'appearance', eq: 'closeInner' },
+        },
+        outerCloseAlign: {
+            name: 'closeAlign',
+            options: modalConfigurations.closeOuter.meta.closeAlignments,
+            control: 'select',
+            if: { arg: 'appearance', eq: 'closeOuter' },
+        },
         closeOnOverlayClick: { control: 'boolean' },
         closeOnEsc: { control: 'boolean' },
-        keepMounted: { control: 'boolean' },
-        lockScroll: { control: 'boolean' },
-        ...disableProps(['opened', 'children', 'onToggle', 'role', 'className', 'style']),
+        ...disableProps([
+            'opened',
+            'children',
+            'onToggle',
+            'role',
+            'className',
+            'style',
+            'size',
+            'view',
+            'keepMounted',
+            'lockScroll',
+        ]),
     },
     args: {
-        ...closeInner.defaults,
+        appearance: modalConfigurations.closeInner.defaults.appearance,
         closePlacement: 'after',
         closeAlign: 'topAbsolute',
+        outerCloseAlign: 'top',
         closeOnOverlayClick: true,
         closeOnEsc: true,
-        keepMounted: false,
-        lockScroll: true,
     },
 };
 
 export default meta;
 
-export const Default: StoryObj<ModalProps> = {};
+export const Default: StoryObj<StoryProps> = {};

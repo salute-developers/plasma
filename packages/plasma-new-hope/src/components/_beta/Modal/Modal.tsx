@@ -107,9 +107,11 @@ const ModalContent = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
 
     const { refs, context } = useFloating({
         open: opened,
-        onOpenChange: (nextOpened, _event, reason) => {
+        onOpenChange: (nextOpened, event, reason) => {
             if (reason === 'escape-key') {
-                handleCloseRequest('escape');
+                if (!event?.defaultPrevented) {
+                    handleCloseRequest('escape');
+                }
                 return;
             }
             handleToggle(nextOpened);
