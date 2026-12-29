@@ -29,7 +29,6 @@
     "@salutejs/sdds-platform-ai": "0.387.0",
     "@salutejs/sdds-scan": "0.386.0",
     "@salutejs/sdds-serv": "0.387.0",
-    "@salutejs/sdds-giga-science": "0.1.0",
     "@types/node": "^25.9.1",
     "@types/react": "18.0.28",
     "@types/react-dom": "18.0.11",
