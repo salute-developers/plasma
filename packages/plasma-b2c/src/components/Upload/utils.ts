@@ -24,13 +24,12 @@ export const defaultValidate = (files: FileList | null, accept?: string): Valida
         };
     }
 
-    const dotRegexp = /\./g;
-    const allowedFormats = accept.replace(/\s/g, '').replace(dotRegexp, '\\.').split(',');
-    const fileTypeRegexp = new RegExp(`${allowedFormats.join('|')}$`, 'i');
+    const fileName = file.name.toLowerCase();
+    const allowedFormats = accept.toLowerCase().replace(/\s/g, '').split(',').filter(Boolean);
 
-    if (!fileTypeRegexp.test(file.name)) {
+    if (!allowedFormats.some((format) => fileName.endsWith(format))) {
         return {
-            message: `Неверный формат файла. Используйте ${accept.replace(dotRegexp, '')}-формат`,
+            message: `Неверный формат файла. Используйте ${accept.replace(/\./g, '')}-формат`,
             status: 'error',
             data: null,
         };
