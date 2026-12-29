@@ -1,0 +1,4 @@
+.stack {
+    --sdds-core-notification-offset: 1rem;
+    --sdds-core-notification-z-index: 1000;
+}

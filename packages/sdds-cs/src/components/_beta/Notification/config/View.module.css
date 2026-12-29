@@ -1,0 +1,11 @@
+.default {
+    --sdds-core-notification-color: var(--text-primary, #fffffff5);
+    --sdds-core-notification-background: var(--surface-solid-card, #13181b);
+    --sdds-core-notification-description-color: var(--text-secondary, #ffffff8f);
+    --sdds-core-notification-icon-color: currentColor;
+    --sdds-core-notification-close-color: var(--text-accent, #0c9c0c);
+    --sdds-core-notification-close-hover-color: var(--text-accent-minor, #17d317);
+    --sdds-core-notification-close-focus-color: var(--surface-accent, #0c9c0c);
+    --sdds-core-notification-shadow: var(--shadow-down-hard-s, 0 4px 12px -3px #08080829, 0 1px 4px -2px #08080814);
+    --sdds-core-notification-border: 0.125rem solid var(--outline-solid-primary, #23292d);
+}
