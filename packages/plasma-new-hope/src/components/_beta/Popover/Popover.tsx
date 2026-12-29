@@ -23,6 +23,8 @@ import {
 
 import addFocusMixin from '../mixins/addFocus.module.css';
 import { Slot } from '../utils/Slot';
+import { useOverlayCloseLabel } from '../Overlay/OverlayContext';
+import { isInsideNotification } from '../Overlay/modalIsolation';
 import { OverlayLayerProvider, useOverlayLayer, useOverlayTriggerState } from '../Overlay/useOverlayLayer';
 
 import { Resizable } from './Resizable';
@@ -38,6 +40,7 @@ const CloseIcon = () => (
 );
 
 export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => {
+    const closeLabel = useOverlayCloseLabel();
     const {
         appearance = 'default',
         children,
@@ -165,7 +168,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
     const dismiss = useDismiss(context, {
         enabled: ownerOpened,
         escapeKey: !isManaged,
-        outsidePress: !isManaged && outsideClick,
+        outsidePress: !isManaged && outsideClick ? (event) => !isInsideNotification(event.target as Node) : false,
     });
     const role = useRole(context);
     const hover = useHover(context, {
@@ -233,7 +236,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>((props, ref) => 
                                         {appearance === 'closeInner' && (
                                             <button
                                                 type="button"
-                                                aria-label="Закрыть"
+                                                aria-label={closeLabel}
                                                 className={cls(
                                                     styles.closeButton,
                                                     classes.popoverCloseIconButton,

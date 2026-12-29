@@ -1,4 +1,4 @@
-export { hideToast, showToast } from './ToastStore';
+export { hideToast, showToast } from './store/ToastStore';
 export type {
     BasicToastProps,
     ShowToastOptions,

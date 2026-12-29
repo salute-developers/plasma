@@ -1,11 +1,15 @@
 import * as React from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { DoneCircleFill } from '@salutejs/sdds-icons/24/DoneCircleFill';
+import { InfoCircleFill } from '@salutejs/sdds-icons/24/InfoCircleFill';
 
 import { OverlayProvider } from '../../../../components/_beta';
+import type { ToastPosition } from '../../../../components/_beta/Toast';
 import { Button } from '../../Button/Button';
 import { Modal } from '../Modal/Modal';
-import { Notification } from '../Notification/Notification';
+import { hideNotification, showNotification } from '../Notification/Notification';
+import type { ShowNotificationOptions } from '../Notification/Notification';
 import { Popover } from '../Popover/Popover';
 import { useDemoToast } from '../Toast/useDemoToast';
 import { Tooltip } from '../Tooltip/Tooltip';
@@ -80,20 +84,6 @@ const popoverBodyStyle: CSSProperties = {
     minWidth: '12rem',
 };
 
-const messageStyle: CSSProperties = {
-    position: 'fixed',
-    right: '1.25rem',
-    display: 'flex',
-    gap: '0.75rem',
-    alignItems: 'center',
-    maxWidth: '22rem',
-    padding: '0.75rem 1rem',
-    border: '1px solid #d9d9d9',
-    borderRadius: '0.75rem',
-    background: '#fff',
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)',
-};
-
 const Steps = ({ items }: { items: string[] }) => (
     <ol style={{ margin: 0, paddingLeft: '1.25rem', lineHeight: 1.5, maxWidth: '46rem' }}>
         {items.map((item) => (
@@ -135,11 +125,47 @@ const PopoverBody = ({ title, children }: { title: string; children?: ReactNode 
     </div>
 );
 
+const useDemoNotification = () => {
+    const ids = React.useRef(new Set<string>());
+
+    const show = (title: string, options: ShowNotificationOptions) => {
+        ids.current.add(showNotification(title, options));
+    };
+
+    const hide = React.useCallback(() => {
+        ids.current.forEach(hideNotification);
+        ids.current.clear();
+    }, []);
+
+    React.useLayoutEffect(() => hide, [hide]);
+
+    return { show, hide };
+};
+
 const PlaygroundDemo = () => {
     const [modalOpened, setModalOpened] = React.useState(false);
-    const [notificationOpened, setNotificationOpened] = React.useState(false);
     const [backgroundClicks, setBackgroundClicks] = React.useState(0);
     const { show: showToast } = useDemoToast();
+    const notification = useDemoNotification();
+
+    const handleShowToast = () => {
+        showToast('Изменения сохранены', {
+            duration: 6000,
+            appearance: 'coloredText',
+            view: 'positive',
+            contentBefore: <DoneCircleFill />,
+        });
+    };
+
+    const handleShowNotification = () => {
+        notification.show('Отчёт готов', {
+            id: 'overlay-playground-notification',
+            position: 'top-right',
+            view: 'info',
+            description: 'Файл доступен для просмотра',
+            contentBefore: <InfoCircleFill />,
+        });
+    };
 
     return (
         <Scenario
@@ -167,13 +193,10 @@ const PlaygroundDemo = () => {
                     Подсказка при наведении. Клик снаружи её не закрывает.
                 </Tooltip>
                 <Button onClick={() => setModalOpened(true)}>Открыть Modal</Button>
-                <Button
-                    view="secondary"
-                    onClick={() => showToast('При наведении или фокусе таймер останавливается', { duration: 6000 })}
-                >
+                <Button view="secondary" onClick={handleShowToast}>
                     Показать Toast
                 </Button>
-                <Button view="secondary" onClick={() => setNotificationOpened(true)}>
+                <Button view="secondary" onClick={handleShowNotification}>
                     Показать Notification
                 </Button>
             </div>
@@ -205,15 +228,6 @@ const PlaygroundDemo = () => {
                     Прокрутите вниз до открытия Modal. При lockScroll страница перестаёт прокручиваться.
                 </p>
             </div>
-
-            <Notification
-                opened={notificationOpened}
-                role="alert"
-                onClose={() => setNotificationOpened(false)}
-                style={{ ...messageStyle, bottom: '5.25rem' }}
-            >
-                Notification остаётся открытой при Modal
-            </Notification>
 
             <Modal opened={modalOpened} onToggle={setModalOpened} aria-label="Диалог комплексного примера">
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: '22rem' }}>
@@ -541,43 +555,58 @@ export const ModalFeatures: StoryObj = {
     ),
 };
 
-const MessagesDemo = () => {
-    const [notificationOpened, setNotificationOpened] = React.useState(false);
+type MessagesProps = { position: ToastPosition };
+
+const MessagesDemo = ({ position }: MessagesProps) => {
     const [modalOpened, setModalOpened] = React.useState(false);
-    const { show: showToast } = useDemoToast();
+    const toast = useDemoToast();
+    const notification = useDemoNotification();
+
+    const handleShowToast = () => {
+        toast.show('Настройки сохранены', {
+            id: 'overlay-messages-toast',
+            position,
+            appearance: 'coloredText',
+            view: 'positive',
+            contentBefore: <DoneCircleFill />,
+        });
+    };
+
+    const handleShowNotification = () => {
+        notification.show('Отчёт готов', {
+            id: 'overlay-messages-notification',
+            position,
+            view: 'info',
+            description: 'Файл доступен для просмотра',
+            contentBefore: <InfoCircleFill />,
+        });
+    };
 
     return (
         <Scenario
             title="Toast и Notification"
-            description="Сообщения не забирают фокус, не закрываются по Escape и клику снаружи и остаются на экране при открытии Modal."
+            description="Toast и Notification появляются по центру одного края экрана. В настройке position можно выбрать верхний или нижний край."
             steps={[
-                'Покажите Toast с таймером. Наведите указатель или переведите фокус на сообщение — отсчёт остановится.',
-                'Покажите Notification и кликните по странице или нажмите Escape: сообщение останется.',
-                'Откройте Modal при открытых сообщениях: Toast и Notification остаются видимыми и не получают inert.',
-                'Escape закрывает Modal и оставляет сообщения открытыми.',
-                'Кнопка «Закрыть» закрывает сообщение, когда Modal уже закрыта.',
+                'Покажите Toast, затем Notification. Уведомление появится рядом с тостом, дальше от края экрана.',
+                'Скройте Toast. Notification займёт освободившееся место у края экрана.',
+                'Откройте Modal и нажмите Escape. Окно закроется, а сообщения останутся открытыми.',
             ]}
         >
             <div style={rowStyle}>
-                <Button
-                    onClick={() => showToast('При наведении или фокусе таймер останавливается', { duration: 6000 })}
-                >
-                    Показать Toast
-                </Button>
-                <Button view="secondary" onClick={() => setNotificationOpened(true)}>
+                <Button onClick={handleShowToast}>Показать Toast</Button>
+                <Button view="secondary" onClick={handleShowNotification}>
                     Показать Notification
                 </Button>
                 <Button onClick={() => setModalOpened(true)}>Открыть Modal</Button>
             </div>
-
-            <Notification
-                opened={notificationOpened}
-                role="status"
-                onClose={() => setNotificationOpened(false)}
-                style={{ ...messageStyle, bottom: '5.25rem' }}
-            >
-                Notification не закрывается по Escape
-            </Notification>
+            <div style={rowStyle}>
+                <Button view="clear" onClick={toast.hide}>
+                    Скрыть Toast
+                </Button>
+                <Button view="clear" onClick={notification.hide}>
+                    Скрыть Notification
+                </Button>
+            </div>
 
             <Modal opened={modalOpened} onToggle={setModalOpened} aria-label="Modal и сообщения">
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', minWidth: '22rem' }}>
@@ -592,11 +621,13 @@ const MessagesDemo = () => {
     );
 };
 
-export const Messages: StoryObj = {
+export const Messages: StoryObj<MessagesProps> = {
     name: 'Сообщения',
-    render: () => (
+    args: { position: 'bottom' },
+    argTypes: { position: { control: 'select', options: ['top', 'bottom'] } },
+    render: (args) => (
         <OverlayProvider>
-            <MessagesDemo />
+            <MessagesDemo {...args} />
         </OverlayProvider>
     ),
 };

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-type ToastTimerOptions = {
+type MessageTimerOptions = {
     opened: boolean;
     duration?: number;
     revision: number;
@@ -8,7 +8,7 @@ type ToastTimerOptions = {
     onClose?: () => void;
 };
 
-export const useToastTimer = ({ opened, duration, revision, paused, onClose }: ToastTimerOptions) => {
+export const useMessageTimer = ({ opened, duration, revision, paused, onClose }: MessageTimerOptions) => {
     const remaining = useRef<number>();
     const close = useRef(onClose);
     close.current = onClose;

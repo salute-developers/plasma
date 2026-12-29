@@ -10,12 +10,16 @@ type IsolationEntry = {
 };
 
 const LIVE_REGION_SELECTOR = '[aria-live="polite"],[aria-live="assertive"],[role="status"],[role="alert"],output';
-const toastCloseButtons = new Set<HTMLButtonElement>();
+const messageElements = new Set<HTMLElement>();
+const notificationCards = new Set<HTMLElement>();
+
+export const isInsideNotification = (target: Node) =>
+    Array.from(notificationCards).some((card) => card.contains(target));
 
 export const getModalExemptElements = () =>
     typeof document === 'undefined'
         ? []
-        : [...document.querySelectorAll(LIVE_REGION_SELECTOR), ...toastCloseButtons].filter((element) =>
+        : [...document.querySelectorAll(LIVE_REGION_SELECTOR), ...messageElements].filter((element) =>
               document.body.contains(element),
           );
 
@@ -96,14 +100,25 @@ const updateTop = () => {
     applyTop();
 };
 
-export const registerToastCloseButton = (button: HTMLButtonElement) => {
-    // Toast может появиться после открытия модалки, в том числе в отдельном React root.
-    toastCloseButtons.add(button);
+const registerMessageElement = (element: HTMLElement) => {
+    // Сообщение может появиться после открытия модалки, в том числе в отдельном React root.
+    messageElements.add(element);
     updateTop();
 
     return () => {
-        toastCloseButtons.delete(button);
+        messageElements.delete(element);
         updateTop();
+    };
+};
+
+export const registerMessageCloseButton = registerMessageElement;
+
+export const registerNotificationCard = (card: HTMLElement) => {
+    notificationCards.add(card);
+    const unregister = registerMessageElement(card);
+    return () => {
+        notificationCards.delete(card);
+        unregister();
     };
 };
 

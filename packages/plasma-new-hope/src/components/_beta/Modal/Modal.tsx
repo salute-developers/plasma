@@ -13,6 +13,7 @@ import {
 
 import addFocusMixin from '../mixins/addFocus.module.css';
 import type { OverlayCloseReason } from '../Overlay';
+import { useOverlayCloseLabel, useOverlayContext } from '../Overlay/OverlayContext';
 import { OverlayLayerProvider, OverlayOwnerGuard, useOverlayLayer } from '../Overlay/useOverlayLayer';
 import { getModalExemptElements } from '../Overlay/modalIsolation';
 import { getFloatingPortalProps } from '../Popover/utils';
@@ -22,6 +23,12 @@ import { classes } from './Modal.tokens';
 import styles from './Modal.module.css';
 
 const ModalContent = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
+    const closeLabel = useOverlayCloseLabel();
+    const messageHost = useOverlayContext()?.messageHost;
+    const getInsideElements = () => {
+        const exempt = getModalExemptElements();
+        return messageHost ? [messageHost, ...exempt] : exempt;
+    };
     const {
         children,
         opened,
@@ -264,7 +271,7 @@ const ModalContent = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
     const closeButton = closePosition !== 'none' && (
         <button
             type="button"
-            aria-label="Закрыть"
+            aria-label={closeLabel}
             className={cls(styles.closeButton, classes.modalCloseButton, addFocusMixin.focus)}
             data-placement={closePlacement}
             data-align={closeAlign}
@@ -301,7 +308,7 @@ const ModalContent = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
                         initialFocus={initialFocusRef ?? 0}
                         returnFocus={focusAfterRef ?? true}
                         restoreFocus
-                        getInsideElements={getModalExemptElements}
+                        getInsideElements={getInsideElements}
                     >
                         <div
                             ref={setDialogNode}
