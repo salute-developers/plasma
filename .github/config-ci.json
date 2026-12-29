@@ -9,7 +9,6 @@
         "sdds-netology",
         "sdds-bizcom",
         "sdds-serv",
-        "sdds-giga-science",
         "sdds-scan",
         "sdds-os",
         "sdds-platform-ai",
@@ -25,7 +24,7 @@
         "plasma-giga",
         "plasma-homeds",
         "sdds-serv",
-        "sdds-giga-science",
+        "giga-science",
         "sdds-india",
         "sdds-dfa",
         "sdds-scpl",
@@ -53,7 +52,6 @@
         "sdds-insol",
         "sdds-netology",
         "sdds-scan",
-        "sdds-serv",
-        "sdds-giga-science"
+        "sdds-serv"
     ]
 }

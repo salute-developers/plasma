@@ -31,8 +31,8 @@ module.exports = {
     'sdds-serv': {
         scope: [...commonScope, 'plasma-docs-ui', 'sdds-serv-docs'],
     },
-    'sdds-giga-science': {
-        scope: [...commonScope, 'plasma-docs-ui', 'sdds-giga-science-docs'],
+    'giga-science': {
+        scope: [...commonScope],
     },
     'sdds-india': {
         scope: [...commonScope],

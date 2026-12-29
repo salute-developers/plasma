@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scope: [cs,insol,os,finai,platform-ai,scan,serv,giga-science]
+        scope: [cs,insol,os,finai,platform-ai,scan,serv]
         browser: ['', 'webkit']
 
     uses: ./.github/workflows/cypress-common.yml

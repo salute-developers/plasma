@@ -28,7 +28,6 @@ jobs:
                     -   package_name: sdds-finai
                     -   package_name: sdds-cs
                     -   package_name: sdds-serv
-                    -   package_name: sdds-giga-science
                     -   package_name: sdds-platform-ai
                     -   package_name: sdds-netology
                     -   package_name: sdds-bizcom
@@ -204,7 +203,6 @@ jobs:
                     -   package_name: sdds-finai
                     -   package_name: sdds-cs
                     -   package_name: sdds-serv
-                    -   package_name: sdds-giga-science
                     -   package_name: sdds-platform-ai
                     -   package_name: sdds-netology
                     -   package_name: sdds-bizcom
