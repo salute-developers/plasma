@@ -46,7 +46,7 @@
     "setup:packages": "lerna run prepare --stream",
     "postinstall": "patch-package",
     "prepare": "test ! -n \"$CI\" && husky install || echo skip husky",
-    "prepare:packages": "for pkg in plasma-b2c plasma-giga plasma-web sdds-cs sdds-insol sdds-serv sdds-giga-science sdds-scan sdds-os sdds-platform-ai sdds-finai plasma-homeds; do (cd packages/$pkg && npm run prepare) & done; wait"
+    "prepare:packages": "for pkg in plasma-b2c plasma-giga plasma-web sdds-cs sdds-insol sdds-serv giga-science sdds-scan sdds-os sdds-platform-ai sdds-finai plasma-homeds; do (cd packages/$pkg && npm run prepare) & done; wait"
   },
   "devDependencies": {
     "@actions/core": "1.2.7",
