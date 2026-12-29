@@ -49,6 +49,9 @@ packages/plasma-asdk/*
 packages/sdds-serv/*
 !packages/sdds-serv/src
 
+packages/sdds-giga-science/*
+!packages/sdds-giga-science/src
+
 packages/sdds-sber-os/*
 !packages/sdds-sber-os/src
 
