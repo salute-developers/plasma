@@ -1,0 +1,164 @@
+import { css, informationWrapperTokens as tokens } from '@salutejs/plasma-new-hope/emotion';
+import {
+    bodyS,
+    bodyXS,
+    shadowDownHardM,
+    surfaceNegative,
+    surfaceSolidCardBrightness,
+    textNegative,
+    textPrimary,
+    textSecondary,
+    textTertiary,
+} from '@sddsjs/sdds_cs';
+
+export const config = {
+    defaults: {
+        view: 'default',
+        size: 's',
+    },
+    variations: {
+        view: {
+            default: css`
+                ${tokens.labelColor}: ${textPrimary};
+                ${tokens.leftHelperColor}: ${textSecondary};
+                ${tokens.rightHelperColor}: ${textSecondary};
+                ${tokens.titleCaptionColor}: ${textSecondary};
+                ${tokens.hintIconColor}: ${textSecondary};
+                ${tokens.indicatorColor}: ${surfaceNegative};
+                ${tokens.optionalColor}: ${textTertiary};
+            `,
+            negative: css`
+                ${tokens.labelColor}: ${textPrimary};
+                ${tokens.leftHelperColor}: ${textNegative};
+                ${tokens.rightHelperColor}: ${textNegative};
+                ${tokens.titleCaptionColor}: ${textSecondary};
+                ${tokens.hintIconColor}: ${textSecondary};
+                ${tokens.indicatorColor}: ${surfaceNegative};
+                ${tokens.optionalColor}: ${textTertiary};
+            `,
+        },
+        size: {
+            s: css`
+                ${tokens.labelFontFamily}: ${bodyS.fontFamily};
+                ${tokens.labelFontSize}: ${bodyS.fontSize};
+                ${tokens.labelFontStyle}: ${bodyS.fontStyle};
+                ${tokens.labelFontWeight}: ${bodyS.fontWeight};
+                ${tokens.labelLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.labelLineHeight}: ${bodyS.lineHeight};
+
+                ${tokens.indicatorWrapperGap}: 0.25rem;
+                ${tokens.labelWrapperOffset}: 0.5rem;
+                ${tokens.labelWrapperTitleCaptionOffset}: 0.25rem;
+                ${tokens.contentGap}: 0.75rem;
+
+                ${tokens.hintMargin}: -0.688rem;
+                ${tokens.hintTargetSize}: 2.375rem;
+                ${tokens.hintWithoutLabelPlacementOffset}: 0.438rem -2.688rem auto auto;
+
+                ${tokens.titleCaptionOffset}: 0.188rem;
+                ${tokens.titleCaptionMargin}: 0.1875rem;
+                ${tokens.titleCaptionFontFamily}: ${bodyXS.fontFamily};
+                ${tokens.titleCaptionFontSize}: ${bodyXS.fontSize};
+                ${tokens.titleCaptionFontStyle}: ${bodyXS.fontStyle};
+                ${tokens.titleCaptionFontWeight}: ${bodyXS.fontWeight};
+                ${tokens.titleCaptionLetterSpacing}: ${bodyXS.letterSpacing};
+                ${tokens.titleCaptionLineHeight}: ${bodyXS.lineHeight};
+
+                ${tokens.helpersPadding}: 0.25rem 0 0 0;
+                ${tokens.helpersGap}: 0.25rem;
+
+                ${tokens.leftHelperFontFamily}: ${bodyS.fontFamily};
+                ${tokens.leftHelperFontSize}: ${bodyS.fontSize};
+                ${tokens.leftHelperFontStyle}: ${bodyS.fontStyle};
+                ${tokens.leftHelperFontWeight}: ${bodyS.fontWeight};
+                ${tokens.leftHelperLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.leftHelperLineHeight}: ${bodyS.lineHeight};
+
+                ${tokens.rightHelperFontFamily}: ${bodyS.fontFamily};
+                ${tokens.rightHelperFontSize}: ${bodyS.fontSize};
+                ${tokens.rightHelperFontStyle}: ${bodyS.fontStyle};
+                ${tokens.rightHelperFontWeight}: ${bodyS.fontWeight};
+                ${tokens.rightHelperLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.rightHelperLineHeight}: ${bodyS.lineHeight};
+
+                ${tokens.indicatorSizeInner}: 0.375rem;
+                ${tokens.indicatorSizeOuter}: 0.375rem;
+                ${tokens.indicatorMarginTop}: 0.25rem;
+                ${tokens.indicatorOuterLeft}: -0.6875rem;
+                ${tokens.indicatorWithoutLabelInner}: auto 0 -0.375rem auto;
+                ${tokens.indicatorWithoutLabelInnerLeft}: auto auto -0.375rem 0;
+            `,
+        },
+        hintView: {
+            default: css`
+                ${tokens.tooltipBackgroundColor}: ${surfaceSolidCardBrightness};
+                ${tokens.tooltipBoxShadow}: ${shadowDownHardM};
+                ${tokens.tooltipColor}: ${textPrimary};
+                ${tokens.tooltipArrowBackground}: ${surfaceSolidCardBrightness};
+            `,
+        },
+        hintSize: {
+            m: css`
+                ${tokens.tooltipPaddingTop}: 0.6875rem;
+                ${tokens.tooltipPaddingRight}: 0.875rem;
+                ${tokens.tooltipPaddingBottom}: 0.6875rem;
+                ${tokens.tooltipPaddingLeft}: 0.875rem;
+
+                ${tokens.tooltipMinHeight}: 2.5rem;
+                ${tokens.tooltipBorderRadius}: 0.625rem;
+
+                ${tokens.tooltipTextFontFamily}: ${bodyS.fontFamily};
+                ${tokens.tooltipTextFontSize}: ${bodyS.fontSize};
+                ${tokens.tooltipTextFontStyle}: ${bodyS.fontStyle};
+                ${tokens.tooltipTextFontWeight}: ${bodyS.fontWeight};
+                ${tokens.tooltipTextFontLetterSpacing}: ${bodyS.letterSpacing};
+                ${tokens.tooltipTextFontLineHeight}: ${bodyS.lineHeight};
+
+                ${tokens.tooltipContentLeftMargin}: 0.375rem;
+
+                ${tokens.tooltipArrowMaskWidth}: 1.25rem;
+                ${tokens.tooltipArrowMaskHeight}: 1.25rem;
+                ${tokens.tooltipArrowMaskImage}: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6c3ZnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggY2xpcC1ydWxlPSJldmVub2RkIiBkPSJtMC4xNywxMS44M2wyMCwwYy01LjUyLDAgLTEwLDMuNTkgLTEwLDhjMCwtNC40MSAtNC40OCwtOCAtMTAsLTh6IiBmaWxsPSIjMTcxNzE3IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGlkPSJUYWlsIi8+Cjwvc3ZnPg==");
+                ${tokens.tooltipArrowHeight}: 0.5rem;
+                ${tokens.tooltipArrowEdgeMargin}: 0.625rem;
+            `,
+            s: css`
+                ${tokens.tooltipPaddingTop}: 0.5rem;
+                ${tokens.tooltipPaddingRight}: 0.75rem;
+                ${tokens.tooltipPaddingBottom}: 0.5rem;
+                ${tokens.tooltipPaddingLeft}: 0.75rem;
+
+                ${tokens.tooltipMinHeight}: 2rem;
+                ${tokens.tooltipBorderRadius}: 0.5rem;
+
+                ${tokens.tooltipTextFontFamily}: ${bodyXS.fontFamily};
+                ${tokens.tooltipTextFontSize}: ${bodyXS.fontSize};
+                ${tokens.tooltipTextFontStyle}: ${bodyXS.fontStyle};
+                ${tokens.tooltipTextFontWeight}: ${bodyXS.fontWeight};
+                ${tokens.tooltipTextFontLetterSpacing}: ${bodyXS.letterSpacing};
+                ${tokens.tooltipTextFontLineHeight}: ${bodyXS.lineHeight};
+
+                ${tokens.tooltipContentLeftMargin}: 0.25rem;
+
+                ${tokens.tooltipArrowMaskWidth}: 1rem;
+                ${tokens.tooltipArrowMaskHeight}: 1rem;
+                ${tokens.tooltipArrowMaskImage}: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6c3ZnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggY2xpcC1ydWxlPSJldmVub2RkIiBkPSJtMCw5Ljg1bDE2LDBjLTQuNDEsMCAtOCwyLjY5IC04LDZjMCwtMy4zMSAtMy41OSwtNiAtOCwtNnoiIGZpbGw9IiMxNzE3MTciIGZpbGwtcnVsZT0iZXZlbm9kZCIgaWQ9IlRhaWwiLz4KPC9zdmc+");
+                ${tokens.tooltipArrowHeight}: 0.375rem;
+                ${tokens.tooltipArrowEdgeMargin}: 0.5625rem;
+            `,
+        },
+        disabled: {
+            true: css`
+                ${tokens.disabledOpacity}: 1;
+            `,
+        },
+        readOnly: {
+            true: css`
+                ${tokens.labelColorReadOnly}: ${textSecondary};
+                ${tokens.titleCaptionColorReadOnly}: ${textSecondary};
+                ${tokens.leftHelperColorReadOnly}: ${textSecondary};
+                ${tokens.rightHelperColorReadOnly}: ${textSecondary};
+            `,
+        },
+    },
+};

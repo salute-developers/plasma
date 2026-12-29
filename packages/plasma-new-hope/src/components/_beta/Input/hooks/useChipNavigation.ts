@@ -5,14 +5,16 @@ import { useIsomorphicLayoutEffect } from '../../../../hooks/useIsomorphicLayout
 import type { InputProps } from '../Input.types';
 
 type ChipNavigationOptions = Pick<InputProps, 'chips' | 'disabled' | 'readOnly'> & {
+    visibleCount: number;
     inputRef: RefObject<HTMLInputElement>;
 };
 
-export const useChipNavigation = ({ chips, disabled, readOnly, inputRef }: ChipNavigationOptions) => {
+export const useChipNavigation = ({ chips, disabled, readOnly, visibleCount, inputRef }: ChipNavigationOptions) => {
     // Сохраняем кнопки чипов и последний фокус для его восстановления после удаления.
     const chipRefs = useRef<Array<HTMLButtonElement | null>>([]);
     const focusedChip = useRef<{ button: HTMLButtonElement; index: number } | null>(null);
     const values = chips?.value ?? [];
+    const navigableCount = Math.min(visibleCount, values.length);
 
     // Возвращаем фокус из списка чипов в поле и ставим каретку в начало.
     const focusInput = () => {
@@ -61,7 +63,7 @@ export const useChipNavigation = ({ chips, disabled, readOnly, inputRef }: ChipN
         }
 
         // Выбираем чип на освободившемся месте; после удаления последнего — предыдущий.
-        const next = chipRefs.current[Math.min(focused.index, values.length - 1)];
+        const next = chipRefs.current[Math.min(focused.index, navigableCount - 1)];
 
         if (next && !next.disabled) {
             next.focus();
@@ -99,7 +101,7 @@ export const useChipNavigation = ({ chips, disabled, readOnly, inputRef }: ChipN
             disabled ||
             readOnly ||
             !chips?.onRemove ||
-            !values.length ||
+            !navigableCount ||
             event.defaultPrevented ||
             event.nativeEvent.isComposing ||
             event.keyCode === 229 ||
@@ -121,7 +123,7 @@ export const useChipNavigation = ({ chips, disabled, readOnly, inputRef }: ChipN
 
         if (shouldFocusLastChip) {
             event.preventDefault();
-            chipRefs.current[values.length - 1]?.focus();
+            chipRefs.current[navigableCount - 1]?.focus();
             return;
         }
 
@@ -140,7 +142,7 @@ export const useChipNavigation = ({ chips, disabled, readOnly, inputRef }: ChipN
         }
 
         // Внутри списка ArrowRight переводит фокус на следующий чип.
-        if (event.key === 'ArrowRight' && index < values.length - 1) {
+        if (event.key === 'ArrowRight' && index < navigableCount - 1) {
             event.preventDefault();
             chipRefs.current[index + 1]?.focus();
             return;

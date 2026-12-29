@@ -5,9 +5,6 @@ on:
     types: [closed]
     branches:
       - master
-  pull_request_target:
-    types: [closed]
-    branches:
       - dev
 
 concurrency:

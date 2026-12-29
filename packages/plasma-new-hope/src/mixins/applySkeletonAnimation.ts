@@ -35,21 +35,21 @@ export const applySkeletonShimmerGradient = (gradientColor: string, shimmerDurat
     &::before {
         content: '';
         position: absolute;
-        top: 0;
-        left: -100vw;
-        width: 200vw;
-        height: 100%;
-        animation: loading var(--plasma_private-skeleton-shimmer-duration, 4s) linear infinite;
+        inset: 0;
         background-image: ${gradientColor};
+        background-repeat: repeat-x;
+        background-size: 200vw 100%;
+        background-position: -100vw 0;
+        animation: loading var(--plasma_private-skeleton-shimmer-duration, 4s) linear infinite;
     }
 
     @keyframes loading {
         from {
-            transform: translateX(0);
+            background-position: -100vw 0;
         }
 
         to {
-            transform: translateX(100vw);
+            background-position: 0 0;
         }
     }
 `;

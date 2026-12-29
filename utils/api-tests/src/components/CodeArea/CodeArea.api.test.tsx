@@ -11,7 +11,6 @@ describe('Basics', () => {
         expectTypeOf<CodeAreaProps>().toHaveProperty('children').toEqualTypeOf<string | undefined>();
         expectTypeOf<CodeAreaProps>().toHaveProperty('language').toEqualTypeOf<string | undefined>();
         expectTypeOf<CodeAreaProps>().toHaveProperty('showLineNumbers').toEqualTypeOf<boolean | undefined>();
-        expectTypeOf<CodeAreaProps>().toHaveProperty('hasWrapper').toEqualTypeOf<boolean | undefined>();
         expectTypeOf<CodeAreaProps>().toHaveProperty('contentOuter').toEqualTypeOf<ReactNode>();
         expectTypeOf<CodeAreaProps>().toHaveProperty('contentHeader').toEqualTypeOf<ReactNode>();
         expectTypeOf<CodeAreaProps>().toHaveProperty('contentAction').toEqualTypeOf<ReactNode>();
@@ -25,6 +24,11 @@ describe('Basics', () => {
         type Size = NonNullable<CodeAreaProps['size']>;
         expectTypeOf<Size>().toExtend<string>();
         expectTypeOf<string>().not.toExtend<Size>();
+
+        // Вариант с внешней оберткой — значение `appearance`, а не отдельный проп
+        type Appearance = NonNullable<CodeAreaProps['appearance']>;
+        expectTypeOf<'default' | 'hasWrapper'>().toExtend<Appearance>();
+        expectTypeOf<string>().not.toExtend<Appearance>();
     });
 
     it('HTMLDivElement', () => {
@@ -69,7 +73,7 @@ describe('Examples', () => {
                     contentAction={<button type="button">Copy</button>}
                     contentHeader={<div>Header</div>}
                     contentOuter={<div>Outer</div>}
-                    hasWrapper
+                    appearance="hasWrapper"
                     language="text"
                 >
                     Text

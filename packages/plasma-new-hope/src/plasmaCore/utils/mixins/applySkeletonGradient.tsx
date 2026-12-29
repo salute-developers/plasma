@@ -4,11 +4,11 @@ import { skeletonGradient, skeletonGradientLighter } from '../tokens';
 
 const loading = keyframes`
     from {
-        transform: translateX(0);
+        background-position: -100vw 0;
     }
 
     to {
-        transform: translateX(100vw);
+        background-position: 0 0;
     }
 `;
 
@@ -25,11 +25,11 @@ export const applySkeletonGradient: InterpolationFunction<SkeletonGradientProps>
         &::before {
             content: '';
             position: absolute;
+            inset: 0;
             animation: ${loading} 4s linear infinite;
             background-image: ${lighter ? skeletonGradientLighter : skeletonGradient};
-            top: 0;
-            left: -100vw;
-            width: 200vw;
-            height: 100%;
+            background-repeat: repeat-x;
+            background-size: 200vw 100%;
+            background-position: -100vw 0;
         }
     `;

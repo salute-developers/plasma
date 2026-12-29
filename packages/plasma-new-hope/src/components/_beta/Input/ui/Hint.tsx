@@ -38,6 +38,7 @@ export const Hint = ({ hint, disabled, labelPlacement }: HintProps) => {
             target={
                 <button
                     className={cls(styles.hintTarget, classes.inputHintTarget)}
+                    data-input-part="hint-target"
                     type="button"
                     aria-label={hint.value}
                     disabled={disabled}

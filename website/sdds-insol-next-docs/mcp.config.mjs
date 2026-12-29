@@ -11,7 +11,7 @@ export default {
         'get_component',
     ],
     // Модуль, из которого импортируются токены темы. Разрешается от packages/sdds-insol-next.
-    tokens: { entry: '@sddsjs/sdds_insol_next' },
+    tokens: { entry: '@sddsjs/sdds_insol_next/theme/tokens' },
     // Перенесено из старого config.mjs без изменений; генератор это поле не читает.
     qdrantConfig: {
         collectionName: 'plasma-docs',

@@ -99,7 +99,7 @@ describe('Mask indicators', () => {
             hidePlaceholderOnChips: true,
             indicator: { value: 'required' },
         } as unknown) as MaskProps;
-        await render(<Mask aria-label="Mask" optionalText="Необязательно" {...props} />);
+        await render(<Mask label={{ value: 'Mask' }} optionalText="Необязательно" {...props} />);
 
         await expect.element(page.getByText('Необязательно', { exact: true })).toBeVisible();
         expect(document.querySelector(`.${inputClasses.inputChips}`)).toBeNull();

@@ -22,7 +22,7 @@ describe('Beta TextField API', () => {
         expectTypeOf<Props>().not.toHaveProperty('keepPlaceholder');
         // @ts-expect-error Подпись задаётся общим объектом Input.
         expectTypeOf<TextFieldProps>({ label: 'Строка' });
-        expectTypeOf<Props>().toHaveProperty('requiredIndicator').toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<Props>().toHaveProperty('hasRequiredIndicator').toEqualTypeOf<boolean | undefined>();
         expectTypeOf<Props>()
             .toHaveProperty('requiredIndicatorPlacement')
             .toEqualTypeOf<'left' | 'right' | undefined>();
@@ -84,12 +84,12 @@ describe('Beta TextField API', () => {
     });
 
     it('Indicators', () => {
-        expectTypeOf<TextFieldProps>({ requiredIndicator: true, requiredIndicatorPlacement: 'left' });
+        expectTypeOf<TextFieldProps>({ hasRequiredIndicator: true, requiredIndicatorPlacement: 'left' });
         expectTypeOf<TextFieldProps>({ optionalText: 'Необязательно' });
-        expectTypeOf<TextFieldProps>({ requiredIndicator: false, optionalText: 'Необязательно' });
-        expectTypeOf<TextFieldProps>({ requiredIndicator: true, optionalText: 'Необязательно' });
-        const indicators: { requiredIndicator?: boolean; optionalText?: string } = {
-            requiredIndicator: true,
+        expectTypeOf<TextFieldProps>({ hasRequiredIndicator: false, optionalText: 'Необязательно' });
+        expectTypeOf<TextFieldProps>({ hasRequiredIndicator: true, optionalText: 'Необязательно' });
+        const indicators: { hasRequiredIndicator?: boolean; optionalText?: string } = {
+            hasRequiredIndicator: true,
             optionalText: 'Необязательно',
         };
         expectTypeOf<TextFieldProps>(indicators);
@@ -114,7 +114,7 @@ describe('Beta TextField API', () => {
                     label={{ value: 'Имя', placement: 'inner' }}
                     value={value}
                     onChange={(event) => setValue(event.currentTarget.value)}
-                    requiredIndicator
+                    hasRequiredIndicator
                     required
                     hint={{ value: 'Введите имя', targetPlacement: 'inner' }}
                 />
@@ -128,7 +128,7 @@ describe('Beta TextField API', () => {
                 optionalText="Необязательно"
             />
         );
-        void (<TextField requiredIndicator optionalText="Необязательно" />);
+        void (<TextField hasRequiredIndicator optionalText="Необязательно" />);
     });
     it('Hint size is computed from label placement', () => {
         expectTypeOf<Props['hint']>().not.toHaveProperty('size');

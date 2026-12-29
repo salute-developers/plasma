@@ -9,6 +9,7 @@ import {
     surfaceTransparentSecondary,
     surfaceTransparentSecondaryHover,
     surfaceTransparentTertiary,
+    textPrimary,
     textTertiaryActive,
 } from '@sddsjs/plasma_web';
 
@@ -20,11 +21,12 @@ export const config = {
     variations: {
         view: {
             default: css`
+                ${navigationDrawerTokens.color}: ${textPrimary};
                 ${navigationDrawerTokens.sidebarBoxShadow}: ${shadowDownSoftS};
                 ${navigationDrawerTokens.sidebarPadding}: 1.25rem 0.75rem 0.75rem 0.75rem;
-                ${navigationDrawerTokens.sidebarGap}: 0.625rem;
                 ${navigationDrawerTokens.sidebarWidth}: 250px;
                 ${navigationDrawerTokens.sidebarBackground}: ${surfaceSolidCard};
+                ${navigationDrawerTokens.scrollbarColor}: ${surfaceTransparentTertiary};
 
                 ${navigationDrawerTokens.sectionColor}: ${textTertiaryActive};
                 ${navigationDrawerTokens.sectionFontSize}: 0.75rem;
@@ -38,6 +40,10 @@ export const config = {
                 ${navigationDrawerTokens.menuItemDisabledOpacity}: 0.4;
                 ${navigationDrawerTokens.menuItemIndicatorSize}: 0.5rem;
                 ${navigationDrawerTokens.menuItemIndicatorColor}: ${surfaceSolidDefault};
+
+                ${navigationDrawerTokens.iconContainerDisplay}: flex;
+                ${navigationDrawerTokens.iconAlignItems}: center;
+                ${navigationDrawerTokens.iconJustifyContent}: center;
 
                 ${navigationDrawerTokens.dividerColor}: ${surfaceTransparentTertiary};
                 ${navigationDrawerTokens.dividerHeight}: 1px;
@@ -65,7 +71,7 @@ export const config = {
                 ${navigationDrawerTokens.sidebarWidthClosed}: 2.5rem;
                 ${navigationDrawerTokens.sectionPadding}: 0.625rem 0.75rem;
                 ${navigationDrawerTokens.sectionBorderRadius}: 0.625rem;
-                ${navigationDrawerTokens.iconMargin}: 1px 0 0 1px;
+                ${navigationDrawerTokens.iconMargin}: 0;
                 ${navigationDrawerTokens.menuItemFontFamily}: ${bodyS.fontFamily};
                 ${navigationDrawerTokens.menuItemFontStyle}: ${bodyS.fontStyle};
                 ${navigationDrawerTokens.menuItemFontWeight}: ${bodyS.fontWeight};
@@ -73,6 +79,7 @@ export const config = {
                 ${navigationDrawerTokens.menuItemFontLineHeight}: ${bodyS.lineHeight};
                 ${navigationDrawerTokens.menuItemContentLeftSize}: 1.5rem;
                 ${navigationDrawerTokens.menuItemContentLeftMargin}: 0.5rem;
+                ${navigationDrawerTokens.dividerMargin}: 0.625rem;
             `,
             m: css`
                 ${navigationDrawerTokens.iconSize}: 1.25rem;
@@ -81,7 +88,7 @@ export const config = {
                 ${navigationDrawerTokens.sidebarWidthClosed}: 3rem;
                 ${navigationDrawerTokens.sectionPadding}: 0.75rem;
                 ${navigationDrawerTokens.sectionBorderRadius}: 0.75rem;
-                ${navigationDrawerTokens.iconMargin}: 2px 0 0 2px;
+                ${navigationDrawerTokens.iconMargin}: 0;
                 ${navigationDrawerTokens.menuItemFontFamily}: ${bodyM.fontFamily};
                 ${navigationDrawerTokens.menuItemFontStyle}: ${bodyM.fontStyle};
                 ${navigationDrawerTokens.menuItemFontWeight}: ${bodyM.fontWeight};
@@ -89,6 +96,7 @@ export const config = {
                 ${navigationDrawerTokens.menuItemFontLineHeight}: ${bodyM.lineHeight};
                 ${navigationDrawerTokens.menuItemContentLeftSize}: 2.25rem;
                 ${navigationDrawerTokens.menuItemContentLeftMargin}: 0.375rem;
+                ${navigationDrawerTokens.dividerMargin}: 0.625rem;
             `,
         },
     },

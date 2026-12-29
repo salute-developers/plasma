@@ -70,7 +70,9 @@ describe('Beta Mask API', () => {
         expectTypeOf<Props['name']>().toEqualTypeOf<string | undefined>();
         expectTypeOf<Props['inputMode']>().toEqualTypeOf<InputProps['inputMode']>();
         expectTypeOf<Props['aria-label']>().toEqualTypeOf<string | undefined>();
-        expectTypeOf<Props['ref']>().toEqualTypeOf<React.Ref<HTMLInputElement> | undefined>();
+        expectTypeOf<React.ComponentPropsWithRef<typeof Mask>['ref']>().toEqualTypeOf<
+            React.Ref<HTMLInputElement> | undefined
+        >();
     });
 
     it('Pattern and formatter are mutually exclusive', () => {

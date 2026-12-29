@@ -3,11 +3,19 @@ import type { ComponentProps, CSSProperties, AriaRole } from 'react';
 import { describe, it } from 'node:test';
 import { expectTypeOf } from 'expect-type';
 import { LineSkeleton, RectSkeleton, TextSkeleton, withSkeleton } from '@salutejs/plasma-b2c';
-import type { WithSkeletonProps } from '@salutejs/plasma-b2c';
 
 type LineSkeletonProps = ComponentProps<typeof LineSkeleton>;
 type RectSkeletonProps = ComponentProps<typeof RectSkeleton>;
 type TextSkeletonProps = ComponentProps<typeof TextSkeleton>;
+
+const DivSkeleton = withSkeleton(
+    React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>((props, ref) => (
+        <div ref={ref} {...props} />
+    )),
+);
+
+// Тип пропсов HOC экспортируют не все библиотеки, поэтому он берется из результата `withSkeleton`
+type WithSkeletonProps = ComponentProps<typeof DivSkeleton>;
 
 describe('LineSkeleton', () => {
     it('Common', () => {
@@ -17,7 +25,9 @@ describe('LineSkeleton', () => {
         expectTypeOf<LineSkeletonProps>()
             .toHaveProperty('roundness')
             .toEqualTypeOf<0 | 4 | 8 | 12 | 14 | 16 | 18 | 20 | 24 | 28 | 32 | 250 | undefined>();
-        expectTypeOf<LineSkeletonProps>().toHaveProperty('lighter').toEqualTypeOf<boolean | undefined>();
+        // Светлый вариант задается через `view`, пропа `lighter` у компонента нет
+        expectTypeOf<'default' | 'lighter'>().toExtend<NonNullable<LineSkeletonProps['view']>>();
+        expectTypeOf<LineSkeletonProps>().not.toHaveProperty('lighter');
         expectTypeOf<LineSkeletonProps>().toHaveProperty('customGradientColor').toEqualTypeOf<string | undefined>();
         expectTypeOf<LineSkeletonProps>().toHaveProperty('customFadeInColor').toEqualTypeOf<string | undefined>();
         expectTypeOf<LineSkeletonProps>().toHaveProperty('customFadeOutColor').toEqualTypeOf<string | undefined>();
@@ -73,7 +83,9 @@ describe('TextSkeleton', () => {
         expectTypeOf<TextSkeletonProps>()
             .toHaveProperty('roundness')
             .toEqualTypeOf<0 | 4 | 8 | 12 | 14 | 16 | 18 | 20 | 24 | 28 | 32 | 250 | undefined>();
-        expectTypeOf<TextSkeletonProps>().toHaveProperty('lighter').toEqualTypeOf<boolean | undefined>();
+        // Светлый вариант задается через `view`, пропа `lighter` у компонента нет
+        expectTypeOf<'default' | 'lighter'>().toExtend<NonNullable<TextSkeletonProps['view']>>();
+        expectTypeOf<TextSkeletonProps>().not.toHaveProperty('lighter');
         expectTypeOf<TextSkeletonProps>().toHaveProperty('customGradientColor').toEqualTypeOf<string | undefined>();
         expectTypeOf<TextSkeletonProps>().toHaveProperty('customFadeInColor').toEqualTypeOf<string | undefined>();
         expectTypeOf<TextSkeletonProps>().toHaveProperty('customFadeOutColor').toEqualTypeOf<string | undefined>();
@@ -97,8 +109,10 @@ describe('withSkeleton', () => {
         expectTypeOf<WithSkeletonProps>()
             .toHaveProperty('animationConfig')
             .toEqualTypeOf<
-                | { type: 'shimmer'; lighter?: boolean; customGradientColor?: string }
-                | { type: 'pulse'; customFadeInColor?: string; customFadeOutColor?: string }
+                | ((
+                      | { type: 'shimmer'; lighter?: boolean; customGradientColor?: string }
+                      | { type: 'pulse'; customFadeInColor?: string; customFadeOutColor?: string }
+                  ) & { duration?: number })
                 | undefined
             >();
     });
@@ -118,6 +132,7 @@ describe('Unions', () => {
         expectTypeOf<WithSkeletonProps>({ animationConfig: { type: 'shimmer' } });
         expectTypeOf<WithSkeletonProps>({ animationConfig: { type: 'shimmer', lighter: true } });
         expectTypeOf<WithSkeletonProps>({ animationConfig: { type: 'shimmer', customGradientColor: '#fff' } });
+        expectTypeOf<WithSkeletonProps>({ animationConfig: { type: 'shimmer', duration: 1000 } });
 
         // pulse — valid combinations
         expectTypeOf<WithSkeletonProps>({ animationConfig: { type: 'pulse' } });
@@ -151,7 +166,7 @@ describe('Examples', () => {
                     />
                     <LineSkeleton
                         size="bodyS"
-                        lighter
+                        view="lighter"
                         customGradientColor="linear-gradient(90deg, #eee 0%, #fff 50%, #eee 100%)"
                     />
                 </>
@@ -185,11 +200,6 @@ describe('Examples', () => {
 
     it('withSkeleton shimmer', () => {
         () => {
-            const DivSkeleton = withSkeleton(
-                React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>((props, ref) => (
-                    <div ref={ref} {...props} />
-                )),
-            );
             return (
                 <DivSkeleton
                     skeleton
@@ -204,11 +214,6 @@ describe('Examples', () => {
 
     it('withSkeleton pulse', () => {
         () => {
-            const DivSkeleton = withSkeleton(
-                React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>((props, ref) => (
-                    <div ref={ref} {...props} />
-                )),
-            );
             return (
                 <DivSkeleton
                     skeleton

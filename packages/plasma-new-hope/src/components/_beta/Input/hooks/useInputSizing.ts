@@ -16,7 +16,8 @@ export const useInputSizing = (inputRef: RefObject<HTMLInputElement>, placeholde
         }
 
         const value =
-            (input.type === 'password' ? '•'.repeat(input.value.length) : input.value) || placeholder || '\u200b';
+            (input.type === 'password' ? '•'.repeat(input.value.length) : input.value) ||
+            (placeholder.trim() ? placeholder : '\u200b');
 
         if (sizer.textContent !== value) {
             sizer.textContent = value;

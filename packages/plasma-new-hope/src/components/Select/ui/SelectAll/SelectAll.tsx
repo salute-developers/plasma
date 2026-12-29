@@ -15,7 +15,12 @@ export const SelectAll: FC<{
     variant: SelectProps['variant'];
     selectAllOptions: SelectAllProps;
 }> = ({ variant, selectAllOptions }) => (
-    <Wrapper variant={variant} onClick={selectAllOptions?.onClick} sticky={selectAllOptions?.sticky}>
+    <Wrapper
+        variant={variant}
+        onClick={selectAllOptions?.onClick}
+        sticky={selectAllOptions?.sticky}
+        data-select-all-sticky={selectAllOptions.sticky || undefined}
+    >
         <ItemWrapper variant={variant}>
             <IconWrapper variant={variant}>
                 <StyledCheckboxWrapper onClick={(e) => e.preventDefault()}>

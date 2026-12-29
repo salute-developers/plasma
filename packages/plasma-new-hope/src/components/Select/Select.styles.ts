@@ -3,9 +3,9 @@ import { addScrollbar } from 'src/mixins';
 import { component, mergeConfig } from 'src/engines';
 import { emptyStateConfig, emptyStateTokens } from 'src/components/EmptyState';
 
-import { getCorrectHeight } from './utils';
+import { getListMaxHeight } from './utils';
 import { SelectProps } from './Select.types';
-import { tokens, constants, classes } from './Select.tokens';
+import { tokens, constants, classes, privateTokens } from './Select.tokens';
 
 export const scrollbar = `
     scrollbar-width: auto;
@@ -19,7 +19,16 @@ export const scrollbar = `
     })}
 `;
 
+// Браузер вычисляет listMaxHeight на внешнем блоке независимо от доступного места для прокрутки.
+export const ListHeightLimit = styled.div<Pick<SelectProps, 'listMaxHeight' | 'virtual'>>`
+    display: flex;
+    flex-direction: column;
+    max-height: ${({ listMaxHeight, virtual }) => getListMaxHeight(listMaxHeight, virtual)};
+`;
+
 export const VirtualScrollContainer = styled.div`
+    max-height: var(${privateTokens.availableHeight}, 100vh);
+    overflow-y: auto;
     ${scrollbar}
 `;
 
@@ -40,16 +49,14 @@ export const ListWrapper = styled.div<{
 
 export const Ul = styled.ul<{
     virtual: SelectProps['virtual'];
-    listMaxHeight?: SelectProps['listMaxHeight'];
 }>`
-    max-height: ${({ virtual, listMaxHeight }) =>
-        // eslint-disable-next-line no-nested-ternary
-        virtual ? 'auto' : listMaxHeight ? getCorrectHeight(listMaxHeight) : 'auto'};
+    max-height: ${({ virtual }) => (virtual ? 'none' : `var(${privateTokens.availableHeight}, 100vh)`)};
     overflow-x: hidden;
     overflow-y: ${({ virtual }) => (virtual ? 'visible' : 'auto')};
     ${scrollbar}
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
     gap: var(${tokens.listGap}, 0);
 
     border-radius: calc(var(${tokens.borderRadius}) - 0.125rem - var(${tokens.dropdownBorderWidth}, 0rem));

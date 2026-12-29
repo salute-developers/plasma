@@ -15,6 +15,11 @@ export const classes = {
     readOnly: 'readonly',
     singleLineMode: 'select-singleline-mode',
     emptyStateWrapper: 'select-empty-state-wrapper',
+    scrollContainer: 'select-scroll-container',
+};
+
+export const privateTokens = {
+    availableHeight: '--plasma-select-available-height',
 };
 
 export const tokens = {

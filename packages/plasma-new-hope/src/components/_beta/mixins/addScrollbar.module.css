@@ -1,0 +1,35 @@
+.scrollbar {
+    scrollbar-width: auto;
+}
+
+.scrollbar::-webkit-scrollbar {
+    width: var(--plasma_private-scrollbar-width, 0.25rem);
+    height: var(--plasma_private-scrollbar-width, 0.25rem);
+}
+
+.scrollbar::-webkit-scrollbar-track {
+    border-radius: var(--plasma_private-scrollbar-width, 0.25rem);
+    background-color: var(--plasma_private-scrollbar-track-color, var(--surface-transparent-primary));
+    margin-top: var(--plasma_private-scrollbar-height-offset, 0);
+    margin-bottom: var(--plasma_private-scrollbar-height-offset, 0);
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+    border-radius: var(--plasma_private-scrollbar-width, 0.25rem);
+    background-color: var(--plasma_private-scrollbar-thumb-color, var(--surface-transparent-tertiary));
+    transition: background-color 0.2s ease;
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(
+        --plasma_private-scrollbar-thumb-hover-color,
+        var(--plasma_private-scrollbar-thumb-color, var(--surface-transparent-tertiary))
+    );
+}
+
+.scrollbar::-webkit-scrollbar-thumb:active {
+    background-color: var(
+        --plasma_private-scrollbar-thumb-active-color,
+        var(--plasma_private-scrollbar-thumb-color, var(--surface-transparent-tertiary))
+    );
+}

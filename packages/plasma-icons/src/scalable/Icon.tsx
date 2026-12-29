@@ -787,6 +787,10 @@ export const iconSectionsSet = {
         mopOutline: 'MopOutline',
         toothbrushFill: 'ToothbrushFill',
         toothbrushOutline: 'ToothbrushOutline',
+        oneHalfOutline: 'OneHalfOutline',
+        oneHalfFill: 'OneHalfFill',
+        hashOutline: 'HashOutline',
+        hashFill: 'HashFill',
     },
     Toggle: {
         bellDashFill: 'BellDashFill',

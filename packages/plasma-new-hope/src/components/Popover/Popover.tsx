@@ -310,9 +310,17 @@ export const popoverRoot = (Root: RootProps<HTMLDivElement, PopoverProps>) =>
                     return undefined;
                 }
 
+                // INFO: При монтировании открытым инстанса popper ещё нет:
+                // первую позицию он посчитает сам до отрисовки.
+                if (!update) {
+                    setIsPositioned(true);
+                    return undefined;
+                }
+
                 let isActive = true;
 
-                // Позиция, посчитанная для закрытого поповера (display: none), неверна, пересчитываем до отрисовки.
+                // INFO: Позиция, посчитанная для закрытого поповера (display: none),
+                // неверна, пересчитываем до отрисовки.
                 update?.().then(() => {
                     if (isActive) {
                         flushSync(() => setIsPositioned(true));

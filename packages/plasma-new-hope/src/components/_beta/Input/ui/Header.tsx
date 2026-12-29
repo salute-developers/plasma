@@ -16,7 +16,7 @@ export const Header = ({ label, titleCaption }: HeaderProps) => {
     }
 
     return (
-        <div className={cls(styles.header, classes.inputHeader)}>
+        <div className={cls(styles.header, classes.inputHeader)} data-input-part="header">
             {label}
             {titleCaption != null && (
                 <div className={cls(styles.titleCaption, classes.inputTitleCaption)}>{titleCaption}</div>

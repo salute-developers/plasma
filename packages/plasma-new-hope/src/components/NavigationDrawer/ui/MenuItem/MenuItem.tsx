@@ -62,7 +62,7 @@ export const MenuItem: React.FC<MenuItemProps> = (props) => {
     ) : null;
 
     const iconItem = icon ? (
-        <IconWrapper>
+        <IconWrapper className={classes.navigationDrawerMenuItemIcon}>
             <Icon>{icon}</Icon>
             {indicators}
         </IconWrapper>
@@ -89,6 +89,7 @@ export const MenuItem: React.FC<MenuItemProps> = (props) => {
         <Link
             className={cls(classes.navigationDrawerMenuLink, menuClasses)}
             href={href}
+            disabled={disabled}
             rel="noopener noreferrer"
             target={target}
         >
