@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@cypress/react": "5.12.0",
+    "@salutejs/sdds-themes": "0.91.0",
     "@sddsjs/plasma-giga": "0.1.0",
     "@sddsjs/plasma_b2c": "0.1.0",
     "@sddsjs/plasma_homeds": "0.1.2",
