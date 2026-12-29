@@ -38,6 +38,10 @@ module.exports = {
         scope: [...commonScope, 'plasma-new-hope'],
         required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
     },
+    'sdds-giga-science': {
+        scope: [...commonScope, 'plasma-new-hope'],
+        required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
+    },
     'sdds-india': {
         scope: [...commonScope, 'plasma-new-hope'],
         required: ['plasma-sb-utils', 'plasma-new-hope', 'core-themes'],
