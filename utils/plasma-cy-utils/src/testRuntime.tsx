@@ -10,6 +10,7 @@ import { sdds_bizcom_default__light } from '@sddsjs/sdds_bizcom';
 import { sdds_insol_next_default__light } from '@sddsjs/sdds_insol_next';
 import { sdds_dfa_default__light } from '@sddsjs/sdds_dfa';
 import { sdds_scan_default__light } from '@sddsjs/sdds_scan';
+import { sdds_giga_science_default__light } from '@sddsjs/sdds_giga_science';
 import { sdds_serv_default__light } from '@sddsjs/sdds_serv';
 import { sdds_platform_ai_default__light } from '@sddsjs/sdds_platform_ai';
 import { sdds_cs_default__light } from '@sddsjs/sdds_cs';
@@ -26,6 +27,7 @@ const ThemeINSOLNext = createGlobalStyle(sdds_insol_next_default__light);
 const ThemeNETOLOGY = createGlobalStyle(sdds_netology_default__light);
 const ThemeBIZCOM = createGlobalStyle(sdds_bizcom_default__light);
 const ThemeSERV = createGlobalStyle(sdds_serv_default__light);
+const ThemeGigaScience = createGlobalStyle(sdds_giga_science_default__light);
 const ThemeSCAN = createGlobalStyle(sdds_scan_default__light);
 const ThemeOS = createGlobalStyle(sdds_os_default__light);
 const ThemePLATFORMAI = createGlobalStyle(sdds_platform_ai_default__light);
@@ -45,6 +47,7 @@ const themes = {
     'plasma-web': <ThemeWEB />,
     'plasma-b2c': <ThemeB2C />,
     'sdds-serv': <ThemeSERV />,
+    'sdds-giga-science': <ThemeGigaScience />,
     'sdds-scan': <ThemeSCAN />,
     'sdds-os': <ThemeOS />,
     'sdds-platform-ai': <ThemePLATFORMAI />,
@@ -81,6 +84,8 @@ export const getTestPackage = (packageName: string): Record<string, React.FC<any
             return require('../../../packages/sdds-bizcom/dist/styled-components/cjs/index.js');
         case 'sdds-serv':
             return require('../../../packages/sdds-serv/dist/styled-components/cjs/index.js');
+        case 'sdds-giga-science':
+            return require('../../../packages/sdds-giga-science/dist/styled-components/cjs/index.js');
         case 'sdds-scan':
             return require('../../../packages/sdds-scan/dist/styled-components/cjs/index.js');
         case 'sdds-os':
