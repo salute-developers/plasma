@@ -1,9 +1,9 @@
 # Библиотека компонентов для вертикали GIGA SCIENCE
 
 [![license](https://img.shields.io/github/license/salute-developers/plasma)](https://github.com/salute-developers/plasma/blob/master/LICENSE.txt)
-[![npm version](https://img.shields.io/npm/v/@salutejs/sdds-giga-science.svg)](https://www.npmjs.com/package/@salutejs/sdds-giga-science)
+[![npm version](https://img.shields.io/npm/v/@salutejs/giga-science.svg)](https://www.npmjs.com/package/@salutejs/giga-science)
 [![typescript](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/dev/typescript)](https://www.typescriptlang.org/)
-[![sdds_giga_science](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/sdds_giga_science?filename=packages%2Fsdds-giga-science%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/sdds_giga_science)
+[![sdds_giga_science](https://img.shields.io/github/package-json/dependency-version/salute-developers/plasma/@sddsjs/sdds_giga_science?filename=packages%2Fgiga-science%2Fpackage.json)](https://www.npmjs.com/package/@sddsjs/sdds_giga_science)
 
 Реализация компонентов для создания веб-приложений.
 
@@ -15,8 +15,6 @@
 
 ## Ссылки
 
--   [Документация](https://plasma.sberdevices.ru/sdds-giga-science/) — гайды, список компонентов с примерами и API
--   [Подключение в Next.js](https://plasma.sberdevices.ru/sdds-giga-science/next/)
 -   [Changelog](https://plasma.sberdevices.ru/changelog/?vertical=GigaScience&platform=React&version=0.1.0)
 -   [Задать вопрос или сообщить о проблеме](https://github.com/salute-developers/plasma/issues)
 
@@ -26,7 +24,7 @@
 
 ```bash
 $ npm install --save react react-dom
-$ npm install --save @salutejs/sdds-giga-science @sddsjs/sdds_giga_science
+$ npm install --save @salutejs/giga-science @sddsjs/sdds_giga_science
 ```
 
 Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
@@ -51,18 +49,18 @@ CSS-вариант дополнительных зависимостей не т
 
 Один и тот же набор компонентов доступен из трёх точек входа:
 
-| Точка входа                                     | Реализация        | Дополнительные зависимости                          |
-| ----------------------------------------------- | ----------------- | --------------------------------------------------- |
-| `@salutejs/sdds-giga-science`                   | предсобранный CSS | нет                                                 |
-| `@salutejs/sdds-giga-science/styled-components` | styled-components | `styled-components@5.3.11`                          |
-| `@salutejs/sdds-giga-science/emotion`           | emotion           | `@emotion/styled`, `@emotion/react`, `@emotion/css` |
+| Точка входа                                | Реализация        | Дополнительные зависимости                          |
+| ------------------------------------------ | ----------------- | --------------------------------------------------- |
+| `@salutejs/giga-science`                   | предсобранный CSS | нет                                                 |
+| `@salutejs/giga-science/styled-components` | styled-components | `styled-components@5.3.11`                          |
+| `@salutejs/giga-science/emotion`           | emotion           | `@emotion/styled`, `@emotion/react`, `@emotion/css` |
 
 ```jsx
-import { Button } from '@salutejs/sdds-giga-science';
+import { Button } from '@salutejs/giga-science';
 // или
-import { Button } from '@salutejs/sdds-giga-science/styled-components';
+import { Button } from '@salutejs/giga-science/styled-components';
 // или
-import { Button } from '@salutejs/sdds-giga-science/emotion';
+import { Button } from '@salutejs/giga-science/emotion';
 ```
 
 ## Подключение шрифтов
@@ -85,7 +83,7 @@ import { Button } from '@salutejs/sdds-giga-science/emotion';
 
 Тема включает в себя цветовые и типографические токены.
 
-Доступны светлая и тёмная темы — `sdds_giga_science_default__light` и `sdds_giga_science_default__dark`, а также вариант с акцентным цветом малахит — `sdds_giga_science_malachite__light` и `sdds_giga_science_malachite__dark`.
+Доступны светлая и тёмная темы — `sdds_giga_science_default__light` и `sdds_giga_science_default__dark`.
 
 ### Через импорт css-файла
 
@@ -115,13 +113,11 @@ const themeStyle = css(sdds_giga_science_default__light);
 // вызовите <Global styles={themeStyle} /> в корне приложения
 ```
 
-Переключение темы в рантайме и подключение через css-модули описаны в [документации](https://plasma.sberdevices.ru/sdds-giga-science/).
-
 ## Использование компонентов
 
 ```jsx
 // App.tsx
-import { Button, BodyL } from '@salutejs/sdds-giga-science';
+import { Button, BodyL } from '@salutejs/giga-science';
 import '@sddsjs/sdds_giga_science/css/sdds_giga_science_default__light.css';
 
 export const App = () => {
@@ -147,11 +143,11 @@ import { textAccent } from '@sddsjs/sdds_giga_science';
 Компоненты для построения AI-интерфейсов — доступны из отдельных точек входа с теми же тремя вариантами поставки:
 
 ```jsx
-import { Answer } from '@salutejs/sdds-giga-science/ai';
+import { Answer } from '@salutejs/giga-science/ai';
 // или
-import { Answer } from '@salutejs/sdds-giga-science/ai/styled-components';
+import { Answer } from '@salutejs/giga-science/ai/styled-components';
 // или
-import { Answer } from '@salutejs/sdds-giga-science/ai/emotion';
+import { Answer } from '@salutejs/giga-science/ai/emotion';
 ```
 
 ## SSR и Next.js
@@ -161,40 +157,6 @@ import { Answer } from '@salutejs/sdds-giga-science/ai/emotion';
 
 ```js
 const nextConfig = {
-    transpilePackages: ['@salutejs/sdds-giga-science', '@salutejs/plasma-new-hope', '@salutejs/plasma-icons'],
+    transpilePackages: ['@salutejs/giga-science', '@salutejs/plasma-new-hope', '@salutejs/plasma-icons'],
 };
 ```
-
-Подробности — в [гайде по Next.js](https://plasma.sberdevices.ru/sdds-giga-science/next/).
-
-## MCP-сервер для AI-агентов
-
-> **Примечание**: Поддерживаются версии библиотеки начиная с `0.343.0` — нужная указывается параметром `--version`.
-
-Библиотека предоставляет [MCP-сервер](https://plasma.sberdevices.ru/sdds-giga-science/how-to-mcp/) `@salutejs/sdds-mcp` — через него LLM-агент (Claude Code, Cursor и др.) получает актуальную документацию:
-
--   список компонентов
--   описание props
--   примеры использования
--   токены и гайды.
-
-Сервер работает по `stdio`:
-
-```bash
-npx -y @salutejs/sdds-mcp@latest --lib sdds-giga-science
-```
-
-Если агент настраивается через конфигурацию, используйте шаблон:
-
-```json
-{
-    "mcpServers": {
-        "sdds-giga-science": {
-            "command": "npx",
-            "args": ["-y", "@salutejs/sdds-mcp@latest", "--lib", "sdds-giga-science"]
-        }
-    }
-}
-```
-
-Подробности и список инструментов — в [гайде по MCP](https://plasma.sberdevices.ru/sdds-giga-science/how-to-mcp/).

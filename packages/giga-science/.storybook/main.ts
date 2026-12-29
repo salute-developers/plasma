@@ -24,7 +24,7 @@ const linariaResolveStorage = new AsyncLocalStorage<boolean>();
 const replaceAllImports = (code: string) => code.split(PLASMA_NEW_HOPE_SC).join(PLASMA_NEW_HOPE_CSS);
 
 const transformToCssComponents = (): Plugin => ({
-    name: 'sdds-giga-science-css-components',
+    name: 'giga-science-css-components',
     enforce: 'pre' as const,
     transform(code: string, id: string) {
         const [filename] = id.split('?', 1);
@@ -57,7 +57,7 @@ const transformToCssComponents = (): Plugin => ({
 });
 
 const resolveForLinariaEvaluation = (): Plugin => ({
-    name: 'sdds-giga-science-linaria-cjs-resolver',
+    name: 'giga-science-linaria-cjs-resolver',
     enforce: 'pre' as const,
     resolveId(source: string, importer?: string) {
         if (!linariaResolveStorage.getStore()) {

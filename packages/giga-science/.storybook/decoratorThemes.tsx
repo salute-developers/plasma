@@ -1,12 +1,7 @@
 import React from 'react';
 import type { Decorator } from '@storybook/react-vite';
 import { createGlobalStyle } from 'styled-components';
-import {
-    sdds_giga_science_default__light,
-    sdds_giga_science_default__dark,
-    sdds_giga_science_malachite__dark,
-    sdds_giga_science_malachite__light,
-} from '@sddsjs/sdds_giga_science';
+import { sdds_giga_science_default__light, sdds_giga_science_default__dark } from '@sddsjs/sdds_giga_science';
 
 import { ViewContainer } from '../src';
 
@@ -31,10 +26,8 @@ const DocumentStyle = createGlobalStyle`
 `;
 /* stylelint-enable */
 
-export const GIGA_SCIENCE_LIGHT_THEME = 'sdds-giga-science:light';
-export const GIGA_SCIENCE_DARK_THEME = 'sdds-giga-science:dark';
-export const GIGA_SCIENCE_MALACHITE_LIGHT_THEME = 'sdds-giga-science-malachite:light';
-export const GIGA_SCIENCE_MALACHITE_DARK_THEME = 'sdds-giga-science-malachite:dark';
+export const GIGA_SCIENCE_LIGHT_THEME = 'giga-science:light';
+export const GIGA_SCIENCE_DARK_THEME = 'giga-science:dark';
 export const DEFAULT_MODE = 'default';
 export const ON_DARK_MODE = 'onDark';
 export const ON_LIGHT_MODE = 'onLight';
@@ -42,8 +35,6 @@ export const ON_LIGHT_MODE = 'onLight';
 const themes = {
     [GIGA_SCIENCE_LIGHT_THEME]: createGlobalStyle(sdds_giga_science_default__light),
     [GIGA_SCIENCE_DARK_THEME]: createGlobalStyle(sdds_giga_science_default__dark),
-    [GIGA_SCIENCE_MALACHITE_LIGHT_THEME]: createGlobalStyle(sdds_giga_science_malachite__light),
-    [GIGA_SCIENCE_MALACHITE_DARK_THEME]: createGlobalStyle(sdds_giga_science_malachite__dark),
 };
 
 type ViewType = {

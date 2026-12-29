@@ -10,6 +10,6 @@ addons.setConfig({
 });
 
 registerPackageVersions([
-    { name: 'sdds-giga-science', version: libVersion },
+    { name: 'giga-science', version: libVersion },
     { name: 'sdds_giga_science', version: themeVersion },
 ]);

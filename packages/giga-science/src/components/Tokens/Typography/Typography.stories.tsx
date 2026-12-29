@@ -49,8 +49,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, TypographyStructure> = {
-    'sdds-giga-science:light': getGroupedTypographyTokens(sdds_giga_science_default__light[0]),
-    'sdds-giga-science:dark': getGroupedTypographyTokens(sdds_giga_science_default__dark[0]),
+    'giga-science:light': getGroupedTypographyTokens(sdds_giga_science_default__light[0]),
+    'giga-science:dark': getGroupedTypographyTokens(sdds_giga_science_default__dark[0]),
 };
 
 type FontWeightControllerProps = {

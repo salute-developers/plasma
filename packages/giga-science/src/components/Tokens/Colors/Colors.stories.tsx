@@ -1,11 +1,6 @@
 import React, { FC } from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
-import {
-    sdds_giga_science_default__dark,
-    sdds_giga_science_default__light,
-    sdds_giga_science_malachite__dark,
-    sdds_giga_science_malachite__light,
-} from '@sddsjs/sdds_giga_science';
+import { sdds_giga_science_default__dark, sdds_giga_science_default__light } from '@sddsjs/sdds_giga_science';
 import { InSpacingDecorator, getGroupedTokens, upperFirstLetter } from '@salutejs/plasma-sb-utils';
 import type { GroupedTokens, TokenData } from '@salutejs/plasma-sb-utils';
 import { cx } from '@salutejs/plasma-new-hope/styled-components';
@@ -48,10 +43,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, GroupedTokens> = {
-    'sdds-giga-science:light': getGroupedTokens(sdds_giga_science_default__light[0]),
-    'sdds-giga-science:dark': getGroupedTokens(sdds_giga_science_default__dark[0]),
-    'sdds-giga-science-malachite:light': getGroupedTokens(sdds_giga_science_malachite__light[0]),
-    'sdds-giga-science-malachite:dark': getGroupedTokens(sdds_giga_science_malachite__dark[0]),
+    'giga-science:light': getGroupedTokens(sdds_giga_science_default__light[0]),
+    'giga-science:dark': getGroupedTokens(sdds_giga_science_default__dark[0]),
 };
 
 const ColorTokenData: FC<ColorTokenDataProps> = ({
