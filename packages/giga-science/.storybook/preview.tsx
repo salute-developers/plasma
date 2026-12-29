@@ -6,8 +6,6 @@ import {
     withTheme,
     GIGA_SCIENCE_LIGHT_THEME,
     GIGA_SCIENCE_DARK_THEME,
-    GIGA_SCIENCE_MALACHITE_DARK_THEME,
-    GIGA_SCIENCE_MALACHITE_LIGHT_THEME,
     DEFAULT_MODE,
     ON_DARK_MODE,
     ON_LIGHT_MODE,
@@ -28,12 +26,7 @@ const preview: Preview = {
             defaultValue: GIGA_SCIENCE_LIGHT_THEME,
             toolbar: {
                 title: 'Theme',
-                items: [
-                    GIGA_SCIENCE_LIGHT_THEME,
-                    GIGA_SCIENCE_DARK_THEME,
-                    GIGA_SCIENCE_MALACHITE_LIGHT_THEME,
-                    GIGA_SCIENCE_MALACHITE_DARK_THEME,
-                ],
+                items: [GIGA_SCIENCE_LIGHT_THEME, GIGA_SCIENCE_DARK_THEME],
             },
         },
         viewContainer: {

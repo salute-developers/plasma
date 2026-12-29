@@ -24,8 +24,8 @@ const meta: Meta = {
 export default meta;
 
 const themes: Record<string, GroupedNumberTokens> = {
-    'sdds-giga-science:light': getGroupedCornerRadiusTokens(sdds_giga_science_default__light[0]),
-    'sdds-giga-science:dark': getGroupedCornerRadiusTokens(sdds_giga_science_default__dark[0]),
+    'giga-science:light': getGroupedCornerRadiusTokens(sdds_giga_science_default__light[0]),
+    'giga-science:dark': getGroupedCornerRadiusTokens(sdds_giga_science_default__dark[0]),
 };
 
 const StoryDemo = ({ context }) => {

@@ -1,5 +1,5 @@
 {
-  "name": "@salutejs/sdds-giga-science",
+  "name": "@salutejs/giga-science",
   "version": "0.1.0",
   "description": "Salute Design System / React UI kit for GIGA SCIENCE web applications",
   "author": "Salute Frontend Team <salute.developers@gmail.com>",
@@ -12,7 +12,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/salute-developers/plasma.git",
-    "directory": "packages/sdds-giga-science"
+    "directory": "packages/giga-science"
   },
   "exports": {
     ".": {
@@ -55,7 +55,7 @@
   },
   "dependencies": {
     "@salutejs/plasma-new-hope": "0.400.0",
-    "@sddsjs/sdds_giga_science": "0.1.0"
+    "@sddsjs/sdds_giga_science": "0.1.2"
   },
   "devDependencies": {
     "@babel/cli": "7.24.1",
@@ -77,7 +77,6 @@
     "@rollup/plugin-commonjs": "^25.0.4",
     "@rollup/plugin-node-resolve": "^15.1.0",
     "@salutejs/plasma-colors": "0.32.0",
-    "@salutejs/plasma-cy-utils": "0.188.0",
     "@salutejs/plasma-icons": "1.264.0",
     "@salutejs/plasma-sb-utils": "0.260.0",
     "@types/node": "16.7.13",
