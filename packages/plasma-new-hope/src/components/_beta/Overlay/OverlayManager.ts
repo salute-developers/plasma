@@ -1,4 +1,4 @@
-import { acquireModalIsolation } from './modalIsolation';
+import { acquireModalIsolation, isInsideNotification } from './modalIsolation';
 import type { ModalIsolation } from './modalIsolation';
 import { acquirePageScrollLock, releasePageScrollLock } from './pageScrollLock';
 
@@ -375,7 +375,7 @@ export class OverlayManager {
         const target = event.target as Node | null;
         const top = this.getTopOutsideLayer();
 
-        if (!target || !top || this.isInsideLayer(top, target)) {
+        if (!target || !top || isInsideNotification(target) || this.isInsideLayer(top, target)) {
             return;
         }
 

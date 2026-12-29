@@ -5,11 +5,17 @@
     gap: 0.5rem;
     flex-direction: column;
     align-items: center;
+    max-block-size: 22dvh;
+    overscroll-behavior: contain;
     pointer-events: none;
 }
 
 .stack[data-managed='false'] {
     z-index: var(--sdds-core-toast-root-z-index, 1000);
+}
+
+.stack[data-overflowing='true'] {
+    overflow-y: auto;
 }
 
 .stack[data-position='top'] {
@@ -22,6 +28,7 @@
 }
 
 .item {
+    flex: none;
     max-inline-size: 100%;
     pointer-events: auto;
 }
@@ -126,6 +133,7 @@
 
 .close:focus-visible::before {
     outline: 0.125rem solid var(--sdds-core-toast-close-focus-color, currentColor);
+    outline-offset: 0.125rem;
 }
 
 .loader {

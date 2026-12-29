@@ -1,0 +1,59 @@
+.xl {
+    --sdds-core-notification-radius: 1.125rem;
+    --sdds-core-notification-icon-size: 1.75rem;
+    --sdds-core-notification-close-size: 1.5rem;
+    --sdds-core-notification-image-size: 6rem;
+    --sdds-core-notification-actions-gap: 1.125rem;
+    --sdds-core-notification-font-family: var(--plasma-typo-body-l-font-family, inherit);
+    --sdds-core-notification-font-size: var(--plasma-typo-body-l-font-size, 1rem);
+    --sdds-core-notification-line-height: var(--plasma-typo-body-l-line-height, 1.25);
+    --sdds-core-notification-letter-spacing: var(--plasma-typo-body-l-letter-spacing, normal);
+}
+
+.l {
+    --sdds-core-notification-radius: 1rem;
+    --sdds-core-notification-icon-size: 1.5rem;
+    --sdds-core-notification-close-size: 1.5rem;
+    --sdds-core-notification-image-size: 5.25rem;
+    --sdds-core-notification-actions-gap: 1.125rem;
+    --sdds-core-notification-font-family: var(--plasma-typo-body-l-font-family, inherit);
+    --sdds-core-notification-font-size: var(--plasma-typo-body-l-font-size, 1rem);
+    --sdds-core-notification-line-height: var(--plasma-typo-body-l-line-height, 1.25);
+    --sdds-core-notification-letter-spacing: var(--plasma-typo-body-l-letter-spacing, normal);
+}
+
+.m {
+    --sdds-core-notification-radius: 0.875rem;
+    --sdds-core-notification-icon-size: 1.5rem;
+    --sdds-core-notification-close-size: 1.5rem;
+    --sdds-core-notification-image-size: 4.5rem;
+    --sdds-core-notification-actions-gap: 1rem;
+    --sdds-core-notification-font-family: var(--plasma-typo-body-m-font-family, inherit);
+    --sdds-core-notification-font-size: var(--plasma-typo-body-m-font-size, 1rem);
+    --sdds-core-notification-line-height: var(--plasma-typo-body-m-line-height, 1.25);
+    --sdds-core-notification-letter-spacing: var(--plasma-typo-body-m-letter-spacing, normal);
+}
+
+.s {
+    --sdds-core-notification-radius: 0.75rem;
+    --sdds-core-notification-icon-size: 1.25rem;
+    --sdds-core-notification-close-size: 1.5rem;
+    --sdds-core-notification-image-size: 3.75rem;
+    --sdds-core-notification-actions-gap: 0.875rem;
+    --sdds-core-notification-font-family: var(--plasma-typo-body-s-font-family, inherit);
+    --sdds-core-notification-font-size: var(--plasma-typo-body-s-font-size, 1rem);
+    --sdds-core-notification-line-height: var(--plasma-typo-body-s-line-height, 1.25);
+    --sdds-core-notification-letter-spacing: var(--plasma-typo-body-s-letter-spacing, normal);
+}
+
+.xs {
+    --sdds-core-notification-radius: 0.625rem;
+    --sdds-core-notification-icon-size: 1rem;
+    --sdds-core-notification-close-size: 1rem;
+    --sdds-core-notification-image-size: 3rem;
+    --sdds-core-notification-actions-gap: 0.75rem;
+    --sdds-core-notification-font-family: var(--plasma-typo-body-xs-font-family, inherit);
+    --sdds-core-notification-font-size: var(--plasma-typo-body-xs-font-size, 1rem);
+    --sdds-core-notification-line-height: var(--plasma-typo-body-xs-line-height, 1.25);
+    --sdds-core-notification-letter-spacing: var(--plasma-typo-body-xs-letter-spacing, normal);
+}

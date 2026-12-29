@@ -1,0 +1,32 @@
+.default,
+.positive,
+.warning,
+.negative,
+.info {
+    --sdds-core-notification-color: var(--text-primary, #171717);
+    --sdds-core-notification-background: var(--surface-solid-card, #fff);
+    --sdds-core-notification-description-color: var(--text-secondary, #555);
+    --sdds-core-notification-close-color: var(--text-secondary, #555);
+    --sdds-core-notification-close-hover-color: var(--sdds-core-notification-close-color);
+    --sdds-core-notification-close-focus-color: var(--surface-accent, currentColor);
+    --sdds-core-notification-icon-color: currentColor;
+    --sdds-core-notification-shadow: var(--shadow-down-hard-s, 0 4px 12px -3px #08080829, 0 1px 4px -2px #08080814);
+    --sdds-core-notification-title-weight: 600;
+    --sdds-core-notification-description-weight: 400;
+}
+
+.positive {
+    --sdds-core-notification-color: var(--text-positive, var(--text-primary, #171717));
+}
+
+.warning {
+    --sdds-core-notification-color: var(--text-warning, var(--text-primary, #171717));
+}
+
+.negative {
+    --sdds-core-notification-color: var(--text-negative, var(--text-primary, #171717));
+}
+
+.info {
+    --sdds-core-notification-color: var(--text-info, var(--text-primary, #171717));
+}
