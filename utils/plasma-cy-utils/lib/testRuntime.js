@@ -15,7 +15,6 @@ var sdds_bizcom_1 = require("@sddsjs/sdds_bizcom");
 var sdds_insol_next_1 = require("@sddsjs/sdds_insol_next");
 var sdds_dfa_1 = require("@sddsjs/sdds_dfa");
 var sdds_scan_1 = require("@sddsjs/sdds_scan");
-var sdds_giga_science_1 = require("@sddsjs/sdds_giga_science");
 var sdds_serv_1 = require("@sddsjs/sdds_serv");
 var sdds_platform_ai_1 = require("@sddsjs/sdds_platform_ai");
 var sdds_cs_1 = require("@sddsjs/sdds_cs");
@@ -31,7 +30,6 @@ var ThemeINSOLNext = (0, styled_components_1.createGlobalStyle)(sdds_insol_next_
 var ThemeNETOLOGY = (0, styled_components_1.createGlobalStyle)(sdds_netology_1.sdds_netology_default__light);
 var ThemeBIZCOM = (0, styled_components_1.createGlobalStyle)(sdds_bizcom_1.sdds_bizcom_default__light);
 var ThemeSERV = (0, styled_components_1.createGlobalStyle)(sdds_serv_1.sdds_serv_default__light);
-var ThemeGigaScience = (0, styled_components_1.createGlobalStyle)(sdds_giga_science_1.sdds_giga_science_default__light);
 var ThemeSCAN = (0, styled_components_1.createGlobalStyle)(sdds_scan_1.sdds_scan_default__light);
 var ThemeOS = (0, styled_components_1.createGlobalStyle)(sdds_os_1.sdds_os_default__light);
 var ThemePLATFORMAI = (0, styled_components_1.createGlobalStyle)(sdds_platform_ai_1.sdds_platform_ai_default__light);
@@ -50,7 +48,6 @@ var themes = {
     'plasma-web': react_1.default.createElement(ThemeWEB, null),
     'plasma-b2c': react_1.default.createElement(ThemeB2C, null),
     'sdds-serv': react_1.default.createElement(ThemeSERV, null),
-    'sdds-giga-science': react_1.default.createElement(ThemeGigaScience, null),
     'sdds-scan': react_1.default.createElement(ThemeSCAN, null),
     'sdds-os': react_1.default.createElement(ThemeOS, null),
     'sdds-platform-ai': react_1.default.createElement(ThemePLATFORMAI, null),
@@ -88,8 +85,6 @@ var getTestPackage = function (packageName) {
             return require('../../../packages/sdds-bizcom/dist/styled-components/cjs/index.js');
         case 'sdds-serv':
             return require('../../../packages/sdds-serv/dist/styled-components/cjs/index.js');
-        case 'sdds-giga-science':
-            return require('../../../packages/sdds-giga-science/dist/styled-components/cjs/index.js');
         case 'sdds-scan':
             return require('../../../packages/sdds-scan/dist/styled-components/cjs/index.js');
         case 'sdds-os':
