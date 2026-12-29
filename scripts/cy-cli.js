@@ -26,6 +26,7 @@ const PACKAGES = [
     'finai',
     'dfa',
     'homeds',
+    'giga-science',
 ];
 
 const PACKAGE_MAP = {
@@ -44,6 +45,7 @@ const PACKAGE_MAP = {
     finai: 'sdds-finai',
     dfa: 'sdds-dfa',
     homeds: 'plasma-homeds',
+    'giga-science': 'sdds-giga-science',
 };
 
 async function main() {

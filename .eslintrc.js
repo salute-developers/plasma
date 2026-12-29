@@ -14,6 +14,7 @@ const styledComponentsSourcePackages = [
     'plasma-homeds',
     'plasma-asdk',
     'sdds-serv',
+    'sdds-giga-science',
     'sdds-dfa',
     'sdds-finai',
     'sdds-insol',
