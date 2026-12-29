@@ -1,0 +1,32 @@
+{
+    "projectId": "b2da5eb2-9313-4204-98c7-6974d1bb4017",
+    "designSystemId": "124c17dd-68cc-45fc-871c-05da068b1aec",
+    "credential": {
+        "type": "auto",
+        "name": "DSBUILDER_API_KEY"
+    },
+    "tenants": [
+        {
+            "id": "e689343c-924e-4cb3-8e92-33e7b168aff3",
+            "designSystemId": "124c17dd-68cc-45fc-871c-05da068b1aec",
+            "name": "sdds_giga_science_default",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_giga_science_default",
+            "alias": null,
+            "createdAt": "2026-12-29T08:25:59.496373Z",
+            "updatedAt": "2026-12-29T08:25:59.496373Z"
+        },
+        {
+            "id": "ac97f224-a6ea-4898-9945-8828ff3ad6c2",
+            "designSystemId": "124c17dd-68cc-45fc-871c-05da068b1aec",
+            "name": "sdds_giga_science_malachite",
+            "description": null,
+            "directoryPath": ".sdds/tenants/sdds_giga_science_malachite",
+            "alias": null,
+            "createdAt": "2026-12-29T09:06:34.572012Z",
+            "updatedAt": "2026-12-29T09:06:34.572012Z"
+        }
+    ],
+    "palettePath": ".sdds/tenants/palette.json",
+    "platforms": []
+}
