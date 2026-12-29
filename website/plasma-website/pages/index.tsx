@@ -38,18 +38,22 @@ const Products = styled.div`
     position: relative;
 
     ${multipleMediaQuery(['XL'])(css`
+        /* stylelint-disable-next-line no-extra-semicolons -- interpolations split CSS fragments */
         padding-bottom: 4rem;
     `)}
 
     ${multipleMediaQuery(['L'])(css`
+        /* stylelint-disable-next-line no-extra-semicolons -- interpolations split CSS fragments */
         padding-bottom: 2.5rem;
     `)}
 
     ${multipleMediaQuery(['M'])(css`
+        /* stylelint-disable-next-line no-extra-semicolons -- interpolations split CSS fragments */
         padding-bottom: 1.75rem;
     `)}
 
     ${multipleMediaQuery(['S'])(css`
+        /* stylelint-disable-next-line no-extra-semicolons -- interpolations split CSS fragments */
         padding-bottom: 1.25rem;
     `)}
 `;
@@ -68,17 +72,21 @@ const PlatformBlock = styled.div`
     padding-left: 4rem;
 
     ${multipleMediaQuery(['XL', 'L'])(css`
+        /* stylelint-disable-next-line no-extra-semicolons -- interpolations split CSS fragments */
         padding-left: 2.5rem;
     `)}
 
     ${multipleMediaQuery(['M'])(css`
+        /* stylelint-disable-next-line no-extra-semicolons -- interpolations split CSS fragments */
         padding-left: 1.75rem;
     `)}
 
     ${multipleMediaQuery(['S'])(css`
+        /* stylelint-disable no-extra-semicolons -- interpolations split CSS fragments */
         padding-left: 1.25rem;
         flex-wrap: wrap;
         gap: 0.25rem 0.75rem;
+        /* stylelint-enable no-extra-semicolons */
     `)}
 `;
 
@@ -486,10 +494,12 @@ export default function Home() {
                                                         <span className="platform-block-title">{data?.version}</span>
                                                         <StyledHistory />
                                                     </PlatformCommonLabel>
-                                                    <PlatformCommonLabel href={data?.links?.documentation?.href}>
-                                                        <span className="platform-block-title">Документация</span>
-                                                        <StyledArrowTopRight size="xs" />
-                                                    </PlatformCommonLabel>
+                                                    {data?.links?.documentation && (
+                                                        <PlatformCommonLabel href={data?.links?.documentation?.href}>
+                                                            <span className="platform-block-title">Документация</span>
+                                                            <StyledArrowTopRight size="xs" />
+                                                        </PlatformCommonLabel>
+                                                    )}
                                                     {data?.links?.storybook && (
                                                         <PlatformCommonLabel href={data?.links?.storybook?.href}>
                                                             <span className="platform-block-title">Сторибук</span>

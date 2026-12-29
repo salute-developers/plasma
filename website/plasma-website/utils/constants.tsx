@@ -18,7 +18,7 @@ type ChangelogLink = {
 
 export type ChangelogItem = {
     links: {
-        documentation: { href: string };
+        documentation?: { href: string };
         changelog: { href: string };
         storybook?: { href: string };
         changelogData?: { href: string };
@@ -120,14 +120,13 @@ export const verticalsMap = [
     {
         key: 'GigaScience',
         title: 'GIGA SCIENCE',
-        package: '@salutejs/sdds-giga-science',
+        package: '@salutejs/giga-science',
         group: 'СДДС',
         items: [
-            { text: 'Сторибук', href: '/sdds-giga-science-storybook/', contentRight: <ArrowTopRight /> },
-            { text: 'Документация', href: '/sdds-giga-science/', contentRight: <ArrowTopRight /> },
+            { text: 'Сторибук', href: '/giga-science-storybook/', contentRight: <ArrowTopRight /> },
             {
-                text: PACKAGES_INFO['@salutejs/sdds-giga-science'][0],
-                href: `/changelog/?lib=sdds-giga-science&version=${PACKAGES_INFO['@salutejs/sdds-giga-science'][0]}`,
+                text: PACKAGES_INFO['@salutejs/giga-science'][0],
+                href: `/changelog/?lib=giga-science&version=${PACKAGES_INFO['@salutejs/giga-science'][0]}`,
                 contentLeft: <History />,
                 isMeta: false,
             },
@@ -343,7 +342,7 @@ export const packageNameMap = {
     'plasma-web': 'Plasma SD Mid',
     'plasma-giga': 'Plasma Giga',
     'sdds-serv': 'SDDS Serv',
-    'sdds-giga-science': 'GIGA SCIENCE',
+    'giga-science': 'GIGA SCIENCE',
     'sdds-finai': 'SDDS FinAI',
     'sdds-dfa': 'SDDS DFA',
     'sdds-cs': 'SDDS CS',
@@ -365,7 +364,7 @@ export const verticalToNpmPackageMap = {
     plasmaStarDS: 'plasmaStarDS',
     plasmaHomeDS: 'plasma-homeds',
     SDDSService: 'sdds-serv',
-    GigaScience: 'sdds-giga-science',
+    GigaScience: 'giga-science',
     SDDSFinAI: 'sdds-finai',
     SDDSDFA: 'sdds-dfa',
     SDDSCS: 'sdds-cs',
