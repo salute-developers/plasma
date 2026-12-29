@@ -118,6 +118,22 @@ export const verticalsMap = [
         ],
     },
     {
+        key: 'GigaScience',
+        title: 'GIGA SCIENCE',
+        package: '@salutejs/sdds-giga-science',
+        group: 'СДДС',
+        items: [
+            { text: 'Сторибук', href: '/sdds-giga-science-storybook/', contentRight: <ArrowTopRight /> },
+            { text: 'Документация', href: '/sdds-giga-science/', contentRight: <ArrowTopRight /> },
+            {
+                text: PACKAGES_INFO['@salutejs/sdds-giga-science'][0],
+                href: `/changelog/?lib=sdds-giga-science&version=${PACKAGES_INFO['@salutejs/sdds-giga-science'][0]}`,
+                contentLeft: <History />,
+                isMeta: false,
+            },
+        ],
+    },
+    {
         key: 'SDDSFinAI',
         title: 'SDDS FinAI',
         package: '@salutejs/sdds-finai',
@@ -327,6 +343,7 @@ export const packageNameMap = {
     'plasma-web': 'Plasma SD Mid',
     'plasma-giga': 'Plasma Giga',
     'sdds-serv': 'SDDS Serv',
+    'sdds-giga-science': 'GIGA SCIENCE',
     'sdds-finai': 'SDDS FinAI',
     'sdds-dfa': 'SDDS DFA',
     'sdds-cs': 'SDDS CS',
@@ -348,6 +365,7 @@ export const verticalToNpmPackageMap = {
     plasmaStarDS: 'plasmaStarDS',
     plasmaHomeDS: 'plasma-homeds',
     SDDSService: 'sdds-serv',
+    GigaScience: 'sdds-giga-science',
     SDDSFinAI: 'sdds-finai',
     SDDSDFA: 'sdds-dfa',
     SDDSCS: 'sdds-cs',
