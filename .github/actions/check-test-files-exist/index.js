@@ -14,14 +14,9 @@ const checkPackageForTestFiles = (packageDir, components) => {
     info(`Проверяем: ${packageDir}`);
 
     for (const component of components) {
-        const componentDir = join(packageDir, component);
-
-        if (!existsSync(componentDir) || !statSync(componentDir).isDirectory()) {
-            info(`Директория ${componentDir} не найдена`);
-        } else {
-            const files = readdirSync(componentDir);
-            const testFile = files.find((file) => testFileRegex.test(file));
-
+        for (const componentDir of [join(packageDir, component), join(packageDir, '_beta', component)]) {
+            if (!existsSync(componentDir) || !statSync(componentDir).isDirectory()) continue;
+            const testFile = readdirSync(componentDir, { recursive: true }).find((file) => testFileRegex.test(file));
             if (testFile) {
                 info(`Найденные файлы: ${join(componentDir, testFile)}`);
                 return true;
@@ -39,8 +34,7 @@ const findTestFiles = () => {
 
     if (!componentsInput || componentsInput.trim() === '') {
         info('Список компонентов не передан. Продолжаем выполнять workflow');
-        setOutput('tests-exist', 'true');
-        return;
+        return true;
     }
 
     const components = componentsInput
@@ -50,8 +44,7 @@ const findTestFiles = () => {
 
     if (components.length === 0) {
         info('нет валидных названий компонентов. Продолжаем выполнять workflow');
-        setOutput('tests-exist', 'true');
-        return;
+        return true;
     }
 
     info(`Проверяем наличие тестовых файлов для компонентов: ${components.join(', ')}`);

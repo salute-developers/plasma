@@ -6,10 +6,11 @@ import { Modal } from 'src/examples/components/_beta/Modal/Modal';
 import { Popover } from 'src/examples/components/_beta/Popover/Popover';
 import { Tooltip } from 'src/examples/components/_beta/Tooltip/Tooltip';
 import { showToast } from 'src/examples/components/_beta/Toast/Toast';
-import { Notification } from 'src/examples/components/_beta/Notification/Notification';
+import { showNotification } from 'src/examples/components/_beta/Notification/Notification';
 import { OverlayProvider } from 'src/components/_beta/Overlay';
 import { toastClasses } from 'src/components/_beta/Toast';
-import { clearToasts } from 'src/components/_beta/Toast/ToastStore';
+import { clearToasts } from 'src/components/_beta/Toast/store/ToastStore';
+import { clearNotifications } from 'src/components/_beta/Notification/store/NotificationStore';
 
 const wrapStandalone = (node: React.ReactNode) => node;
 const wrapManaged = (node: React.ReactNode) => <OverlayProvider>{node}</OverlayProvider>;
@@ -1183,6 +1184,7 @@ describe('Modal', () => {
         // Сначала Managed, поскольку Standalone сохраняет viewport на время жизни страницы.
         describe.each([...modes].reverse())('with toast in $mode mode', ({ mode, wrap }) => {
             afterEach(clearToasts);
+            afterEach(clearNotifications);
 
             const getToast = async (text: string) => {
                 const message = page.getByText(text);
@@ -1196,14 +1198,6 @@ describe('Modal', () => {
                     wrap(
                         <>
                             <button type="button">Background</button>
-                            <Notification
-                                opened
-                                role="alert"
-                                closeLabel="Закрыть уведомление"
-                                onClose={() => undefined}
-                            >
-                                Connection lost
-                            </Notification>
                             <Modal opened onToggle={() => undefined} aria-label="Dialog">
                                 Dialog body
                             </Modal>
@@ -1213,15 +1207,19 @@ describe('Modal', () => {
 
                 await expect.element(page.getByText('Dialog body')).toBeVisible();
                 showToast('Saved');
+                showNotification('Connection lost', { role: 'alert' });
+                await expect.element(page.getByRole('alert')).toHaveTextContent('Connection lost');
 
-                const toast = await getToast('Saved');
-                await expect.element(toast).toHaveAttribute('data-overlay-mode', mode);
+                const message = page.getByText('Saved');
+                await expect.element(message).toBeInTheDocument();
+                const toast = message.element().closest(`.${toastClasses.root}`) as HTMLElement;
+                expect(toast.dataset.overlayMode).toBe(mode);
                 expectInert('Background');
                 expectNotInert('Saved');
                 expectNotInert('Connection lost');
                 expectNotAriaHidden('Saved');
                 expectNotAriaHidden('Connection lost');
-                const close = toast.getByRole('button', { name: 'Закрыть', exact: true });
+                const close = page.elementLocator(toast).getByRole('button', { name: 'Закрыть', exact: true });
                 await expect.element(close).toBeVisible();
                 close.element().focus();
                 await expect.element(close).toHaveFocus();

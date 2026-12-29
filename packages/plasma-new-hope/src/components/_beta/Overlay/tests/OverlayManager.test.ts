@@ -11,7 +11,8 @@ vi.mock('../pageScrollLock', () => ({
 
 const isolation = { update: vi.fn(), release: vi.fn() };
 
-vi.mock('../modalIsolation', () => ({
+vi.mock('../modalIsolation', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../modalIsolation')>()),
     acquireModalIsolation: vi.fn(() => isolation),
 }));
 

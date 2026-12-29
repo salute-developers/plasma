@@ -236,7 +236,7 @@ PACKAGE_NAME=plasma-web COMPONENTS=Button CYPRESS_updateSnapshots=true npm run c
 PACKAGE_NAME=plasma-web COMPONENTS=Button npm run cy:open
 ```
 
-`cy:open` запускает локальный Chromium, без Docker. Переменные и правила выбора тестов описаны в `cypress.config.ts`.
+`cy:open` запускает локальный Chromium, без Docker. Передавайте имя компонента без префикса `_beta/`. Cypress ищет тесты в обычных и beta-каталогах, в ядре и в выбранной вертикали. Переменные и правила выбора тестов описаны в `cypress.config.ts`.
 
 ## Git hooks
 
