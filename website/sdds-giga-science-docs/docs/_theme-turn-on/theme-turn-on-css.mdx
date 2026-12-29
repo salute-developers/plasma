@@ -1,0 +1,27 @@
+import TipProcessingStyle from '../_utils/_tip-processing-styles.mdx';
+
+<TipProcessingStyle />
+
+```jsx
+import React from 'react';
+import { Button, BodyL } from '@salutejs/sdds-giga-science';
+
+import '@sddsjs/sdds_giga_science/css/sdds_giga_science_default__light.css';
+
+const App = () => {
+    return (
+        <>
+            <BodyL>Hello world</BodyL>
+            <Button text="This is themed button" />
+        </>
+    );
+};
+
+export default App;
+```
+
+Или подключите тему в файле, где собраны все стили приложения, например `index.css`
+
+```css
+@import '@sddsjs/sdds_giga_science/css/sdds_giga_science_default__light.css';
+```

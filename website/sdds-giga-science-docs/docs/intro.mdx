@@ -1,0 +1,200 @@
+---
+id: intro
+title: Введение
+description: "Библиотека компонентов GIGA SCIENCE: установка, варианты поставки, подключение шрифтов и темы, использование компонентов и токенов."
+sidebar_position: 1
+slug: /
+---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+import ThemeSwitch from './_theme-switch/theme-switch.mdx';
+import ThemeTurnOn from './_theme-turn-on/theme-turn-on.mdx';
+
+import NextAppExample from './_examples/_init_next_app.mdx';
+import WepAppExample from './_examples/_init_web_app.mdx';
+
+# GIGA SCIENCE
+
+Реализация компонентов для создания веб-приложений.
+
+Компоненты реализованы с помощью [React](https://react.dev/) и поставляются в трёх вариантах:
+
+-   на предсобранном CSS,
+-   на [styled-components](https://styled-components.com/)
+-   на [emotion](https://emotion.sh/).
+
+:::info
+Дизайн система интегрирована с DS-Builder
+
+Токены и темы поставляются в `@sddsjs/sdds_giga_science`.
+:::
+
+:::caution Устаревшие зависимости
+Не рекомендуются к использованию и будут помечены как устаревшие:
+- `@sddsjs/sdds_serv`
+- `@salutejs/sdds-themes`
+
+[Руководство по миграции](./guides/migration.mdx)
+:::
+
+## Установка
+
+:::info
+Требуются `react` и `react-dom` версии `16.13.1` или выше.
+:::
+
+```bash
+$ npm install --save react react-dom
+$ npm install --save @salutejs/sdds-giga-science @sddsjs/sdds_giga_science
+```
+
+Дальнейшие шаги зависят от выбранного [варианта поставки](#варианты-поставки).
+
+Для варианта на styled-components:
+
+```bash
+$ npm install --save styled-components@5.3.11
+```
+
+Для варианта на emotion:
+
+```bash
+$ npm install --save @emotion/styled @emotion/react @emotion/css
+```
+
+CSS-вариант дополнительных зависимостей не требует.
+
+## Варианты поставки
+
+:::info
+CSS-вариант является поставкой по умолчанию.
+:::
+
+Один и тот же набор компонентов доступен из трёх точек входа:
+
+| Точка входа                             | Реализация        | Дополнительные зависимости                          |
+| --------------------------------------- | ----------------- | --------------------------------------------------- |
+| `@salutejs/sdds-giga-science`                   | предсобранный CSS | нет                                                 |
+| `@salutejs/sdds-giga-science/styled-components` | styled-components | `styled-components@5.3.11`                           |
+| `@salutejs/sdds-giga-science/emotion`           | emotion           | `@emotion/styled`, `@emotion/react`, `@emotion/css` |
+
+```jsx
+import { Button } from '@salutejs/sdds-giga-science';
+// или
+import { Button } from '@salutejs/sdds-giga-science/styled-components';
+// или
+import { Button } from '@salutejs/sdds-giga-science/emotion';
+```
+
+Компоненты для построения AI-интерфейсов доступны из отдельных точек входа с теми же тремя вариантами поставки — `@salutejs/sdds-giga-science/ai`, `@salutejs/sdds-giga-science/ai/styled-components`, `@salutejs/sdds-giga-science/ai/emotion`. Подробнее — в разделе [AI Kit](./ai/answer).
+
+## Подключение шрифтов
+
+:::info
+Для того чтобы шрифт было удобно поставлять в web-приложения, шрифт был загружен на CDN.
+:::
+
+Типографическая система основана на фирменных шрифтах.
+
+Для её использования, необходимо загрузить три `css` файла в зависимости от используемых шрифтов в теме.
+
+<Tabs>
+    <TabItem value="cra" label="html" default>
+        <WepAppExample />
+    </TabItem>
+    <TabItem value="next" label="NextJS">
+        <NextAppExample />
+    </TabItem>
+</Tabs>
+
+<ThemeTurnOn/>
+
+<ThemeSwitch/>
+
+## Использование компонентов
+
+Все компоненты доступны напрямую из пакета:
+
+```jsx
+import { Button, BodyL } from '@salutejs/sdds-giga-science';
+
+export const App = () => {
+    return (
+        <>
+            <BodyL>Hello, Master Brand</BodyL>
+            <Button>Кнопка</Button>
+        </>
+    );
+};
+```
+
+## Использование токенов
+
+Все `css` токены завернуты в `js` переменные для более удобного доступа:
+
+```js
+/** Основной цвет текста */
+export const textPrimary = 'var(--text-primary, #F5F5F5)';
+/** Основной фон */
+export const backgroundPrimary = 'var(--background-primary, #000000)';
+```
+
+Так же в пакете есть типографические токены, для случаев, когда необходимо точечно применить типографику к контейнеру.
+
+```js
+/** Токены типографики для компонента DsplL */
+export const dsplL = ({
+    fontFamily: 'var(--plasma-typo-dspl-l-font-family)',
+    fontSize: 'var(--plasma-typo-dspl-l-font-size)',
+    fontStyle: 'var(--plasma-typo-dspl-l-font-style)',
+    fontWeight: 'var(--plasma-typo-dspl-l-font-weight)',
+    letterSpacing: 'var(--plasma-typo-dspl-l-letter-spacing)',
+    lineHeight: 'var(--plasma-typo-dspl-l-line-height)',
+} as unknown) as CSSObject;
+```
+
+Все токены темы импортируются из `@sddsjs/sdds_giga_science`.
+
+Пример использования:
+
+```jsx
+import React from 'react';
+import styled from 'styled-components';
+import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_giga_science';
+
+const AppStyled = styled.div`
+    padding: 2rem;
+    color: ${textAccent};
+    background-color: ${backgroundPrimary};
+`;
+
+const Container = styled.div`
+    ${textL};
+    margin: 1rem;
+`;
+
+const App = () => {
+    return (
+        <AppStyled>
+            <Container>
+                <span>Hello world</span>
+            </Container>
+        </AppStyled>
+    );
+};
+
+export default App;
+```
+
+## Что дальше
+
+Подробные руководства собраны в разделе «Руководства»:
+
+-   [Миграция](./guides/migration.mdx) — переход с `@sddsjs/sdds_serv` на `@sddsjs/sdds_giga_science`
+-   [Работа с Next](./guides/next.mdx) — RSC, `'use client'`, `transpilePackages`
+-   [Как работать с MCP](./guides/how-to-mcp.mdx) — актуальная документация для AI-агентов
+-   [Как работать с sdds-icons](./guides/how-to-icons.mdx)
+-   [Как работать с plasma-icons](./guides/how-to-plasma-icons.mdx)
+-   [Поддержка React 16, 17](./guides/react_17.mdx) — `SSRProvider`
+-   [FAQ](./guides/FAQ.mdx)

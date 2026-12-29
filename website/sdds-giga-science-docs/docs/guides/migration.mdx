@@ -1,0 +1,94 @@
+---
+id: migration
+title: Миграция
+description: "Как перейти на пакет с темой и токенами GIGA SCIENCE: замена @sddsjs/sdds_serv на @sddsjs/sdds_giga_science, новые названия тем и импорты токенов."
+slug: /migration
+sidebar_position: 0.5
+---
+
+## Токены и темы переехали
+
+:::caution Риск несогласованности дизайн системы
+Если остаться на старых зависимостях, тема и токены в вашем проекте перестанут совпадать с макетами: появится рассинхрон между дизайном и кодом.
+:::
+
+Библиотека `@salutejs/sdds-giga-science` берёт токены и темы из пакета — **`@sddsjs/sdds_giga_science`**.
+
+### Почему
+
+Вертикаль интегрирована с сервисом **DS Builder**.
+
+Тема и токены синхронизируются с ним, а новый пакет — это актуальное состояние темы в коде.
+
+Чтобы получать это состояние, нужно перейти на новую зависимость.
+
+### Что изменилось
+
+:::info
+Важно! Импорты компонентов не меняются: `@salutejs/sdds-giga-science`, `@salutejs/sdds-giga-science/styled-components` и `@salutejs/sdds-giga-science/emotion`.
+:::
+
+|                          | Было                                                                                                                         | Стало                                                                                                                                     |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Пакет с темой и токенами | `@sddsjs/sdds_serv`                                                                                                          | `@sddsjs/sdds_giga_science`                                                                                                               |
+| Названия тем             | `sdds_serv_default__light`, `sdds_serv_default__dark`, `sdds_serv_malachite__light`, `sdds_serv_malachite__dark`             | `sdds_giga_science_default__light`, `sdds_giga_science_default__dark`, `sdds_giga_science_malachite__light`, `sdds_giga_science_malachite__dark` |
+| CSS-файлы темы           | `@sddsjs/sdds_serv/css/sdds_serv_default__light.css`                                                                         | `@sddsjs/sdds_giga_science/css/sdds_giga_science_default__light.css`                                                                       |
+| CSS-модуль темы          | `@sddsjs/sdds_serv/css/sdds_serv_default.module.css`                                                                         | `@sddsjs/sdds_giga_science/css/sdds_giga_science_default.module.css`                                                                       |
+| Токены                   | `@sddsjs/sdds_serv`                                                                                                          | `@sddsjs/sdds_giga_science`                                                                                                               |
+
+### Как перейти
+
+#### 1. Установить новый пакет
+
+```bash
+npm install --save @salutejs/sdds-giga-science @sddsjs/sdds_giga_science
+```
+
+#### 2. Обновить подключение темы
+
+**styled-components**
+
+```diff
+- import { sdds_serv_default__light, sdds_serv_default__dark } from '@sddsjs/sdds_serv';
++ import { sdds_giga_science_default__light, sdds_giga_science_default__dark } from '@sddsjs/sdds_giga_science';
+
+- const LightTheme = createGlobalStyle(sdds_serv_default__light);
+- const DarkTheme = createGlobalStyle(sdds_serv_default__dark);
++ const LightTheme = createGlobalStyle(sdds_giga_science_default__light);
++ const DarkTheme = createGlobalStyle(sdds_giga_science_default__dark);
+```
+
+**emotion**
+
+```diff
+- import { sdds_serv_default__light, sdds_serv_default__dark } from '@sddsjs/sdds_serv';
++ import { sdds_giga_science_default__light, sdds_giga_science_default__dark } from '@sddsjs/sdds_giga_science';
+
+- const lightTheme = css(sdds_serv_default__light);
+- const darkTheme = css(sdds_serv_default__dark);
++ const lightTheme = css(sdds_giga_science_default__light);
++ const darkTheme = css(sdds_giga_science_default__dark);
+```
+
+**CSS**
+
+```diff
+- import '@sddsjs/sdds_serv/css/sdds_serv_default__light.css';
++ import '@sddsjs/sdds_giga_science/css/sdds_giga_science_default__light.css';
+```
+
+**CSS-модуль**
+
+```diff
+- import styles from '@sddsjs/sdds_serv/css/sdds_serv_default.module.css';
++ import styles from '@sddsjs/sdds_giga_science/css/sdds_giga_science_default.module.css';
+```
+
+#### 3. Обновить импорты токенов
+
+Все токены темы, включая типографические, импортируются из одного места.
+
+```diff
+- import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_serv';
++ import { textAccent, backgroundPrimary, textL } from '@sddsjs/sdds_giga_science';
+```
