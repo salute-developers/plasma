@@ -494,12 +494,10 @@ export default function Home() {
                                                         <span className="platform-block-title">{data?.version}</span>
                                                         <StyledHistory />
                                                     </PlatformCommonLabel>
-                                                    {data?.links?.documentation && (
-                                                        <PlatformCommonLabel href={data?.links?.documentation?.href}>
-                                                            <span className="platform-block-title">Документация</span>
-                                                            <StyledArrowTopRight size="xs" />
-                                                        </PlatformCommonLabel>
-                                                    )}
+                                                    <PlatformCommonLabel href={data?.links?.documentation?.href}>
+                                                        <span className="platform-block-title">Документация</span>
+                                                        <StyledArrowTopRight size="xs" />
+                                                    </PlatformCommonLabel>
                                                     {data?.links?.storybook && (
                                                         <PlatformCommonLabel href={data?.links?.storybook?.href}>
                                                             <span className="platform-block-title">Сторибук</span>
