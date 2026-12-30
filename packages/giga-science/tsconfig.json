@@ -47,7 +47,6 @@
         "./src/**/*.component-test.tsx",
         "./components",
         "./es",
-        "./styled-components",
-        "./emotion"
+        "./styled-components"
     ]
 }

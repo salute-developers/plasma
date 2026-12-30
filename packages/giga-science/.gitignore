@@ -25,9 +25,5 @@ styled-components/cjs
 styled-components/es
 linaria/cjs
 linaria/es
-src-emotion
-emotion/cjs
-emotion/es
 styled-components/*
 build-sb-draft
-emotion/*

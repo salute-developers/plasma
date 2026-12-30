@@ -7,11 +7,10 @@
 
 Реализация компонентов для создания веб-приложений.
 
-Компоненты реализованы с помощью [React](https://react.dev/) и поставляются в трёх вариантах:
+Компоненты реализованы с помощью [React](https://react.dev/) и поставляются в двух вариантах:
 
 -   на предсобранном CSS,
--   на [styled-components](https://styled-components.com/)
--   на [emotion](https://emotion.sh/).
+-   на [styled-components](https://styled-components.com/).
 
 ## Ссылки
 
@@ -35,32 +34,23 @@ $ npm install --save @salutejs/giga-science @sddsjs/sdds_giga_science
 $ npm install --save styled-components@5.3.11
 ```
 
-Для варианта на emotion:
-
-```bash
-$ npm install --save @emotion/styled @emotion/react @emotion/css
-```
-
 CSS-вариант дополнительных зависимостей не требует.
 
 ## Варианты поставки
 
 > **Примечание:** CSS-вариант является поставкой по умолчанию.
 
-Один и тот же набор компонентов доступен из трёх точек входа:
+Один и тот же набор компонентов доступен из двух точек входа:
 
-| Точка входа                                | Реализация        | Дополнительные зависимости                          |
-| ------------------------------------------ | ----------------- | --------------------------------------------------- |
-| `@salutejs/giga-science`                   | предсобранный CSS | нет                                                 |
-| `@salutejs/giga-science/styled-components` | styled-components | `styled-components@5.3.11`                          |
-| `@salutejs/giga-science/emotion`           | emotion           | `@emotion/styled`, `@emotion/react`, `@emotion/css` |
+| Точка входа                                | Реализация        | Дополнительные зависимости |
+| ------------------------------------------ | ----------------- | -------------------------- |
+| `@salutejs/giga-science`                   | предсобранный CSS | нет                        |
+| `@salutejs/giga-science/styled-components` | styled-components | `styled-components@5.3.11` |
 
 ```jsx
 import { Button } from '@salutejs/giga-science';
 // или
 import { Button } from '@salutejs/giga-science/styled-components';
-// или
-import { Button } from '@salutejs/giga-science/emotion';
 ```
 
 ## Подключение шрифтов
@@ -102,17 +92,6 @@ const Theme = createGlobalStyle(sdds_giga_science_default__light);
 // вызовите <Theme /> в корне приложения
 ```
 
-### Через emotion
-
-```jsx
-import { Global, css } from '@emotion/react';
-import { sdds_giga_science_default__light } from '@sddsjs/sdds_giga_science';
-
-const themeStyle = css(sdds_giga_science_default__light);
-
-// вызовите <Global styles={themeStyle} /> в корне приложения
-```
-
 ## Использование компонентов
 
 ```jsx
@@ -140,14 +119,12 @@ import { textAccent } from '@sddsjs/sdds_giga_science';
 
 ## AI-kit
 
-Компоненты для построения AI-интерфейсов — доступны из отдельных точек входа с теми же тремя вариантами поставки:
+Компоненты для построения AI-интерфейсов доступны из отдельных точек входа с теми же двумя вариантами поставки:
 
 ```jsx
 import { Answer } from '@salutejs/giga-science/ai';
 // или
 import { Answer } from '@salutejs/giga-science/ai/styled-components';
-// или
-import { Answer } from '@salutejs/giga-science/ai/emotion';
 ```
 
 ## SSR и Next.js
