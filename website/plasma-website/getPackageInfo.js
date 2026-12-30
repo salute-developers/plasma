@@ -39,7 +39,6 @@ module.exports = {
     '@salutejs/sdds-insol': getLatestReleaseVersion('sdds-insol'),
     '@salutejs/sdds-insol-next': getLatestReleaseVersion('sdds-insol-next'),
     '@salutejs/sdds-serv': getLatestReleaseVersion('sdds-serv'),
-    '@salutejs/giga-science': getLatestReleaseVersion('giga-science'),
     '@salutejs/sdds-scan': getLatestReleaseVersion('sdds-scan'),
     '@salutejs/sdds-bizcom': getLatestReleaseVersion('sdds-bizcom'),
     '@salutejs/sdds-platform-ai': getLatestReleaseVersion('sdds-platform-ai'),
