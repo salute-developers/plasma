@@ -80,7 +80,7 @@ const config = {
         },
         {
             name: '@salutejs/sdds-serv',
-            excludeComponents: ['CodeArea', 'BottomSheet', 'Editable', '_beta/Modal'],
+            excludeComponents: ['CodeArea', 'BottomSheet', '_beta/Modal'],
         },
     ],
     includeComponents: [],
